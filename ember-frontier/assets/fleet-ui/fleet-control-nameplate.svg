@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="342" height="48" viewBox="0 0 342 48">
+<defs>
+ <g id="letters" fill-rule="evenodd"><path transform="translate(3 5)" d="M0 32V5l5-5h17v6H8v7h11v6H8v13z"/><path transform="translate(30 5)" d="M0 5l5-5h3v24h13l-2 8H0z"/><path transform="translate(57 5)" d="M0 5l5-5h17v7H8v5h10v7H8v6h14v7H0z"/><path transform="translate(84 5)" d="M0 5l5-5h17v7H8v5h10v7H8v6h14v7H0z"/><path transform="translate(111 5)" d="M0 5l4-5h21v7h-8v25H9V7H0z"/><path transform="translate(148 5)" d="M0 7l6-7h13l4 4v6h-8V7H8v18h7v-4h8v6l-5 5H5l-5-5z"/><path transform="translate(175 5)" d="M0 6l6-6h13l5 5v21l-6 6H5l-5-5z M8 7v18h8V7z"/><path transform="translate(202 5)" d="M0 4l4-4h5l9 17V0h7v27l-5 5h-4L8 15v17H0z"/><path transform="translate(229 5)" d="M0 5l4-5h21v7h-8v25H9V7H0z"/><path transform="translate(256 5)" d="M0 5l5-5h14l5 5v12l-5 4 7 11h-9l-6-10H8v10H0z M8 7v8h8V7z"/><path transform="translate(283 5)" d="M0 6l6-6h13l5 5v21l-6 6H5l-5-5z M8 7v18h8V7z"/><path transform="translate(310 5)" d="M0 5l5-5h3v24h13l-2 8H0z"/></g>
+ <clipPath id="facecut"><path transform="translate(3 5)" d="M0 32V5l5-5h17v6H8v7h11v6H8v13z"/><path transform="translate(30 5)" d="M0 5l5-5h3v24h13l-2 8H0z"/><path transform="translate(57 5)" d="M0 5l5-5h17v7H8v5h10v7H8v6h14v7H0z"/><path transform="translate(84 5)" d="M0 5l5-5h17v7H8v5h10v7H8v6h14v7H0z"/><path transform="translate(111 5)" d="M0 5l4-5h21v7h-8v25H9V7H0z"/><path transform="translate(148 5)" d="M0 7l6-7h13l4 4v6h-8V7H8v18h7v-4h8v6l-5 5H5l-5-5z"/><path transform="translate(175 5)" d="M0 6l6-6h13l5 5v21l-6 6H5l-5-5z M8 7v18h8V7z"/><path transform="translate(202 5)" d="M0 4l4-4h5l9 17V0h7v27l-5 5h-4L8 15v17H0z"/><path transform="translate(229 5)" d="M0 5l4-5h21v7h-8v25H9V7H0z"/><path transform="translate(256 5)" d="M0 5l5-5h14l5 5v12l-5 4 7 11h-9l-6-10H8v10H0z M8 7v8h8V7z"/><path transform="translate(283 5)" d="M0 6l6-6h13l5 5v21l-6 6H5l-5-5z M8 7v18h8V7z"/><path transform="translate(310 5)" d="M0 5l5-5h3v24h13l-2 8H0z"/></clipPath>
+ <linearGradient id="face" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="37">
+  <stop offset="0" stop-color="#d9d5c1"/><stop offset=".13" stop-color="#f2e5ca"/>
+  <stop offset=".28" stop-color="#c7b898"/><stop offset=".49" stop-color="#9c8f73"/>
+  <stop offset=".52" stop-color="#b8aa8e"/><stop offset=".79" stop-color="#c9b99a"/><stop offset="1" stop-color="#756a55"/>
+ </linearGradient>
+ <linearGradient id="sides" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="46"><stop offset="0" stop-color="#75634d"/><stop offset=".42" stop-color="#4e4135"/><stop offset="1" stop-color="#201c18"/></linearGradient>
+ <linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="0" y1="3" x2="6" y2="39"><stop offset="0" stop-color="#fff0cb"/><stop offset=".56" stop-color="#bba98a"/><stop offset="1" stop-color="#544b3a"/></linearGradient>
+</defs>
+<use xlink:href="#letters" transform="translate(4 6)" fill="#0f1715" stroke="#0f1514" stroke-width="2.6" opacity=".82"/>
+<use xlink:href="#letters" transform="translate(3 5)" fill="url(#sides)" stroke="#554635" stroke-width="1" stroke-linejoin="round"/>
+<use xlink:href="#letters" transform="translate(2 3)" fill="url(#sides)" stroke="#6a5844" stroke-width="1" stroke-linejoin="round"/>
+<use xlink:href="#letters" fill="url(#face)" stroke="url(#rim)" stroke-width="1.32" stroke-linejoin="round"/>
+<g clip-path="url(#facecut)">
+ <path d="M4 29l37-7 9-6m20 14 27-5 11-7m0 15 57-15 32-9m-15 24 38-16m9 13 16-2 28-17m5 18 35-12m-10 19 14-3" fill="none" stroke="#534b3b" opacity=".56" stroke-width="1.15"/>
+ <path d="M4 30l37-7 9-6m20 14 27-5 11-7m0 15 57-15 32-9m-15 24 38-16m9 13 16-2 28-17" fill="none" stroke="#edddbd" opacity=".52" stroke-width=".62"/>
+ <path d="m9 12 22 2 14-6m22 10 18-4m29-8 7 5 14-5m76 23 23-8m50-13 16-1 12 4" fill="none" stroke="#805f42" stroke-width="1.35" opacity=".49"/>
+</g>
+</svg>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>VICE • Breakwater — Foundation 01</title>
+<link rel="stylesheet" href="screen.css?v=foundry-dock">
+<link rel="stylesheet" href="breakwater-hangar.css?v=1">
+<script defer src="breakwater-hangar.js?v=1"></script>
+<link rel="stylesheet" href="viruses.css?v=strain-art-2">
+<script type="module" src="app.mjs?v=signal-siege-3-vip-1"></script>
+<link rel="stylesheet" href="research.css?v=1">
+<link rel="stylesheet" href="foundation-pilot.css?v=cosmetics3">
+<script type="module" src="foundation-pilot.mjs?v=focus5"></script>
+<link rel="stylesheet" href="banner-lettering.css?v=2-map-pointer">
+<link rel="stylesheet" href="command-lettering.css?v=3-metal">
+<link rel="stylesheet" href="short-green-banners.css?v=1">
+<link rel="stylesheet" href="focus-modality.css?v=1"><script src="focus-modality.js?v=1"></script>
+<link rel="stylesheet" href="dock-panels.css?v=4">
+<link rel="stylesheet" href="signal-siege.css?v=2">
+<link rel="stylesheet" href="vip-lounge.css?v=1">
+<script type="module" src="vip-lounge.mjs?v=1"></script>
+</head>
+<body>
+<main class="station" id="game" data-screen="map">
+  <iframe class="world" id="world" src="ember-frontier/?v=signal-siege-track-2-idle-1" title="Interactive Ember Frontier map"></iframe>
+  <section id="map" class="view" aria-label="Map controls" tabindex="-1">
+    <button type="button" id="pilot-entry" disabled aria-label="Open Pilot roster" aria-haspopup="dialog" aria-controls="pilot-shell"><img src="assets/pilot-avatar.webp" alt="" width="46" height="46"></button>
+    <a id="vip-entry" href="#vip" aria-label="Open VIP Lounge"><img src="assets/vip-lounge/entry.svg" width="38" height="38" alt=""></a>
+  </section>
+  <dialog id="pilot-shell" aria-label="Pilot roster"></dialog>
+  <section id="command" class="view command" aria-label="HQ options" tabindex="-1" hidden>
+    <a class="close" href="#map" aria-label="Close HQ options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+    <div class="command-list">
+      <a class="command-row plate is-gold" href="#viruses"><span class="number">01</span><span class="copy"><b><img src="assets/command-stencils/viruses.svg" alt="Viruses"></b><small>Training &amp; reserves</small></span></a>
+      <a class="command-row plate is-blue" href="#research"><span class="number">02</span><span class="copy"><b><img src="assets/command-stencils/research.svg" alt="Research"></b><small>Projects &amp; upgrades</small></span></a>
+      <a class="command-row plate is-blue" href="#hangar"><span class="number">03</span><span class="copy"><b><img src="assets/command-stencils/hangar.svg" alt="Hangar"></b><small>Ship inspection</small></span></a>
+    </div>
+  </section>
+  <section id="viruses" class="view viruses" aria-label="Virus training options" tabindex="-1" hidden>
+    <div class="lab-top"><a href="#command" class="lab-back">Command</a><div class="lab-balances" aria-label="Lab supplies"></div></div>
+    <div class="strains lab-strains" aria-label="Strains"></div>
+    <article class="lab-well" aria-labelledby="lab-strain-title">
+      <div class="lab-intro"><div><h2 id="lab-strain-title"></h2><p id="lab-role"></p></div><div class="lab-stock"><b></b><small>In reserve</small></div></div>
+      <div class="lab-tiers" aria-label="Strain tiers"></div>
+      <p class="lab-perk"></p>
+      <div class="lab-stats"></div>
+      <form class="lab-controls">
+        <div class="lab-step" aria-label="Batch size">
+          <button type="button" data-change="-1" aria-label="Fewer units">−</button><output aria-label="Batch size">1</output><button type="button" data-change="1" aria-label="More units">+</button>
+        </div>
+        <button type="submit" class="lab-submit"></button>
+      </form>
+      <div class="lab-job" hidden><progress aria-label="Training progress" max="100"></progress><button type="button" class="lab-submit" data-collect></button></div>
+      <p class="lab-quote"></p>
+      <p class="lab-notice" role="status"></p>
+    </article>
+  </section>
+  <section id="research" class="view" aria-label="Research projects" tabindex="-1" hidden></section>
+  <section id="hangar" class="view" aria-label="Hangar" tabindex="-1" hidden></section>
+  <section id="ops" class="view dock-screen" data-panel="ops" aria-label="Operations" tabindex="-1" hidden></section>
+  <section id="packets" class="view dock-screen" data-panel="packets" aria-label="Data Units" tabindex="-1" hidden></section>
+  <section id="nano" class="view dock-screen" data-panel="nano" aria-label="Nano Infection" tabindex="-1" hidden></section>
+  <section id="events" class="view dock-screen" data-panel="events" aria-label="Events" tabindex="-1" hidden></section>
+  <section id="champ" class="view dock-screen" data-panel="champ" aria-label="Championships" tabindex="-1" hidden></section>
+  <section id="alliance" class="view dock-screen" data-panel="alliance" aria-label="Alliance" tabindex="-1" hidden></section>
+  <section id="vip" class="view dock-screen" data-panel="vip" aria-label="VIP Lounge" tabindex="-1" hidden></section>
+  <nav class="dock plate" aria-label="Breakwater navigation">
+    <a class="key" data-key="map" href="#map" aria-label="Ember Frontier"><img alt="" src="assets/map-on.webp"></a>
+    <a class="key" data-key="hq" href="#command" aria-label="HQ Command"><img alt="" src="assets/hq-off.webp"></a>
+    <a class="key" data-key="hangar" href="#hangar" aria-label="Hangar"><img src="assets/hangar-off.webp" alt=""></a>
+    <a class="key" data-key="ops" href="#ops" aria-label="Operations"><img alt="" src="assets/ops-off.webp"></a>
+    <a class="key" data-key="packets" href="#packets" aria-label="Data Units"><img alt="" src="assets/packets-off.webp"></a>
+    <a class="key" data-key="nano" href="#nano" aria-label="Nano Infection"><img alt="" src="assets/nano-off.webp"></a>
+    <a class="key" data-key="events" href="#events" aria-label="Events"><img alt="" src="assets/events-off.webp"></a>
+    <a class="key" data-key="champ" href="#champ" aria-label="Championships"><img alt="" src="assets/champ-off.webp"></a>
+    <a class="key" data-key="alliance" href="#alliance" aria-label="Alliance"><img alt="" src="assets/alliance-off.webp"></a>
+  </nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+/* The iframe itself ends above VICE navigation. Keep the map objective inside
+   the iframe's safe area, not an expanded dialog or a global positioned toast. */
+#map-dock {bottom:max(6px,env(safe-area-inset-bottom));width:min(calc(100% - 16px),560px)}
+#map-dock #empPanel {position:relative;display:block;padding:5px 6px;border-radius:10px}
+#map-dock .emp-mission-row {padding-right:48px;min-height:44px}
+#map-dock #emp-mission,#map-dock #emp-settings summary {min-height:44px}
+#map-dock #emp-settings summary {width:41px;right:6px;top:5px}
+#map-dock #emp-log {max-height:2.5em;overflow:auto;touch-action:pan-y}
+#map-dock #emp-settings[open] {max-height:min(43dvh,315px);overflow:auto;touch-action:pan-y}
+#map-dock #emp-objective {min-width:0;overflow-wrap:anywhere}
+#map-dock #emp-mission {min-width:57px}
+@media(max-width:350px){#map-dock .emp-mission-row {gap:5px}#map-dock .emp-mission-row small{font-size:8px}}
+
+/* The full-game portrait owns Hangar and Pilot on Alpha One. */

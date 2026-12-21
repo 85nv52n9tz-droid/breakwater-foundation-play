@@ -1,0 +1,43 @@
+Ember Frontier · Private Blackout Test · Revision 12
+18 December 2026
+
+• Blue AI-infected electrical surge with red filaments, an HQ-enveloping burst, and a dusty ground ripple. Still visual-only.
+• Green Gather and red ship Attack effects. Black Prism action banners.
+• Weathered Survey Beacon with a pulsing gold chamber, seated hardware and curved fan at the Fortress Heart, and approved lighting changes across the map buildings.
+• More stable one-finger pan and two-finger pinch. Tighter countdown, weathering and action-card clarity.
+• Existing test saves are preserved. Let active marches dock before refreshing; unfinished flights are not resumed.
+• Private playtest only. Live VICE is unchanged.
+
+Ember Frontier · Private Blackout Test · Revision 13
+18 December 2026
+
+• Version B electrical surge over Breakwater. Warning, charge, node lock and attack timing unchanged, with no combat damage.
+• Separate two-word Heart countdowns, showing launch and HQ arrival in order of the next event.
+• Gather packets move up and Attack pulses move down, including with Reduced Motion enabled.
+• One-finger pan and map zoom reuse a steady frame while the finger is moving. Prior building anchor fix stays in place.
+• Same private preview and local saves. Let marches dock before switching. Live VICE unchanged.
+
+Revision 14 — 18 December 2026 (private Blackout Test)
+- Fleet Control: Skins, Healing and In Flight, with weathered steel and glass, a green repair indicator, and outside-tap dismissal.
+- Heart return fire, shield-first damage, cumulative passes, safe retreat at 5% hull, and timed Signal Data repairs. Ships require 10% shield to launch; skin swaps require full repair.
+- One split combat bar, 12% longer open flight legs and no automatic camera jump for Gather/Attack. Breakwater retaliation surge and Scout/Track remain unchanged.
+- Existing saves migrate in place. Draft-only art and balance refinements are not included.
+
+Revision 14 zoom hotfix — 19 December 2026
+
+• Zoom redraws map and buildings together at the new scale. Pan still reuses aligned map frames.
+• No changes to terrain, building art, combat, or saves.
+
+Fleet, HQ and Pilot finish update — 19 December 2026
+
+• Finish v2 on all 18 live 3D fleet ships, with original ship colors and fit. Ashglass Sablewing also has refined hull and engine geometry.
+• Breakwater’s third material pass across 19 selectable HQs, using the current registered art so ramp placement and door poses are preserved.
+• Pilot v11 dossiers available for inspection. HQ/VIP/event labels and proposed ship bonuses are reference only; no new unlocks, save changes, or gameplay bonuses.
+• Sablewing has a matching fallback; other pre-rendered ship fallbacks retain their previous art. Let active marches dock before refreshing.
+• Blackout Test only. Live VICE is unchanged.
+
+Pilot v11 visual parity — 19 December 2026
+
+• Flight Division uses the approved Pilot v11 layout, art and slide-in timing. All ten dossiers are interactive. Reduced Motion settles on the same finished layout without animation.
+• Use PILOT under HANGAR; Return to Map is available below the dossier. All bonuses continue to display as text only.
+• No changes to pilot unlocks, equipment, saves, HQs, ships, or live VICE.

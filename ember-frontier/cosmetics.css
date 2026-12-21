@@ -1,0 +1,59 @@
+#cosmetics-cabinet{box-sizing:border-box;position:fixed;inset:calc(64px + env(safe-area-inset-top)) auto calc(74px + env(safe-area-inset-bottom)) calc(21px + env(safe-area-inset-left));width:min(350px,calc(100% - 39px));max-width:none;max-height:none;min-height:0;
+height:calc(100vh - 138px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+height:calc(100dvh - 138px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+margin:0;overflow:hidden;padding:5px;color:#ebdbb5;background:linear-gradient(145deg,#55524a,#1b2420 6%,#131b18 75%,#3d3c34);border:2px solid #7b6d59;border-radius:11px;box-shadow:inset 0 0 0 3px #262c26,0 5px 22px #050807c4;font:12px system-ui,sans-serif}
+#cosmetics-cabinet[open]{display:flex;flex-direction:column;gap:4px}#cosmetics-cabinet::backdrop{background:#070d1070}
+#cosmetics-cabinet h2,#cosmetics-cabinet h3,#cosmetics-cabinet .cosmetics-nav button,#cosmetics-cabinet strong{text-transform:uppercase;letter-spacing:.06em;font-family:"Bebas Neue","Arial Narrow",sans-serif;font-stretch:condensed}
+#cosmetics-cabinet .cosmetics-head,#cosmetics-cabinet button{color:inherit;background:linear-gradient(144deg,#5654446e,#252e28a3 64%,#29342a),#363d31;border:1px solid #71634d;box-shadow:inset 0 1px #c7ad762e,inset 0 -2px #121612;box-sizing:border-box}
+#cosmetics-cabinet .cosmetics-head{display:flex;align-items:center;justify-content:space-between;padding:3px 5px 3px 8px;min-height:44px}
+#cosmetics-cabinet small{font-size:10px;color:#d6bd94}#cosmetics-cabinet h2{margin:0;font-size:22px}#cosmetics-cabinet .cosmetics-head button{font-size:21px;width:44px;min-height:40px;border:0;background:none;box-shadow:none}
+#cosmetics-cabinet .cosmetics-nav{display:flex;gap:4px}#cosmetics-cabinet .cosmetics-nav[hidden]{display:none}#cosmetics-cabinet .cosmetics-nav button{flex:1;min-width:0;min-height:44px;padding:3px;font-size:13px}
+#cosmetics-cabinet button[aria-pressed=true]{border-color:#ba9867;background:linear-gradient(135deg,#64543a,#394236);box-shadow:inset 0 -2px #ba9867}
+#cosmetics-cabinet .cosmetics-body{overflow:hidden;min-height:0;flex:1 1 0;padding:1px}
+#cosmetics-cabinet .cosmetics-body[data-view="list"]{display:flex;flex-direction:column;gap:3px}
+#cosmetics-cabinet .cosmetics-body[data-view="list"]>p{flex:none}
+#cosmetics-cabinet .cosmetics-body[data-view="detail"],#cosmetics-cabinet .cosmetics-grid{
+ overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;touch-action:pan-y pinch-zoom;-webkit-overflow-scrolling:touch
+}
+#cosmetics-cabinet .cosmetics-grid{flex:1 1 0;min-height:0;align-content:start;grid-auto-rows:minmax(132px,max-content);padding:0 1px 2px}
+#cosmetics-cabinet .cosmetics-grid button{touch-action:pan-y pinch-zoom}
+#cosmetics-cabinet .cosmetics-grid img{-webkit-user-drag:none;user-select:none}#cosmetics-cabinet .cosmetics-body p{margin:8px 3px;color:#e4d3ae}
+.cosmetics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.cosmetics-grid button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:132px;padding:5px 3px;cursor:pointer;overflow:hidden}
+.cosmetics-grid strong{font-size:13px}.cosmetics-grid img{width:100%;height:94px;object-fit:contain}.cosmetics-grid small{min-height:14px}.cosmetics-grid small:empty{display:none}
+#cosmetics-cabinet .cosmetics-body>img{width:100%;height:min(250px,36dvh);object-fit:contain;border:1px solid #665a45;box-sizing:border-box;background:radial-gradient(ellipse at 50% 58%,#505341,#252e28 68%)}
+#cosmetics-cabinet h3{text-align:center;margin:12px 3px;font-size:22px}
+.cosmetics-confirm{display:flex;gap:5px;flex-wrap:wrap}.cosmetics-confirm button{flex:1;min-height:44px;padding:5px 10px}.cosmetics-confirm button:disabled{opacity:.5}
+#cosmetics-cabinet button:focus-visible{outline:2px solid #f1bc71;outline-offset:-3px}
+#cosmetics-cabinet .cosmetics-head,#cosmetics-cabinet .cosmetics-nav button,.cosmetics-grid button{background-image:url("assets/fleet-ui/brushed-metal.svg"),linear-gradient(144deg,#5654446e,#252e28a3 64%,#29342a);background-size:auto,cover}
+#cosmetics-cabinet .cosmetics-nav button[aria-pressed=true]{background-image:url("assets/fleet-ui/brushed-metal.svg"),linear-gradient(135deg,#64543a,#394236)}
+#cosmetics-cabinet .cosmetics-head button{background:none}
+
+#cosmetics-cabinet :is(.cosmetics-head,.cosmetics-nav){position:relative;inset:auto;transform:none;flex:none;min-width:0;width:100%;max-width:none}
+#cosmetics-cabinet .cosmetics-body{position:relative;inset:auto;width:100%;max-width:none}
+#cosmetics-cabinet :is(.cosmetics-head,.cosmetics-nav,.cosmetics-body) button{justify-content:center;pointer-events:auto}
+
+#cosmetics-cabinet .cosmetics-head-actions{display:flex;flex:none;gap:2px}
+#cosmetics-cabinet .cosmetics-head-actions button{width:44px;min-height:44px;flex:none;color:#f1d9a6;border:1px solid #76654c;border-radius:4px;background:linear-gradient(#435044,#26352c);box-shadow:inset 0 1px #b2a47466}
+#cosmetics-cabinet .cosmetics-head{flex:none;border:1px solid #a69165;background-image:url("assets/fleet-ui/brushed-metal.svg"),linear-gradient(155deg,#655b43,#3d4d40)}
+#cosmetics-cabinet .cosmetics-head h2{font-size:24px;text-shadow:0 1px #1b271f,0 2px #0b1510}
+/* Review-only: seat the assets in recessed trays instead of flat boxes. */
+#cosmetics-cabinet{
+--metal:url("assets/fleet-ui/brushed-metal.svg");--bolt:url("assets/fleet-ui/star-bolt.svg");
+border:2px solid #6f6960;border-top-color:#a39170;border-left-color:#8f795d;
+background:var(--metal),linear-gradient(153deg,#565042 0,#2c3329 5%,#202923 39%,#292c24 92%,#655442);
+box-shadow:inset 0 0 0 2px #252521,inset 0 0 0 4px #685b46,0 9px 28px #040806dd;
+}
+#cosmetics-cabinet .cosmetics-head{background:var(--bolt) top 4px left 4px/9px no-repeat,var(--metal),linear-gradient(152deg,#79634a,#465743 38%,#2e4134 88%);padding-left:15px;box-shadow:inset 0 1px 0 #d1b18496,inset 0 -3px #233026,0 3px 3px #111811}
+#cosmetics-cabinet .cosmetics-grid button{position:relative;overflow:hidden;border-color:#79654b #494d3f #343b2f #79654b;background:
+ radial-gradient(ellipse at var(--dust,25%) 104%,#b79b6d55 0,transparent 36%),
+ linear-gradient(161deg,transparent 8%,#b3a3831d 9%,transparent 13%,transparent 79%,#9c87592a 80%,transparent 82%),
+ var(--metal),radial-gradient(ellipse at 48% 56%,#425145,#303c30 55%,#222a25 91%);
+ background-size:auto;box-shadow:inset 1px 2px 5px #151c17,inset 3px 3px 0 #97845a4d,inset -2px -3px 0 #151e17,0 1px 2px #121711}
+#cosmetics-cabinet .cosmetics-grid button:nth-child(4n + 2){--dust:77%}
+#cosmetics-cabinet .cosmetics-grid button:nth-child(4n + 3){--dust:44%}
+#cosmetics-cabinet .cosmetics-grid button:nth-child(4n){--dust:64%}
+.cosmetics-grid button:after{content:"";position:absolute;inset:4px;background:var(--bolt) top right/7px no-repeat,linear-gradient(155deg,transparent 17%,#dec59765 17.2%,transparent 18.2%) top 10% left 3%/48% 28% no-repeat;pointer-events:none}
+.cosmetics-grid button:nth-child(2n):after{transform:scaleX(-1)}
+.cosmetics-grid button:nth-child(3n):after{opacity:.55;transform:rotate(180deg)}
+#cosmetics-cabinet .cosmetics-grid strong{border-top:1px solid #8c7b5270;color:#f2d5a3;width:90%;text-align:center;padding-top:3px;text-shadow:0 1px #101a14}
+#cosmetics-cabinet .cosmetics-grid img{filter:drop-shadow(0 3px 5px #111a13ad)}

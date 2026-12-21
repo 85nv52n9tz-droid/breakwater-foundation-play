@@ -1,0 +1,111 @@
+/* Scoped to the Foundation Fleet Skins tab. */
+#fleet-drawer .fleet-slot-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:4px}
+#fleet-drawer .fleet-slot-choice{
+ display:grid;grid-template-rows:auto auto;align-content:center;justify-items:center;
+ gap:3px;min-width:0;min-height:105px;padding:5px 3px 6px;overflow:hidden
+}
+#fleet-drawer .fleet-slot-choice strong{
+ width:100%;padding:0 1px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;
+ font:700 clamp(11px,3.35vw,15px)/1.1 var(--stamp);text-align:center;letter-spacing:.025em
+}
+#fleet-drawer .fleet-card-portrait{
+ display:block;width:100%;height:clamp(52px,18vw,73px);object-fit:contain;
+ object-position:center;max-inline-size:125px;filter:none;background:none
+}
+#fleet-drawer .fleet-slot-choice[data-state=flight] strong::after,
+#fleet-drawer .fleet-slot-choice[data-state=locked] strong::after{
+ content:"";display:inline-block;width:4px;height:4px;margin-left:4px;vertical-align:middle;
+ border:1px solid #a98663;border-radius:50%;background:#e0b487
+}
+#fleet-drawer .fleet-slot-choice[data-state=locked] strong::after{background:#ac7563;border-color:#865c54}
+#fleet-drawer .fleet-skin-picker{min-width:0;padding:4px}
+#fleet-drawer .fleet-collection-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:0 0 3px}
+#fleet-drawer button.fleet-collection-group{
+ min-width:0;min-height:44px;padding:3px 2px;font:700 clamp(9px,2.85vw,13px)/1.04 var(--stamp);
+ letter-spacing:.017em;white-space:normal;color:#e7d4b3;border-color:#6b5e4b;border-top-color:#a79b80;
+ background:var(--metal-grain),linear-gradient(153deg,#5b6152,#303d34 45%,#28322c);
+ box-shadow:inset 0 1px #a9a78b77,inset 0 -2px #151e18,0 1px 1px #101815
+}
+#fleet-drawer button.fleet-collection-group[aria-pressed=true]{
+ color:#fff0c9;border-color:#cca26f;background:var(--metal-grain),linear-gradient(146deg,#78664b,#4f5040 49%,#453926);
+ box-shadow:inset 0 -2px #dca26b,inset 0 1px #e7d19962,0 1px 1px #101815
+}
+#fleet-drawer .fleet-skin-options{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:4px;
+ max-height:none;overflow:visible;padding:4px;min-width:0
+}
+#fleet-drawer .fleet-skin-options .fleet-empty{grid-column:1/-1;min-height:55px;display:grid;place-items:center;padding:8px;text-align:center}
+#fleet-drawer .fleet-skin-option{
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;
+ gap:2px;justify-items:center;align-content:center;min-width:0;min-height:76px;padding:4px 2px 5px;overflow:hidden
+}
+#fleet-drawer .fleet-skin-option .fleet-card-portrait{height:clamp(42px,14.5vw,57px)}
+#fleet-drawer .fleet-skin-option span{
+ display:block;max-width:100%;min-width:0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;
+ font:700 clamp(10px,3.45vw,14px)/1.05 var(--stamp);letter-spacing:.02em
+}
+#fleet-drawer :is(.fleet-slot-choice,.fleet-skin-option,.fleet-collection-group):focus-visible{outline-offset:-3px}
+@media(max-width:345px){#fleet-drawer .fleet-slot-choice{min-height:83px}#fleet-drawer .fleet-skin-option{min-height:69px}}
+/* Keep the underlying dispatch selector and onchange exactly as-is. Fleet
+   Control is the only player-facing March skin gallery; map tools stay. */
+/* Review catalog only: two roomy illustrations, legible frosted source cards. */
+#fleet-drawer .fleet-proposal-note{color:#cfbc99;font:600 10px/1.14 system-ui;margin:0 0 2px}
+#fleet-drawer .fleet-proposal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#fleet-drawer .fleet-proposal-card{
+ display:grid;min-width:0;align-content:start;justify-items:center;gap:3px;padding:5px;
+ border:1px solid #777d6a;border-right-color:#48534b;border-bottom-color:#343e36;
+ background:var(--metal-grain),linear-gradient(146deg,#535b4e,#292e29 72%);
+ box-shadow:inset 0 1px #b6a68869,inset 0 -2px #141a16
+}
+#fleet-drawer .fleet-proposal-art{display:grid;justify-items:center;align-items:center;width:100%;position:relative}
+#fleet-drawer .fleet-proposal-card .fleet-card-portrait{height:clamp(55px,19.2vw,77px);max-inline-size:none}
+#fleet-drawer .fleet-proposal-card strong{color:#f0e3c5;text-align:center;font:700 clamp(12px,3.6vw,16px)/1 var(--stamp);letter-spacing:.025em}
+#fleet-drawer .fleet-proposal-source,#fleet-drawer .fleet-proposal-equipped{font:600 clamp(9px,2.6vw,11px)/1.18 system-ui;letter-spacing:0;text-transform:none;text-align:center;color:#ded7c3}
+#fleet-drawer .fleet-proposal-equipped{color:#c0cdbb}
+#fleet-drawer .fleet-proposal-badge{position:absolute;left:1px;top:1px;padding:2px 4px;color:#d4e5cd;background:#25352cdb;border:1px solid #adbba581;font:700 9px/1.05 system-ui;border-radius:2px}
+#fleet-drawer .fleet-proposal-card[data-locked=true]{
+ background:var(--metal-grain),linear-gradient(147deg,#666a65,#434945 58%,#333a37);
+ border-color:#87908a #515a52 #3c443d #748078
+}
+#fleet-drawer .fleet-proposal-card[data-locked=true] .fleet-card-portrait{filter:grayscale(.94) saturate(.55);opacity:.73}
+#fleet-drawer .fleet-proposal-card[data-locked=true] .fleet-proposal-badge{color:#f3e1c9;background:#332f29ed;border-color:#bcaa91a5}
+#fleet-drawer .fleet-proposal-starter{margin:0 2px;color:#d6c2a1;font:700 10px/1 system-ui;letter-spacing:.06em}
+#fleet-drawer .fleet-slot-choice:disabled:has(.fleet-proposal-empty-slot){opacity:.75}
+#fleet-drawer .fleet-slot-choice:disabled:has(.fleet-card-portrait){opacity:1}
+#fleet-drawer .fleet-proposal-empty-slot{display:grid;place-items:center;height:clamp(52px,18vw,73px);width:100%;font-size:29px;color:#9eaa9d75}
+#fleet-drawer .fleet-proposal-planned{font:700 clamp(8px,2.5vw,10px)/1.2 system-ui;color:#ebd3a3;text-align:center;text-transform:none;letter-spacing:0}
+
+#fleet-drawer .fleet-proposal-class-bonus{display:block;font:600 clamp(9px,2.65vw,11px)/1.24 system-ui;letter-spacing:0;text-transform:none;text-align:center;color:#c7cebf;overflow-wrap:anywhere;margin-top:2px}
+
+/* The dock strip uses portraits and a machined berth key, never printed slot labels. */
+#fleet-drawer .fleet-slot-choice{grid-template-rows:auto;min-height:85px}
+#fleet-drawer .fleet-proposal-empty-slot{display:block;object-fit:contain;width:50px;height:auto;max-width:74%;filter:drop-shadow(0 2px 2px #0d1916)}
+@media(max-width:345px){#fleet-drawer .fleet-slot-choice{min-height:69px}#fleet-drawer .fleet-proposal-empty-slot{width:42px}}
+
+/* VIP review only · stacked machined panels, full-colour art even when not eligible. */
+#fleet-drawer .fleet-vip-detail{display:block;padding:2px}
+#fleet-drawer .fleet-vip-section{margin:0 0 12px}
+#fleet-drawer .fleet-vip-section h3{font:700 14px/1.2 var(--stamp);color:#efdab1;letter-spacing:.045em;margin:8px 0 5px}
+#fleet-drawer .fleet-vip-shared{padding:8px 9px;border:1px solid #a78d61;background:var(--metal-grain),linear-gradient(135deg,#475747,#263831);box-shadow:inset 0 1px #f2d59a48;line-height:1.28;margin-bottom:5px}
+#fleet-drawer .fleet-vip-shared strong{font:700 12px/1 var(--stamp);color:#f1d49f;text-transform:uppercase}
+#fleet-drawer .fleet-vip-shared p{color:#e0ebd7;margin:4px 0;font:660 12px/1.25 system-ui}
+#fleet-drawer .fleet-vip-shared small,#fleet-drawer .fleet-vip-hint{color:#c1cabc;font:500 10px/1.3 system-ui}
+#fleet-drawer .fleet-vip-card{margin-bottom:5px;padding:5px 7px 7px;min-width:0;border:1px solid #7e7961;border-top-color:#a29a7c;background:var(--metal-grain),linear-gradient(153deg,#415047,#343e36 44%,#29352f);box-shadow:inset 0 1px #fff2bb33,inset 0 -2px #131b15}
+#fleet-drawer .fleet-vip-header{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center;gap:8px;min-width:0}
+#fleet-drawer .fleet-vip-header .fleet-card-portrait{height:55px;width:86px;filter:none}
+#fleet-drawer .fleet-vip-title{display:grid;justify-items:start;line-height:1.2}
+#fleet-drawer .fleet-vip-title strong{font:700 14px/1.1 var(--stamp);color:#fae2b6;text-transform:uppercase}
+#fleet-drawer .fleet-vip-title .fleet-proposal-source{margin-top:3px;text-align:left}
+#fleet-drawer .fleet-vip-benefits{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:0;margin:4px 0}
+#fleet-drawer .fleet-vip-benefits div{background:#141e19aa;padding:5px;border:1px solid #89948044;min-width:0}
+#fleet-drawer .fleet-vip-benefits dt{font:700 9px/1.25 system-ui;text-transform:uppercase;letter-spacing:.04em;color:#d8be8e}
+#fleet-drawer .fleet-vip-benefits dd{font:660 11px/1.25 system-ui;margin:2px 0 0;color:#ecf0da;overflow-wrap:anywhere}
+#fleet-drawer button.fleet-vip-access:disabled{margin:2px 0 0;width:100%;min-height:32px;color:#c4bdab;background:#252f27;border-color:#7b735e;opacity:1;text-transform:uppercase;font:700 11px/1.1 var(--stamp)}
+#fleet-drawer .fleet-vip-section:nth-child(2) .fleet-proposal-class-bonus{text-align:left;margin:2px 0 0}
+#fleet-drawer .fleet-proposal-note{white-space:normal;letter-spacing:.01em;line-height:1.3}
+#fleet-drawer button.fleet-catalog-equip{width:100%;min-height:44px;padding:4px;color:#e7d4ac;background:var(--metal-grain),linear-gradient(145deg,#535c48,#333c2e);border-color:#84765a;font:700 12px/1.1 var(--stamp);text-transform:uppercase}
+#fleet-drawer .fleet-vip-card button.fleet-catalog-equip{margin-top:3px}
+#fleet-drawer .fleet-vip-title .fleet-vip-status,#fleet-drawer .fleet-catalog-blocked{font:600 10px/1.2 system-ui;color:#ced2bb;letter-spacing:0}
+#fleet-drawer .fleet-slot-grid{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
+#fleet-drawer .fleet-slot-grid:has(.fleet-slot-choice:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+#fleet-drawer .fleet-slot-grid:has(.fleet-slot-choice:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}

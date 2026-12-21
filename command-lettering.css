@@ -1,0 +1,28 @@
+/* Foundation command only. Existing external cast plates, numbers, links
+   and dock keys remain unchanged. This is a finish on the attached insert. */
+.command .command-row{position:relative}
+.command .command-row .copy{
+ position:absolute;left:19%;right:13%;top:50%;transform:translateY(-53%);
+ display:grid;min-width:0;gap:0;
+ padding:.13rem .58rem .25rem;border-radius:8px;
+ border:1px solid #829286;border-bottom-color:#293e33;border-right-color:#4a5b4f;
+ background:
+ linear-gradient(174deg,#d8dabc26 0%,#a0ae8a22 7%,transparent 18%,#202e262a 48%,#21342b08 56%,#82987827 81%,#13261e78 100%),
+ linear-gradient(172deg,#39574877,#1d3a31aa 63%,#172d27b5),
+ url(assets/research/node.webp) center/100% 170% no-repeat;
+ box-shadow:inset 0 1px #d0ce9b73,inset 1px 0 #a2b29a36,inset 0 -2px #112c235c,0 1px #1b3229,0 2px 3px #172e245a;
+}
+.command .command-row .copy b{
+ display:block;width:max-content;max-width:100%;line-height:1;padding:0;margin:0;
+ background:none;color:#e6d2a4;text-shadow:none;filter:none;
+}
+.command .command-row .copy b img{display:block;max-width:100%;width:auto;height:clamp(19px,5.35cqw,28px);object-fit:contain}
+.command .command-row .copy small{
+ width:auto;margin:-.05rem 0 0 .12rem;padding:0;background:none;border:0;box-shadow:none;border-radius:0;
+ color:#eed5a5;text-shadow:0 1px #172720;font-size:clamp(8.5px,2.4cqw,12px);letter-spacing:.026em;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+@media(max-width:350px){
+ .command .command-row .copy{padding:.06rem .42rem .18rem}
+ .command .command-row .copy b img{height:clamp(18px,5.4cqw,21px)}
+}

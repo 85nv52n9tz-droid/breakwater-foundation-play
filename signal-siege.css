@@ -1,0 +1,46 @@
+.siege-feature,.siege-run{display:grid;gap:8px;min-width:0;padding:10px;box-shadow:inset 0 0 0 2px #1b2924,inset 0 0 0 3px #9f80515e;background:var(--grain),radial-gradient(ellipse at 90% 40%,#485a49,#29362c 53%,#202b24);border:1px solid #92764f}
+.siege-feature{grid-template-columns:minmax(0,1fr) 38%;align-items:center}
+.siege-feature-board{grid-template-columns:minmax(0,1fr) 51%;gap:6px}
+.siege-feature-board>.siege-feature-art{width:100%;margin-block:6px}
+.siege-feature h2{font-size:27px;margin:3px 0 0}
+.siege-feature-copy p,.siege-feature-copy time{display:block;font:12px/1.35 system-ui;color:#e7d8b7}
+.siege-feature-copy time{font-size:10px;color:#d6bc87;margin-top:5px}
+.siege-feature-art{position:relative;width:100%;aspect-ratio:599/420;line-height:0;filter:drop-shadow(0 6px 3px #101a14);isolation:isolate}
+.siege-feature-art img,.siege-feature-art svg{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.siege-feature-art svg{mix-blend-mode:screen;pointer-events:none}
+.siege-card-coil{animation:card-coil 4.8s ease-in-out infinite}
+.siege-card-ripple{fill:none;stroke:#a1fff8;stroke-width:4;stroke-dasharray:11 89;stroke-linecap:round;filter:drop-shadow(0 0 5px #58fff1);animation:card-ring 4.8s linear infinite}
+.siege-feature-art svg g ellipse{animation:card-relay 4.8s ease-out infinite;animation-delay:var(--flash)}
+@keyframes card-coil{0%,100%{opacity:.16}45%{opacity:.86}70%{opacity:.32}}
+@keyframes card-ring{0%{stroke-dashoffset:0;opacity:.12}14%{opacity:.85}79%{opacity:.72}100%{stroke-dashoffset:-100;opacity:.12}}
+@keyframes card-relay{0%,11%{opacity:.65}19%{opacity:.18}25%{opacity:.48}33%,100%{opacity:.07}}
+@media(prefers-reduced-motion:reduce){.siege-feature-art svg{display:none}}
+.siege-feature .siege-press{grid-column:1/-1}
+.siege-press,.siege-ledger button{min-height:44px;border:1px solid #a08050;box-shadow:inset 0 1px #e4bb7980,inset 0 -3px #171e18;background:var(--grain),linear-gradient(#475740,#2b392d);color:#ffdb97;font:20px DockStamp,system-ui;letter-spacing:.07em;cursor:pointer}
+.siege-press:disabled,.siege-ledger button:disabled{border-color:#575848;color:#c1bd9e;background:#252d24;cursor:default}
+.siege-telemetry{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;text-align:center}
+.siege-telemetry span{min-width:0;background:#181f1b;border:1px solid #6a6144;padding:5px 2px;color:#d5c7a3;font:10px DM,monospace;text-transform:uppercase}
+.siege-telemetry b{display:block;color:#b5e4ce;font:600 21px DM,monospace}
+.siege-arena{position:relative;width:min(100%,350px);aspect-ratio:1;margin-inline:auto;overflow:hidden;background:radial-gradient(circle,#17342b 0 14%,#1a2926 15% 32%,#536656 32.5% 33%,#272f27 33.5% 47%,#504333 47.5% 48.5%,#19211c 49% 70%,transparent 70.5%);isolation:isolate}
+.siege-core{position:absolute;width:32%;height:32%;left:34%;top:34%;object-fit:contain;filter:drop-shadow(0 2px 6px #0d211c)}
+.siege-target{position:absolute;left:var(--x);top:var(--y);width:15%;height:16%;transform:translate(-50%,-50%);z-index:2;display:grid;justify-items:center;align-content:center}
+.siege-target img{width:100%;height:auto;max-height:42px;object-fit:contain;filter:drop-shadow(0 3px 3px #050e0d)}
+.siege-target i{height:3px;width:84%;background:#141812;border:1px solid #74643e;box-sizing:content-box;overflow:hidden}
+.siege-target i span{display:block;height:100%;background:#c87748}
+.siege-target[data-hp="0"] img{opacity:.32;filter:grayscale(1)}
+.siege-wave{display:none;position:absolute;left:50%;top:50%;width:93%;height:93%;border-radius:50%;pointer-events:none;border:2px solid #93fff2;box-shadow:0 0 22px #63e6d9,inset 0 0 20px #63e6d9}
+.siege-arena.firing .siege-wave{display:block;animation:siege-sweep .74s cubic-bezier(.2,.52,.57,1) both}
+.siege-damage{display:none;position:absolute;top:-4px;font:700 12px DM,monospace;color:#ffe2a4;background:#14251be8;padding:1px 3px}
+.siege-target:is(.struck,.destroyed) .siege-damage{display:block;animation:siege-hit .8s both}
+.siege-target.destroyed img{animation:siege-disabled .8s both}
+@keyframes siege-sweep{0%{opacity:0;transform:translate(-50%,-50%) scale(.09)}15%{opacity:.9}76%{opacity:.85}100%{transform:translate(-50%,-50%) scale(1.08);opacity:0}}
+@keyframes siege-hit{0%,36%{opacity:0;transform:translateY(4px)}48%,83%{opacity:1}100%{transform:translateY(-10px);opacity:0}}
+@keyframes siege-disabled{0%,36%{opacity:1}50%{opacity:.75;filter:brightness(1.35) saturate(1.1)}100%{opacity:.32;filter:grayscale(1)}}
+.siege-message{min-height:2.6em;font:12px/1.35 system-ui;color:#dec9a5}
+.siege-ledger{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.siege-ledger li{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#17221ccc;border-top:1px solid #7e785055;padding:3px 5px;color:#ebdfc4}
+.siege-ledger li div{min-width:0}.siege-ledger li b{display:block;font:600 12px/1.25 system-ui}.siege-ledger li small{font-size:10px}
+.siege-ledger li button{font-size:13px;min-width:72px;padding-inline:5px;flex:none}
+.siege-shortcuts{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px}
+.siege-shortcuts img{width:28px;height:28px}
+@media(prefers-reduced-motion:reduce){.siege-arena.firing .siege-wave,.siege-target:is(.struck,.destroyed) .siege-damage,.siege-target.destroyed img{animation:none}.siege-arena.firing .siege-wave{transform:translate(-50%,-50%);opacity:.7}}

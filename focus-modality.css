@@ -1,0 +1,3 @@
+html[data-input-mode=pointer] :is(a,button,[role=button],summary,canvas,iframe,[tabindex="-1"]):focus{outline:none!important}
+html[data-input-mode=pointer] #pilot-appoint:focus span{outline:none!important}
+:focus-visible{outline-offset:2px}

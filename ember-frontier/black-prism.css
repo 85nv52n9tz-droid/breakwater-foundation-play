@@ -1,0 +1,51 @@
+@font-face{font-family:Prism Condensed;src:url(assets/prism-fonts/BarlowCondensed_400Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Prism Condensed;src:url(assets/prism-fonts/BarlowCondensed_700Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:Prism Mono;src:url(assets/prism-fonts/DMMono_400Regular.ttf) format("truetype");font-display:swap}
+
+#map-dock #details.prism-card{--prism-edge:#b7e6bc;--prism-shade:#426354;--prism-base:#1a2220;--prism-depth:#0d1915;--prism-metal:#a3ad83;--prism-lamp:#bafdce;--prism-shadow:#060c0c;--prism-cut:polygon(13% 0,94% 0,100% 23%,94% 77%,85% 100%,3% 100%,0 80%,4% 27%);
+  padding:6px 3px 6px 4px;grid-template-columns:35px minmax(0,1fr) auto 31px;gap:5px;background:none;border:0;border-radius:0;box-shadow:none;color:#f3f3e6;
+  animation:prism-project .21s cubic-bezier(.2,.65,.29,1) both}
+#map-dock #details.prism-card[data-theme=heart],#map-dock #details.prism-card[data-theme=support]{--prism-edge:#ffb797;--prism-shade:#875343;--prism-base:#30221f;--prism-depth:#1b1013;--prism-metal:#e1a573;--prism-lamp:#ffba93}
+#map-dock #details.prism-card[data-theme=scout]{--prism-edge:#f6d98f;--prism-shade:#7e7043;--prism-base:#2c271e;--prism-depth:#161208;--prism-metal:#c7a968;--prism-lamp:#fbe4a6}
+#map-dock #details.prism-card::before{content:"";z-index:-1;inset:11px 17px 4px 38px;border:0;border-radius:0;mask-image:none;
+  clip-path:polygon(0 0,49% 0,64% 40%,100% 40%,100% 77%,65% 77%,50% 100%,0 100%);
+  background:linear-gradient(100deg,#091010de,#10191ca0 55%,#1117155e)}
+#map-dock #details.prism-card::after{content:"";position:absolute;left:var(--pin,50%);top:100%;width:37px;height:14px;border:0;z-index:0;transform:translateX(-100%);
+  clip-path:polygon(0 0,82% 0,100% 91%,100% 100%,96% 100%,79% 10%,0 10%);background:var(--prism-edge);opacity:.74;pointer-events:none}
+#map-dock #details.prism-card[data-pin-edge=top]::after{top:auto;bottom:100%;transform:translateX(-100%) scaleY(-1)}
+#details.prism-card .site-name{display:grid;gap:2px;justify-items:start;min-width:0;overflow:hidden;padding-bottom:1px}
+#details.prism-card h2{margin:0;font:400 19px/1.02 "Prism Condensed","Avenir Next Condensed",system-ui;color:#f2f3eb;text-shadow:0 2px 3px #000;max-width:100%}
+#map-dock #details.prism-card #status{position:relative;isolation:isolate;display:inline-block;max-width:100%;box-sizing:border-box;
+  padding:3px 12px 3px 8px;font:400 8px/1.2 "Prism Mono",monospace;letter-spacing:.04em;color:#fff2d4;white-space:nowrap;
+  clip-path:polygon(8% 0,94% 0,100% 30%,91% 100%,0 100%,0 46%);
+  background:linear-gradient(180deg,var(--prism-metal) 0%,var(--prism-base) 14%,#16191b 54%,#0a0d10 58%,var(--prism-shade) 89%,#0c1010 100%);
+  border-top:1px solid var(--prism-edge);border-bottom:1px solid var(--prism-depth);text-shadow:0 1px 3px #000}
+#details.prism-card #status::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,transparent,var(--prism-lamp),transparent);opacity:.14;animation:prism-lamp 4.1s ease-in-out infinite}
+#details.prism-card #status::after{content:"";position:absolute;right:6px;top:50%;width:2px;height:2px;background:var(--prism-lamp);box-shadow:4px 0 var(--prism-lamp);animation:prism-lamp 4.1s ease-in-out infinite}
+#details.prism-card #action{position:relative;isolation:isolate;box-sizing:border-box;min-height:44px;min-width:80px;max-width:none;
+  padding:1px 8px 6px;background:none;border:0;border-radius:0;box-shadow:none;color:#fbfae9;
+  font:700 clamp(14px,3.55vw,17px)/1 "Prism Condensed","Avenir Next Condensed",system-ui;letter-spacing:.02em;text-transform:uppercase;text-align:center;text-shadow:0 1px 3px #060809;white-space:nowrap;filter:drop-shadow(0 3px 3px #000b)}
+#details.prism-card #action::before,#details.prism-card #action::after{content:"";position:absolute;z-index:-1;clip-path:var(--prism-cut);pointer-events:none}
+#details.prism-card #action::before{inset:3px 0 2px;background:linear-gradient(172deg,var(--prism-metal),var(--prism-shade) 20%,var(--prism-depth) 80%,var(--prism-metal))}
+#details.prism-card #action::after{inset:4px 1px 7px;background:linear-gradient(175deg,var(--prism-metal) 0%,var(--prism-shade) 8%,var(--prism-base) 23%,#252929 47%,#141719 51%,var(--prism-depth) 83%,var(--prism-shade) 97%,var(--prism-metal));transition:transform .10s ease-out}
+#details.prism-card #action:active::after{transform:translateY(2px)}
+#details.prism-card #action:focus-visible,#details.prism-card #close:focus-visible{outline:1px solid var(--prism-edge);outline-offset:2px}
+#details.prism-card #close{width:31px;min-height:44px;border:0;border-radius:0;color:#eddbc2;background:none;padding:0;font:400 24px/1 "Prism Condensed",system-ui}
+#details.prism-card #desc{padding:3px 6px;margin:0;color:#fff1cf;background:#172121eb;border-left:1px solid var(--prism-shade);font:400 12px/1.2 "Prism Condensed",system-ui}
+#details.prism-card .site-emblem{position:relative;isolation:isolate;display:grid;width:35px;height:35px;padding:0;border:0;overflow:visible;clip-path:none;
+  color:var(--prism-edge);background:none;filter:drop-shadow(0 0 4px var(--prism-shade))}
+#details.prism-card .site-emblem::before{content:"";position:absolute;inset:1px;border:1px dashed var(--prism-metal);border-radius:50%;opacity:.65;animation:prism-dial 8s linear infinite}
+#details.prism-card .site-emblem svg{width:23px;height:23px}
+#details.prism-card .gather-glyph path:last-child{animation:prism-lift 2s ease-in-out infinite}
+#details.prism-card .ai-glyph circle{animation:prism-core 2.5s ease-in-out infinite}
+#details.prism-card .site-name,#details.prism-card .site-emblem{animation:prism-scan-in .20s ease-out both}
+#map-dock #details.prism-card[data-transition=dispatch]{animation:prism-dispatch .24s ease-in both;pointer-events:none}
+#details.prism-card[data-transition=dispatch] #action::after{transform:translateY(2px)}
+@keyframes prism-project{from{opacity:.22;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes prism-scan-in{from{clip-path:inset(44% 0 44% 0)}to{clip-path:inset(0)}}
+@keyframes prism-dispatch{0%,23%{opacity:1;clip-path:inset(-8px -8px -16px -8px)}62%{opacity:.62;transform:translateX(3px);clip-path:polygon(0 0,100% 17%,98% 87%,2% 100%)}100%{opacity:0;transform:translateX(11px);clip-path:polygon(0 35%,100% 45%,99% 80%,0 73%)}}
+@keyframes prism-dial{to{transform:rotate(360deg)}}
+@keyframes prism-lift{50%{transform:translateY(-2px)}}
+@keyframes prism-core{50%{opacity:.42}}
+@keyframes prism-lamp{0%,100%{opacity:.16}22%{opacity:.36}35%{opacity:.12}50%{opacity:.31}63%{opacity:.37}73%{opacity:.16}}
+@media(prefers-reduced-motion:reduce){#map-dock #details.prism-card,#details.prism-card * ,#details.prism-card *::before,#details.prism-card *::after{animation:none!important;transition:none!important}}

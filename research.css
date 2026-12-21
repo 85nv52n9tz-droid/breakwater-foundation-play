@@ -1,0 +1,65 @@
+.station[data-screen=research]{background:#1b2b2a url(assets/station.webp) center/cover no-repeat}
+.station[data-screen=research] .world{visibility:hidden}
+.station #research{position:absolute;z-index:1;inset:0 0 18.4cqw;overflow:auto;overscroll-behavior:contain;padding:2.5cqw 4.5cqw 3cqw;background:linear-gradient(175deg,#16282438,#142021de 78%)}
+.res-top,.res-tree-top{display:flex;justify-content:space-between;align-items:center;gap:.55rem;margin-bottom:.55rem}
+.res-back,.res-action{appearance:none;display:grid;place-items:center;min-height:44px;padding:.35rem .65rem;color:#efe4ce;background:linear-gradient(#3a514e,#263836);border:1px solid #697d72;border-radius:4px;box-shadow:inset 0 1px #a9b2a27a,inset 0 -3px #172828,0 2px 5px #101919;font-size:.85rem;font-weight:700;cursor:pointer}
+.res-stock{display:flex;gap:.46rem}
+.res-stock span{display:grid;padding:.26rem .42rem;background:#162828;border-radius:4px;box-shadow:inset 0 1px 3px #0a1818}
+.res-stock span,.res-indicator,.res-node small,.res-quote,.res-gate,.res-notice,.res-task-label{font:400 .73rem/1.35 DM,monospace;color:#cad4c8}
+.res-stock b{font:700 1rem/1.05 Jost,sans-serif;color:#f0dbad}
+.res-picker{display:grid;gap:1.65cqw}
+.res-indicator{padding-left:.18rem}
+.res-branch{display:grid;grid-template-columns:2rem minmax(0,1fr) 20%;align-items:center;gap:.55rem;
+ min-height:54px;aspect-ratio:6.18;width:100%;padding:0 6%;text-align:left;position:relative;isolation:isolate;
+ border:0;background:none;color:#e9dfc4;font-size:clamp(.9rem,4.2cqw,1.35rem);cursor:pointer;letter-spacing:.03em;text-shadow:0 -1px #152320,0 1px #182b27
+}
+.res-branch::before{content:'';position:absolute;inset:0;z-index:-1;background:url(assets/research/branch.webp) center/100% 100% no-repeat;filter:brightness(.94)}
+.res-branch:is(:hover,:focus-visible)::before{background-image:url(assets/research/branch-active.webp)}
+.res-branch small{font:400 .8rem DM,monospace;text-align:center}
+.res-branch img{width:100%;height:100%;max-height:47px;object-fit:contain;filter:drop-shadow(0 2px 2px #101818)}
+.res-tree-top h2{font-size:clamp(1.05rem,6cqw,1.6rem);margin-right:.25rem;color:#e7dcbf;letter-spacing:.035em}
+.res-board,.res-detail,.res-job{
+ border:1px solid #748373;border-radius:8px;
+ background:linear-gradient(128deg,#344844,#202f2e);
+ box-shadow:inset 0 0 0 3px #192b2b,inset 0 0 0 4px #8f978568,0 5px 12px #0c1416;
+}
+.res-board{display:grid;position:relative;isolation:isolate;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(76px,22.8cqw,90px);padding:0 .35rem}
+.res-board svg{position:absolute;inset:0 .35rem;width:calc(100% - .7rem);height:100%;z-index:-1}
+.res-board path{fill:none;stroke:#9d9971;stroke-width:1.6px;vector-effect:non-scaling-stroke}
+.res-node{width:calc(100% - .5rem);min-height:52px;align-self:center;justify-self:center;
+ border:1px solid #81918c;border-radius:5px;background:linear-gradient(125deg,#384d4e,#1d3335);
+ box-shadow:inset 0 1px #9ba69d70,inset 0 -3px #192827,0 2px 4px #10191a;
+ color:#e8e4d1;display:grid;place-content:center;gap:2px;padding:.22rem .2rem;cursor:pointer;text-align:center
+}
+.res-node b{font-size:clamp(.68rem,3.2cqw,.9rem);line-height:1.05;overflow-wrap:anywhere}
+.res-node small{font-size:.64rem}
+.res-node[data-open=false]{border-color:#687b7c;background:linear-gradient(125deg,#354448,#263337)}
+.res-node[aria-pressed=true],.res-action:not(:disabled){background:linear-gradient(160deg,#a28d61,#69582e);border-color:#ccab6b;color:#fff0cf}
+.res-detail,.res-job{display:grid;gap:.45rem;padding:.75rem;margin-top:.65rem}
+.res-job{margin:.12rem 0 .65rem;grid-template-columns:minmax(0,1fr) minmax(64px,auto);align-items:center}
+.res-job .res-task-label{grid-column:1/-1}
+.res-job progress{width:100%;height:.55rem;accent-color:#e4ba74}
+.res-detail h3{margin:0;color:#ebdcba;font-size:1.11rem}
+.res-detail > p:not([class]){font:.85rem/1.3 system-ui,sans-serif;color:#e3e8de}
+.res-gate:empty,.res-notice:empty{display:none}
+.res-notice{margin-top:.35rem;color:#eed5a8}
+.res-action:disabled{opacity:.68;cursor:default}
+/* The same machined plates as the approved walkthrough. Tints are restrained
+   patinas, not bright category fills. All node text stays native and readable. */
+.res-board{--patina:#122b2a;--fitting:#aaa078}
+.res-board[data-branch=economy]{--patina:#263b2a;--fitting:#8d9b71}
+.res-board[data-branch=defense]{--patina:#1d3642;--fitting:#849ca0}
+.res-board[data-branch=attack]{--patina:#3d3028;--fitting:#aa9073}
+.res-board[data-branch=logistics]{--patina:#403720;--fitting:#ab9c75}
+.res-board[data-branch=alliance]{--patina:#392d3e;--fitting:#a694a9}
+.res-board path{stroke:var(--fitting)}
+.res-node,.res-node[data-open=false],.res-node[aria-pressed=true]{position:relative;isolation:isolate}
+.res-node,.res-node[data-open=false]{
+ background:linear-gradient(180deg,transparent,#17262680),var(--patina);
+ border-color:color-mix(in srgb,var(--fitting) 70%,#23352f)
+}
+.res-node::before{
+ content:'';position:absolute;inset:1px;z-index:-1;opacity:.34;border-radius:3px;pointer-events:none;
+ background:url(assets/research/node.webp) center / cover no-repeat
+}
+.res-node[aria-pressed=true]::before{background-image:url(assets/research/node-active.webp)}

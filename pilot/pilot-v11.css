@@ -1,0 +1,135 @@
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;color-scheme:dark;background:#121a23}
+body{overflow-x:hidden;font:15px/1.4 system-ui,-apple-system,sans-serif;color:#eee1c9}
+.flight-review{width:min(100%,540px);margin:auto;padding-bottom:env(safe-area-inset-bottom)}
+.scene{position:relative;isolation:isolate;inline-size:100%;aspect-ratio:9/16;background:#171f30}
+#pilot-stage{display:block;inline-size:100%;block-size:100%;aspect-ratio:9/16}
+.target{appearance:none;-webkit-appearance:none;position:absolute;z-index:2;padding:0;border:0;border-radius:5px;background:transparent;cursor:pointer;color:#e8d7ba;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.target:focus-visible{outline:2px solid #ffdc9d;outline-offset:2px;background:#ffdb971e}
+#pilot-status{position:absolute;z-index:1;left:50%;top:44%;width:min(86%,320px);transform:translate(-50%,-50%);text-align:center;text-shadow:0 2px 4px #000;padding:12px;color:#e0d1b2;background:#243040e8;border:1px solid #a58d6a;border-radius:7px}
+[hidden]{display:none!important}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;clip:rect(0,0,0,0);clip-path:inset(50%);overflow:hidden;border:0;white-space:nowrap}
+
+/* The canvas follows Foundation's normal width, never a height-derived width. */
+.flight-review{width:min(100%,540px)}
+#pilot-return{
+ appearance:none;position:absolute;z-index:3;left:4.6%;top:6.1%;
+ width:44px;height:44px;padding:0;border:0;border-radius:6px;background:none;cursor:pointer;
+ touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+#pilot-return img{display:block;width:44px;height:44px;object-fit:contain;filter:drop-shadow(0 2px 2px #0e171a)}
+#pilot-return:active img{content:url(art/pilot-back-active.webp)}
+:is(.target,#pilot-return):focus:not(:focus-visible){outline:none}
+:is(.target,#pilot-return):focus-visible{outline:2px solid #becac6;outline-offset:2px;background-color:#b7d0c51b}
+.target[data-pending=true]::after{position:absolute;content:"";inset:auto 12% 3px;height:2px;border-radius:3px;background:#c5d1ca}
+
+.profile-tabs{
+ position:absolute;z-index:3;display:flex;align-items:center;gap:5px;
+ left:calc(4.6% + 48px);top:6.1%;height:44px
+}
+.profile-tabs button,.hub-small,.hub-plate{
+ appearance:none;min-height:44px;border:0;border-radius:5px;padding:.3rem .66rem;
+ color:#efd6a7;text-shadow:0 -1px #111d18,0 2px #12201d;
+ font:750 .8rem/1.1 system-ui,sans-serif;letter-spacing:.025em;cursor:pointer;
+ background:#37504a url(art/hub/alias-plate.webp) center/100% 100% no-repeat;
+ -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+ box-shadow:inset 0 0 0 32px #112a2749,0 2px 3px #0a1418ad;
+}
+.profile-tabs [aria-pressed=true]{box-shadow:inset 0 0 0 40px #6d53245d,0 2px 3px #0a1418ad;color:#ffe1ae}
+.profile-panel{
+ position:absolute;z-index:2;inset:calc(6.1% + 49px) 3.7% 3.4%;overflow:auto;overscroll-behavior:contain;
+ border:1px solid #839387;border-radius:8px;padding:.72rem;
+ background:linear-gradient(152deg,#354b45,#192c2d 74%);box-shadow:inset 0 0 0 3px #172725,inset 0 0 0 4px #a3a89070;
+}
+.hub-identity{
+ display:flex;align-items:center;gap:.65rem;padding:.4rem;margin-bottom:.7rem;
+ background:linear-gradient(125deg,#253e3a,#1c2d2e);border:1px solid #708274;border-radius:6px;
+ box-shadow:inset 0 2px 4px #152422,0 3px 7px #101c1f;
+}
+.hub-portrait{flex:0 0 78px;height:90px;display:grid;place-items:end center;
+ overflow:hidden;background:#213431 url(art/hub/portrait-bezel.webp) center/100% 100% no-repeat;border-radius:5px}
+.hub-portrait img{display:block;max-width:100%;width:69px;height:84px;object-fit:contain;object-position:bottom;}
+.hub-identity h2{font-size:1.18rem;line-height:1.08;margin:0 0 .25rem;color:#f2dfb9;overflow-wrap:anywhere}
+.hub-identity small,.profile-panel p,.hub-alias-form label{color:#d2d8c7}
+.hub-small{display:block;margin-top:.35rem;min-height:44px}
+.hub-plate{
+ width:100%;display:flex;align-items:center;min-height:45px;padding-left:17%;text-align:left;
+ background-image:url(art/hub/collection.webp);color:#f3d9a5;
+}
+.hub-disclosure{margin-top:.55rem}
+.hub-disclosure summary{display:flex;list-style:none}
+.cosmetic-card{margin-bottom:.58rem}
+.profile-panel p{font-size:.81rem;line-height:1.3;margin:.3rem .35rem .62rem}
+#hub-alias-form{margin:.25rem 0 .6rem;color:#dbe3d0;font-size:.81rem}
+#hub-alias-form > div{display:flex;gap:.3rem;align-items:end}
+#hub-alias-input{flex:1;min-width:0;min-height:44px;padding:.3rem .45rem;background:#182a29;border:1px solid #809386;color:#f0ddb6;font:1rem system-ui,sans-serif}
+.profile-panel :is(button,summary,input):focus-visible,.profile-tabs button:focus-visible{outline:2px solid #becac6;outline-offset:2px}
+
+/* Shared housing, individual inlaid marks. Text is available to accessibility
+   tools but the local navigation row stays visual. */
+.profile-tabs button.pilot-machined-key,.pilot-machined-key{
+ appearance:none;display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;
+ border:0;border-radius:6px;box-shadow:none;background:none;touch-action:manipulation;cursor:pointer;
+ -webkit-tap-highlight-color:transparent;
+}
+.pilot-machined-key img{display:block;width:44px;height:44px;object-fit:contain;filter:drop-shadow(0 2px 2px #0e171a)}
+.profile-tabs .pilot-machined-key[aria-pressed=true]{background:none;box-shadow:none}
+.hub-section-keys{display:flex;justify-content:space-between;gap:2px;margin-bottom:.6rem}
+.hub-section-keys .pilot-machined-key[aria-pressed=true] img{filter:drop-shadow(0 2px 2px #141a11) brightness(1.33) sepia(.25)}
+.hub-info{min-height:80px;padding:.72rem;background:#263a36;border:1px solid #8793818a;border-radius:5px;box-shadow:inset 0 1px 3px #13251e}
+.hub-info h2{margin:.13rem .3rem .24rem;color:#f3dfb8;font-size:1.05rem}
+.cosmetic-card{display:grid;grid-template-columns:44px minmax(0,1fr);gap:.55rem;align-items:center;
+ padding:.18rem .35rem .18rem .16rem;border:1px solid #81938480;border-radius:6px;
+ background:linear-gradient(150deg,#354f46,#233733);box-shadow:inset 0 1px #a0ab9270,0 2px 3px #10211f;}
+.cosmetic-card strong{color:#ebd2a2;font-size:.91rem}
+.cosmetic-card p{font-size:.73rem;margin:.06rem 0 .2rem}
+
+/* The original nameplate remains the visual backing. The entire native
+   hit area belongs to the CTA; the small right-side engraving is its cue. */
+#pilot-appoint{
+ position:absolute;z-index:3;display:block;
+ min-height:44px;padding:0;border:0;outline:0;border-radius:5px;
+ background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+#pilot-appoint span{
+ position:absolute;left:calc(100% + 1px);top:48%;width:clamp(112px,32vw,162px);height:clamp(28px,7.5vw,37px);
+ display:grid;place-items:center;padding:0 8% 0 18%;
+ color:#fff0d3;font:800 clamp(.64rem,2.77vw,.91rem)/1.04 system-ui,sans-serif;
+ letter-spacing:.004em;white-space:nowrap;
+ background:#183833 url(art/appointment-latch.webp) center/100% 100% no-repeat;
+ border-radius:5px;text-shadow:0 1px 2px #06100e,0 0 4px #15251f;
+ filter:drop-shadow(0 2px 3px #080e13);pointer-events:auto;
+}
+#pilot-appoint:focus-visible span{outline:2px solid #ecc37a;outline-offset:1px}
+#pilot-appoint:active span{filter:brightness(1.15) drop-shadow(0 1px 1px #080e13);transform:translateY(1px)}
+@media(max-width:370px){#pilot-appoint span{top:42%}}
+#appoint-note{
+ position:absolute;z-index:3;inset:60% 5% auto;max-width:280px;font:500 .8rem/1.25 system-ui,sans-serif;
+ margin:0;padding:.35rem .5rem;border:1px solid #7b8d78;border-radius:5px;
+ color:#eee2c4;background:#20332df5;box-shadow:0 3px 7px #131f20;pointer-events:none
+}
+
+
+/* Complementary insert: its sloped ends fit between the fixed bonus plate feet. */
+#pilot-appoint::before{
+ content:"";position:absolute;left:var(--name-x);top:var(--name-y);
+ width:var(--name-w);height:var(--name-h);background:transparent;
+}
+#pilot-appoint span{
+ left:0;top:0;width:100%;height:clamp(17px,5.55vw,30px);padding:0 4%;
+ border-radius:0;background:transparent url(art/appointment-notch.svg) center/100% 100% no-repeat;
+ color:#2c2419;font:700 clamp(7.8px,2.53vw,13.6px)/1 PilotEngraved,system-ui,sans-serif;text-transform:uppercase;
+ letter-spacing:.028em;text-shadow:0 1px #e4c48c,0 -.45px #4b3623;
+}
+
+#pilot-appoint::before{
+ content:"";position:absolute;left:var(--name-x);top:var(--name-y);
+ width:var(--name-w);height:var(--name-h);background:transparent;
+}
+#pilot-appoint span,#pilot-appoint:active span{
+ left:0;top:0;width:100%;height:clamp(16px,5.55vw,30px);padding:0 4%;
+ border-radius:0;background:transparent url(art/appointment-notch.svg) center/100% 100% no-repeat;
+ color:#2c2419;font:700 clamp(7.8px,2.53vw,13.6px)/1 PilotEngraved,system-ui,sans-serif;text-transform:uppercase;
+ letter-spacing:.028em;text-shadow:0 1px #e4c48c,0 -.45px #4b3623;
+}
+
+@font-face{font-family:PilotEngraved;src:url(../assets/Jost_700Bold.ttf) format("truetype");font-weight:700;font-display:swap}

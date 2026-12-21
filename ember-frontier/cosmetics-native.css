@@ -1,0 +1,7 @@
+/* Only the inspected art, never the grid thumbnails or the cabinet chrome. */
+#cosmetics-cabinet .cosmetics-native-preview{position:relative;width:100%;height:clamp(170px,46dvh,390px);flex:none;isolation:isolate;margin:0;overflow:hidden;border:1px solid #665a45;box-sizing:border-box;background:radial-gradient(ellipse at 50% 58%,#505341,#252e28 68%)}
+#cosmetics-cabinet .cosmetics-native-preview :is(canvas,img){position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center;max-width:none;max-height:none;pointer-events:none;touch-action:auto;cursor:inherit;filter:none}
+#cosmetics-cabinet .cosmetics-native-preview [hidden]{display:none!important}
+
+/* No low-resolution poster is enlarged to stand in for the native first frame. */
+#cosmetics-cabinet .cosmetics-native-preview[data-fallback] img{object-fit:scale-down;padding:7%;image-rendering:auto}

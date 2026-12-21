@@ -1,0 +1,22 @@
+#pilot-entry{
+ appearance:none;position:absolute;top:7px;left:max(8px,env(safe-area-inset-left));z-index:1;
+ padding:3px;inline-size:50px;block-size:50px;display:grid;place-items:center;
+ background:linear-gradient(155deg,#999479,#464a40 42%,#242d2b);
+ border:1px solid #918369;border-radius:8px;
+ box-shadow:inset 0 1px #ded2b6,inset 0 -2px 1px #111916,0 3px 7px #111915ab;
+ cursor:pointer;touch-action:manipulation;
+}
+#pilot-entry img{
+ display:block;width:42px;height:42px;object-fit:cover;border-radius:5px;border:1px solid #13211c;
+ box-shadow:0 0 0 1px #a9956f80;background:#18272c;
+}
+#pilot-entry:hover{border-color:#e5be80}
+#pilot-entry:active{filter:brightness(1.17)}
+#pilot-shell{
+ position:fixed;inset:0;inline-size:100%;block-size:100dvh;max-inline-size:none;max-block-size:none;
+ margin:0;padding:0;border:0;overflow:hidden;background:#121a23;
+}
+#pilot-shell::backdrop{background:#121a23}
+#pilot-shell iframe{display:block;width:100%;height:100%;border:0}
+
+#pilot-entry[hidden]{display:none!important}

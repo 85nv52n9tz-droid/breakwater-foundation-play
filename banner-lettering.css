@@ -1,0 +1,32 @@
+/* Light is caught on the exposed edge, not sprayed across the panel.
+   Large names sit in cut metal; the caption sits on its own shallow face. */
+.lab-choice.native-cut{background-image:url(assets/lab/cast-housing.webp)}
+.lab-choice.native-cut .lab-choice-copy{
+ position:static;width:auto;height:auto;clip-path:none;overflow:visible;white-space:normal
+}
+.lab-choice .lab-choice-name{
+ color:#eed4a8;text-shadow:0 -1px 0 #283630,1px 0 #3a453b,0 1px 0 #151d19,0 2px 0 #b09668;
+}
+.lab-choice .lab-choice-copy small{
+ width:max-content;max-width:100%;padding:.13rem .29rem;
+ border-radius:2px;color:#ffe3af;background:#263b38;
+ text-shadow:0 1px #111f1d;font-size:clamp(.665rem,3.15cqw,.8rem);
+ box-shadow:inset 0 1px #b3a1808a,0 1px #172321,0 2px 2px #17232178;
+}
+.command-row .copy small{
+ width:max-content;max-width:100%;padding:.17rem .33rem;border-radius:2px;
+ color:#fbe0ae;background:#33463f;text-shadow:0 1px #1a2421;
+ box-shadow:inset 0 1px #bca47792,0 1px #182721,0 2px 2px #16201e60;
+ font-size:clamp(.65rem,2.65cqw,.8rem)
+}
+/* Touch and pointer inputs don't paint the browser's yellow box. The game
+   keeps a quiet steel outline when someone navigates by keyboard. */
+.station :is(a,button,input,select,iframe){-webkit-tap-highlight-color:transparent}
+.station :is(button,a,input,select,iframe):focus:not(:focus-visible){outline:none}
+.station :is(button,a,input,select,iframe):focus-visible{outline:2px solid #becac6;outline-offset:2px}
+.station .view[tabindex="-1"]:focus{outline:none}
+.lab-choice[aria-pressed=true]{box-shadow:none;filter:brightness(1.12) drop-shadow(0 1px 3px #8eae9c55)}
+
+/* A pointer used to leave HQ Command must not inherit WebKit's visible
+   programmatic focus on Map. Normal keyboard/AT focus keeps the steel ring. */
+.station .dock .key[data-key="map"][data-map-pointer-focus="true"]:focus-visible{outline:none}

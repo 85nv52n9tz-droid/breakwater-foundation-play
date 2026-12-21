@@ -1,0 +1,2 @@
+.combat-bars{position:fixed;inset:auto;left:0;top:0;z-index:7;width:42px;height:9px;pointer-events:none;filter:none;background:transparent;}
+.combat-bars[hidden]{display:none;}

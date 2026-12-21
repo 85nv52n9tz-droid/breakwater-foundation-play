@@ -1,0 +1,69 @@
+.station[data-screen=viruses]{
+ background:#182725 url(assets/station.webp) center/cover no-repeat;
+}
+.station #viruses{
+ inset:0 0 18.4cqw;width:auto;height:auto;overflow:auto;overscroll-behavior:contain;
+ padding:2cqw 4.5cqw 3.2cqw;scrollbar-width:thin;scrollbar-color:#76847b #1b2827;
+ background:linear-gradient(165deg,#16282420,#142021e8 78%);
+}
+.lab-top{display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin-bottom:1.6cqw}
+.lab-back{min-height:44px;display:grid;place-items:center;padding:0 .65rem;color:#eddbb5;background:#243330;border:1px solid #6e7864;border-radius:5px;box-shadow:inset 0 1px #b0b19a59,0 2px 5px #0b1416;font-size:.85rem}
+.lab-balances,.lab-stats{display:flex;align-items:center;gap:clamp(.3rem,1.9cqw,.65rem)}
+.lab-balances span,.lab-stats span{display:grid;gap:.08rem;font:400 .7rem DM,monospace;color:#c2ccbe}
+.lab-balances span{padding:.26rem .42rem;border-radius:4px;box-shadow:inset 0 1px 3px #0d1618;background:#1a2a2a}
+.lab-balances b,.lab-stats b{font:700 1rem/1.05 Jost,sans-serif;color:#eedbb2}
+.viruses .lab-strains{display:grid;gap:1.1cqw;margin:0 0 2cqw}
+.lab-choice{position:relative;width:100%;aspect-ratio:3.9;min-height:60px;isolation:isolate;
+ display:flex;align-items:center;padding:0 30% 0 19%;text-align:left;border:0;border-radius:9px;background:transparent url(assets/lab/cast-housing-open-bay.webp) center/100% 100% no-repeat;
+ filter:brightness(.89);cursor:pointer
+}
+.lab-choice[aria-pressed=true]{filter:brightness(1.07);box-shadow:0 0 0 1px #bf9c63,0 0 14px #c5964c33}
+.lab-choice-copy{display:grid;line-height:1.1;gap:.32rem;min-width:0;color:#f3efda;text-shadow:0 -1px #182c29,0 1px #263f40}
+.lab-choice-name{font-size:clamp(.88rem,4.8cqw,1.45rem);font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.lab-choice small{font:400 .7rem DM,monospace;letter-spacing:.015em;}
+.lab-choice .lab-choice-art{position:absolute;width:23%;height:85%;right:6%;top:50%;transform:translateY(-50%);object-fit:contain;filter:drop-shadow(0 3px 3px #0a1317b0);pointer-events:none}
+.lab-choice .lab-choice-name{text-shadow:0 -1px #263734,0 1px #b1a88d45,0 2px #152621}
+.lab-well{
+ padding:clamp(.68rem,3cqw,1.06rem);border-radius:9px;border:1px solid #758376;
+ background:linear-gradient(125deg,#334644,#202f30 73%);
+ box-shadow:inset 0 0 0 3px #192b2b,inset 0 0 0 4px #8f97856e,0 6px 17px #0e1418;
+}
+.lab-intro{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+#lab-strain-title{font:700 clamp(1.2rem,6.3cqw,1.75rem)/1 Jost,sans-serif;color:#e9dcc0;letter-spacing:.035em;text-shadow:0 -1px #102225,0 1px #111f21}
+#lab-role,.lab-perk,.lab-quote,.lab-notice,.lab-stock small{color:#c2ccbe;font:400 .75rem/1.35 DM,monospace}
+#lab-role{margin-top:.25rem}
+.lab-stock{display:grid;flex:none;text-align:center;padding:.35rem .42rem;border:1px solid #79847270;border-radius:4px;background:#182828;box-shadow:inset 0 2px 5px #0d1818}
+.lab-stock b{font-size:1.1rem;line-height:1.05;color:#ecd4a9}
+.lab-stock small{font-size:.625rem}
+.lab-tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.36rem;margin:.62rem 0 .46rem}
+.lab-tier,.lab-submit,.lab-step button{
+ min-height:44px;border:1px solid #718276;border-radius:4px;
+ background:linear-gradient(#3b514e,#263835);box-shadow:inset 0 2px #b4baa33d,inset 0 -3px #101d1b,0 2px 3px #101e20;
+ text-shadow:0 1px #24372f;color:#e9e1c9;cursor:pointer
+}
+.lab-tier{display:grid;place-content:center;gap:.1rem;font-size:.8rem;text-align:center}
+.lab-tier small{font:400 .67rem DM,monospace;color:#d1d8c5}
+.lab-tier[aria-pressed=true],.lab-submit:not(:disabled){
+ background:linear-gradient(158deg,#a89872,#675839);border-color:#af9861;color:#fff3d8;text-shadow:0 1px #382f21;box-shadow:inset 0 2px #ddc9a56b,inset 0 -3px #302c21,0 2px 4px #152120
+}
+.lab-tier[aria-pressed=true] small{color:#ffefd1}
+.lab-perk{font-size:.72rem}
+.lab-stats{margin-top:.55rem;gap:1rem}
+.lab-stats span{display:flex;flex-direction:row;align-items:center;gap:.36rem}
+.lab-stats b{font-size:.91rem}
+.lab-controls{display:grid;grid-template-columns:max-content 1fr;gap:.55rem;margin-top:.55rem}
+.lab-job{display:grid;gap:.3rem;margin-top:.55rem}
+.lab-job progress{width:100%;height:.58rem;accent-color:#e4b56e}
+.lab-submit{font-weight:700;padding-inline:.45rem}
+.lab-step{display:flex;align-items:center;overflow:hidden;border-radius:4px;background:#142521;border:1px solid #657365}
+.lab-step button{flex:0 0 44px;width:44px;min-height:42px;font-size:1.15rem}
+.lab-step output{display:grid;place-items:center;width:2rem}
+.lab-controls :disabled,.lab-job :disabled{opacity:.6;cursor:default}
+.lab-quote{margin-top:.49rem}
+.lab-notice:empty{display:none}
+.lab-notice{margin-top:.38rem;color:#ead3a8}
+.lab-choice{aspect-ratio:3;background-size:contain}
+
+/* Keep the original Glass Worm silhouette seated on real rendered hardware. */
+.lab-choice .lab-choice-cradle{position:absolute;width:23%;height:66%;right:6%;bottom:3%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 2px 2px #08161599);pointer-events:none}
+.lab-choice[data-strain=glass-worm] .lab-choice-art{width:17%;height:69%;right:9%;top:43%}

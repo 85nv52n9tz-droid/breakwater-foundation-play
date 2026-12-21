@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+ <defs>
+  <linearGradient id="rim" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ead3a0"/><stop offset=".35" stop-color="#aa8450"/><stop offset=".55" stop-color="#50391f"/><stop offset=".83" stop-color="#a28055"/><stop offset="1" stop-color="#58371c"/></linearGradient>
+  <linearGradient id="well" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#4b5751"/><stop offset=".48" stop-color="#172721"/><stop offset="1" stop-color="#334137"/></linearGradient>
+  <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff1c1"/><stop offset=".47" stop-color="#c29554"/><stop offset=".5" stop-color="#795330"/><stop offset="1" stop-color="#d2ad69"/></linearGradient>
+  <linearGradient id="green" x2="0" y2="1"><stop stop-color="#d2ffd7"/><stop offset=".48" stop-color="#69a77b"/><stop offset="1" stop-color="#1a5946"/></linearGradient>
+ </defs>
+ <path fill="#121b18" d="M12 4h24l8 8v25l-8 8H12l-8-8V12z"/>
+ <path fill="url(#rim)" stroke="#201911" d="M12 3h24l8 8v24l-8 8H12l-8-8V11z"/>
+ <path fill="url(#well)" stroke="#473927" stroke-width="1.2" d="M13 7h22l5 5v22l-5 5H13l-5-5V12z"/>
+ <path fill="#101f19" d="M11 16l13 6 13-6-3 14-10 7-10-7z"/>
+ <path fill="url(#gold)" stroke="#101713" stroke-width="1.1" d="M12 15l12 6 12-6-2 8-10 6-10-6zM14 25l10 6 10-6-2 6-8 6-8-6z"/>
+ <path fill="url(#green)" stroke="#473821" stroke-width="1.2" d="M24 7l6 6-6 7-6-7z"/>
+ <path fill="none" stroke="#cde7a98b" stroke-width=".65" d="m24 8 4 5-4 4"/>
+ <path fill="none" stroke="#f5dd9d8a" stroke-width=".6" d="m5 17 2-2m33 5 2-2M12 8h4m14 33h6m3-28 2 2"/>
+ <path fill="none" stroke="#b59666" stroke-width=".55" d="m8 28 4 3m23-19 4-2m-22 28 4 1"/>
+ <g fill="#281f18" stroke="#b49b6e" stroke-width=".5"><circle cx="9" cy="11" r="1.5"/><circle cx="39" cy="11" r="1.5"/><circle cx="9" cy="35" r="1.5"/><circle cx="39" cy="35" r="1.5"/></g>
+</svg>

@@ -1,0 +1,16 @@
+#land{z-index:0;outline:none}#water{z-index:1}#actors{z-index:2;pointer-events:none;filter:none;transform-origin:center center;will-change:transform}
+header,.legend,aside,#tools,#flightPanel{z-index:3}
+header{pointer-events:none}h1{font-size:clamp(32px,5vw,52px)}.sub{margin-top:5px}
+#flightPanel{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(95vw,560px);background:#151c20ef;border:1px solid #75624c;border-radius:13px;padding:8px 10px;box-shadow:0 8px 29px #0006}
+.controls-row,.buttons-row{display:flex;align-items:end;gap:8px}.controls-row label{display:grid;gap:3px;min-width:0;flex:1;font-size:11px;color:#cabb9f;font-weight:700;letter-spacing:.03em}
+.controls-row select{min-height:37px;max-width:100%;padding:4px 4px;background:#25302e;color:#f5e8d3;border:1px solid #85725475;border-radius:7px;font:600 13px system-ui}
+.buttons-row{align-items:center;margin-top:6px}.buttons-row button{min-height:38px;font-size:12px;padding:6px 9px;border:1px solid #b69264;border-radius:7px;white-space:nowrap}#action{margin:0;background:#ebbd80;color:#202322;font-weight:bold}#action:disabled{opacity:.65;cursor:default}#follow{color:#dbb78d;background:#2a302b}#follow[aria-pressed=true]{border-color:#ddae68}#stage{color:#e5d5b8;font-size:11px;margin:0 0 0 auto;text-align:right;font-variant-numeric:tabular-nums}#flightbar{height:2px;background:#ffffff18;margin-top:6px;border-radius:4px;overflow:hidden}#flightbar div{width:0;height:100%;background:#f1c084;transform-origin:left}
+#details{left:3vw;bottom:147px;width:min(228px,57vw);padding:12px}#details h2{font-size:17px}#details #desc{font-size:12px}#tools{bottom:150px;top:auto;transform:none}
+@media(max-width:790px){.legend{top:98px;left:18px;font-size:10.5px;gap:8px}#tools{right:12px;bottom:135px;gap:4px}#tools button{min-height:37px;width:37px;font-size:20px}#details{left:12px;bottom:180px}#flightPanel{bottom:max(10px,env(safe-area-inset-bottom));padding:7px 8px}header{top:max(12px,env(safe-area-inset-top))}.sub{font-size:12px}}
+@media(max-height:570px){.legend,.sub{display:none}#tools{bottom:122px}header{top:7px}#details{bottom:121px}}
+/* Native selects need explicit shrink bounds inside phone-width grid/flex layouts. */
+.controls-row label{flex:1 1 0;min-width:0;grid-template-columns:minmax(0,1fr)}
+.controls-row select{width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}
+.buttons-row #stage{min-width:0;overflow-wrap:anywhere}
+/* The ship travels as one composited tile, not a blurred repaint of the map. */
+#flightSprite,#flightModel,.auxFlight{position:fixed;left:0;top:0;right:auto;bottom:auto;z-index:2;pointer-events:none;filter:none;transform-origin:0 0;will-change:transform;contain:strict;}

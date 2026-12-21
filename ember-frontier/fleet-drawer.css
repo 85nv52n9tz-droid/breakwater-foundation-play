@@ -1,0 +1,384 @@
+/* Blackout Test / Fleet Control. Visual layer only. */
+@font-face { font-family:"Fleet Stamp";src:url("assets/fleet-ui/bebas-neue-latin.woff") format("woff");font-weight:700;font-style:normal;font-display:swap }
+#fleet-console {
+  --metal-grain:url("assets/fleet-ui/brushed-metal.svg");
+  --bolt:url("assets/fleet-ui/star-bolt.svg");
+  --ivory:#ece1c9;--dim:#b4ab93;--panel:#202825;--line:#686d5e;
+  --stamp:"Fleet Stamp","Barlow Condensed","Aptos Narrow","Arial Narrow",Impact,sans-serif;
+  position:fixed;z-index:22;inset:0;pointer-events:none;color:var(--ivory);
+  font:500 12px/1.2 system-ui,sans-serif;
+}
+#fleet-console *,#fleet-console *::before,#fleet-console *::after {box-sizing:border-box}
+#fleet-console [hidden] {display:none!important}
+#fleet-handle {
+  position:absolute;top:50%;left:0;width:calc(44px + env(safe-area-inset-left));height:84px;
+  pointer-events:auto;z-index:2;transform:translateY(-50%);border:0;padding:0;margin:0;background:none;
+  color:#d6c298;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+#fleet-handle::before {
+  content:"";position:absolute;inset:2px auto 2px env(safe-area-inset-left);width:15px;
+  background:url("assets/fleet-ui/recessed-tab.svg") center/100% 100% no-repeat;
+  filter:drop-shadow(1px 2px 3px #050a0bdd);
+}
+#fleet-handle svg {position:absolute;top:50%;left:calc(env(safe-area-inset-left) + 2px);width:10px;height:13px;transform:translateY(-50%);color:#d6c298;filter:drop-shadow(0 -.5px #101713) drop-shadow(.45px .75px #6e573d)}
+#fleet-handle[aria-expanded=true] svg {transform:translateY(-50%) rotate(180deg)}
+#fleet-handle #fleet-indicator {position:absolute;left:calc(env(safe-area-inset-left) + 6px);bottom:15px;width:3px;height:2px;border-radius:1px;background:#efd19a;box-shadow:0 0 4px #b98246}
+#fleet-handle #fleet-indicator[data-active=true],#fleet-handle #fleet-indicator.active {background:#fead74;box-shadow:0 0 5px 1px #fa8a49}
+#fleet-drawer {
+  position:absolute;left:calc(21px + env(safe-area-inset-left));top:50%;pointer-events:auto;
+  transform:translateY(-50%);width:min(322px,calc(100% - 37px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+  max-height:min(590px,calc(100dvh - 2.25rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+  padding:5px;display:flex;flex-direction:column;gap:6px;border:3px solid #777969;
+  border-right-color:#43483f;border-bottom-color:#565147;
+  background:var(--metal-grain),linear-gradient(155deg,#3d473d 0,#17211e 54%,#1a211e 100%);
+  box-shadow:0 0 0 1px #101616,0 0 0 2px #222521,0 7px 23px #000c,inset 0 0 0 1px #b7ae7e48;
+  overscroll-behavior:contain;
+}
+#fleet-console[data-open=false] #fleet-drawer,#fleet-handle[aria-expanded=false]~#fleet-drawer:not(.is-open):not(.open) {display:none}
+.fleet-heading {
+  min-height:62px;padding:9px 10px 8px;flex:none;position:relative;
+  background:var(--bolt) top 3px right 3px/11px 11px no-repeat,var(--metal-grain),linear-gradient(157deg,#656b5c,#424a42 64%,#37413b);
+  border-top:1px solid #ada189a3;border-left:1px solid #b6ad8680;border-bottom:1px solid #131d19;
+  box-shadow:inset 0 0 0 1px #1f2a28a8;overflow:hidden;
+}
+.fleet-heading small,.fleet-heading .fleet-kicker,.fleet-heading>span:not(.fleet-raised) {display:block;color:#d1ae86;font:600 9px/1.1 system-ui,sans-serif;letter-spacing:.055em;text-transform:uppercase;margin-bottom:3px}
+.fleet-heading strong,.fleet-heading h2 {position:relative;display:block;margin:0;font:700 28px/.98 var(--stamp);text-transform:uppercase;letter-spacing:.012em}
+.fleet-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;flex:none}
+.fleet-tabs button,.fleet-slot-choice,.fleet-follow,.fleet-row button,.fleet-repair-cost button,#fleet-content select {
+  color:var(--ivory);background:var(--metal-grain),linear-gradient(150deg,#535d51,#2e3933 41%,#222e28);
+  border:1px solid #5f6659;border-top-color:#9b9d82;border-left-color:#7d806d;border-bottom-color:#1b2320;box-shadow:inset 0 0 0 1px #151f1b5e,0 1px 1px #050b09ab;
+  cursor:pointer;touch-action:manipulation;
+}
+.fleet-tabs button {min-height:35px;padding:4px 3px;position:relative;overflow:hidden;font:700 15px/1 var(--stamp);letter-spacing:.025em;text-transform:uppercase;border-radius:0}
+.fleet-tabs button[aria-pressed=true],.fleet-tabs button[aria-selected=true],.fleet-tabs button.active,.fleet-slot-choice[aria-pressed=true],.fleet-slot-choice.active {
+  border-color:#9a764c;border-left-color:#d7a86c;border-top-color:#bc9161;
+  background:var(--metal-grain),linear-gradient(145deg,#7a6e56,#514737 39%,#40362b);
+  box-shadow:inset 0 0 0 1px #d2995733,0 1px 2px #060a08;
+}
+#fleet-console button:focus-visible,#fleet-content select:focus-visible {outline:2px solid #ffe1a4;outline-offset:1px}
+#fleet-content {min-height:0;overflow:auto;display:grid;gap:6px;scrollbar-width:thin;scrollbar-color:#8d8065 #25322a;overscroll-behavior:contain;padding:1px}
+.fleet-row {
+  padding:8px 7px 7px;position:relative;display:grid;gap:5px;min-width:0;
+  background:var(--bolt) top 4px right 4px/10px 10px no-repeat,var(--metal-grain),linear-gradient(155deg,#50594d,#303b34 58%,#28332e);
+  border:1px solid #646c60;border-right-color:#252f29;border-bottom-color:#1a241e;box-shadow:inset 1px 1px #a4a48d48,0 1px 1px #101715;
+}
+.fleet-row-title {font:700 16px/1 var(--stamp);letter-spacing:.035em;text-transform:uppercase;color:var(--ivory);padding-right:11px}
+.fleet-row-title img {width:35px;height:24px;object-fit:contain;vertical-align:middle;margin-right:5px}
+.fleet-repair-status,.fleet-repair-cost,.fleet-scars {font:500 10px/1.22 system-ui,sans-serif;color:#d2c4a7}
+.fleet-repair-status[data-state=ready] {color:#bed4a3}
+.fleet-scars {font-size:9px;color:#c0b198}
+.fleet-health {display:grid;grid-template-columns:1fr 1fr;gap:6px;font:600 9px/1.15 system-ui,sans-serif;color:#e5dcc3;text-transform:uppercase;letter-spacing:.035em}
+.fleet-health>* {min-width:0}
+.sight-tube {
+  --ink:#2a99df;--bright:#a8edff;--deep:#08396a;--edge:#326485;--health:100%;
+  min-height:19px;border-radius:12px;min-width:0;isolation:isolate;display:flex;align-items:center;justify-content:space-between;
+  position:relative;padding:2px 14px;background:linear-gradient(#9b9b8b,#4b554f 27%,#161f1d 74%,#8a8b76);
+  border:1px solid #10191a;box-shadow:0 1px 2px #0d1513,0 -.5px #a7a78a88;overflow:hidden;
+}
+.sight-tube.hull,.sight-tube[data-kind=hull],.sight-tube[data-type=hull],.sight-tube:nth-child(2) {--ink:#43965b;--bright:#cdf6b0;--deep:#1d522e;--edge:#638259}
+.sight-tube.shield,.sight-tube[data-kind=shield],.sight-tube[data-type=shield] {--ink:#2a99df;--bright:#a8edff;--deep:#08396a;--edge:#326485}
+.sight-tube::before,.sight-tube::after {content:"";position:absolute;z-index:4;pointer-events:none;top:50%;width:11px;height:11px;background:var(--bolt) center/contain no-repeat;transform:translateY(-50%)}
+.sight-tube::before {left:1px}.sight-tube::after {right:1px}
+.sight-lens {
+  position:absolute;inset:2px 11px;overflow:hidden;border-radius:10px;z-index:-1;
+  background:linear-gradient(#0b181a,#1d2c29 52%,#101b1a);border:1px solid var(--edge);
+  box-shadow:inset 0 1px 2px #061318,0 0 0 1px #b4b8a65e;
+}
+.sight-fill {
+  display:block;height:100%;width:var(--pct,var(--health,100%));max-width:100%;border-radius:8px;
+  background:linear-gradient(180deg,var(--bright),var(--ink) 33%,var(--deep) 63%,var(--ink) 90%,var(--bright));
+  box-shadow:inset -1px 0 2px var(--bright),1px 0 2px var(--bright);
+}
+.sight-lens::after {
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:var(--metal-grain),linear-gradient(151deg,transparent 0 41%,#dbead766 41.3%,#090f1475 41.8%,transparent 42.2% 60%,#aaddda57 60.3%,transparent 61%),linear-gradient(#eef9ed65,transparent 35% 74%,#bde0c425);
+}
+.sight-tube :is(.sight-caption,.sight-value,b,strong) {color:#fff8e5;position:relative;text-shadow:0 1px 2px #060e12,0 0 3px #050c0f;font-size:9px}
+.fleet-slot-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.fleet-slot-choice {min-height:67px;min-width:0;position:relative;display:grid;align-content:center;justify-items:center;gap:2px;padding:5px 2px;font:700 13px/1 var(--stamp);text-transform:uppercase}
+.fleet-slot-choice img {width:52px;height:28px;object-fit:contain}
+.fleet-slot-choice small {font:600 8px/1 system-ui,sans-serif;color:#d7c6a9}
+.fleet-slot-choice:disabled {cursor:not-allowed;opacity:.62}
+.fleet-follow,.fleet-row button,.fleet-repair-cost button,#fleet-content select {min-height:31px;border-radius:0;padding:4px 8px}
+.fleet-follow,.fleet-row button,.fleet-repair-cost button {font:700 13px/1 var(--stamp);text-transform:uppercase}
+#fleet-content select {width:100%;background-color:#192320}
+#fleet-content button:disabled {opacity:.6;cursor:not-allowed}
+@media(max-width:345px) {.fleet-health{gap:4px}.fleet-heading strong,.fleet-heading h2{font-size:24px}.fleet-tabs button{font-size:13px}}
+@media(max-height:460px){#fleet-drawer{top:5px;transform:none;max-height:calc(100dvh - 12px);left:calc(21px + env(safe-area-inset-left))}}
+/* Finish pass: keep the approved drawer/repair structure. Wrap the four labels in .fleet-raised. */
+#fleet-drawer .fleet-raised {
+  position: relative;
+  display: inline-block;
+  line-height: inherit;
+  color: #e2d3b3;
+  text-shadow: none;
+  filter: drop-shadow(0 .62px #776754) drop-shadow(0 1.12px #26241d) drop-shadow(.45px 1.35px 1px #080d0c);
+}
+@supports (background-clip: text) {
+  #fleet-drawer .fleet-raised, #fleet-drawer .fleet-tabs button[aria-pressed=true] .fleet-raised {
+    background:
+      repeating-linear-gradient(154deg, transparent 0 13px, #665341 13.3px 13.8px, transparent 14px 21px, #f7e0b57a 21.3px 21.9px, transparent 22.1px 33px),
+      linear-gradient(#e9dcc3 2%, #f9e8c4 18%, #c8bba1 33%, #e7d9bb 54%, #bba989 77%, #9c896d 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+  #fleet-drawer .fleet-tabs button[aria-pressed=true] .fleet-raised { filter: brightness(1.13) drop-shadow(0 1px #765637) drop-shadow(.45px 1.4px 1px #130f0d); }
+}
+#fleet-drawer .fleet-heading { position: relative; overflow: hidden; }
+#fleet-drawer .fleet-heading span.fleet-raised { font: inherit; letter-spacing: inherit; }
+#fleet-drawer .fleet-heading strong::after, #fleet-drawer .fleet-tabs button::after {
+  content: ""; position: absolute; pointer-events: none; height: 2px;
+  clip-path: polygon(0 82%,19% 56%,39% 33%,80% 36%,100% 0,93% 63%,68% 86%,40% 70%,8% 100%);
+  background: linear-gradient(0deg,transparent,#c9b58b75 28%,#15201dd0 54%,transparent 86%);
+}
+#fleet-drawer .fleet-heading strong::after { left: min(30%,92px); top: 34px; width: 110px; transform: rotate(-13deg); }
+#fleet-drawer .fleet-tabs button { position: relative; overflow: hidden; }
+#fleet-drawer .fleet-tabs button::after { width: 42%; right: 7%; bottom: 25%; transform: rotate(-17deg); }
+#fleet-handle::before { background: url("assets/fleet-ui/recessed-tab.svg") center/100% 100% no-repeat; clip-path: none; }
+#fleet-handle::after { display: none; }
+#fleet-handle svg { left: calc(env(safe-area-inset-left) + 2px); color: #d6c298; filter: drop-shadow(0 -.5px #101713) drop-shadow(.45px .75px #6e573d); }
+#fleet-handle #fleet-indicator { background: #efd19a; width: 3px; height: 1px; left: calc(env(safe-area-inset-left) + 6px); bottom: 15px; box-shadow: 0 0 3px #b98246; }
+/* Gauge state comes from Fleet Control; don't restart ordinary frames. */
+.sight-tube[data-part=hull] {--ink:#43965b;--bright:#cdf6b0;--deep:#1d522e;--edge:#638259}
+.sight-tube[data-part=shield] {--ink:#2a99df;--bright:#a8edff;--deep:#08396a;--edge:#326485}
+.sight-fill {width:var(--fill,var(--pct,var(--health,100%)))}
+.sight-fill[data-rising=true] {animation:fleet-gauge-rise .9s cubic-bezier(.22,.78,.23,1) both}
+@keyframes fleet-gauge-rise {from {width:var(--from-fill,0%)} to {width:var(--fill,100%)}}
+@media(prefers-reduced-motion:reduce){.sight-fill[data-rising=true]{animation:none}}
+/* Compact repair rows and the quieter mounted sights from the approved mockup. */
+#fleet-drawer .fleet-repair-status{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#fleet-drawer .fleet-health{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 4px;text-transform:none;font-size:11px}
+#fleet-drawer .fleet-health .sight-tube{grid-column:1/-1;min-height:13px;height:13px;border-radius:2px;--ink:#547984;--bright:#7d9da2;--deep:#2d4249;--edge:#77827857}
+#fleet-drawer .sight-tube[data-part=hull]{--ink:#687e59;--bright:#9bab83;--deep:#374a36}
+#fleet-drawer .sight-tube::before,#fleet-drawer .sight-tube::after{width:10px;height:10px}
+#fleet-drawer .sight-fill{box-shadow:inset -.6px 0 1px var(--bright);background:linear-gradient(var(--deep),var(--bright) 32%,var(--ink) 58%,var(--deep))}
+#fleet-drawer .sight-lens::after{background:linear-gradient(151deg,transparent 0 39%,#dbead72a 39.3%,#090f1445 39.8%,transparent 40.2% 71%,#aaddda38 71.3%,transparent 72%),linear-gradient(#d9e9db48,transparent 42% 74%,#bde0c435)}
+#fleet-drawer .fleet-row-title,#fleet-drawer .fleet-repair-cost{display:flex;justify-content:space-between;align-items:center;gap:5px}
+#fleet-drawer .fleet-repair-cost{border-top:1px solid #a777503f;padding-top:3px}
+#fleet-drawer .fleet-row b{margin:0;color:#ece1c9}
+#fleet-drawer .fleet-health b{color:#bfd4d4}
+#fleet-drawer .fleet-health+.fleet-health b{color:#bfd2a4}
+#fleet-drawer .fleet-row-title small,#fleet-drawer .fleet-slot-choice small{letter-spacing:0}
+#fleet-drawer .fleet-ship-thumbnail{width:44px;height:32px;display:block;background-size:800% 500%;background-position:0 0;background-repeat:no-repeat;filter:drop-shadow(0 2px 2px #080f0b)}
+#fleet-drawer .fleet-flight-row{grid-template-columns:46px minmax(0,1fr)}
+#fleet-drawer .fleet-flight-row>.fleet-ship-thumbnail{grid-row:1/4;align-self:center}
+#fleet-drawer .fleet-flight-row>.fleet-row-title,#fleet-drawer .fleet-flight-row>b{grid-column:2}
+#fleet-drawer .fleet-follow{min-height:25px}
+#fleet-drawer .fleet-scars{position:absolute;inset:3px;pointer-events:none;border:none}
+#fleet-drawer .fleet-picker-toggle{position:relative;text-align:left;justify-content:flex-start;padding-right:24px;}
+#fleet-drawer .fleet-picker-toggle::after{content:"";position:absolute;right:10px;width:7px;height:7px;border-right:1px solid #dfc393;border-bottom:1px solid #dfc393;transform:rotate(45deg) translateY(-2px);}
+#fleet-drawer .fleet-picker-toggle[aria-expanded=true]::after{transform:rotate(225deg) translateY(-2px);}
+#fleet-drawer .fleet-skin-options{display:grid;gap:3px;max-height:175px;overflow:auto;overscroll-behavior:contain;background:#111b19;padding:4px;border:1px solid #726452;}
+#fleet-drawer .fleet-skin-option{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;justify-content:start;text-align:left;padding:2px 6px;line-height:1.15;font-size:14px;}
+#fleet-drawer .fleet-skin-option .fleet-ship-thumbnail{height:30px;}
+/* The approved Healing drawer is the shared casing for all three views. */
+#fleet-console{--ivory:#efe2ce;--panel:#202428;--line:#777064;}
+#fleet-drawer{
+ border:0;isolation:isolate;padding:7px;width:min(310px,calc(100% - 39px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+ --cabinet-cut:polygon(0 9px,9px 0,37px 0,40px 2px,46px 2px,49px 0,calc(100% - 11px) 0,100% 11px,100% 40%,calc(100% - 2px) 41%,100% 43%,100% calc(100% - 11px),calc(100% - 11px) 100%,38% 100%,36% calc(100% - 2px),33% calc(100% - 2px),32% 100%,9px 100%,0 calc(100% - 9px));
+ clip-path:var(--cabinet-cut);
+ background:radial-gradient(ellipse at 6% 0,#7e4c3a9c,transparent 33%),radial-gradient(ellipse at 100% 92%,#734533a6,transparent 43%),var(--metal-grain),linear-gradient(146deg,#aaa08a,#68665c 21%,#3f4443 58%,#333534 84%,#857462);
+}
+#fleet-drawer::before{
+ content:"";position:absolute;inset:3px;z-index:-1;clip-path:var(--cabinet-cut);
+ box-shadow:inset 0 0 0 1px #5d5e55,inset 0 2px 2px #aa9d7b3d,inset 0 -2px 4px #0a0d10;
+ background:var(--bolt) left 3px bottom 3px/9px 9px no-repeat,var(--bolt) right 4px bottom 3px/9px 9px no-repeat,
+ var(--metal-grain),linear-gradient(161deg,#343836,#181e20 43%,#191f21 82%,#2d2d29);
+}
+#fleet-drawer .fleet-heading{
+ min-height:48px;padding:7px 10px 6px;
+ background:var(--bolt) top 4px right 4px/9px 9px no-repeat,
+ repeating-linear-gradient(137deg,transparent 0 5px,#1b2424b0 5px 6px,#a19b792b 6px 7px,transparent 7px 10px) right 26px center/52px 16px no-repeat,
+ var(--metal-grain),linear-gradient(162deg,#595b53,#404441 38%,#363937 77%,#3a3d35);
+ border-top-color:#b1a89988;border-bottom:1px solid #131718;
+}
+#fleet-drawer .fleet-row{
+ background:var(--metal-grain),linear-gradient(159deg,#363a37,#2a2e30 48%,#23292c);
+ border-color:#706b5b78;border-right-color:#252d2b;border-bottom-color:#151d1c;
+}
+#fleet-drawer .fleet-tabs button,#fleet-drawer .fleet-slot-choice,#fleet-drawer .fleet-picker-toggle,#fleet-drawer .fleet-skin-option{
+ background:var(--metal-grain),linear-gradient(160deg,#54564f,#3c4140 47%,#343a3a 50%,#3a3c38);
+}
+#fleet-drawer .fleet-tabs button[aria-pressed=true],#fleet-drawer .fleet-slot-choice[aria-pressed=true]{
+ background:var(--metal-grain),linear-gradient(160deg,#72614e,#57483a 47%,#3f332b 50%,#4b3c32);
+}
+#fleet-drawer .fleet-follow{
+ position:relative;display:inline-flex;gap:5px;padding:3px 6px 3px 5px;
+ border:1px solid #967d5d;border-top-color:#c5a07a;border-bottom-color:#362c24;
+ background:var(--metal-grain),linear-gradient(#5f594c,#443d34 46%,#2b2b26 48%,#3b3730);
+ box-shadow:inset 0 1px #baab7966,0 2px 2px #0d1212;
+}
+.fleet-follow-reticle{
+ position:relative;width:11px;height:11px;display:inline-block;border:1px solid #ada180;border-radius:50%;
+ box-shadow:inset 0 0 2px #050a0a,0 0 3px #a5a58c45;background:#1d2928;
+}
+.fleet-follow-reticle::before{
+ content:"";position:absolute;inset:2px;border:1px solid #8fbbb7;border-radius:50%;background:#456b66;box-shadow:0 0 3px #4d9c97;
+}
+.fleet-follow-reticle::after{content:"";position:absolute;top:-2px;left:3.5px;width:2px;height:2px;background:#e2c497;box-shadow:0 10px #9b8c70}
+#fleet-drawer .fleet-scars{background:linear-gradient(153deg,transparent 23%,#b1a58920 23.12%,#10191750 23.3%,transparent 23.5% 63%,#afa58224 63.15%,#111a1850 63.28%,transparent 63.5%);}
+#fleet-handle[aria-expanded=true]{width:calc(21px + env(safe-area-inset-left));}
+/* Dark-cut steel, not a yellow status light. Edge lighting follows the bevel. */
+#fleet-handle svg{color:#b1b8b0;filter:drop-shadow(0 -.65px #080e0d) drop-shadow(0 .55px #a0a9a683);}
+#fleet-handle .fleet-chevron-cut{fill:#273130;stroke:#121c1b;stroke-width:1;}
+#fleet-handle .fleet-chevron-bevel{fill:none;stroke:#bcc5bf;stroke-width:.9;stroke-opacity:.91;}
+#fleet-handle[aria-expanded=true] .fleet-chevron-bevel{stroke:#bdc8c2}
+/* Locked reference: the raised-glass Healing render, not the alternate cabinet. */
+#fleet-handle{top:clamp(141px,40dvh,460px);transform:none;}
+#fleet-handle[aria-expanded=true]::before{
+ filter:drop-shadow(1px 2px 3px #050a0bdd) brightness(1.05);
+}
+#fleet-drawer{
+ top:clamp(12px,calc(40dvh - 46px),calc(100dvh - 315px));
+ transform:none;gap:5px;padding:6px 7px 8px;
+ background:radial-gradient(ellipse at 5% 0,#75463680,transparent 29%),radial-gradient(ellipse at 99% 88%,#70402d75,transparent 39%),var(--metal-grain),linear-gradient(144deg,#a49f8f,#62645e 19%,#333835 56%,#26282a 83%,#776652 100%);
+}
+#fleet-drawer::before{
+ inset:3px;
+ background:var(--bolt) left 3px bottom 3px/8px 8px no-repeat,var(--bolt) right 3px bottom 3px/8px 8px no-repeat,var(--metal-grain),linear-gradient(156deg,#363932,#1b2021 36%,#151a1d 80%,#2a2926);
+}
+#fleet-drawer .fleet-heading{
+ min-height:38px;padding:7px 7px 4px;margin:0 -2px;
+ background:var(--bolt) top 4px right 4px/8px 8px no-repeat,
+ repeating-linear-gradient(139deg,transparent 0 4px,#181d1b 4px 5px,#a19b7920 5px 6px,transparent 6px 9px) right 24px center/61px 18px no-repeat,
+ var(--metal-grain),linear-gradient(163deg,#575851,#474b43 28%,#383b33 67%,#43443b);
+ border:1px solid #1b201c;border-top-color:#938676ab;
+}
+#fleet-drawer .fleet-heading strong{font-size:24px;line-height:.96;letter-spacing:.035em;}
+#fleet-drawer .fleet-heading>span:not(.fleet-raised){margin-bottom:2px;letter-spacing:.03em}
+#fleet-drawer .fleet-tabs{gap:4px;margin:0 1px 1px}
+#fleet-drawer .fleet-tabs button{min-height:30px;border-color:#705744;border-top-color:#9d7960;letter-spacing:.025em;}
+#fleet-drawer .fleet-tabs button[aria-pressed=true]{border-color:#cf9d70;box-shadow:inset 0 -2px #e5b27d,inset 0 0 0 1px #b3825740,0 1px 1px #0b1010;}
+#fleet-drawer .fleet-row{
+ border-radius:0;
+ background:var(--metal-grain),linear-gradient(151deg,#323733,#272c2d 55%,#21282c);
+ border-top-color:#77706283;border-left-color:#857a61a3;
+}
+#fleet-drawer .fleet-row-title{padding-right:0;font-size:16px;}
+#fleet-drawer .fleet-health .sight-tube{box-shadow:0 2px 2px #0c1212aa,inset 0 1px #b6a88c83,inset 0 -1px #9884767d;}
+#fleet-drawer .sight-lens{border-color:#a5b1a267;}
+#fleet-drawer .sight-lens::after{background:
+ radial-gradient(ellipse at 8% 110%,#8a754a55,transparent 28%),radial-gradient(ellipse at 92% 0,#a2936550,transparent 26%),
+ linear-gradient(153deg,transparent 0 23%,#c3d3c132 23.3%,transparent 24.2% 51%,#d9e5d132 51.3%,transparent 51.8% 72%,#bbc6b435 72.3%,transparent 73%),
+ linear-gradient(#d1ded250,transparent 33%,#acb9a215 64%,#07161473);}
+@media(max-height:460px){#fleet-drawer{top:7px;}}
+/* Green glass occupies the original arrow recess. Pulse the light, never the metal. */
+#fleet-handle #fleet-indicator{
+ position:absolute;left:calc(env(safe-area-inset-left) + 4px);top:25px;bottom:auto;
+ width:5.5px;height:31px;border-radius:2px;overflow:hidden;pointer-events:none;
+ background:linear-gradient(90deg,#202c22,#435542 25%,#68765a 45%,#303d2c 78%,#17221b);
+ box-shadow:0 0 0 .55px #141d17,inset 0 .65px #bbc3a26e,inset 0 -.8px #0c170f;
+}
+#fleet-handle #fleet-indicator::before{
+ content:"";position:absolute;inset:1px 1px 2px;border-radius:1px;
+ background:linear-gradient(180deg,#b5c892bd,#83aa68a0 20%,#a7c4867a 63%,#88b367aa);
+ opacity:.18;
+}
+#fleet-handle #fleet-indicator::after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(155deg,transparent 28%,#d7e4c47d 29%,transparent 30% 65%,#a9bb9477 66%,transparent 67%),
+ linear-gradient(90deg,#a9ba9963,transparent 29% 70%,#101c1487);
+}
+#fleet-handle #fleet-indicator[data-active=true]{background:linear-gradient(90deg,#233626,#425a43 24%,#6c805f 47%,#394c36 78%,#203122);box-shadow:0 0 0 .55px #17271c,inset 0 .55px #c2d3a26c;}
+#fleet-handle #fleet-indicator[data-active=true]::before{animation:fleet-repair-glass 2.15s ease-in-out infinite;}
+@keyframes fleet-repair-glass {0%,100%{opacity:.29;}50%{opacity:.92;}}
+@media(prefers-reduced-motion:reduce){#fleet-handle #fleet-indicator[data-active=true]::before{animation:none;opacity:.74;}}
+
+/* Exposed chassis: uneven clipped corners, chips cut into the outline, and aged oxide. */
+#fleet-drawer{
+ --cabinet-cut:polygon(0 14px,11px 2px,26px 0,35px 1px,39px 4px,47px 3px,53px 0,calc(100% - 16px) 0,calc(100% - 8px) 3px,100% 14px,100% 37%,calc(100% - 3px) 38%,calc(100% - 3px) 40%,100% 41%,100% calc(100% - 13px),calc(100% - 11px) calc(100% - 2px),72% 100%,69% calc(100% - 2px),65% 100%,39% 100%,37% calc(100% - 3px),33% calc(100% - 2px),31% 100%,11px 100%,3px calc(100% - 8px),0 calc(100% - 14px),0 68%,3px 65%,2px 62%,0 61%);
+ background:
+  radial-gradient(ellipse at 12% 0,#935742cd,transparent 31%),
+  radial-gradient(ellipse at 100% 22%,#583226ba,transparent 41%),
+  radial-gradient(ellipse at 0 77%,#71543ea8,transparent 28%),
+  radial-gradient(ellipse at 92% 97%,#8c523bd0,transparent 46%),
+  var(--metal-grain),linear-gradient(149deg,#c0b49c,#68695c 22%,#353c38 55%,#3e3c31 78%,#827260 100%);
+}
+#fleet-drawer::before{
+ inset:3px 4px 4px 3px;
+ box-shadow:inset 0 0 0 1px #68655ac4,inset 0 2px #b2a58856,inset 0 -4px 6px #080a0c;
+}
+#fleet-drawer .fleet-heading{
+ clip-path:polygon(0 4px,4px 0,56% 0,57% 2px,60% 2px,61% 0,calc(100% - 5px) 0,100% 5px,100% 100%,3px 100%,0 calc(100% - 3px));
+ background:var(--bolt) top 4px right 4px/8px 8px no-repeat,
+ repeating-linear-gradient(139deg,transparent 0 4px,#181d1be3 4px 5px,#a19b7928 5px 6px,transparent 6px 9px) right 24px center/61px 18px no-repeat,
+ radial-gradient(ellipse at 9% 7%,#9a745972,transparent 35%),
+ radial-gradient(ellipse at 75% 99%,#6645388e,transparent 42%),
+ radial-gradient(ellipse at 94% 5%,#0e1b1aa3,transparent 43%),
+ var(--metal-grain),linear-gradient(163deg,#585a52,#444942 32%,#343833 72%,#4c493c);
+}
+#fleet-drawer .fleet-tabs button{
+ background:
+  radial-gradient(ellipse at 74% 0,#95684c50,transparent 52%),
+  radial-gradient(ellipse at 82% 100%,#1d2521b6,transparent 49%),
+  var(--metal-grain),linear-gradient(155deg,#565950,#3c403c 52%,#3b3c37);
+}
+#fleet-drawer .fleet-tabs button[aria-pressed=true]{
+ background:radial-gradient(ellipse at 87% 4%,#9b6c4aa3,transparent 56%),radial-gradient(ellipse at 12% 95%,#2b231d8f,transparent 47%),
+ var(--metal-grain),linear-gradient(153deg,#766451,#4d4034 53%,#4c3e30);
+}
+
+#fleet-drawer:has(#fleet-healing[aria-pressed=true]) .fleet-row{
+ --wear:radial-gradient(ellipse at 10% 83%,#7c563f7d,transparent 41%),radial-gradient(ellipse at 73% 15%,#71797149,transparent 45%);
+ background:var(--wear),var(--metal-grain),linear-gradient(148deg,#363a34,#272c2d 59%,#22292b);
+}
+#fleet-drawer:has(#fleet-healing[aria-pressed=true]) .fleet-row:nth-child(3n+2){
+ --wear:radial-gradient(ellipse at 92% 14%,#8f67525c,transparent 37%),radial-gradient(ellipse at 47% 105%,#626f596f,transparent 46%);
+}
+#fleet-drawer:has(#fleet-healing[aria-pressed=true]) .fleet-row:nth-child(3n){
+ --wear:radial-gradient(ellipse at 10% 7%,#52605c81,transparent 43%),radial-gradient(ellipse at 87% 110%,#845b437a,transparent 47%);
+}
+#fleet-drawer:has(#fleet-healing[aria-pressed=true]) .fleet-row::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(153deg,transparent 0 22%,#b9a68738 22.3%,#171c198e 22.9%,transparent 23.6%) left 11px bottom 8px/67px 26px no-repeat;
+}
+#fleet-drawer:has(#fleet-healing[aria-pressed=true]) .fleet-row:nth-child(3n+2)::after{transform:scaleX(-1)}
+#fleet-drawer:has(#fleet-healing[aria-pressed=true]) .fleet-row:nth-child(3n)::after{
+ background:linear-gradient(34deg,transparent 0 47%,#b9a68742 47.6%,#15191880 48.9%,transparent 50%) right 16px bottom 6px/53px 18px no-repeat;
+}
+#fleet-drawer .fleet-health .sight-tube{background-position:13px 7px,center;}
+#fleet-drawer .fleet-health:nth-child(2) .sight-tube{background-position:-17px 11px,center;}
+#fleet-drawer .fleet-row:nth-child(3n+2) .sight-tube{background-position:37% 17%,center;}
+#fleet-drawer .fleet-row:nth-child(3n) .sight-tube{background-position:71% 29%,center;}
+/* Bespoke cast-metal wordmark. The plate uses drawn glyphs, not a heavier text weight. */
+#fleet-drawer .fleet-nameplate-heading{margin:1px 0 0;line-height:1;max-width:84%;}
+#fleet-drawer .fleet-nameplate-heading::after{display:none;}
+#fleet-drawer .fleet-nameplate{display:block;width:min(218px,100%);height:auto;filter:drop-shadow(0 1px 1px #0b1411ba);}
+@media(max-width:345px){#fleet-drawer .fleet-nameplate{width:min(187px,100%);}}
+
+/* Both pieces share one vertical centerline, even as the drawer changes height. */
+#fleet-console{
+ --fleet-center:calc((100% + env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 2);
+}
+#fleet-handle,#fleet-drawer{
+ top:var(--fleet-center);transform:translateY(-50%);
+}
+#fleet-drawer{
+ max-height:min(590px,calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px));
+}
+/* A tap outside only dismisses Fleet Control; it never activates the map. */
+#fleet-outside{position:absolute;inset:0;z-index:0;pointer-events:auto;touch-action:manipulation;background:transparent;}
+#fleet-drawer{z-index:1;}
+#fleet-drawer .fleet-nameplate-heading{margin-top:2px;}
+#fleet-drawer .fleet-nameplate{width:min(159px,100%);filter:drop-shadow(0 1px .5px #09120faa);}
+@media(max-width:345px){#fleet-drawer .fleet-nameplate{width:min(148px,100%);}}
+
+/* Preserve the matching cabinet faces and active amber stripe. Seat them in a deeper cut. */
+#fleet-drawer::before{
+ box-shadow:inset 0 0 0 1px #8c8a743d,inset 0 1px #c3bda065,
+ inset 1px 0 #0b1010,inset -1px 0 #080c0d,
+ inset 0 -3px 4px #090e10;
+}
+#fleet-drawer .fleet-heading{
+ box-shadow:inset 0 1px #d3c5ac33,inset 0 -2px #101514,
+ inset -1px 0 #171c17ab,0 1px #0a0e0e;
+}
+#fleet-drawer .fleet-tabs button:not([aria-pressed=true]){
+ box-shadow:inset 0 1px #b7ad8547,inset -1px 0 #151c1aa3,
+ inset 0 -2px #131b1a,0 1px #070b0b;
+}
+#fleet-drawer .fleet-tabs button[aria-pressed=true]{
+ box-shadow:inset 0 1px #100f0bc7,inset 1px 0 #201c155c,
+ inset -1px 0 #201c155c,inset 0 -2px #d9a678,0 1px #0b1010;
+}

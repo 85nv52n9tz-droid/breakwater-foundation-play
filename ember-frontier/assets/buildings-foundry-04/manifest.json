@@ -1,0 +1,989 @@
+{
+  "version": 1,
+  "image": "stream-buildings.webp",
+  "staticImage": "stream-buildings-static.webp",
+  "camera": [
+    0.58,
+    1.15,
+    1.15
+  ],
+  "cellSize": 160,
+  "defaultScalePixelsPerWorldUnit": 13.2,
+  "groundAnchor": [
+    80,
+    112
+  ],
+  "columns": 12,
+  "rows": 14,
+  "buildingKeys": [
+    "heart",
+    "power",
+    "uplink",
+    "shield",
+    "backup",
+    "bunker",
+    "tower",
+    "station",
+    "coolant",
+    "parts",
+    "cells",
+    "salvage",
+    "relay",
+    "beacon"
+  ],
+  "sprites": {
+    "heart": {
+      "label": "Fortress Heart",
+      "state": "shielded",
+      "row": 0,
+      "frameCount": 12,
+      "cycleSeconds": 4,
+      "frameSize": [
+        160,
+        160
+      ],
+      "anchor": [
+        80,
+        112
+      ],
+      "worldSize": [
+        8.2,
+        7.299,
+        7.2
+      ],
+      "footprint": [
+        8.2,
+        7.2
+      ],
+      "bounds": [
+        13.5,
+        9.1,
+        146.5,
+        153
+      ],
+      "staticFrame": 3,
+      "motion": {
+        "file": "heart-motion-72.webp",
+        "columns": 9,
+        "frames": 72,
+        "crop": [
+          13,
+          5,
+          147,
+          158
+        ]
+      },
+      "motionHD": {
+        "file": "heart-motion-hd.webp",
+        "offline": "heart-offline-hd.webp",
+        "columns": 8,
+        "frames": 48,
+        "crop": [
+          31,
+          14,
+          289,
+          311
+        ],
+        "scale": 2
+      },
+      "motionXL": {
+        "file": "heart-motion-xl.webp",
+        "offline": "heart-offline-xl.webp",
+        "columns": 6,
+        "frames": 32,
+        "crop": [
+          51,
+          26,
+          429,
+          461
+        ],
+        "scale": 3
+      }
+    },
+    "power": {
+      "label": "Power Node",
+      "state": "online",
+      "row": 1,
+      "frameCount": 12,
+      "cycleSeconds": 4,
+      "frameSize": [
+        160,
+        160
+      ],
+      "anchor": [
+        80,
+        112
+      ],
+      "worldSize": [
+        5,
+        3.369,
+        3.84
+      ],
+      "footprint": [
+        5,
+        3.8
+      ],
+      "bounds": [
+        42.5,
+        67.6,
+        117.5,
+        135.6
+      ],
+      "staticFrame": 3,
+      "motion": {
+        "file": "power-motion-72.webp",
+        "columns": 9,
+        "frames": 72,
+        "crop": [
+          38,
+          63,
+          122,
+          140
+        ]
+      },
+      "motionHD": {
+        "file": "power-motion-hd.webp",
+        "offline": "power-offline-hd.webp",
+        "columns": 8,
+        "frames": 48,
+        "crop": [
+          80,
+          131,
+          240,
+          276
+        ],
+        "scale": 2
+      },
+      "motionXL": {
+        "file": "power-motion-xl.webp",
+        "offline": "power-offline-xl.webp",
+        "columns": 6,
+        "frames": 32,
+        "crop": [
+          123,
+          199,
+          357,
+          411
+        ],
+        "scale": 3
+      }
+    },
+    "uplink": {
+      "label": "Signal Uplink",
+      "state": "online",
+      "row": 2,
+      "frameCount": 12,
+      "cycleSeconds": 4,
+      "frameSize": [
+        160,
+        160
+      ],
+      "anchor": [
+        80,
+        112
+      ],
+      "worldSize": [
+        3.25,
+        6.93,
+        3
+      ],
+      "footprint": [
+        3.25,
+        3
+      ],
+      "bounds": [
+        55,
+        37,
+        105,
+        129.5
+      ],
+      "staticFrame": 3,
+      "motion": {
+        "file": "uplink-motion-72.webp",
+        "columns": 9,
+        "frames": 72,
+        "crop": [
+          50,
+          31,
+          110,
+          134
+        ]
+      },
+      "motionHD": {
+        "file": "uplink-motion-hd.webp",
+        "offline": "uplink-offline-hd.webp",
+        "columns": 8,
+        "frames": 48,
+        "crop": [
+          105,
+          67,
+          215,
+          263
+        ],
+        "scale": 2
+      },
+      "motionXL": {
+        "file": "uplink-motion-xl.webp",
+        "offline": "uplink-offline-xl.webp",
+        "columns": 6,
+        "frames": 32,
+        "crop": [
+          163,
+          106,
+          317,
+          390
+        ],
+        "scale": 3
+      }
+    },
+    "shield": {
+      "label": "Shield Projector",
+      "state": "online",
+      "row": 3,
+      "frameCount": 12,
+      "cycleSeconds": 4,
+      "frameSize": [
+        160,
+        160
+      ],
+      "anchor": [
+        80,
+        112
+      ],
+      "worldSize": [
+        6,
+        3.455,
+        4
+      ],
+      "footprint": [
+        6,
+        4
+      ],
+      "bounds": [
+        36,
+        58.1,
+        124,
+        138.2
+      ],
+      "staticFrame": 3,
+      "motion": {
+        "file": "shield-motion-72.webp",
+        "columns": 9,
+        "frames": 72,
+        "crop": [
+          31,
+          48,
+          129,
+          143
+        ]
+      },
+      "motionHD": {
+        "file": "shield-motion-hd.webp",
+        "offline": "shield-offline-hd.webp",
+        "columns": 8,
+        "frames": 48,
+        "crop": [
+          67,
+          101,
+          253,
+          281
+        ],
+        "scale": 2
+      },
+      "motionXL": {
+        "file": "shield-motion-xl.webp",
+        "offline": "shield-offline-xl.webp",
+        "columns": 6,
+        "frames": 32,
+        "crop": [
+          106,
+          156,
+          374,
+          417
+        ],
+        "scale": 3
+      }
+    },
+    "backup": {
+      "label": "Backup Controller",
+      "state": "online",
+      "row": 4,
+      "frameCount": 12,
+      "cycleSeconds": 4,
+      "frameSize": [
+        160,
+        160
+      ],
+      "anchor": [
+        80,
+        112
+      ],
+      "worldSize": [
+        4.6,
+        2.019,
+        4.322
+      ],
+      "footprint": [
+        4.6,
+        4.1
+      ],
+      "bounds": [
+        44,
+        78.4,
+        116,
+        135.8
+      ],
+      "staticFrame": 3,
+      "motion": {
+        "file": "backup-motion-72.webp",
+        "columns": 9,
+        "frames": 72,
+        "crop": [
+          39,
+          74,
+          121,
+          140
+        ]
+      },
+      "motionHD": {
+        "file": "backup-motion-hd.webp",
+        "offline": "backup-offline-hd.webp",
+        "columns": 8,
+        "frames": 48,
+        "crop": [
+          83,
+          152,
+          237,
+          276
+        ],
+        "scale": 2
+      },
+      "motionXL": {
+        "file": "backup-motion-xl.webp",
+        "offline": "backup-offline-xl.webp",
+        "columns": 6,
+        "frames": 32,
+        "crop": [
+          128,
+          231,
+          352,
+          412
+        ],
+        "scale": 3
+      }
+    },
+    "bunker": {
+      "label": "Infiltration Bunker",
+      "state": "online",
+      "row": 5,
+      "frameCount": 12,
+      "cycleSeconds": 4,
+      "frameSize": [
+        160,
+        160
+      ],
+      "anchor": [
+        80,
+        112
+      ],
+      "worldSize": [
+        5.6,
+        2.59,
+        4.275
+      ],
+      "footprint": [
+        5.6,
+        4.25
+      ],
+      "bounds": [
+        37.6,
+        72.2,
+        122.4,
+        138.2
+      ],
+      "staticFrame": 3,
+      "motion": {
+        "file": "bunker-motion-72.webp",
+        "columns": 9,
+        "frames": 72,
+        "crop": [
+          33,
+          68,
+          127,
+          143
+        ]
+      },
+      "motionHD": {
+        "file": "bunker-motion-hd.webp",
+        "offline": "bunker-offline-hd.webp",
+        "columns": 8,
+        "frames": 48,
+        "crop": [
+          71,
+          140,
+          249,
+          281
+        ],
+        "scale": 2
+      },
+      "motionXL": {
+        "file": "bunker-motion-xl.webp",
+        "offline": "bunker-offline-xl.webp",
+        "columns": 6,
+        "frames": 32,
+        "crop": [
+          111,
+          215,
+          369,
+          417
+        ],
+        "scale": 3
+      }
+    },
+    "tower": {
+      "label": "Watchtower",
+      "state": "online",
+      "row": 6,
+      "frameCount": 12,
+      "cycleSeconds": 4,
+      "frameSize": [
+        160,
+        160
+      ],
+      "anchor": [
+        80,
+        112
+      ],
+      "worldSize": [
+        2.8,
+        7.135,
+        2.8
+      ],
+      "footprint": [
+        2.8,
+        2.8
+      ],
+      "bounds": [
+        58,
+        34.1,
+        102,
+        128
+      ],
+      "staticFrame": 3,
+      "motion": {
+        "file": "tower-motion-72.webp",
+        "columns": 9,
+        "frames": 72,
+        "crop": [
+          35,
+          29,
+          125,
+          133
+        ]
+      },
+      "motionHD": {
+        "file": "tower-motion-hd.webp",
+        "offline": "tower-offline-hd.webp",
+        "columns": 8,
+        "frames": 48,
+        "crop": [
+          72,
+          63,
+          248,
+          261
+        ],
+        "scale": 2
+      },
+      "motionXL": {
+        "file": "tower-motion-xl.webp",
+        "offline": "tower-offline-xl.webp",
+        "columns": 6,
+        "frames": 32,
+        "crop": [
+          110,
+          100,
+          370,
+          386
+        ],
+        "scale": 3
+      }
+    },
+    "station": {
+      "label": "Signal Station",
+      "state": "online",
+      "row": 7,
+      "frameCount": 12,
+      "cycleSeconds": 4,
+      "frameSize": [
+        160,
+        160
+      ],
+      "anchor": [
+        80,
+        112
+      ],
+      "worldSize": [
+        4.7,
+        4.04,
+        3.3
+      ],
+      "footprint": [
+        4.7,
+        3.3
+      ],
+      "bounds": [
+        45.8,
+        63.8,
+        114.2,
+        133.4
+      ],
+      "staticFrame": 3,
+      "motion": {
+        "file": "station-motion-72.webp",
+        "columns": 9,
+        "frames": 72,
+        "crop": [
+          41,
+          58,
+          119,
+          138
+        ]
+      },
+      "motionHD": {
+        "file": "station-motion-hd.webp",
+        "offline": "station-offline-hd.webp",
+        "columns": 8,
+        "frames": 48,
+        "crop": [
+          87,
+          121,
+          233,
+          271
+        ],
+        "scale": 2
+      },
+      "motionXL": {
+        "file": "station-motion-xl.webp",
+        "offline": "station-offline-xl.webp",
+        "columns": 6,
+        "frames": 32,
+        "crop": [
+          135,
+          186,
+          345,
+          402
+        ],
+        "scale": 3
+      }
+    },
+    "coolant": {
+      "label": "Coolant Plant",
+      "state": "idle",
+      "row": 8,
+      "frameCount": 12,
+      "cycleSeconds": 4,
+      "frameSize": [
+        160,
+        160
+      ],
+      "anchor": [
+        80,
+        112
+      ],
+      "worldSize": [
+        6.5,
+        3.69,
+        4.702
+      ],
+      "footprint": [
+        6.5,
+        4.7
+      ],
+      "bounds": [
+        31,
+        48.9,
+        129,
+        141.5
+      ],
+      "staticFrame": 3,
+      "motion": {
+        "file": "coolant-motion-72.webp",
+        "columns": 9,
+        "frames": 72,
+        "crop": [
+          26,
+          45,
+          134,
+          146
+        ]
+      },
+      "motionHD": {
+        "file": "coolant-motion-hd.webp",
+        "offline": "coolant-offline-hd.webp",
+        "columns": 8,
+        "frames": 48,
+        "crop": [
+          57,
+          94,
+          263,
+          288
+        ],
+        "scale": 2
+      },
+      "motionXL": {
+        "file": "coolant-motion-xl.webp",
+        "offline": "coolant-offline-xl.webp",
+        "columns": 6,
+        "frames": 32,
+        "crop": [
+          89,
+          142,
+          391,
+          429
+        ],
+        "scale": 3
+      }
+    },
+    "parts": {
+      "label": "Parts Works",
+      "state": "idle",
+      "row": 9,
+      "frameCount": 12,
+      "cycleSeconds": 4,
+      "frameSize": [
+        160,
+        160
+      ],
+      "anchor": [
+        80,
+        112
+      ],
+      "worldSize": [
+        6,
+        3.956,
+        4.452
+      ],
+      "footprint": [
+        6,
+        4.45
+      ],
+      "bounds": [
+        34.7,
+        58.8,
+        125.3,
+        139.7
+      ],
+      "staticFrame": 3,
+      "motion": {
+        "file": "parts-motion-72.webp",
+        "columns": 9,
+        "frames": 72,
+        "crop": [
+          30,
+          54,
+          130,
+          144
+        ]
+      },
+      "motionHD": {
+        "file": "parts-motion-hd.webp",
+        "offline": "parts-offline-hd.webp",
+        "columns": 8,
+        "frames": 48,
+        "crop": [
+          65,
+          113,
+          255,
+          284
+        ],
+        "scale": 2
+      },
+      "motionXL": {
+        "file": "parts-motion-xl.webp",
+        "offline": "parts-offline-xl.webp",
+        "columns": 6,
+        "frames": 36,
+        "crop": [
+          100,
+          172,
+          380,
+          424
+        ],
+        "scale": 3
+      }
+    },
+    "cells": {
+      "label": "Cell Depot",
+      "state": "idle",
+      "row": 10,
+      "frameCount": 12,
+      "cycleSeconds": 4,
+      "frameSize": [
+        160,
+        160
+      ],
+      "anchor": [
+        80,
+        112
+      ],
+      "worldSize": [
+        4.4,
+        2.261,
+        3.502
+      ],
+      "footprint": [
+        4.4,
+        3.5
+      ],
+      "bounds": [
+        46.9,
+        75.7,
+        113.1,
+        133.4
+      ],
+      "staticFrame": 3,
+      "motion": {
+        "file": "cells-motion-72.webp",
+        "columns": 9,
+        "frames": 72,
+        "crop": [
+          42,
+          71,
+          118,
+          138
+        ]
+      },
+      "motionHD": {
+        "file": "cells-motion-hd.webp",
+        "offline": "cells-offline-hd.webp",
+        "columns": 8,
+        "frames": 48,
+        "crop": [
+          89,
+          147,
+          231,
+          272
+        ],
+        "scale": 2
+      },
+      "motionXL": {
+        "file": "cells-motion-xl.webp",
+        "offline": "cells-offline-xl.webp",
+        "columns": 6,
+        "frames": 32,
+        "crop": [
+          137,
+          223,
+          343,
+          405
+        ],
+        "scale": 3
+      }
+    },
+    "salvage": {
+      "label": "Salvage Yard",
+      "state": "idle",
+      "row": 11,
+      "frameCount": 12,
+      "cycleSeconds": 4,
+      "frameSize": [
+        160,
+        160
+      ],
+      "anchor": [
+        80,
+        112
+      ],
+      "worldSize": [
+        6.8,
+        3.458,
+        5.152
+      ],
+      "footprint": [
+        6.8,
+        5.15
+      ],
+      "bounds": [
+        27.9,
+        68,
+        132.1,
+        143.5
+      ],
+      "staticFrame": 3,
+      "motion": {
+        "file": "salvage-motion-72.webp",
+        "columns": 9,
+        "frames": 72,
+        "crop": [
+          23,
+          63,
+          137,
+          148
+        ]
+      },
+      "motionHD": {
+        "file": "salvage-motion-hd.webp",
+        "offline": "salvage-offline-hd.webp",
+        "columns": 8,
+        "frames": 48,
+        "crop": [
+          51,
+          131,
+          269,
+          292
+        ],
+        "scale": 2
+      },
+      "motionXL": {
+        "file": "salvage-motion-xl.webp",
+        "offline": "salvage-offline-xl.webp",
+        "columns": 6,
+        "frames": 32,
+        "crop": [
+          80,
+          200,
+          400,
+          435
+        ],
+        "scale": 3
+      }
+    },
+    "relay": {
+      "label": "Protection Relay",
+      "state": "idle",
+      "row": 12,
+      "frameCount": 12,
+      "cycleSeconds": 4,
+      "frameSize": [
+        160,
+        160
+      ],
+      "anchor": [
+        80,
+        112
+      ],
+      "worldSize": [
+        4.8,
+        5.21,
+        4.402
+      ],
+      "footprint": [
+        4.8,
+        4.4
+      ],
+      "bounds": [
+        41.9,
+        52.5,
+        118.1,
+        137.1
+      ],
+      "staticFrame": 3,
+      "motion": {
+        "file": "relay-motion-72.webp",
+        "columns": 9,
+        "frames": 72,
+        "crop": [
+          37,
+          48,
+          123,
+          142
+        ]
+      },
+      "motionHD": {
+        "file": "relay-motion-hd.webp",
+        "offline": "relay-offline-hd.webp",
+        "columns": 8,
+        "frames": 48,
+        "crop": [
+          79,
+          100,
+          241,
+          279
+        ],
+        "scale": 2
+      },
+      "motionXL": {
+        "file": "relay-motion-xl.webp",
+        "offline": "relay-offline-xl.webp",
+        "columns": 6,
+        "frames": 36,
+        "crop": [
+          122,
+          152,
+          358,
+          416
+        ],
+        "scale": 3
+      }
+    },
+    "beacon": {
+      "label": "Survey Beacon",
+      "state": "idle",
+      "row": 13,
+      "frameCount": 12,
+      "cycleSeconds": 4,
+      "frameSize": [
+        160,
+        160
+      ],
+      "anchor": [
+        80,
+        112
+      ],
+      "worldSize": [
+        2.55,
+        2.953,
+        2.252
+      ],
+      "footprint": [
+        2.55,
+        2.25
+      ],
+      "bounds": [
+        60.4,
+        81.4,
+        99.6,
+        125.7
+      ],
+      "staticFrame": 3,
+      "motion": {
+        "file": "beacon-motion-72.webp",
+        "columns": 9,
+        "frames": 72,
+        "crop": [
+          59,
+          66,
+          101,
+          128
+        ]
+      },
+      "motionHD": {
+        "file": "beacon-motion-hd.webp",
+        "offline": "beacon-offline-hd.webp",
+        "columns": 8,
+        "frames": 48,
+        "crop": [
+          123,
+          134,
+          197,
+          251
+        ],
+        "scale": 2
+      },
+      "motionXL": {
+        "file": "beacon-motion-xl.webp",
+        "offline": "beacon-offline-xl.webp",
+        "columns": 6,
+        "frames": 32,
+        "crop": [
+          189,
+          205,
+          291,
+          371
+        ],
+        "scale": 3
+      }
+    }
+  },
+  "artRevision": "foundry-finish-04-reviewed-beacon-heart"
+}

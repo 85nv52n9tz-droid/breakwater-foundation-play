@@ -1,0 +1,56 @@
+/* Foundation's dock family: restrained stamped type, worn bezels, distinct emblems. */
+@font-face{font-family:DockStamp;src:url(ember-frontier/assets/fleet-ui/bebas-neue-latin.woff) format("woff");font-display:swap}
+.dock-screen{position:absolute;z-index:2;inset:7px 3.7% 18.5cqw;overflow:auto;overscroll-behavior:contain;padding:6px;color:#ecddbc;
+ --accent:#c19e66;--panel:#344439;--grain:url(ember-frontier/assets/fleet-ui/brushed-metal.svg);
+ scrollbar-width:thin;background:var(--grain),linear-gradient(150deg,#3b4640,#1a2522 28%,#202a25 76%,#423d31);
+ border:1px solid #897557;border-radius:10px;box-shadow:inset 0 0 0 2px #222a23,inset 0 0 0 3px #766344,0 6px 18px #0c151497}
+.dock-screen[data-panel=packets]{--accent:#92b9ab;--panel:#304641}
+.dock-screen[data-panel=nano]{--accent:#c3b780;--panel:#3a4734}
+.dock-screen[data-panel=events]{--accent:#d7ac77;--panel:#484234}
+.dock-screen[data-panel=champ]{--accent:#bf9db4;--panel:#403744}
+.dock-screen[data-panel=alliance]{--accent:#aeb897;--panel:#374538}
+.dock-screen h1,.dock-screen h2{font:400 30px/1 DockStamp,Jost,sans-serif;letter-spacing:.065em;color:#f1d9ae}
+.dock-screen h2{font-size:20px}.dock-screen p{margin:2px 0;overflow-wrap:anywhere}
+.dock-screen small{font:11px/1.35 DM,monospace;color:#d4c29c;letter-spacing:.025em}
+.dock-screen-head{display:flex;align-items:center;gap:6px;padding:4px;min-height:60px;background:var(--grain),linear-gradient(160deg,#555345,var(--panel));border:1px solid #947d59;box-shadow:inset 0 1px #c4ae7755,inset 0 -3px #222b25}
+.dock-screen .back-key,.dock-icon-link{appearance:none;display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer}
+.dock-screen .back-key img,.dock-icon-link img{width:44px;height:44px;object-fit:contain;filter:drop-shadow(0 2px 2px #0c1513)}
+.dock-emblem{display:grid;place-items:center;margin-inline-start:auto;margin-inline-end:4px;width:clamp(52px,17cqw,70px);height:47px;flex:none;pointer-events:none}
+.dock-emblem img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 1.5px #111a15)}
+.dock-screen-stack{display:grid;gap:6px;margin:7px 0 1px}
+.dock-screen-tray{position:relative;display:grid;gap:5px;padding:9px;background:var(--grain),radial-gradient(ellipse at 72% 100%,var(--panel) 0,transparent 75%),#26352e;border:1px solid #73634d;box-shadow:inset 1px 2px 6px #172018,inset 0 -2px #202821;min-width:0}
+.dock-screen-tray::after{content:"";pointer-events:none;position:absolute;inset:2px;background:url(ember-frontier/assets/fleet-ui/star-bolt.svg) top right/11px no-repeat;opacity:.7}
+.dock-screen-tray :is(h2,p){padding-inline-end:9px}
+.dock-screen-list{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.dock-screen-list li,.dock-data-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 6px;background:#14211b77;border-top:1px solid #79846644}
+.dock-screen-list li>span,.dock-data-row>span{min-width:0;overflow-wrap:anywhere}
+.dock-screen-list strong,.dock-data-row strong{white-space:nowrap;color:var(--accent);font-family:DM,monospace;font-weight:400}
+.dock-screen-link{display:flex;align-items:center;gap:7px;min-height:48px;color:#f0dfba;text-decoration:none;min-width:0}
+.dock-screen-link img{width:40px;height:40px;object-fit:contain}
+.dock-screen-muted{color:#c6cdbb;font:13px/1.35 system-ui,sans-serif}
+.station .dock{grid-template-columns:repeat(9,minmax(0,1fr))}
+@media(max-width:360px){.dock-screen h1{font-size:26px}.dock-screen-tray{padding:8px}.dock-screen-list li,.dock-data-row{font-size:13px}}
+/* Operations: etched flight list with replaceable seven-segment digits, not replaceable controls. */
+.dock-ops-flights li{gap:6px;min-width:0;min-height:37px;padding:3px 4px 3px 6px}
+.dock-ops-flights .dock-ops-flight-label{display:block;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 11px/1.15 Jost,system-ui,sans-serif;letter-spacing:.015em}
+.dock-ops-flights .dock-ops-clock{flex:none;position:relative;display:grid;place-items:center;min-width:62px;padding:4px 8px;border:1px solid #83745a;border-radius:3px;background:var(--grain),radial-gradient(ellipse at top,#334038,#121c16 75%);box-shadow:inset 0 0 0 2px #1e2a23,inset 0 4px 3px #0f1712,0 1px 0 #586254;overflow:hidden}
+.dock-ops-clock::before,.dock-ops-clock::after{content:"";pointer-events:none;position:absolute;width:17px;height:5px;background:linear-gradient(163deg,transparent 38%,#b49b7944 40% 45%,#0b190f 50% 58%,transparent 59%);opacity:.6}
+.dock-ops-clock::before{left:-2px;top:0;transform:rotate(-8deg)}
+.dock-ops-clock::after{right:-1px;bottom:1px;transform:rotate(175deg)}
+.dock-ops-clock svg{position:relative;display:block;height:16px;max-width:80px}
+.dock-ops-clock .eta-lit{fill:#d1dca4;filter:drop-shadow(0 0 .65px #91ae5f)}
+.dock-ops-clock .eta-off{fill:#667155;opacity:.28}
+
+/* Rendered hardware sits beside the names without competing with counts. */
+.dock-supply-head{display:flex;align-items:center;gap:8px;min-height:42px;margin:0}
+.dock-supply-head img,.dock-supply-rows img{flex:none;object-fit:contain;filter:drop-shadow(0 3px 2px #111b14)}
+.dock-supply-rows li{padding-block:3px}
+.dock-supply-rows li>span{display:flex;align-items:center;gap:7px}
+/* Nano reserve: actual strain artwork serves as the unit identifier. */
+.dock-nano-reserve-list li{padding-block:1px;min-height:34px}
+.dock-nano-reserve-list li>span{display:flex;align-items:center;gap:7px}
+.dock-nano-reserve-list img{display:block;flex:none;width:31px;height:29px;object-fit:contain;filter:drop-shadow(0 2px 2px #0e1914)}
+
+.dock-nano-cradled{width:31px;height:29px;flex:none;position:relative;display:block}
+.dock-nano-reserve-list .dock-nano-cradled img{position:absolute;left:5px;top:0;width:21px;height:22px}
+.dock-nano-reserve-list .dock-nano-cradled .dock-nano-cradle{left:0;top:auto;bottom:0;width:31px;height:20px}

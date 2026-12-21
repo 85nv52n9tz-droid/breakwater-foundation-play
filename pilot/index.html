@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark">
+<title>VICE · Flight Division</title>
+<link rel="stylesheet" href="pilot-v11.css?rev=appoint-notch-review-1">
+<script type="module" src="pilot-v11.mjs?rev=appoint-notch-review-1"></script>
+<link rel="stylesheet" href="../focus-modality.css?v=1"><script src="../focus-modality.js?v=1"></script>
+</head><body>
+<main class="flight-review">
+ <h1 class="sr-only">Flight Division, Pilot v11</h1>
+ <section class="scene" id="scene" aria-label="Pilot roster and dossier" aria-busy="true" data-motion="loading">
+  <canvas id="pilot-stage" width="540" height="960" aria-hidden="true"></canvas>
+  <button type="button" id="pilot-return" aria-label="Back"><picture><img src="art/pilot-back-inactive.webp" width="44" height="44" alt=""></picture></button>
+  <nav class="profile-tabs" aria-label="Profile sections">
+    <button class="pilot-machined-key" type="button" data-profile-pane="hub" aria-label="Player Hub" aria-pressed="false" aria-controls="profile-hub"><img src="art/hub/hub-inactive.webp" alt="" width="44" height="44"></button>
+    <button class="pilot-machined-key" type="button" data-profile-pane="cosmetics" aria-label="Cosmetics" aria-pressed="false" aria-controls="profile-cosmetics"><img src="art/hub/cosmetics-inactive.webp" alt="" width="44" height="44"></button>
+  </nav>
+  <section class="profile-panel" id="profile-hub" aria-label="Player Hub" hidden>
+    <div class="hub-section-keys" role="group" aria-label="Player Hub sections">
+      <button class="pilot-machined-key" type="button" data-hub-page="profile" aria-label="Player profile" aria-pressed="true" aria-controls="hub-profile-page"><img src="art/hub/profile-inactive.webp" alt="" width="44" height="44"></button>
+      <button class="pilot-machined-key" type="button" data-hub-page="account" aria-label="Account" aria-pressed="false" aria-controls="hub-account-page"><img src="art/hub/account-inactive.webp" alt="" width="44" height="44"></button>
+      <button class="pilot-machined-key" type="button" data-hub-page="alerts" aria-label="Alerts" aria-pressed="false" aria-controls="hub-alerts-page"><img src="art/hub/alerts-inactive.webp" alt="" width="44" height="44"></button>
+      <button class="pilot-machined-key" type="button" data-hub-page="gameplay" aria-label="Gameplay" aria-pressed="false" aria-controls="hub-gameplay-page"><img src="art/hub/gameplay-inactive.webp" alt="" width="44" height="44"></button>
+      <button class="pilot-machined-key" type="button" data-hub-page="career" aria-label="Career Record" aria-pressed="false" aria-controls="hub-career-page"><img src="art/hub/career-inactive.webp" alt="" width="44" height="44"></button>
+    </div>
+    <div id="hub-profile-page" data-hub-content="profile">
+      <div class="hub-identity">
+        <span class="hub-portrait"><img src="art/hub/cipher-breaker.webp.png" alt="" width="90" height="110"></span>
+        <div><h2 id="hub-alias">Your Name</h2><small>Foundation profile</small><button class="hub-small" id="edit-alias" type="button" aria-expanded="false">Edit Profile</button></div>
+      </div>
+      <form id="hub-alias-form" hidden><label for="hub-alias-input">Player alias</label><div><input id="hub-alias-input" maxlength="28" autocomplete="off" placeholder="Your Name"><button class="hub-small" type="submit">Save</button></div></form>
+    </div>
+    <div class="hub-info" id="hub-account-page" data-hub-content="account" hidden><h2>Account</h2><p>This private preview saves progress in this browser and is separate from live VICE.</p></div>
+    <div class="hub-info" id="hub-alerts-page" data-hub-content="alerts" hidden><h2>Alerts</h2><p>Active campaign and surge alerts appear on the Ember Frontier map.</p></div>
+    <div class="hub-info" id="hub-gameplay-page" data-hub-content="gameplay" hidden><h2>Gameplay</h2><p id="hub-motion-status"></p></div>
+    <div class="hub-info" id="hub-career-page" data-hub-content="career" hidden><h2>Career Record</h2><p>Career tracking is not connected in Foundation yet.</p></div>
+  </section>
+  <section class="profile-panel" id="profile-cosmetics" aria-label="Cosmetics" hidden>
+    <div class="cosmetic-card"><button class="pilot-machined-key" type="button" data-workshop="hangar" aria-label="Hangars"><img src="art/hub/hangars-inactive.webp" alt="" width="44" height="44"></button><div><strong>Hangars</strong><p>Fit a compatible HQ exterior.</p></div></div>
+    <div class="cosmetic-card"><button class="pilot-machined-key" type="button" data-workshop="march" aria-label="March skins"><img src="art/hub/marches-inactive.webp" alt="" width="44" height="44"></button><div><strong>March skins</strong><p>Open the fleet’s skin selector.</p></div></div>
+    <div class="cosmetic-card"><button class="pilot-machined-key" type="button" data-workshop="district" aria-label="Districts"><img src="art/hub/districts-inactive.webp" alt="" width="44" height="44"></button><div><strong>Districts</strong><p>See the sets and their matching HQs.</p></div></div>
+  </section>
+  <button id="pilot-appoint" type="button" aria-label="Click to appoint (preview only)" hidden><span>Click to Appoint</span></button>
+  <p id="appoint-note" role="status" hidden></p>
+  <div id="pilot-targets" role="group" aria-label="Ten pilot dossiers"></div>
+  <p id="pilot-status" role="status">Loading Flight Division…</p>
+  <div class="sr-only" id="pilot-dossier" aria-live="polite" aria-atomic="true"><p>Tap a dossier to inspect. Preview only; no changes to unlocks, equips, or bonuses.</p></div>
+ </section>
+</main>
+</body></html>

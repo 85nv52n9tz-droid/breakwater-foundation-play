@@ -1,0 +1,6 @@
+/* Map Skins alone: lower-right, and keep open Gather in front. */
+html body #ashglass-toggle{
+ top:clamp(100px,66dvh,calc(100dvh - 103px))!important;
+ right:max(8px,env(safe-area-inset-right))!important;
+}
+body:has(#details:not([hidden])) #map-dock{z-index:27}
