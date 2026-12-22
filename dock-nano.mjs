@@ -1,12 +1,11 @@
 import {escapeText,note,panel,rows,tray,link,seconds} from './dock-panels-core.mjs';
 import {labs} from './virus-training.mjs?v=1';
-import {strainArtwork,glassWormMount} from './strain-artwork.mjs?v=depth-1';
+import {strainArtwork} from './strain-artwork.mjs?v=native-idle-v2';
 function reserveRows(stock){
  return '<ul class="dock-screen-list dock-nano-reserve-list">'+labs.map((strain,i)=>{
   const n=(stock[i]??[]).reduce((sum,count)=>sum+count,0);
   const image=`<img src="${strainArtwork[i]}" width="31" height="29" alt="">`;
-  const art=i===0?`<span class="dock-nano-cradled"><img class="dock-nano-cradle" src="${glassWormMount}" width="31" height="20" alt="">${image}</span>`:image;
-  return `<li><span>${art}${escapeText(strain.name)}</span><strong>${n}</strong></li>`;
+  return `<li><span>${image}${escapeText(strain.name)}</span><strong>${n}</strong></li>`;
  }).join('')+'</ul>';
 }
 export default function render(data){

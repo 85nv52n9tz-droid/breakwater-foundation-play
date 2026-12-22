@@ -40,23 +40,91 @@ export function chaseTrace(source,ship,dir,scale,side,tail,orbitSample){
   return [v[0]-dir[0]*tail*sink,v[1]-dir[1]*tail*sink];
  }};
 }
-export function drawHeartCapsule(ctx,trace,p,scale,tailShot=false,reduced=false){
- const [x,y]=trace.point(p),[a,b]=trace.point(Math.max(0,p-.015)),[c,d]=trace.point(Math.min(1,p+.015));
- const k=Math.max(.67,Math.min(1.5,scale*.52)),r=(tailShot?4.4:5.9)*k,phase=p*16;
- const gain=clamp(p*11),span=tailShot?.23:.28;
- if(p<.025||gain===0)return;
- ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
- for(let i=12;i>0;i--){
-  const q=Math.max(0,p-i*span/12),f=1-i/13,[u,v]=trace.point(q),[m,n]=trace.point(Math.min(p,q+span/11));
-  ctx.beginPath();ctx.moveTo(u,v);ctx.lineTo(m,n);
-  ctx.globalAlpha=gain*f*.23;ctx.strokeStyle='#2867cf';ctx.lineWidth=r*(1+1.15*f);ctx.stroke();
-  ctx.globalAlpha=gain*f*.65;ctx.strokeStyle=i%3===0?'#ec526f':'#7fd8ff';ctx.lineWidth=r*(.12+f*.19);ctx.stroke();
+// The effect rides the existing authored cue like a short electrical packet.
+// Work backwards in screen distance so slow sections of the chase do not balloon.
+function packetSamples(trace,progress,spacing){
+ const points=[trace.point(progress)];let last=points[0],carry=0;
+ for(let i=1;i<=64&&points.length<11;i++){
+  const q=Math.max(0,progress-i*.007),next=trace.point(q);
+  let length=Math.hypot(next[0]-last[0],next[1]-last[1]);
+  while(length>1e-5&&length+carry>=spacing&&points.length<11){
+   const t=(spacing-carry)/length;
+   last=[mix(last[0],next[0],t),mix(last[1],next[1],t)];
+   points.push(last);carry=0;length=Math.hypot(next[0]-last[0],next[1]-last[1]);
+  }
+  carry+=length;last=next;
+  if(q===0)break;
  }
- ctx.translate(x,y);ctx.rotate(Math.atan2(d-b,c-a));ctx.globalAlpha=gain;
- const g=ctx.createRadialGradient(r*.36,-r*.16,0,0,0,r*1.67);
- g.addColorStop(0,'#fffafa');g.addColorStop(.23,'#b9f7ff');g.addColorStop(.53,'#43a9ff');g.addColorStop(.77,'#143973');g.addColorStop(1,'#05132600');
- ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(0,0,r*1.62,r*.79,0,0,Math.PI*2);ctx.fill();
- ctx.strokeStyle='#fa6785';ctx.lineWidth=Math.max(.7,r*.16);ctx.globalAlpha=gain*(reduced?.55:.62+.13*Math.sin(phase));
- ctx.beginPath();ctx.moveTo(-r*1.13,r*.25);ctx.quadraticCurveTo(-r*.49,-r*.35,r*.5,r*.21);ctx.stroke();
+ if(points.length===1&&carry>.45)points.push(last);
+ return points;
+}
+function unitNormal(a,b){
+ const dx=a[0]-b[0],dy=a[1]-b[1],length=Math.hypot(dx,dy)||1;
+ return [-dy/length,dx/length];
+}
+export function drawHeartFilament(ctx,trace,p,scale,tailShot=false,reduced=false,size=1,opacity=1){
+ const gain=clamp((p-.015)*13)*opacity;
+ if(!gain)return;
+ const k=Math.max(.68,Math.min(1.27,scale*.49))*size;
+ const points=packetSamples(trace,p,(tailShot?1.82:2.26)*k);
+ if(points.length<2)return;
+ const flip=tailShot?-1:1,phase=reduced?0:p*(tailShot?98:117);
+ const colors=tailShot
+   ?{corona:'#901933',track:'#ed465d',core:'#fff2e4',fork:'#ff9c75',offset:'#fa5e73'}
+   :{corona:'#305dbd',track:'#429eee',core:'#e4faff',fork:'#81d9ff',offset:'#ec648c'};
+ const jitter=[0,-.62,.98,-1.17,.50,1.25,-.95,.39,-.63,.36,0];
+ const spine=points.map((a,i)=>{
+   const n=unitNormal(points[Math.max(0,i-1)],points[Math.min(points.length-1,i+1)]);
+   if(!i||i===points.length-1)return a;
+   const v=k*flip*(jitter[i]+(reduced?0:Math.sin(phase+i*1.72)*.32));
+   return [a[0]+n[0]*v,a[1]+n[1]*v];
+ });
+ function stroke(v,color,width,alpha){
+  if(v.length<2||alpha<=0)return;
+  ctx.beginPath();ctx.moveTo(...v[0]);v.slice(1).forEach(pt=>ctx.lineTo(...pt));
+  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.globalAlpha=gain*alpha;ctx.stroke();
+ }
+ ctx.save();
+ ctx.lineCap='round';ctx.lineJoin='round';
+ // Layer thin sheaths per segment, with a discontinuous glow near the old tail.
+ // No closed path, filled shell, radial head or projectile-shaped silhouette.
+ for(let j=spine.length-1;j>0;j--){
+   const strength=1-(j-1)/spine.length;
+   const a=[spine[j],spine[j-1]];
+   stroke(a,colors.corona,(.9+3.2*strength)*k,.28*strength);
+   stroke(a,colors.track,(.6+1.20*strength)*k,.62*strength);
+   if(j<8&&(j%4!==3||j<4))stroke(a,colors.core,Math.max(.57,(.51+.47*strength)*k),.91*strength);
+ }
+ // Split side branches, following the trace but leaving empty space between tips.
+ for(const [take,sign,reach] of [[2,flip,3.5],[4,-flip,4.3],[6,flip,2.6]]){
+   if(take+1>=spine.length)continue;
+   const a=spine[take],b=spine[take+1],normal=unitNormal(a,b);
+   const f=(reduced?.8:.79+.16*Math.sin(phase+take*1.61));
+   const q=(dx,dy)=>[mix(a[0],b[0],dx)+normal[0]*sign*dy*k,mix(a[1],b[1],dx)+normal[1]*sign*dy*k];
+   const branch=[a,q(.36,reach*.37),q(1.25,reach*.65),q(1.45,reach)];
+   stroke(branch,colors.corona,1.6*k,.26*f);
+   stroke(branch,take===4?colors.offset:colors.fork,Math.max(.60,.67*k),.85*f);
+   if(!reduced&&take===4)stroke([branch[2],q(2.20,reach*.26)],colors.fork,.57*k,.47*f);
+ }
  ctx.restore();
+}
+
+// Cosmetic arrivals on the Heart contact clock. These are not damage cues.
+const FRONT_BEAT_MS=5000,FLANK_TRAVEL_MS=1260,FLANK_FLASH_MS=125;
+export function heartFrontFlanks(age,limit){
+ if(limit<FRONT_BEAT_MS||age<0||age>limit)return [];
+ return [-1,1].flatMap(side=>{
+  const arrival=FRONT_BEAT_MS+side*500,delta=age-arrival;
+  if(arrival>limit||delta< -FLANK_TRAVEL_MS||delta>=FLANK_FLASH_MS)return [];
+  return [{side,progress:clamp(1+delta/FLANK_TRAVEL_MS),flash:delta>=0?1-delta/FLANK_FLASH_MS:0}];
+ });
+}
+export function heartFlankTrace(trace,scale,side){
+ const source=trace.point(0),target=trace.point(1);
+ const [dx,dy]=unitNormal(target,source),bend=Math.max(26,Math.min(62,Math.hypot(target[0]-source[0],target[1]-source[1])*.43+scale*2));
+ return {point(p){
+  p=clamp(p);
+  const along=p*p*(3-2*p),offset=side*(bend*Math.sin(Math.PI*p)+Math.max(7,Math.min(14,scale*4))*p);
+  return [mix(source[0],target[0],along)+dx*offset,mix(source[1],target[1],along)+dy*offset];
+ }};
 }

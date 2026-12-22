@@ -1,3 +1,4 @@
+import {EXTENDED,OSSUARY,OSSUARY_MODULE,EXTENSION_MODULES,WEST_STATIC_MODULE,canAdvanceFrontierHQ} from './frontier-chapter.mjs?rev=hq10-1-runoff-fragments-1';
 export const starters=['driftgate','cauter','morrow','siltstep','south-recovery','low-sundial'];
 export const firstGroup=['rivet-ward','northwest-shards','north-watch'];
 export const secondGroup=['basalt-shear','frostteeth-vault','fallow-array'];
@@ -21,21 +22,24 @@ export function workTime(action,b,d){
  return timing[action]??0;
 }
 const resources={coolant:'Coolant',parts:'Parts',salvage:'Salvage',cells:'Cells',beacon:'Survey data',relay:'Signal data',station:'Signal data',tower:'Survey data',bunker:'Salvage',backup:'Parts',power:'Cells',uplink:'Signal data',shield:'Parts'};
+// Tiny stable difference for repeating the same building art at another site.
+const siteYieldNudge=id=>Array.from(id).reduce((code,ch)=>Math.imul(code,31)+ch.charCodeAt(0)|0,17)>>>0;
 export function campaignConfig(sites,placements){
  const district=sites.filter(d=>d.id!=='hq').map(d=>{
   const bs=placements.filter(b=>b.zone===d.id),heart=bs.find(b=>b.role==='heart'),first=firstGroup.includes(d.id),second=secondGroup.includes(d.id),begin=starters.includes(d.id);
   const white=d.faction==='reclaimed'||d.id==='west-static';
-  const recovery=d.id==='siltstep'?{id:starterEMP.id,site:bs.find(b=>b.role==='relay')?.id,first:true}:d.id==='quartz-switch'?{id:moduleSpecs[0].id,site:bs.find(b=>b.role==='relay')?.id}:d.id==='west-static'?{id:moduleSpecs[1].id,site:bs[0]?.id}:null;
+  const recovery=EXTENDED[d.id]?.recovery??(d.id===OSSUARY?{id:OSSUARY_MODULE.id,site:'ossuary-yard-relay',first:true,minHQ:9,entryModule:WEST_STATIC_MODULE}:d.id==='siltstep'?{id:starterEMP.id,site:bs.find(b=>b.role==='relay')?.id,first:true}:d.id==='quartz-switch'?{id:moduleSpecs[0].id,site:bs.find(b=>b.role==='relay')?.id}:d.id==='west-static'?{id:moduleSpecs[1].id,site:bs[0]?.id}:null);
   const late=d.id===lateHeart||d.id===lateGather, side=localSurveys[d.id];
-  const reusableRelay=d.id==='quartz-switch';
+  const reusableRelay=d.id==='quartz-switch'||d.id===OSSUARY;
+  const extension=EXTENDED[d.id];
   const adjacent=d.id==='south-glass'||d.id==='west-front'||d.id==='static-runoff'||d.id==='southeast-cache';
-  const gather=Object.fromEntries(bs.filter(b=>!heart&&(b.id!==recovery?.site||reusableRelay)).map((b,i)=>[b.id,{kind:resources[b.role]??'Materials',amount:8+3*i}]));
-  return {...d,type:heart?'ai':white?'white':'beige',future:!(begin||first||second||recovery||adjacent||late||side),minHQ:side?side.hq:late?8:begin||!heart&&!white?1:second||d.id==='west-static'||adjacent?3:2,
-   requires:side?side.requires:late?secondGroup:d.id==='west-static'?firstGroup:second?['west-static']:first?['quartz-switch']:[],
-   ...(heart?{heartId:heart.id,supportIds:bs.filter(b=>b.role!=='heart').map(b=>b.id),field:{x:d.u,y:d.v,r:Math.max(26,Math.min(36,d.width*.76))},rebootMs:60000+Math.max(0,(d.tier??1)-1)*25000,boostWindowMs:40000+Math.max(0,(d.tier??1)-1)*12000,boostCooldownMs:150000+Math.max(0,(d.tier??1)-1)*25000,bonusRadius:(d.tier??1)<=3?125:145,moduleId:first?moduleSpecs[0].id:second||d.id===lateHeart?moduleSpecs[1].id:null}:{}),
-   practice:practice.includes(d.id),requiresSurvey:d.id==='west-static'?'west-front':null,reusableRelay,recovery,gather};
+  const gather=Object.fromEntries(bs.filter(b=>!heart&&(b.id!==recovery?.site||reusableRelay)).map((b,i)=>[b.id,{kind:resources[b.role]??'Materials',amount:8+3*i,yieldNudge:siteYieldNudge(b.id)%3}]));
+  return {...d,type:heart?'ai':white?'white':'beige',future:!(begin||first||second||recovery||adjacent||late||side||extension),minHQ:extension?extension.hq:side?side.hq:late?8:begin||!heart&&!white?1:second||d.id==='west-static'||adjacent?3:2,
+   requires:extension?extension.requires:side?side.requires:late?secondGroup:d.id==='west-static'?firstGroup:second?['west-static']:first?['quartz-switch']:[],
+   ...(heart?{heartId:heart.id,supportIds:bs.filter(b=>b.role!=='heart').map(b=>b.id),field:{x:d.u,y:d.v,r:Math.max(26,Math.min(36,d.width*.76))},rebootMs:60000+Math.max(0,(d.tier??1)-1)*25000,boostWindowMs:40000+Math.max(0,(d.tier??1)-1)*12000,boostCooldownMs:150000+Math.max(0,(d.tier??1)-1)*25000,bonusRadius:(d.tier??1)<=3?125:145,moduleId:extension?extension.moduleId:first?moduleSpecs[0].id:second||d.id===lateHeart?moduleSpecs[1].id:null}:{}),
+   practice:practice.includes(d.id),requiresSurvey:extension?.survey??(d.id==='west-static'?'west-front':null),reusableRelay,recovery,gather};
  });
- const gathering=district.filter(d=>!d.future&&d.type!=='ai'),sources=new Map(placements.map(p=>[p.id,p]));
+ const gathering=district.filter(d=>!d.future&&!EXTENDED[d.id]&&d.type!=='ai'),sources=new Map(placements.map(p=>[p.id,p]));
  const offers=[], fixed=[];
  const intended={
   driftgate:'wash-condensers',                    // Below Driftgate, toward Morrow.
@@ -44,7 +48,7 @@ export function campaignConfig(sites,placements){
   'northwest-shards':'quartz-switch-survey',      // Southeast of Flint Shards.
   [lateHeart]:lateCore
  };
- for(const d of district.filter(d=>d.type==='ai'&&!d.future)){
+ for(const d of district.filter(d=>d.type==='ai'&&!d.future&&!EXTENDED[d.id])){
   const h=sources.get(d.heartId)??d,candidates=[];
   for(const g of gathering)for(const targetId of Object.keys(g.gather)){
    const p=sources.get(targetId);if(!p)continue;
@@ -70,6 +74,6 @@ export function campaignConfig(sites,placements){
  // Optional Rivet surge uses a spare site after all permanent links are assigned.
  const surge=offers.find(x=>x.heartDistrict==='rivet-ward'&&x.targetId==='hollow-reclaimed-switch'&&!claimedSites.has(x.targetId));
  if(surge)boosts.push({...surge,bonusChance:.25});
- return {storageKey:'vice-clifftops-emp-test-v1',starterIds:starters,maxHQ:8,durationMs:timing,districts:district,modules:[...moduleSpecs,starterEMP],starterModule:starterEMP.id,
+ return {storageKey:'vice-clifftops-emp-test-v1',starterIds:starters,maxHQ:10,canAdvanceHQ:canAdvanceFrontierHQ,durationMs:timing,districts:district,modules:[...moduleSpecs,starterEMP,...EXTENSION_MODULES],starterModule:starterEMP.id,
   gatherBoosts:boosts};
 }

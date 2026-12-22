@@ -49,3 +49,140 @@
 @keyframes prism-core{50%{opacity:.42}}
 @keyframes prism-lamp{0%,100%{opacity:.16}22%{opacity:.36}35%{opacity:.12}50%{opacity:.31}63%{opacity:.37}73%{opacity:.16}}
 @media(prefers-reduced-motion:reduce){#map-dock #details.prism-card,#details.prism-card * ,#details.prism-card *::before,#details.prism-card *::after{animation:none!important;transition:none!important}}
+
+/* A forecast belongs to the selected building, not the campaign log. */
+#details.prism-card #gather-preview{
+  grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px;
+  padding:4px 7px 5px;margin:0 2px 0 1px;color:#d6edde;background:#102020f5;
+  border-left:2px solid var(--prism-edge);box-shadow:0 2px 6px #070b0bd0;
+  font:400 14px/1.1 "Prism Condensed",system-ui;font-variant-numeric:tabular-nums
+}
+#details.prism-card #gather-preview[hidden],#details.prism-card #gather-preview span:empty{display:none}
+#details.prism-card .gather-caption{color:#b6ccb9;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+#details.prism-card .gather-primary{font-weight:700;color:#f4f5e6}
+#details.prism-card .gather-boost{color:#bcf4bd;font-weight:700;white-space:nowrap}
+
+/* Header spans the entire card, so a long building name never competes
+   with the dispatch button. Keep the original skin and roof pointer. */
+#map-dock #details.prism-card{
+  width:min(340px,calc(100vw - 24px));box-sizing:border-box;padding:8px;
+  grid-template-columns:34px minmax(0,1fr) 44px;align-items:center;gap:4px 7px;
+  background:linear-gradient(155deg,var(--prism-base),#101716 48%,var(--prism-depth));
+  border:1px solid var(--prism-shade);border-radius:8px 4px 9px 4px;
+  box-shadow:inset 0 1px 1px #d5dec247,inset 0 -2px 5px #0009,0 8px 24px #000a
+}
+#map-dock #details.prism-card::before{inset:0;clip-path:polygon(0 0,100% 0,100% 3px,6px 5px);background:var(--prism-metal);opacity:.35}
+#details.prism-card .site-emblem{grid-area:1/1;align-self:center}
+#details.prism-card .site-name{grid-area:1/2;overflow:visible}
+#details.prism-card h2{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;font-size:clamp(18px,5vw,21px);line-height:1.04}
+#details.prism-card #close{
+  grid-area:1/3;width:44px;min-width:44px;min-height:44px;align-self:start;
+  border:1px solid var(--prism-shade);border-radius:6px 3px 7px 3px;
+  background:linear-gradient(155deg,var(--prism-base),var(--prism-depth));
+  color:#ffefcf;box-shadow:inset 0 1px 1px #ffedbc39;font-size:27px;font-weight:700
+}
+#details.prism-card #action{grid-row:4;grid-column:2/-1;justify-self:end;min-width:106px;max-width:100%;white-space:normal}
+#details.prism-card #gather-preview{grid-row:2;margin:0}
+#details.prism-card #desc{grid-row:3;margin:0}
+
+/* The forecast lists all three Frontier resources without relying on colour
+   or making the player scroll the action card at phone widths. */
+#details.prism-card #gather-preview{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 6px}
+#details.prism-card #gather-preview .gather-caption{grid-row:1;grid-column:1}
+#details.prism-card #gather-preview .gather-boost{grid-row:1;grid-column:2;text-align:right}
+#details.prism-card #gather-preview .gather-pack{grid-column:1/-1}
+
+/* Raised Hangar-style title strip: a dark inset behind a warm cast title.
+   Keep type live for assistive technology and allow the complete name to wrap. */
+#details.prism-card .site-name{
+ position:relative;isolation:isolate;align-self:stretch;align-content:center;
+ padding:4px 6px 5px;gap:3px
+}
+#details.prism-card .site-name::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ clip-path:polygon(0 5px,7px 0,100% 0,100% calc(100% - 7px),calc(100% - 9px) 100%,0 100%);
+ background:linear-gradient(171deg,#a7ac872c,#283a33 13%,#151e1b 66%,#64725b56);
+ border-block:1px solid #dfe0a332;
+ box-shadow:inset 0 1px #d9dbc239,inset 0 -2px 5px #071112bb
+}
+#details.prism-card .site-name h2{
+ color:#fee4ae;font-weight:700;letter-spacing:.035em;
+ font-size:clamp(18px,5.35vw,22px);line-height:1.04;
+ text-shadow:0 1px #6f5031,0 2px #2e2118,0 3px 4px #050a09;
+ white-space:normal;overflow-wrap:anywhere;text-overflow:clip;overflow:visible
+}
+#details.prism-card #heart-counterattack{
+ grid-column:1/-1;grid-row:2;display:grid;gap:2px;padding:5px 7px;color:#f3d9bd;
+ background:linear-gradient(172deg,#342623,#211919);border-left:2px solid #b47456;
+ font:400 14px/1.12 "Prism Condensed",system-ui
+}
+#details.prism-card #heart-counterattack[hidden]{display:none}
+#details.prism-card #heart-counterattack strong{
+ color:#ffcc9d;font-size:12px;text-transform:uppercase;letter-spacing:.055em
+}
+
+#details.prism-card #relay-recovery{
+ grid-column:1/-1;grid-row:3;display:grid;gap:2px;padding:5px 7px;color:#d5efde;
+ background:linear-gradient(172deg,#20382f,#16251f);border-left:2px solid #729d83;
+ font:400 14px/1.12 "Prism Condensed",system-ui
+}
+#details.prism-card #relay-recovery[hidden]{display:none}
+#details.prism-card #relay-recovery strong{
+ color:#baf0c9;font-size:12px;text-transform:uppercase;letter-spacing:.055em
+}
+#details.prism-card #desc{grid-row:4}
+#details.prism-card #action{grid-row:5}
+
+#details.prism-card #gather-preview .gather-pack strong{
+ display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px
+}
+#details.prism-card #gather-preview .gather-pack strong span{
+ min-width:0;overflow-wrap:anywhere;white-space:normal
+}
+#details.prism-card #gather-preview .gather-pack img{
+ display:block;flex:none;align-self:center;width:17px;height:17px;object-fit:contain
+}
+
+#map-dock #details.prism-card[data-pin-hidden]::after{display:none}
+#details.prism-card #gather-preview .gather-pack,
+#details.prism-card #heart-counterattack .heart-phases{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:3px 0 0;
+ font-variant-numeric:tabular-nums
+}
+#details.prism-card #gather-preview .gather-pack strong,
+#details.prism-card #heart-counterattack .heart-phases div{
+ min-width:0;padding:3px 4px;background:#281e1de8;border-top:1px solid #8f5949;text-align:center;white-space:nowrap
+}
+#details.prism-card #heart-counterattack .heart-phases dt{font-size:11px;color:#e8b99d;text-transform:uppercase;letter-spacing:.04em}
+#details.prism-card #gather-preview .gather-pack strong span,
+#details.prism-card #heart-counterattack .heart-phases dd{margin:1px 0 0;font-size:15px;font-weight:700;color:#fff0d0}
+
+/* Keep forecast and EMP text at the same size and weight as regular info. */
+#details.prism-card{--site-info-font:400 12px/1.2 "Prism Condensed",system-ui}
+#details.prism-card #desc,
+#details.prism-card #gather-preview,
+#details.prism-card #gather-preview .gather-caption,
+#details.prism-card #gather-preview .gather-boost,
+#details.prism-card #relay-recovery,
+#details.prism-card #relay-recovery strong{font:var(--site-info-font)}
+
+/* Noninteractive one-time reward, distinct from recurring combat salvage. */
+#details.prism-card #first-defeat{
+ grid-column:1/-1;grid-row:5;display:grid;grid-template-columns:minmax(0,1fr) auto;
+ gap:3px 5px;padding:4px 6px;color:#e7e6cf;border-left:2px solid #a88d60;background:#272824;
+ font:var(--site-info-font,400 12px/1.2 "Prism Condensed",system-ui)
+}
+#details.prism-card #first-defeat[hidden],#details.prism-card #first-defeat:not([data-status=available]) .first-defeat-pack{display:none}
+#details.prism-card #first-defeat .first-defeat-title{font-weight:700;color:#f2d6a2}
+#details.prism-card #first-defeat .first-defeat-state{color:#c9bfad;text-align:right}
+#details.prism-card #first-defeat .first-defeat-pack{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+#details.prism-card #first-defeat .first-defeat-pack span{background:#19211dc7;padding:2px 3px;white-space:normal}
+#details.prism-card #first-defeat:not([data-status=available]){border-color:#5b6054;color:#b6b8ac}
+#details.prism-card #first-defeat:not([data-status=available]) .first-defeat-title{color:#c8c6b5}
+#details.prism-card #action{grid-row:6}
+
+/* Resource forecasts use the same icon-over-text hierarchy on every gather card. */
+#details.prism-card #gather-preview .gather-pack strong span{
+ margin:0;font-size:12px;line-height:1.15;font-weight:500;color:#e3d1b6
+}
+#details.prism-card #gather-preview .gather-caption{color:#a8b5a9;font-weight:400}

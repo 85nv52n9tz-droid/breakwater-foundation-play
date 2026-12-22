@@ -10,31 +10,34 @@ export function surgeTimerRows(surges){
   text:(s.phase==='incoming'?'HQ in ':'Launch in ')+formatSurgeEta(s.seconds)
  })).sort((a,b)=>a.seconds-b.seconds||(a.phase==='incoming'?-1:0)-(b.phase==='incoming'?-1:0)||a.name.localeCompare(b.name)||a.key.localeCompare(b.key));
 }
-export function makeSurgeTimerList(root,doc=document){
- const list=root.querySelector('.surge-timer-list'),cache=new Map();
- let before='',order='';
+// Insert only on first presentation or on reappearance. Updating a clock
+// never moves it ahead of an alert the player is already reading.
+export function showMapAlert(rail,node,visible){
+ if(visible&&node.hidden)rail.append(node);
+ node.hidden=!visible;
+}
+export function makeSurgeTimerList(rail,doc=document){
+ const cache=new Map();
+ let before='';
  return frames=>{
   const rows=surgeTimerRows(frames);
   const signature=JSON.stringify(rows);
   if(signature===before)return rows.length;
-  before=signature;root.hidden=!rows.length;
-  root.dataset.scroll=String(rows.length>4);
-  root.setAttribute('aria-label',rows.length===1?'One active Heart surge':rows.length+' active Heart surges');
-  root.style.setProperty('--surge-timer-size',String(Math.min(rows.length,4)));
+  before=signature;
   const keep=new Set(rows.map(r=>r.key));
-  for(const key of cache.keys())if(!keep.has(key))cache.delete(key);
+  for(const [key,entry] of cache)if(!keep.has(key)){entry.row.remove();cache.delete(key);}
   for(const r of rows){
    let entry=cache.get(r.key);
    if(!entry){
-    const row=doc.createElement('li'),name=doc.createElement('span'),eta=doc.createElement('span');
+    const row=doc.createElement('aside'),name=doc.createElement('span'),eta=doc.createElement('span');
+    row.className='surge-timer-card';row.setAttribute('aria-live','off');
     name.className='surge-heart';eta.className='clock-text';row.append(name,eta);entry={row,name,eta};cache.set(r.key,entry);
+    rail.append(row);
    }
    entry.row.dataset.phase=r.phase;
    if(entry.name.textContent!==r.name){entry.name.textContent=r.name;entry.name.title=r.name;}
    if(entry.eta.textContent!==r.text)entry.eta.textContent=r.text;
   }
-  const keys=JSON.stringify(rows.map(r=>r.key));
-  if(keys!==order){list.replaceChildren(...rows.map(r=>cache.get(r.key).row));order=keys;}
   return rows.length;
  };
 }

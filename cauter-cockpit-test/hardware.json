@@ -1,0 +1,53 @@
+{
+  "canvas": [
+    540,
+    960
+  ],
+  "stickRegion": [
+    205,
+    811,
+    378,
+    958
+  ],
+  "stickCenter": [
+    277,
+    918
+  ],
+  "dials": [
+    {
+      "name": "Shield",
+      "x": 78,
+      "y": 807,
+      "r": 34
+    },
+    {
+      "name": "Hull",
+      "x": 134,
+      "y": 861,
+      "r": 34
+    },
+    {
+      "name": "Blue cells",
+      "x": 408,
+      "y": 783,
+      "r": 31
+    },
+    {
+      "name": "Red cells",
+      "x": 473,
+      "y": 814,
+      "r": 32
+    },
+    {
+      "name": "Orbit",
+      "x": 270,
+      "y": 771,
+      "r": 24
+    }
+  ],
+  "modes": [
+    "Blue pulse",
+    "Red pulse",
+    "Return to map"
+  ]
+}

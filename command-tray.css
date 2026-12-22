@@ -1,0 +1,38 @@
+/* One rendered assembly. The route links use the bounds of its physical faces. */
+#command{
+ position:absolute;z-index:3;inset:0;width:auto;height:auto;padding:0;background:none;
+}
+.command-dismiss{position:absolute;inset:0;touch-action:manipulation}
+.command-tray{
+ position:absolute;left:50%;bottom:max(18.9cqw,calc(env(safe-area-inset-bottom) + 12px));
+ width:min(calc(100% - 20px),calc(100% - 2 * max(env(safe-area-inset-left), env(safe-area-inset-right))),485px);
+ aspect-ratio:810/560;transform:translateX(-50%);container-type:inline-size;
+ background:url(assets/command-tray-hangar-match-overlay.webp) center/100% 100% no-repeat, url(assets/command-tray-cast-v4.webp) center/100% 100% no-repeat;
+}
+.command-tray-link{
+ position:absolute;left:4.92%;right:4.92%;top:var(--row);height:22.14%;
+ min-height:44px;border-radius:4px;touch-action:manipulation;
+}
+.command-tray-link[data-command=viruses]{--row:15.933%}
+.command-tray-link[data-command=research]{--row:42.664%}
+.command-tray-link[data-command=hangar]{--row:69.396%}
+.command-tray-link:focus-visible{
+ outline:2px solid #f5d69e;outline-offset:-2px;
+}
+.command-tray-link:active{background:#fff0c215}
+.command-tray-no,.command-tray-title,.command-tray-sub{position:absolute;display:block;opacity:0;pointer-events:none}
+.command-tray-no{
+ left:11.45%;top:49.57%;transform:translate(-50%,-50%);
+ color:#e4be82;font:400 clamp(9px,2.4cqw,13px)/1 DM,monospace;text-shadow:0 1px #171b14;
+}
+.command-tray-title{
+ left:22.02%;top:26.70%;width:auto;height:clamp(15px,5.66cqw,29px);
+ object-fit:contain;object-position:left center;
+}
+.command-tray-sub{
+ left:22.46%;top:56%;white-space:nowrap;color:#eadaa9;
+ font:400 clamp(10px,2.4cqw,13px)/1.2 DM,monospace;text-shadow:0 1px #111c16;
+}
+
+/* The tray dismisses on the map surface, not over the real dock links. */
+.station[data-screen=command] .dock{z-index:4}

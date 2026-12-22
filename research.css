@@ -3,20 +3,69 @@
 .station #research{position:absolute;z-index:1;inset:0 0 18.4cqw;overflow:auto;overscroll-behavior:contain;padding:2.5cqw 4.5cqw 3cqw;background:linear-gradient(175deg,#16282438,#142021de 78%)}
 .res-top,.res-tree-top{display:flex;justify-content:space-between;align-items:center;gap:.55rem;margin-bottom:.55rem}
 .res-back,.res-action{appearance:none;display:grid;place-items:center;min-height:44px;padding:.35rem .65rem;color:#efe4ce;background:linear-gradient(#3a514e,#263836);border:1px solid #697d72;border-radius:4px;box-shadow:inset 0 1px #a9b2a27a,inset 0 -3px #172828,0 2px 5px #101919;font-size:.85rem;font-weight:700;cursor:pointer}
-.res-stock{display:flex;gap:.46rem}
-.res-stock span{display:grid;padding:.26rem .42rem;background:#162828;border-radius:4px;box-shadow:inset 0 1px 3px #0a1818}
+.res-stock{display:flex;justify-content:flex-end;gap:clamp(3px,1.3cqw,5px);min-width:0}
+.res-stock span{display:grid;gap:1px;min-width:0;padding:3px clamp(4px,1.45cqw,6px);background:#162828;border-radius:4px;border:1px solid #4d5c53;box-shadow:inset 0 1px 3px #0a1818}
 .res-stock span,.res-indicator,.res-node small,.res-quote,.res-gate,.res-notice,.res-task-label{font:400 .73rem/1.35 DM,monospace;color:#cad4c8}
-.res-stock b{font:700 1rem/1.05 Jost,sans-serif;color:#f0dbad}
-.res-picker{display:grid;gap:1.65cqw}
+.res-stock span{font-size:.625rem;line-height:1.12}
+.res-stock b{font:700 .835rem/1.05 Jost,sans-serif;color:#f0dbad;font-variant-numeric:tabular-nums}
+.res-picker{display:grid;grid-template-columns:minmax(0,1fr);gap:1.42cqw;margin-inline:-1.2cqw}
 .res-indicator{padding-left:.18rem}
-.res-branch{display:grid;grid-template-columns:2rem minmax(0,1fr) 20%;align-items:center;gap:.55rem;
- min-height:54px;aspect-ratio:6.18;width:100%;padding:0 6%;text-align:left;position:relative;isolation:isolate;
- border:0;background:none;color:#e9dfc4;font-size:clamp(.9rem,4.2cqw,1.35rem);cursor:pointer;letter-spacing:.03em;text-shadow:0 -1px #152320,0 1px #182b27
+/* Cast Command's stepped rims scaled to five native-button research rows;
+   the retained emblem sits inside the cast pocket, not beside the tap area. */
+.res-branch{
+ --research-plate:url(assets/research/command-match/branch-green.webp);
+ --research-ink:#f1daba;--research-roman:#ddc08e;
+ position:relative;isolation:isolate;display:block;width:100%;aspect-ratio:5.05;
+ min-height:64px;padding:0;text-align:left;border:0;background:none;
+ color:var(--research-ink);cursor:pointer;letter-spacing:.065em;
+ font:700 clamp(.88rem,4.2cqw,1.24rem)/1.05 Jost,system-ui,sans-serif;
 }
-.res-branch::before{content:'';position:absolute;inset:0;z-index:-1;background:url(assets/research/branch.webp) center/100% 100% no-repeat;filter:brightness(.94)}
-.res-branch:is(:hover,:focus-visible)::before{background-image:url(assets/research/branch-active.webp)}
-.res-branch small{font:400 .8rem DM,monospace;text-align:center}
-.res-branch img{width:100%;height:100%;max-height:47px;object-fit:contain;filter:drop-shadow(0 2px 2px #101818)}
+.res-branch[data-branch=defense],.res-branch[data-branch=alliance]{
+ --research-plate:url(assets/research/command-match/branch-silver.webp);
+ --research-ink:#eff0dc;--research-roman:#e5edd9;
+}
+.res-branch[data-branch=attack]{
+ --research-plate:url(assets/research/command-match/branch-gold.webp);
+ --research-ink:#fde9c4;--research-roman:#f0d297;
+}
+.res-branch::before{
+ content:'';position:absolute;inset:max(6px,9.3%) 0;z-index:-1;pointer-events:none;
+ background:var(--research-plate) center/100% 100% no-repeat;
+}
+.res-branch:is(:hover,:focus-visible)::before{filter:brightness(1.10)}
+.res-branch:active::before{filter:brightness(.94)}
+.res-branch>*{pointer-events:none}
+.res-branch .res-branch-label{
+ display:flex;align-items:center;position:absolute;left:23.4%;right:26.9%;top:var(--title-pocket-center,47.51%);height:27.8%;transform:translateY(-50%);
+ text-shadow:0 -1px 0 #1d241e,0 1px 0 #675944,0 2px 0 #1d231f;
+}
+/* The Blender pocket spans 35.08%–63.25%. Place each unchanged raster by
+   its visible alpha, not the center of the exported transparent tile. */
+.res-branch:is([data-branch=defense],[data-branch=logistics]){--title-pocket-center:47.67%}
+.res-branch[data-branch=attack]{--title-pocket-center:49.50%}
+.res-branch[data-branch=alliance]{--title-pocket-center:49.66%}
+.res-branch .res-branch-title-fallback{
+ font-size:clamp(.65rem,3.4cqw,.94rem);line-height:1.04;white-space:nowrap
+}
+.res-branch .res-branch-title-render{
+ position:absolute;inset:0;inline-size:100%;block-size:100%;object-fit:contain;
+ object-position:left center;visibility:hidden;pointer-events:none;
+}
+.res-branch-label[data-title-ready] .res-branch-title-render{visibility:visible}
+.res-branch-label[data-title-ready] .res-branch-title-fallback{opacity:0}
+@media(forced-colors:active){
+ .res-branch-label[data-title-ready] .res-branch-title-render{visibility:hidden}
+ .res-branch-label[data-title-ready] .res-branch-title-fallback{opacity:1}
+}
+.res-branch .res-branch-rank{
+ display:grid;place-items:center;position:absolute;left:11.7%;top:51%;
+ transform:translate(-50%,-50%);font:800 clamp(.66rem,3cqw,.93rem)/1 Jost,system-ui,sans-serif;
+ color:var(--research-roman);text-shadow:0 -1px #24221b,0 1px #584831,0 2px #1b1e19;
+}
+.res-branch .res-branch-emblem{
+ display:block;position:absolute;left:86%;top:50%;transform:translate(-50%,-50%);
+ width:15.2%;height:60%;object-fit:contain;filter:drop-shadow(0 1px 1px #101818);
+}
 .res-tree-top h2{font-size:clamp(1.05rem,6cqw,1.6rem);margin-right:.25rem;color:#e7dcbf;letter-spacing:.035em}
 .res-board,.res-detail,.res-job{
  border:1px solid #748373;border-radius:8px;
@@ -44,22 +93,23 @@
 .res-gate:empty,.res-notice:empty{display:none}
 .res-notice{margin-top:.35rem;color:#eed5a8}
 .res-action:disabled{opacity:.68;cursor:default}
-/* The same machined plates as the approved walkthrough. Tints are restrained
-   patinas, not bright category fills. All node text stays native and readable. */
+/* Recessed cast node plates rendered in Blender. All upgrade text, hitboxes,
+   connector paths, and interactions remain the original live controls. */
 .res-board{--patina:#122b2a;--fitting:#aaa078}
-.res-board[data-branch=economy]{--patina:#263b2a;--fitting:#8d9b71}
-.res-board[data-branch=defense]{--patina:#1d3642;--fitting:#849ca0}
-.res-board[data-branch=attack]{--patina:#3d3028;--fitting:#aa9073}
-.res-board[data-branch=logistics]{--patina:#403720;--fitting:#ab9c75}
-.res-board[data-branch=alliance]{--patina:#392d3e;--fitting:#a694a9}
+.res-board[data-branch=economy]{--upgrade-cast:url(assets/lab/command-match/cap-green.webp);--patina:#263b2a;--fitting:#8d9b71}
+.res-board[data-branch=defense]{--upgrade-cast:url(assets/lab/command-match/cap-silver.webp);--patina:#1d3642;--fitting:#849ca0}
+.res-board[data-branch=attack]{--upgrade-cast:url(assets/lab/command-match/cap-brass.webp);--patina:#3d3028;--fitting:#aa9073}
+.res-board[data-branch=logistics]{--upgrade-cast:url(assets/lab/command-match/cap-green.webp);--patina:#403720;--fitting:#ab9c75}
+.res-board[data-branch=alliance]{--upgrade-cast:url(assets/lab/command-match/cap-silver.webp);--patina:#392d3e;--fitting:#a694a9}
 .res-board path{stroke:var(--fitting)}
 .res-node,.res-node[data-open=false],.res-node[aria-pressed=true]{position:relative;isolation:isolate}
 .res-node,.res-node[data-open=false]{
- background:linear-gradient(180deg,transparent,#17262680),var(--patina);
- border-color:color-mix(in srgb,var(--fitting) 70%,#23352f)
+ background:var(--patina);border-color:transparent;
+ box-shadow:0 2px 4px #10191a
 }
 .res-node::before{
- content:'';position:absolute;inset:1px;z-index:-1;opacity:.34;border-radius:3px;pointer-events:none;
- background:url(assets/research/node.webp) center / cover no-repeat
+ content:'';position:absolute;inset:-1px;z-index:-1;border-radius:inherit;pointer-events:none;
+ border-image:var(--upgrade-cast,url(assets/lab/command-match/cap-green.webp)) 47 fill / 10px stretch;filter:brightness(.88)
 }
-.res-node[aria-pressed=true]::before{background-image:url(assets/research/node-active.webp)}
+.res-node[data-open=false]::before{filter:saturate(.60) brightness(.77)}
+.res-node[aria-pressed=true]::before{border-image-source:url(assets/lab/command-match/cap-brass.webp);filter:brightness(.88)}

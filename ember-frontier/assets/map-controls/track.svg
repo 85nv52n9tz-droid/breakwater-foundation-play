@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+<defs><linearGradient id="front" x2=".4" y2="1"><stop offset="0" stop-color="#ffdf9e"/><stop offset="0.28" stop-color="#b69b68"/><stop offset="0.65" stop-color="#b69b68"/><stop offset="1" stop-color="#5d503a"/></linearGradient><linearGradient id="depth" x2=".3" y2="1"><stop stop-color="#6e6651"/><stop offset="1" stop-color="#14241e"/></linearGradient></defs>
+<path d="M12 2.5 21.5 12 12 21.5 2.5 12zM12 7.8l-4.2 4.2 4.2 4.2 4.2-4.2z" fill="url(#depth)" fill-rule="evenodd" stroke="#151713" stroke-width="1.05" stroke-linejoin="round" transform="translate(0 1.45)"/>
+<path d="M12 2.5 21.5 12 12 21.5 2.5 12zM12 7.8l-4.2 4.2 4.2 4.2 4.2-4.2z" fill="url(#front)" fill-rule="evenodd" stroke="#2b2d24" stroke-width=".75" stroke-linejoin="round"/>
+<path d="M4.8 12 12 4.8l7.2 7.2" fill="none" stroke="#ffdf9e" stroke-opacity=".60" stroke-width=".63" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M12 9.5v5M9.5 12h5" fill="none" stroke="#b69b68" stroke-opacity=".73" stroke-width=".58" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M8 15.6l2.6.7m5.5-9.2 1.2.2m1.5 13.1.7.1" fill="none" stroke="#5d503a" stroke-opacity=".81" stroke-width=".35"/>
+</svg>

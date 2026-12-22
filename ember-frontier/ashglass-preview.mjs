@@ -1,6 +1,6 @@
-import {mountCosmetics} from './cosmetics.mjs?rev=route-4-native-cosmetics-2';
+import {mountCosmetics} from './cosmetics.mjs?rev=route-4-native-cosmetics-2-district-assembly-detail-2';
 import {paintAshglassLift} from './ashglass-chain-detail.mjs?rev=ripple-1';
-import {createBoundedDistrictFrames} from './bounded-frame-loader.mjs';
+import {createBoundedDistrictFrames} from './bounded-frame-loader.mjs?rev=district-native-detail-2';
 /* Ashglass owner-preview cosmetics. Does not own flight, event, or campaign state. */
 const ALLOWED={"district": ["breakwater", "Kindle", "Anvil", "Beacon", "Bastion", "Argent", "Titan", "Tempest", "Imperial", "Eclipse", "Zenith", "Aegis", "Meridian", "Noel", "Hollow", "Jade", "Sakura", "Solstice", "Crownline", "ashglass"], "hangar": ["breakwater", "Kindle", "Anvil", "Beacon", "Bastion", "Argent", "Titan", "Tempest", "Imperial", "Eclipse", "Zenith", "Aegis", "Meridian", "Noel", "Hollow", "Jade", "Sakura", "Solstice", "ashglass"]};
 const vip=()=>Number(globalThis.VICE_PROFILE?.vip??0)>=10;

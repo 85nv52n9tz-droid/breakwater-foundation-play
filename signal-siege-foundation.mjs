@@ -32,7 +32,15 @@ export function connectSiege({storage=localStorage,now=Date.now,hq=()=>1,schedul
    if(fault){reload();return false;}
    return result;
  }
- return {view:()=>{reload();return {...event.view(),fault};},
+ // Background badge reads can normalize a detached copy, never the player's save.
+ function readClaims(){
+   if(fault)return null;
+   const snapshot=read(storage);
+   if(!snapshot)return null;
+   const raw=JSON.stringify(snapshot);
+   return connectSiege({storage:{getItem:()=>raw,setItem(){}},now,hq,scheduleEpoch,random}).view();
+ }
+ return {view:()=>{reload();return {...event.view(),fault};},readClaims,
    record:(kind,qty,at,id)=>tracked.has(kind==='gather-haul'?'gather':kind)&&action('record',kind,qty,at,id),
    attack:()=>action('attack'),mission:(id,day)=>tracked.has(id)&&action('claimMission',id,day),
    milestone:id=>action('claimMilestone',id),

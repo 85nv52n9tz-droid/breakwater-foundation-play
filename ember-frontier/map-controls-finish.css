@@ -1,0 +1,75 @@
+/* Selected map controls only. The legacy Workshop engine retains an inert
+   marker; editable appearances remain in Pilot → Cosmetics. */
+#ashglass-toggle[hidden]{display:none!important}
+/* Condensed plate typography is the existing locally bundled metal stencil font. */
+@font-face{
+ font-family:MapControlCut;src:url(assets/fleet-ui/bebas-neue-latin.woff) format("woff");
+ font-style:normal;font-weight:400;font-display:swap;
+}
+#map-dock #tools{gap:4px;isolation:isolate}
+#map-dock #tools button,#map-dock #emp-mission{
+ position:relative;isolation:isolate;border-radius:8px 6px 8px 6px;border:0;
+ background:url(assets/map-controls/tool-plate-v2.svg) center/100% 100% no-repeat;
+ box-shadow:0 3px 5px #080e0c9c;
+ min-width:44px;min-height:44px;box-sizing:border-box;touch-action:manipulation;
+}
+#map-dock #tools #home{background-image:url(assets/map-controls/home-plate-v2.svg)}
+#map-dock #tools .map-tool-art{
+ display:block;width:23px;height:22px;object-fit:contain;pointer-events:none;
+ filter:drop-shadow(0 1px #111a14) drop-shadow(0 3px 1.05px #050a07aa);
+}
+#map-dock #tools button:hover,#map-dock #emp-mission:not(:disabled):hover{filter:brightness(1.14)}
+#map-dock #tools button:active,#map-dock #emp-mission:not(:disabled):active{
+ filter:brightness(.86);box-shadow:0 1px 2px #080c0b;
+}
+#map-dock #tools button:active .map-tool-art,#map-dock #emp-mission:active span{transform:translateY(1px)}
+#map-dock #tools button:focus-visible,#map-dock #emp-mission:focus-visible{outline:2px solid #e1c593;outline-offset:2px}
+#map-dock .emp-mission-row .map-objective-heading{
+ display:inline-block;vertical-align:top;box-sizing:border-box;max-width:100%;margin:0 0 2px;
+ padding:3px 15px 4px;border:0;border-radius:3px 6px 4px 4px;
+ background:url(assets/map-controls/objective-plate-v2.svg) center/100% 100% no-repeat;
+ color:#edcf94;font:400 11px/1 MapControlCut,"Arial Narrow",system-ui,sans-serif;letter-spacing:.12em;
+ text-shadow:0 -1px #0b100c,0 1px #775735;overflow-wrap:normal;
+}
+#map-dock #emp-mission{
+ display:flex;gap:4px;min-width:61px;padding:4px 6px;color:#f0d59f;
+ background:url(assets/map-controls/track-plate-v2.svg) center/100% 100% no-repeat;
+ font:400 14px/1 MapControlCut,"Arial Narrow",system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;
+ text-shadow:0 -1px #100c08,0 1px #886b46;
+}
+#map-dock #emp-mission img{width:13px;height:13px;pointer-events:none;flex:none;opacity:.95}
+#map-dock #emp-mission:disabled{opacity:.58;cursor:default}
+@media(max-width:350px){#map-dock .emp-mission-row .map-objective-heading{padding-inline:12px}}
+
+/* This transient launch/update notification is independent of the persistent
+   multi-Heart status list. Set both edges explicitly: the legacy toast used bottom. */
+#grid-surge-alert:not([hidden]){
+ position:fixed;top:calc(max(0px,env(safe-area-inset-top,0px)) + 29px);
+ right:max(8px,env(safe-area-inset-right,0px));bottom:auto;left:auto;
+ width:max-content;max-width:min(170px,calc(100vw - 132px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));
+ display:grid;grid-template-columns:17px minmax(0,1fr);align-items:center;column-gap:6px;row-gap:2px;
+ padding:5px 8px 5px 6px;border:1px solid #915d4a;border-left:1px solid #915d4a;border-right:2px solid #dd8a68;
+ border-radius:6px 4px 6px 4px;white-space:normal;pointer-events:none;
+ background:url(assets/fleet-ui/brushed-metal.svg),linear-gradient(145deg,#432e2d,#291f23 63%,#292020);
+ color:#f3ded1;font:11px/1.19 system-ui,sans-serif;
+ box-shadow:inset 0 1px #edba9f44,inset 0 -2px #211519,0 3px 7px #06090bd0;
+ animation:map-warning-enter .22s ease-out both;
+}
+#grid-surge-alert[hidden]{display:none}
+#grid-surge-alert:not([hidden]) svg{grid-column:1;grid-row:1/span 2;width:17px;height:17px;stroke:#ffc08e;filter:drop-shadow(0 1px 1px #361816)}
+#grid-surge-alert:not([hidden]) strong{grid-column:2;grid-row:1;font:700 11px/1.18 FoundationJost,system-ui,sans-serif;overflow-wrap:anywhere}
+#grid-surge-alert:not([hidden]) .surge-eta{grid-column:2;grid-row:2;color:#ffbc97;font:700 10px/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#grid-surge-alert:not([hidden]):not(:has(.surge-eta:not(:empty))) svg{grid-row:1}
+#grid-surge-alert:not([hidden])[data-phase=incoming]{border-right-color:#ff6d52}
+#grid-surge-alert:not([hidden])[data-phase=impact]{border-right-color:#ffbd84}
+@keyframes map-warning-enter{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
+@media(max-height:570px){
+ /* In the short embedded map the legend is normally suppressed and the
+    title strip can safely sit a little closer to the upper edge. */
+ #grid-surge-alert:not([hidden]){top:calc(max(0px,env(safe-area-inset-top,0px)) + 22px)}
+}
+@media(prefers-reduced-motion:reduce){#grid-surge-alert:not([hidden]){animation:none}}
+
+/* Center the symbol, not the shadow, in each existing square. */
+#map-dock #tools button{display:grid;place-items:center;padding:0}
+#map-dock #tools .map-tool-art{margin:0;translate:0 0;filter:drop-shadow(0 1px #111a14) drop-shadow(0 1.5px .9px #050a07aa)}

@@ -1,9 +1,9 @@
 import {model,dockKey,order,titles} from './dock-panels-core.mjs';
 import {key as labKey,restore} from './virus-training.mjs?v=1';
 import ops,{refreshOps} from './dock-ops.mjs?v=2';
-import packets from './dock-packets.mjs';
-import nano from './dock-nano.mjs?v=strain-art-2';
-import {mountSignalSiege} from './dock-events.mjs?v=2';
+import packets from './dock-packets.mjs?v=supply-emblems-4-premium';
+import nano from './dock-nano.mjs?v=strain-native-idle-v2';
+import {mountSignalSiege} from './dock-events.mjs?v=ring-1-practice-1-deck-2-pulse-2-practice-topup-1-top-art-1-calm-pulse-3-smoke-seat-1-claim-stays-1-claim-badges-1';
 import champ from './dock-champ.mjs';
 import alliance from './dock-alliance.mjs';
 const renderers={ops,packets,nano,champ,alliance};

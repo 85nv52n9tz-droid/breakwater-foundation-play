@@ -1,0 +1,41 @@
+/* Outer station already accounts for the top safe area. Keep the hitboxes separate. */
+#map{
+ --profile-size:50px;
+ --profile-left:max(8px,env(safe-area-inset-left));
+ --profile-top:7px;
+ --vip-size:44px;
+ --profile-icon-gap:4px;
+}
+#pilot-entry{
+ left:var(--profile-left);top:var(--profile-top);
+ inline-size:var(--profile-size);block-size:var(--profile-size);
+ padding:0;background:none;border:0;box-shadow:none;isolation:isolate;
+}
+#pilot-entry img{
+ width:42px;height:42px;border:0;border-radius:5px;box-shadow:none;
+}
+#pilot-entry::after{
+ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:url(assets/pilot/profile-bezel-v1.webp) center/contain no-repeat;
+}
+#pilot-entry:hover::after{filter:brightness(1.09)}
+#vip-entry{
+ left:calc(var(--profile-left) + var(--profile-size) + var(--profile-icon-gap));
+ top:calc(var(--profile-top) + (var(--profile-size) - var(--vip-size))/2);
+ width:var(--vip-size);height:var(--vip-size);
+}
+
+/* The existing crest is the glow mask; reserve the exact same hitbox. */
+#map:not([hidden]) #vip-entry img{
+ animation:foundation-vip-gleam 4.2s ease-in-out infinite;
+}
+@keyframes foundation-vip-gleam{
+ 0%,100%{filter:drop-shadow(0 1px 2px #181508) drop-shadow(0 0 1px #d1a95635)}
+ 50%{filter:drop-shadow(0 1px 2px #181508) drop-shadow(0 0 3.5px #ffd17785)}
+}
+@media(prefers-reduced-motion:reduce){
+ #map:not([hidden]) #vip-entry img{
+  animation:none;
+  filter:drop-shadow(0 1px 2px #181508) drop-shadow(0 0 1px #d1a95655);
+ }
+}

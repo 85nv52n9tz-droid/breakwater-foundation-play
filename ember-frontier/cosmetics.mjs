@@ -1,4 +1,4 @@
-import {makeNativePreview} from './cosmetics-native.mjs?rev=2-stable-preview';
+import {makeNativePreview} from './cosmetics-native.mjs?rev=3-district-assembly-detail-2';
 export function mountCosmetics({manifest,current,availability,equip,onOpen=()=>{},onClose=()=>{},onBack=()=>{},previewFactory=makeNativePreview}) {
  const dlg=document.createElement('dialog');
  dlg.id='cosmetics-cabinet'; dlg.setAttribute('aria-label','Cosmetics');
@@ -6,7 +6,7 @@ export function mountCosmetics({manifest,current,availability,equip,onOpen=()=>{
  document.body.append(dlg);
  const [types,tabs]=dlg.querySelectorAll('.cosmetics-nav'),body=dlg.querySelector('.cosmetics-body');
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
- const media=(type,id,ext)=>'assets/cosmetics-motion/'+type+'-'+encodeURIComponent(id)+'.'+ext;
+ const media=(type,id,ext)=>'assets/cosmetics-motion/'+type+'-'+encodeURIComponent(id)+'.'+ext+(type==='district'?'?rev=district-native-detail-2':'');
  const names={standard:'Standard',seasonal:'Seasonal',vip:'VIP',special:'Special'};
  let type='hangar',group='standard',selected=null,opener,nativePreview,listOffset=0,returnCard=null;
  const discardPreview=()=>{nativePreview?.dispose();nativePreview=null;};

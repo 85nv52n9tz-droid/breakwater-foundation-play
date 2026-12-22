@@ -1,0 +1,13 @@
+/* The profile anchors are shared, never changed. Keep the right alert rail clear. */
+#map-march-timers{--march-left:calc(var(--profile-left) + 5px);position:absolute;z-index:1;left:var(--march-left);top:calc(var(--profile-top) + var(--profile-size) + 5px);inline-size:min(148px,calc(100cqw - var(--march-left) - 202px));max-inline-size:100%;min-inline-size:0;pointer-events:none;user-select:none;color:#f1e6d3;font:600 11px/1.2 system-ui,sans-serif;filter:drop-shadow(0 2px 4px #1018178c)}
+#map-march-timers [role=list],#map-march-timers ul{list-style:none;margin:0;padding:0}
+#map-march-timers li{pointer-events:none}
+#map-march-timers .map-march-focus{display:grid;gap:1px;padding:3px 5px;border:1px solid #667569;border-left:2px solid var(--march-edge,#a58d62);border-radius:4px;background:linear-gradient(140deg,#25352df5,#17241ff4);box-shadow:inset 0 1px #d5bea12b;width:100%;text-align:start;font:inherit;color:inherit;min-width:0;pointer-events:auto;cursor:pointer;touch-action:manipulation}
+#map-march-timers li+li{margin-top:3px}
+#map-march-timers li[data-phase-tone=gather]{--march-edge:#78bb93;--march-text:#a7e5b8}
+#map-march-timers li[data-phase-tone=attack]{--march-edge:#ee886f;--march-text:#ffc7b8}
+.map-march-destination{color:#f0e2c9;font-weight:800;font-size:11px;line-height:1.12;overflow-wrap:anywhere}
+.map-march-stage{display:flex;flex-wrap:wrap;gap:1px 5px;justify-content:space-between;align-items:baseline;color:var(--march-text,#e0d4b9);font-size:10px;line-height:1.25}
+.map-march-time{font-size:10px;white-space:nowrap;color:#f4dcb1;font-variant-numeric:tabular-nums}
+
+#map-march-timers .map-march-focus:focus-visible{outline:2px solid #e6ce9e;outline-offset:-2px}

@@ -9,6 +9,10 @@ body .legend span:before{width:6px;height:6px;margin-right:4px}
 }
 /* The map's action plates are dark; engrave in a light bronze without flattening contrast. */
 #details.prism-card .site-name h2,#ashglass-panel h2{text-transform:uppercase;color:#ecd6a9;text-shadow:0 -1px #30281b,0 1px #171d1c}
+/* Scout directions are longer than site names. Keep the full name readable on small screens. */
+#details.prism-card[data-theme=scout] .site-name h2{
+ font-size:clamp(13px,3.9vw,16px);line-height:1.16;letter-spacing:.02em;text-transform:none
+}
 /* Match the shell's pointer and keyboard focus treatment on the map. */
 body :is(a,button,input,select,summary,canvas){-webkit-tap-highlight-color:transparent}
 html body :is(button,a,input,select,summary):focus:not(:focus-visible){outline:none}

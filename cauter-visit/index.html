@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#111c21"><title>Heart Citadel · On foot</title><link rel="stylesheet" href="./style.css?rev=salvage-1"></head>
+<body>
+<main class="experience" id="walkaround">
+<div class="backdrop" aria-hidden="true"><img src="./ground-poster.webp" alt=""></div>
+<div class="look" id="look" aria-label="Look around" tabindex="0"><canvas id="scene" aria-label="First-person view of a fictional Citadel"></canvas></div>
+<header class="status"><div><div class="eyebrow">BREAKWATER / SITE VISIT</div><h1>Heart Citadel</h1></div>
+<button id="pause" class="metal small" type="button" hidden>Help</button></header>
+<div class="direction" id="bearing" aria-hidden="true" hidden><i></i><span>S</span><i></i></div>
+<div class="foot" id="foot" hidden><button class="metal small" id="home" type="button">Reset viewpoint</button><span id="boundary" role="status"></span></div>
+<div id="thumb" class="thumb" hidden role="group" aria-label="Move thumb pad"><i aria-hidden="true"></i><b aria-hidden="true"></b></div>
+<div id="salvage-markers" aria-hidden="true"></div>
+<section id="salvage-hud" hidden aria-label="Salvage controls"><button id="inventory" class="metal small" type="button">Inventory</button><button id="inspect" class="metal small" type="button" hidden></button></section>
+<section id="salvage-panel" class="metal" role="dialog" aria-labelledby="salvage-title" hidden>
+<h2 id="salvage-title"></h2><p id="salvage-copy" aria-live="polite"></p><button id="salvage-take" class="metal small" type="button" hidden></button><button id="salvage-close" class="metal small" type="button">Back to walk</button>
+</section>
+<div id="departure" hidden><img src="../cauter-cockpit-test/cockpit.webp" alt=""><span>REDWING · DEPARTING</span></div>
+<section class="gate metal" id="gate" aria-labelledby="gateTitle"><p class="eyebrow">PRIVATE WALKAROUND</p><h2 id="gateTitle">Explore on foot</h2><p id="intro">Search the offline Citadel for three salvage parts, then walk back to Redwing to leave.</p>
+<div class="hints"><p><strong>Phone</strong> Left thumb to walk. Drag right to look.</p><p><strong>Keyboard</strong> WASD to walk. Arrows or drag to look.</p></div>
+<button type="button" class="metal primary" id="enter">Start walking</button>
+<button type="button" class="link" id="recorded">Watch recorded visit</button>
+<p id="load" role="status" aria-live="polite"></p></section>
+<section class="replay" id="replay" aria-label="Recorded on-foot visit" hidden>
+<video id="video" controls playsinline muted preload="none" poster="./ground-poster.webp"></video>
+<div class="replayActions"><button id="back" type="button" class="metal small">Back</button><span>Recorded on-foot visit · not interactive</span></div>
+</section>
+</main>
+<script type="module" src="./app.mjs?rev=cauter-environment-1"></script>
+</body></html>

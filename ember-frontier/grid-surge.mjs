@@ -24,6 +24,8 @@ export function makeSurgePath(source,home){
  return {length,point(t){const at=clamp(t)*length;let i=1;while(i<cum.length&&cum[i]<at)i++;return i>=cum.length?pts.at(-1):mix(pts[i-1],pts[i],(at-cum[i-1])/(cum[i]-cum[i-1]));}};
 }
 
+export const surgeFlightMs=(source,home)=>clamp(Math.round(makeSurgePath(source,home).length*110),10000,22000);
+
 export function createGridSurges({storage,home,now=()=>Date.now()}){
  let data={repeat:{},surges:[]};
  try{const saved=JSON.parse(storage?.getItem(KEY)??'null');if(saved?.repeat&&Array.isArray(saved.surges))data=saved;}catch{}
@@ -33,9 +35,9 @@ export function createGridSurges({storage,home,now=()=>Date.now()}){
  function strike({id,name,u,v,height},rebootAt){
   if(!Number.isFinite(rebootAt))return null;
   const tier=nextTier(id);data.repeat[id]=tier;
-  const source={u,v,height},path=makeSurgePath(source,home);
+  const source={u,v,height};
   const start=Math.max(now(),rebootAt)+RETALIATION_CHARGE_MS;
-  const surge={id,name,source,tier,rebootAt,start,arrival:start+clamp(Math.round(path.length*110),10000,22000)};
+  const surge={id,name,source,tier,rebootAt,start,arrival:start+surgeFlightMs(source,home)};
   data.surges.push(surge);save();return surge;
  }
  function frames(){

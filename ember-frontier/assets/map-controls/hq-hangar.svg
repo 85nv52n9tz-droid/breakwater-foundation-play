@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+ <defs><linearGradient id="alloy" x1="0" x2=".55" y1="0" y2="1"><stop stop-color="#e9cf93"/><stop offset=".48" stop-color="#a38a5b"/><stop offset="1" stop-color="#61533d"/></linearGradient><linearGradient id="door" x2="0" y2="1"><stop stop-color="#283d35"/><stop offset="1" stop-color="#101e1c"/></linearGradient></defs>
+ <path d="M2.1 20.5V9.4L6.5 4h11l4.4 5.4v11.1l-.9 1H3z" fill="#1b1d17" stroke="#171c19" stroke-linejoin="round" stroke-width="1.3"/>
+ <path d="M3.6 19.5V10l3.7-4.5h9.4l3.7 4.5v9.5z" fill="url(#alloy)" stroke="#dcc48b" stroke-width=".52" stroke-linejoin="round"/>
+ <path d="M6.1 18.5v-7.4l2.1-2.1h7.6l2.1 2.1v7.4z" fill="url(#door)" stroke="#645b40" stroke-width=".8"/>
+ <path d="M8.4 12.8h7.2m-7.2 2.4h7.2M8.4 17.5h7.2" stroke="#779083" stroke-width=".72" stroke-linecap="round"/>
+ <path d="M3.9 19h16.2M9.3 7.4h5.4" stroke="#dfc18b" stroke-width=".62" stroke-linecap="round"/>
+ <circle cx="4.5" cy="17.9" r=".55" fill="#93cfa4"/><circle cx="19.5" cy="17.9" r=".55" fill="#93cfa4"/>
+</svg>

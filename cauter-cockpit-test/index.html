@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d181d"><title>Redwing • Cauter approach</title><link rel="stylesheet" href="./cockpit.css?rev=twin-bank-1"></head>
+<body><main id="cockpit" aria-label="Cauter cockpit trial" data-mode="ready">
+  <div class="viewport" aria-hidden="true"><img id="outside" src="./orbit.webp" alt=""><video id="fallback" muted playsinline preload="none" disablepictureinpicture></video><canvas id="world"></canvas><canvas id="effects"></canvas></div>
+  <div class="canopy-glass" aria-hidden="true"></div>
+  <img id="frame" src="./cockpit.webp?rev=twin-bank-2" alt="" fetchpriority="high">
+  <div id="scope" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div id="heart" class="instrument"><div><span>CAUTER</span><output id="heart-number">100%</output></div><meter id="hp" aria-label="Cauter integrity" min="0" max="100" value="100"></meter></div>
+  <div class="dial" id="shield-dial" aria-label="Redwing shield"><span>SHD</span><i></i><output id="shield-number">100</output></div>
+  <div class="dial" id="hull-dial" aria-label="Redwing hull"><span>HULL</span><i></i><output id="hull-number">100</output></div>
+  <div class="dial blue" id="blue-dial" aria-label="Light pulse readiness"><span>LIGHT</span><i></i><output id="ready-number">∞</output></div>
+  <div class="dial red" id="red-dial" aria-label="Heavy pulse charges"><span id="heavy-state">READY</span><i></i><output id="ammo-number">3</output></div>
+  <div class="dial small" id="clock-dial" aria-label="Orbit seconds remaining"><i></i><output id="elapsed">16</output></div>
+  <img id="native-control" alt="" aria-hidden="true" hidden>
+  <button id="stick" type="button" aria-label="Cockpit thumb pad. Hold up to speed the orbit or down to slow it. Hold left for repeating blue pulses. Flick right for one red pulse. Keyboard: arrow keys." aria-describedby="stick-hints">
+    <span class="stick-direction n" aria-hidden="true">▲</span><span class="stick-direction s" aria-hidden="true">▼</span><span class="stick-direction w" aria-hidden="true">◀</span><span class="stick-direction e" aria-hidden="true">▶</span><span id="grip" aria-hidden="true"><i></i></span>
+  </button>
+  <p id="stick-hints">◀ Hold blue · Red ▶ ↑ Faster · Slower ↓</p>
+  <div id="keys" class="sr" aria-label="Alternate controls"><button data-command="light">Light pulse</button><button data-command="heavy">Heavy pulse</button></div>
+  <p id="status" class="instrument" role="status" aria-live="polite">Control available</p>
+  <button id="skip" type="button">Resolve normally</button>
+  <button id="play" type="button" hidden>Start orbit</button>
+  <section id="complete" hidden aria-labelledby="card-title" aria-live="polite">
+    <img src="./map.webp" alt="" aria-hidden="true">
+    <div class="return-card"><p>FRONTIER MAP</p><h1 id="card-title">Orbit complete</h1><p id="result">No game progress changed.</p><button id="replay" type="button">Try again</button></div>
+  </section>
+</main><script type="module" src="./cockpit.mjs?rev=orbit-resume-2-twin-bank-1-bank-1-long-departure-1"></script></body></html>

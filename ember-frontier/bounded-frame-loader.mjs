@@ -123,7 +123,7 @@ export function createBoundedDistrictFrames({
   packs.set(id,d);
   d.ready=(async()=>{
    try{
-    const r=await fetcher(EP+encodeURIComponent(id)+'.bin',d.aborter?{signal:d.aborter.signal}:undefined);
+    const r=await fetcher(EP+encodeURIComponent(id)+'.bin?rev=district-native-detail-2',d.aborter?{signal:d.aborter.signal}:undefined);
     if(!live(d)||!r.ok)throw new Error('District pack not available');
     const raw=await r.arrayBuffer();
     if(!live(d))throw new Error('Cancelled district selection');

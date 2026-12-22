@@ -41,27 +41,37 @@ export function heartFrontState({hp,offline,engaging,reboot,now,reduced=false}){
  return hp!=null&&(engaging||hp<1)?{color:'green',ratio:hp}:{color:'stock',ratio:1};
 }
 
-// Pure visual timekeeper: accumulate elapsed phase at the previous speed so
-// an HP change never jumps to a different atlas frame at the same timestamp.
+// Visual-only idle. This does not affect the health drain, reboot duration,
+// return fire, or camera. Keep wounded machinery from slowing to a crawl.
+export const HEART_IDLE_RATE=2;
+export const heartIdleSpeed=(hp,reduced=false)=>{
+ const ratio=Number.isFinite(hp)?clamp(hp):1;
+ return (.9+.1*ratio)*(reduced?.72:1);
+};
+
+// The authored 3× sheet has 32 unevenly sampled poses. Use it only for the
+// stationary offline state; the 2×/48 and 1×/72 sheets are more evenly sampled.
+export function heartAllowsXL(isHeart,offline){return !isHeart||!!offline;}
+
+// Pure visual timekeeper: accumulate at the previous speed so a health
+// change never jumps an atlas frame. Resume a restored Heart from phase zero,
+// matching the shutter pose at the end of the separate reboot readout.
 export function makeHeartMotion(){
  const clocks=new Map();
  return function phase(id,t,ratio,offline,reduced,rate,period,offset=0){
-  if(offline){clocks.delete(id);return 0}
-  // The machinery and purple glass share one baked cycle. Freezing it for
-  // Reduce Motion made a powered Heart look like a stalled render even after
-  // the separate reboot indicator finished. Keep it gently ticking in place
-  // without adding any camera motion, new flashes, or combat effects.
-  const validRatio=Number.isFinite(ratio)?clamp(ratio):1;
-  const speed=validRatio*(reduced?.34:1);
   let c=clocks.get(id);
-  if(!c||t<c.t){
-   const start=(reduced?0:t*.001*rate)+offset;
-   c={t,q:((start%period)+period)%period,s:0};
+  if(offline){
+   if(!c?.offline)clocks.set(id,{t,q:0,s:0,offline:true});
+   return 0;
+  }
+  const speed=heartIdleSpeed(ratio,reduced);
+  if(!c||c.offline||t<c.t){
+   const start=c?.offline?0:(reduced?0:t*.001*rate)+offset;
+   c={t,q:((start%period)+period)%period,s:speed,offline:false};
    clocks.set(id,c);
   }
   c.q=(c.q+(t-c.t)*.001*rate*c.s)%period;
-  c.t=t;
-  c.s=speed;
+  c.t=t;c.s=speed;
   return c.q/period;
  };
 }

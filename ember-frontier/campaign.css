@@ -90,15 +90,37 @@
 #details #status{color:var(--site-accent);letter-spacing:.09em}
 #details #action{border-color:rgba(var(--site-rgb),.60);background:rgba(var(--site-rgb),.12);color:var(--site-accent)}
 #details #close{color:var(--site-accent)}
-#grid-surge-clock[hidden]{display:none}
-#grid-surge-clock{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:calc(max(8px,env(safe-area-inset-bottom)) + 48px);z-index:8;width:min(285px,calc(100vw - 26px));box-sizing:border-box;padding:3px 7px;border:1px solid #d281578f;border-left:2px solid #ff8b60;border-radius:6px;background:#25191bf2;color:#ffccae;pointer-events:none;font:700 11px/1.2 system-ui;font-variant-numeric:tabular-nums;box-shadow:0 3px 14px #0007}
-#grid-surge-clock[data-scroll=true]{pointer-events:auto}
-.surge-timer-list{margin:0;padding:0;list-style:none;max-height:min(100px,28vh);overflow:auto;overscroll-behavior:contain}
-.surge-timer-list li{height:25px;display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:5px;align-items:center;white-space:nowrap;box-sizing:border-box}
-.surge-timer-list li+li{border-top:1px solid #c7836329}
-.surge-timer-list li::before{content:"";width:5px;height:5px;border-radius:50%;background:#ffb789;box-shadow:0 0 5px #ff7a5780}
-.surge-timer-list li[data-phase=incoming]::before{background:#ff6456}
-.surge-timer-list li[data-phase=incoming] .clock-text{color:#ffb1a4}
-.surge-timer-list .surge-heart{min-width:0;overflow:hidden;text-overflow:ellipsis;color:#fce4d7;font-weight:650}
-#grid-surge-alert{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 48px + var(--surge-offset,0px))}
+/* Persistent clocks follow the actual bottom objective instead of becoming
+   top-right toasts. The existing right controls retain their entire hit area. */
+#map-dock #map-launch-timers{
+ --launch-inset:max(0px,calc(env(safe-area-inset-left,0px) - 8px));
+ position:absolute;left:var(--launch-inset);bottom:calc(100% + 4px);
+ box-sizing:border-box;width:max-content;max-width:min(176px,calc(100% - 52px - var(--launch-inset)));
+ max-height:min(132px,30dvh);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;
+ display:grid;grid-template-columns:minmax(0,1fr);gap:3px;justify-items:start;scrollbar-width:thin;
+}
+#map-dock #map-launch-timers:empty{display:none}
+@media(max-width:790px),(max-height:570px){
+ #map-dock #map-launch-timers{max-width:min(176px,calc(100% - 196px - var(--launch-inset)))}
+}
+.surge-timer-card{
+ position:relative;inset:auto;box-sizing:border-box;min-width:0;max-width:100%;width:max-content;
+ display:grid;grid-template-columns:5px minmax(0,1fr);column-gap:5px;row-gap:1px;padding:3px 6px;
+ border:1px solid #d281578f;border-left:2px solid #ff8b60;border-radius:6px;
+ background:#25191bf2;color:#ffccae;font:700 11px/1.1 system-ui;
+ font-variant-numeric:tabular-nums;box-shadow:0 3px 12px #0007;
+}
+.surge-timer-card::before{content:"";grid-area:1/1;width:5px;height:5px;align-self:center;border-radius:50%;background:#ffb789}
+.surge-timer-card[data-phase=incoming]::before{background:#ff6456}
+.surge-timer-card[data-phase=incoming] .clock-text{color:#ffb1a4}
+.surge-timer-card .clock-text{grid-area:2/2;white-space:nowrap}
+.surge-timer-card .surge-heart{grid-area:1/2;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fce4d7;font-weight:650}
 
+/* New map alerts enter at the end of the same notification rail. */
+#map-alert-stack{position:fixed;top:calc(max(0px,env(safe-area-inset-top,0px)) + 29px);right:calc(20px + env(safe-area-inset-right,0px));z-index:8;display:grid;grid-template-columns:minmax(0,1fr);justify-items:end;gap:4px;width:max-content;max-height:48dvh;overflow:auto;overscroll-behavior:contain;pointer-events:none;max-width:min(170px,calc(100vw - 132px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)))}
+#map-alert-stack>#grid-surge-alert:not([hidden]){position:relative;inset:auto;min-width:0;max-width:100%;box-sizing:border-box}
+:is(#emp-module-notice,[data-module-notice],[data-salvage-notice]):not([hidden]){box-sizing:border-box;min-width:0;max-width:100%;display:grid;gap:2px;padding:5px 8px;border:1px solid #668e80;border-right:2px solid #8ac9bb;border-radius:6px 4px 6px 4px;background:linear-gradient(150deg,#263b35,#192821);color:#e7f1e8;box-shadow:inset 0 1px #bddeca3b,0 3px 7px #06090bd0;font:700 11px/1.2 system-ui,sans-serif;overflow-wrap:anywhere}
+:is(#emp-module-notice,[data-module-notice],[data-salvage-notice]) span{color:#9fd7c7;font-size:10px}
+#emp-module-notice[hidden]{display:none}
+#map-alert-stack:has(> :nth-child(6 of :not([hidden]))){pointer-events:auto}
+@media(max-height:570px){#map-alert-stack{top:calc(max(0px,env(safe-area-inset-top,0px)) + 22px)}}

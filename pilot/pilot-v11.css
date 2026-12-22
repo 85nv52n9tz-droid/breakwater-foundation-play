@@ -133,3 +133,22 @@ body{overflow-x:hidden;font:15px/1.4 system-ui,-apple-system,sans-serif;color:#e
 }
 
 @font-face{font-family:PilotEngraved;src:url(../assets/Jost_700Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+
+#pilot-first-art{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:fill;pointer-events:none}
+
+
+@font-face{font-family:PilotMono;src:url(../assets/DMMono_400Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+
+/* Original cast backs restored from the same scene, then live Jost text. */
+.scene{container-type:inline-size}
+.pilot-live-lettering,.pilot-live-lettering>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pilot-live-lettering{z-index:1}
+.pilot-live-lettering span{position:absolute;line-height:1;font-family:PilotEngraved,system-ui,sans-serif;font-weight:700;color:#eff0dc;text-transform:uppercase;text-shadow:0 1px #081519;white-space:nowrap}
+.pilot-flight-heading{left:5.93%;top:3.03%;font-size:5.10cqw}
+.pilot-benefits-heading{left:52.4%;top:16.70%;font-size:3.82cqw}
+.pilot-reference-heading{left:52.4%;top:48.32%;font-size:3.55cqw}
+#pilot-appoint[data-cast-chip=ready] span,
+#pilot-appoint[data-cast-chip=ready]:active span{
+ background-image:url(art/flight-appoint-bare-v1.webp);
+ color:#eff0dc;text-shadow:0 1px #081519;letter-spacing:.018em;
+}

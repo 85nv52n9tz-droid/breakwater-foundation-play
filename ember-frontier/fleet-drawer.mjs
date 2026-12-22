@@ -14,7 +14,7 @@ export function createFleetDrawer({snapshot,select,changeSkin,follow,canOpen}){
   img.alt='';img.setAttribute('aria-hidden','true');img.draggable=false;
   img.decoding='async';img.loading=eager?'eager':'lazy';img.width=368;img.height=241;
   if(id){
-   const source='assets/fleet/collection-native/'+encodeURIComponent(id)+'.webp';
+   const source='assets/fleet/collection-native/'+encodeURIComponent(id==='redwing-script'?'redwing-codex-v1':id)+'.webp';
    let retry=false;
    img.addEventListener('error',()=>{
     if(!retry){retry=true;img.src=source+'?retry=1';}
@@ -122,7 +122,7 @@ export function createFleetDrawer({snapshot,select,changeSkin,follow,canOpen}){
     }
     const costs=make('div',null,'fleet-repair-cost'),cost=make('span',r.cost+' Signal Data'),eta=make('span',r.paused?'Paused':r.seconds>=60?`${Math.floor(r.seconds/60)}m ${r.seconds%60}s`:`${r.seconds}s`);
     cost.title='Remaining repair cost';eta.title=r.paused?'Waiting for Signal Data':'Remaining repair time';costs.append(cost,eta);body.append(status,costs);
-    if(r.paused||!canLaunch(n))body.append(make('small',r.paused?'Waiting for Signal Data':'Launch requires 10% shield'));
+    if(r.paused||!canLaunch(n))body.append(make('small',r.paused?'Waiting for Signal Data':'Attack requires 10% shield'));
     cards.push(body);
    }
   }else{

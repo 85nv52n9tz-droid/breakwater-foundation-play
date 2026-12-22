@@ -17,7 +17,7 @@
 @media(prefers-reduced-motion:reduce){.siege-feature-art svg{display:none}}
 .siege-feature .siege-press{grid-column:1/-1}
 .siege-press,.siege-ledger button{min-height:44px;border:1px solid #a08050;box-shadow:inset 0 1px #e4bb7980,inset 0 -3px #171e18;background:var(--grain),linear-gradient(#475740,#2b392d);color:#ffdb97;font:20px DockStamp,system-ui;letter-spacing:.07em;cursor:pointer}
-.siege-press:disabled,.siege-ledger button:disabled{border-color:#575848;color:#c1bd9e;background:#252d24;cursor:default}
+.siege-press:disabled,.siege-ledger button:disabled,.siege-ledger button[aria-disabled="true"],.siege-press[data-siege="settle"][aria-disabled="true"]{border-color:#575848;color:#c1bd9e;background:#252d24;cursor:default}
 .siege-telemetry{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;text-align:center}
 .siege-telemetry span{min-width:0;background:#181f1b;border:1px solid #6a6144;padding:5px 2px;color:#d5c7a3;font:10px DM,monospace;text-transform:uppercase}
 .siege-telemetry b{display:block;color:#b5e4ce;font:600 21px DM,monospace}
@@ -43,4 +43,136 @@
 .siege-ledger li button{font-size:13px;min-width:72px;padding-inline:5px;flex:none}
 .siege-shortcuts{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px}
 .siege-shortcuts img{width:28px;height:28px}
-@media(prefers-reduced-motion:reduce){.siege-arena.firing .siege-wave,.siege-target:is(.struck,.destroyed) .siege-damage,.siege-target.destroyed img{animation:none}.siege-arena.firing .siege-wave{transform:translate(-50%,-50%);opacity:.7}}
+
+/* Arena only: preserve the approved Event Board art and overlay exactly. */
+.siege-arena{width:min(100%,350px);background:radial-gradient(circle,#233e35 0 12%,#182921 35%,#1f2923 61%,#1a241d 70%,transparent 70.5%)}
+.siege-tracks{position:absolute;inset:0;width:100%;height:100%;fill:none;pointer-events:none;stroke:#8b987a;stroke-width:.34;opacity:.75}
+.siege-tracks path{stroke:#b49b62;stroke-width:.5}
+.siege-tracks circle:nth-of-type(2){stroke-dasharray:1.7 .85}
+.siege-tracks circle:nth-of-type(3){stroke:#b79154;stroke-width:.52}
+.siege-core{width:20%;height:20%;left:40%;top:40%;z-index:3}
+.siege-target{width:12%;height:13%;z-index:2}
+.siege-target[data-ring="0"]{width:10.5%;height:12%}
+.siege-target[data-ring="2"]{width:13%;height:13.2%}
+.siege-target img{height:77%;max-height:none;position:absolute;top:3%;width:100%;object-fit:contain}
+.siege-target i{position:absolute;bottom:4%;height:3px;width:76%}
+.siege-target[data-ring="0"] i span{background:#a2a870}
+.siege-target[data-ring="1"] i span{background:#d4a465}
+.siege-target[data-ring="2"] i span{background:#cb8768}
+.siege-target[data-dir="0"] .siege-damage{top:auto;bottom:-7px}
+.siege-damage{z-index:6;min-width:23px;white-space:nowrap;text-align:center;pointer-events:none}
+.siege-bolt{display:none;position:absolute;left:50%;top:50%;width:11%;height:3px;z-index:4;pointer-events:none;transform:translate(-50%,-50%) rotate(var(--bearing));border-radius:100%;background:linear-gradient(90deg,transparent,#44ddc8 54%,#e4ffdc 83%,transparent);box-shadow:0 0 7px #92fce996}
+.siege-bolt.launched{display:block;animation:siege-flight var(--flight) cubic-bezier(.28,.16,.53,1) both}
+.siege-bolt.wide{opacity:.35;filter:saturate(.25);animation-name:siege-miss}
+.siege-arena.firing .siege-wave{z-index:1;animation-duration:.51s;opacity:.42}
+.siege-target:is(.struck,.destroyed) .siege-damage{animation:siege-hit-now .48s both}
+.siege-target.struck img{animation:siege-lamp-hit .45s both}
+.siege-target.destroyed img{animation:siege-disabled .40s both}
+.siege-run .siege-press[aria-disabled="true"]{cursor:default}
+@keyframes siege-flight{0%{opacity:.25}15%{opacity:1}90%{opacity:1}100%{left:var(--x);top:var(--y);opacity:0}}
+@keyframes siege-miss{60%{opacity:.35}100%{left:var(--mx);top:var(--my);opacity:0}}
+@keyframes siege-lamp-hit{0%,22%{filter:brightness(2) drop-shadow(0 0 7px #ffb676)}100%{filter:drop-shadow(0 3px 3px #050e0d)}}
+@keyframes siege-hit-now{0%,70%{opacity:1}100%{opacity:0;transform:translateY(-9px)}}
+.siege-panel-body{display:grid;gap:inherit;min-width:0}
+
+/* Keep the original SVG tracks until the top-down Blender deck has loaded. */
+.siege-deck{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.siege-deck[hidden]{display:none}
+.siege-arena[data-deck="ready"]{background:none}
+.siege-arena[data-deck="ready"] .siege-tracks{display:none}
+
+/* Battle effect only. No edits to the feature cover or to the registered deck. */
+.siege-wave{width:98%;height:98%;border:0;box-shadow:none;pointer-events:none}
+.siege-wave i,.siege-wave b{position:absolute;inset:0;display:block;border-radius:50%;pointer-events:none}
+.siege-wave i{background:radial-gradient(circle,transparent 0 54%,#53cbb821 62%,#7fe5d04d 65%,#b0ffe0a0 68%,#71d8b842 70%,transparent 73%);filter:drop-shadow(0 0 4px #83f7cf65)}
+.siege-wave b{inset:7%;border:1px solid #a0e8c99e;box-shadow:0 0 5px #65f4c57a,inset 0 0 12px #8ffbe331}
+.siege-arena.firing .siege-wave{z-index:1;opacity:1;animation:siege-front-expansion .62s cubic-bezier(.23,.45,.45,.99) both}
+.siege-arena.firing .siege-wave b{animation:siege-front-echo .54s .05s ease-out both}
+.siege-arena.firing .siege-core{animation:siege-core-charge .57s ease-out both}
+.siege-disabled-fx,.siege-rebuild-fx{display:none;position:absolute;pointer-events:none;inset:5%;z-index:4;border-radius:50%}
+.siege-target.destroyed .siege-disabled-fx{display:block;animation:siege-small-discharge .38s ease-out both;background:radial-gradient(circle,#f5efab 0 9%,#ade4b89b 14%,#71d49d38 28%,#c68f4560 47%,transparent 65%)}
+.siege-target.destroyed .siege-disabled-fx span,.siege-target.destroyed .siege-disabled-fx em{display:block;position:absolute;inset:30%;border-radius:50%;box-shadow:-7px -6px 0 -5px #efe4a2,8px 4px 0 -5px #a1eab7,-6px 7px 0 -5px #b8d797,8px -5px 0 -5px #ebbc73}
+.siege-target.destroyed .siege-disabled-fx em{transform:rotate(46deg) scale(1.17)}
+.siege-target.destroyed img{animation:siege-disabled-settle .40s ease-out both}
+.siege-target.retiring{animation:siege-wave-retire .17s ease-out both}
+.siege-target.rebuild-wait{opacity:0}
+.siege-target.materializing{animation:siege-wave-arrival .42s cubic-bezier(.24,.59,.35,1) both}
+.siege-target.materializing .siege-rebuild-fx{display:block;animation:siege-socket-resolve .41s ease-out both;border:1px solid #95ebc88a;box-shadow:0 0 8px #64d2ad65,inset 0 0 10px #95ebc844}
+.siege-target.materializing img{animation:siege-relay-rise .42s cubic-bezier(.25,.66,.38,1) both}
+@keyframes siege-front-expansion{0%{opacity:.25;transform:translate(-50%,-50%) scale(.09)}12%{opacity:.58}29%{opacity:.92}79%{opacity:.82}100%{opacity:0;transform:translate(-50%,-50%) scale(1.18)}}
+@keyframes siege-front-echo{0%{opacity:0;transform:scale(.86)}26%{opacity:.62}100%{opacity:0;transform:scale(1.05)}}
+@keyframes siege-core-charge{0%{transform:scale(.94);filter:brightness(.89) drop-shadow(0 2px 6px #0d211c)}24%{transform:scale(1.045);filter:brightness(1.3) drop-shadow(0 0 8px #99f2cb9f)}100%{transform:none;filter:drop-shadow(0 2px 6px #0d211c)}}
+@keyframes siege-small-discharge{0%{opacity:.8;transform:scale(.30)}30%{opacity:.72;transform:scale(.79)}100%{opacity:0;transform:scale(1.34)}}
+@keyframes siege-disabled-settle{0%{opacity:1;filter:brightness(1.24) saturate(1.13)}23%{opacity:.82}100%{opacity:.32;filter:grayscale(1)}}
+@keyframes siege-wave-retire{0%{opacity:1}100%{opacity:0}}
+@keyframes siege-wave-arrival{0%{opacity:0}45%{opacity:.68}100%{opacity:1}}
+@keyframes siege-socket-resolve{0%{opacity:0;transform:scale(.57)}26%{opacity:.76}100%{opacity:0;transform:scale(1.09)}}
+@keyframes siege-relay-rise{0%{transform:translateY(5px) scale(.92);filter:brightness(.72)}100%{transform:none;filter:drop-shadow(0 3px 3px #050e0d)}}
+/* Explicit Fire Pulse stays visible with Reduced Motion. No flash, scale-up of the core,
+   debris, upward displacement, or bright hit burst; only lane travel and opacity cues. */
+.siege-arena.calm-shot.firing .siege-core{animation:none}
+.siege-arena.calm-shot.firing .siege-wave{display:block;width:95%;height:95%;animation:siege-quiet-wave .74s linear both}
+.siege-arena.calm-shot.firing .siege-wave i{background:none;border:1px solid #a3edcdc2;filter:none;box-shadow:0 0 7px #63cda462,inset 0 0 5px #64d4aa39}
+.siege-arena.calm-shot.firing .siege-wave b{display:none;animation:none}
+.siege-arena.calm-shot .siege-bolt.launched{display:block;width:8.5%;height:3px;animation-duration:var(--calm-flight);animation-timing-function:linear;box-shadow:none;background:linear-gradient(90deg,transparent,#86dca273 48%,#b3e9c7 82%,transparent)}
+.siege-arena.calm-shot .siege-bolt.wide{opacity:.35}
+.siege-arena.calm-shot .siege-target.destroyed .siege-disabled-fx,.siege-arena.calm-shot .siege-target.materializing .siege-rebuild-fx{display:none;animation:none}
+.siege-arena.calm-shot .siege-target.struck img,.siege-arena.calm-shot .siege-target.materializing img{animation:none}
+.siege-arena.calm-shot .siege-target.destroyed img{animation:siege-quiet-disable .28s linear both}
+.siege-arena.calm-shot .siege-target:is(.struck,.destroyed) .siege-damage{animation:siege-quiet-label .35s linear both}
+.siege-arena.calm-shot .siege-target.retiring{animation:siege-wave-retire .18s linear both}
+.siege-arena.calm-shot .siege-target.materializing{animation:siege-wave-arrival .24s linear both}
+@keyframes siege-quiet-wave{0%{opacity:0;transform:translate(-50%,-50%) scale(.17)}16%{opacity:.55}68%{opacity:.48}100%{opacity:0;transform:translate(-50%,-50%) scale(1.03)}}
+@keyframes siege-quiet-label{0%{opacity:0}21%,77%{opacity:1}100%{opacity:0}}
+@keyframes siege-quiet-disable{0%{opacity:.95;filter:grayscale(.18)}100%{opacity:.32;filter:grayscale(1)}}
+
+/* Three overlapping soft, asymmetrical smoke lobes: born only on true HP-zero contact. */
+.siege-target.destroyed .siege-disabled-fx{overflow:visible;inset:2%;opacity:1;background:none;animation:siege-smoke-drift .60s cubic-bezier(.17,.43,.38,1) both}
+.siege-target.destroyed .siege-disabled-fx :is(span,em,small){display:block;position:absolute;border-radius:50%;box-shadow:none;transform:none;background:radial-gradient(ellipse at 43% 47%,#c0c9ba9c 0 17%,#a2af9e7d 34%,#808e866a 51%,#60746a37 62%,transparent 75%)}
+.siege-target.destroyed .siege-disabled-fx span{inset:30% 13% 17% 26%;transform:scaleY(.68)}
+.siege-target.destroyed .siege-disabled-fx em{inset:17% 30% 34% 11%;transform:rotate(-27deg)}
+.siege-target.destroyed .siege-disabled-fx small{inset:11% 10% 36% 51%;opacity:.66;transform:rotate(24deg)}
+.siege-arena.calm-shot .siege-target.destroyed .siege-disabled-fx{display:block;animation:siege-smoke-quiet .50s ease-out both}
+@keyframes siege-smoke-drift{0%{opacity:0;transform:translate(0,1px) scale(.37)}16%{opacity:.7}44%{opacity:.70;transform:translate(-2px,-5px) scale(.95)}100%{opacity:0;transform:translate(-4px,-13px) scale(1.42)}}
+@keyframes siege-smoke-quiet{0%{opacity:0;transform:translateY(0) scale(.65)}24%{opacity:.46}100%{opacity:0;transform:translateY(-5px) scale(1.07)}}
+/* Keep the native receiver wells and all DOM nodes; stagger each socket's power cycle. */
+.siege-socket-fx{display:none;position:absolute;z-index:1;inset:2% 1% 9%;border-radius:50%;pointer-events:none}
+.siege-arena.rearming .siege-target.retiring,.siege-arena.rearming .siege-target.rebuild-wait,.siege-arena.rearming .siege-target.materializing{opacity:1;animation:none}
+.siege-target.retiring .siege-socket-fx{display:block;background:radial-gradient(ellipse,#0b16136a 37%,#5e76682d 66%,transparent 73%);animation:siege-socket-sleep .24s linear both}
+.siege-target.retiring img{animation:siege-unit-withdraw .22s ease-in both}
+.siege-target[data-hp="0"].retiring img{animation:siege-disabled-withdraw .22s ease-in both}
+.siege-target.retiring>i,.siege-target.rebuild-wait>i,.siege-target.materializing:not(.gauge-in)>i{visibility:hidden}
+.siege-target.rebuild-wait img{opacity:0}
+.siege-target.socket-warm .siege-socket-fx{display:block;background:radial-gradient(ellipse,#18272111 42%,#416c547d 60%,#95d7ae7a 68%,transparent 74%);animation:siege-socket-bootstrap .32s ease-out both}
+.siege-target.materializing .siege-rebuild-fx{z-index:3;display:block;animation:siege-outline-seat .36s ease-out both;box-shadow:0 0 6px #72caa54f,inset 0 0 8px #95ebc834}
+.siege-target.materializing img,.siege-target[data-hp="0"].materializing img{animation:siege-component-seat .30s ease-out both}
+.siege-target.gauge-in>i{visibility:visible;animation:siege-boot-gauge .16s ease-out both}
+.siege-arena.calm-shot.rearming .siege-target.retiring:not(.materializing) img{animation:siege-quiet-withdraw .18s linear both}
+.siege-arena.calm-shot.rearming .siege-target[data-hp="0"].retiring:not(.materializing) img{animation:siege-disabled-withdraw .18s linear both}
+.siege-arena.calm-shot.rearming .siege-target.materializing img,.siege-arena.calm-shot.rearming .siege-target[data-hp="0"].materializing img{animation:siege-quiet-seat .20s linear both}
+.siege-arena.calm-shot.rearming .siege-target.socket-warm .siege-socket-fx{filter:saturate(.55);animation:siege-socket-bootstrap .29s linear both}
+@keyframes siege-socket-sleep{0%{opacity:.6}100%{opacity:0}}
+@keyframes siege-unit-withdraw{0%{opacity:1}100%{opacity:0;transform:translateY(-3px) scale(.91)}}
+@keyframes siege-disabled-withdraw{0%{opacity:.32}100%{opacity:0}}
+@keyframes siege-quiet-withdraw{0%{opacity:1}100%{opacity:0}}
+@keyframes siege-socket-bootstrap{0%{opacity:0}34%{opacity:.62}82%{opacity:.40}100%{opacity:0}}
+@keyframes siege-outline-seat{0%{opacity:0}38%{opacity:.63}100%{opacity:0}}
+@keyframes siege-component-seat{0%{opacity:0;transform:translateY(-6px) scale(1.035)}36%{opacity:.53}100%{opacity:1;transform:none;filter:drop-shadow(0 3px 3px #050e0d)}}
+@keyframes siege-quiet-seat{0%{opacity:0}100%{opacity:1;filter:none}}
+@keyframes siege-boot-gauge{0%{opacity:0}100%{opacity:1}}
+
+/* Real claim count, not a decorative notification. The badge doesn't
+   participate in the navigation grid or change either control's shape. */
+.key[data-key=events][data-siege-claims]:not([data-siege-claims=""])::after,
+.siege-feature [data-siege=open][data-siege-claims]:not([data-siege-claims=""])::after{
+ content:attr(data-siege-claims);position:absolute;z-index:2;pointer-events:none;
+ min-width:16px;height:16px;padding:0 2px;box-sizing:border-box;border-radius:8px;
+ background:linear-gradient(#ffdc98,#d79445);color:#241a14;border:1px solid #452b19;
+ box-shadow:0 2px 5px #0a100ed0;font:700 10px/14px system-ui;letter-spacing:0;text-align:center
+}
+.key[data-key=events]::after{top:1px;right:4px}
+.siege-feature [data-siege=open]{position:relative;padding-inline:28px}
+.siege-feature [data-siege=open]::after{top:50%;right:6px;transform:translateY(-50%)}
+.siege-ledger [data-siege-claim-focus],.siege-press[data-siege-claim-focus]{
+ outline:2px solid #ffdf95;outline-offset:2px;scroll-margin-block:12px
+}

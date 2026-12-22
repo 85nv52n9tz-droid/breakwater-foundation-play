@@ -1,7 +1,11 @@
-import {createBoundedDistrictFrames} from './bounded-frame-loader.mjs';
+import {createBoundedDistrictFrames} from './bounded-frame-loader.mjs?rev=district-native-detail-2';
 const earthRoot='assets/earth/', hangarRoot='assets/ashglass/', stillRoot='assets/cosmetics-native/';
 const earthMeta=earthRoot+'earth-sharp-v6.json';
-export const districtFrame=ms=>48+Math.floor(Math.max(0,ms)/83.333333)%40;
+// Use the exact native map assembly phase length, then its authored idle frames.
+export const DISTRICT_BUILD_MS=4480;
+export const districtFrame=ms=>ms<DISTRICT_BUILD_MS
+ ? Math.min(47,Math.floor(Math.max(0,ms)*48/DISTRICT_BUILD_MS))
+ : 48+Math.floor(Math.max(0,ms-DISTRICT_BUILD_MS)*12/1000)%40;
 export const globeFrame=(ms,k)=>Math.floor((Math.max(0,ms)*1.69%k.idleDurationMs)*k.idleFrames/k.idleDurationMs);
 const ease=f=>(f=Math.min(1,Math.max(0,f)),f*f*(3-2*f));
 // Maps open/close with a flight event; 1s open / 600ms closed are inspection-only holds.
@@ -22,7 +26,7 @@ export function makeNativePreview({type,id,name,meta,thumb,motion}){
  const still=make('img','cosmetics-native-still');still.alt=name;still.hidden=true;
  const canvas=make('canvas','cosmetics-native-canvas');canvas.hidden=true;canvas.setAttribute('aria-label',name);canvas.setAttribute('role','img');
  const ctx=canvas.getContext('2d');art.append(still,canvas);
- let live=true,animate=false,serial=0,raf=0,starter=null,prepareJob,posterJob,cache=null,restoreSource=null;
+ let live=true,animate=false,serial=0,raf=0,starter=null,mode='idle',prepareJob,posterJob,cache=null,restoreSource=null;
  const aborter=typeof AbortController==='function'?new AbortController():null;
  const json=async url=>{const r=await fetch(url,aborter?{signal:aborter.signal}:undefined);if(!r.ok)throw Error('Preview layout unavailable');return r.json();};
  const setStill=(img)=>{if(!live)return;restoreSource=img.src;still.src=img.src;delete art.dataset.fallback;
@@ -32,7 +36,7 @@ export function makeNativePreview({type,id,name,meta,thumb,motion}){
   const m=type==='hangar'?(id==='breakwater'?await (starter??=json(earthMeta)):meta):null;
   if(!live)throw Error('Preview closed');
   if(type==='hangar'&&!m?.poster)throw Error('Missing native poster');
-  const img=await loadImage(type==='district'?src(stillRoot,id+'.webp'):src(id==='breakwater'?earthRoot:hangarRoot,m.poster));
+  const img=await loadImage(type==='district'?(src(stillRoot,id+'.webp')+'?rev=district-native-detail-2'):src(id==='breakwater'?earthRoot:hangarRoot,m.poster));
   setStill(img);return img;
  }
  const nativePoster=()=>posterJob??=poster().catch(error=>{posterJob=null;fallback();throw error;});
@@ -47,6 +51,8 @@ export function makeNativePreview({type,id,name,meta,thumb,motion}){
    if(!live)return null;
    const deck=cache=createBoundedDistrictFrames({packLimit:1,framesPerPack:8,parallel:2});
    await deck.prepare(id);
+   if(!live){deck.close();return null;}
+   deck.request(id,0);
    let last=-1;
    return ms=>{
     const request=districtFrame(ms),row=deck.request(id,request);
@@ -92,25 +98,38 @@ export function makeNativePreview({type,id,name,meta,thumb,motion}){
   };
  }
  const toggle=make('button');toggle.type='button';
- function label(){toggle.textContent=animate?'Pause animation':'Play animation';toggle.setAttribute('aria-pressed',String(animate));}
- function stop(){
-  animate=false;serial++;cancelAnimationFrame(raf);canvas.hidden=true;still.hidden=!(restoreSource||art.dataset.fallback);
+ function label(){
+  const labels={idle:'Play animation',loading:'Loading animation…',playing:'Pause animation',failure:'Retry animation'};
+  toggle.textContent=labels[mode];toggle.setAttribute('aria-pressed',String(mode==='playing'));
+  toggle.setAttribute('aria-busy',String(mode==='loading'));
+ }
+ function stop(next='idle'){
+  animate=false;mode=next;serial++;cancelAnimationFrame(raf);canvas.hidden=true;still.hidden=!(restoreSource||art.dataset.fallback);
   if(restoreSource&&still.getAttribute('src')!==restoreSource)still.src=restoreSource;label();
  }
  async function play(){
-  if(!live||animate||!ctx)return;animate=true;const seq=++serial;label();
+  if(!live||animate)return;
+  if(!ctx){stop('failure');return;}
+  animate=true;mode='loading';const seq=++serial;label();
+  const job=prepareJob??=build();
   try{
-   const draw=await (prepareJob??=build());if(!draw)throw Error('No animation');
+   const draw=await job;if(!draw)throw Error('No animation');
    if(!live||seq!==serial){if(!live)cache?.close();return;}
    let elapsed=0,previous=null;
    const tick=t=>{
     if(!live||!animate||seq!==serial||!art.isConnected)return;
-    if(!document.hidden){if(previous!==null)elapsed+=Math.min(t-previous,110);previous=t;draw(elapsed);}
-    else previous=null;
+    if(!document.hidden){
+     if(previous!==null&&mode==='playing')elapsed+=Math.min(t-previous,110);
+     previous=t;draw(elapsed);
+     if(mode==='loading'&&!canvas.hidden){mode='playing';label();}
+    }else previous=null;
     raf=requestAnimationFrame(tick);
    };
    raf=requestAnimationFrame(tick);
-  }catch{if(live&&seq===serial){prepareJob=null;cache?.close();stop();}}
+  }catch{
+   if(prepareJob===job){prepareJob=null;cache?.close();cache=null;}
+   if(live&&seq===serial)stop('failure');
+  }
  }
  const motionChange=()=>{if(motion.matches)stop();};
  motion.addEventListener?.('change',motionChange);

@@ -18,9 +18,15 @@ export function mountResearch(root){
  const caption=dom('p','res-indicator','Local research supplies');picker.append(caption);
  const choose=(b,focus=true)=>{selected=b;choice=null;announcement='';render();root.scrollTop=0;if(focus)tree.querySelector('button')?.focus({preventScroll:true})};
  for(const [i,b] of branches.entries()){
-  const button=dom('button','res-branch'),copy=dom('span',null,b.name),art=dom('img');
+  const button=dom('button','res-branch'),copy=dom('span','res-branch-label'),art=dom('img','res-branch-emblem');
+  const title=dom('img','res-branch-title-render'),fallback=dom('span','res-branch-title-fallback',b.name);
+  title.alt='';title.setAttribute('aria-hidden','true');title.width=608;title.height=84;
+  title.onload=()=>copy.setAttribute('data-title-ready','');
+  title.onerror=()=>copy.removeAttribute('data-title-ready');
+  copy.append(fallback,title);title.src=suffix+'lettering/'+b.id+'-hangar-match-v5.webp';
   button.type='button';art.src=suffix+b.art+'.webp';art.alt='';art.width=108;art.height=72;button.dataset.branch=b.id;
-  button.append(dom('small',null,String(i+1).padStart(2,'0')),copy,art);
+  const rank=dom('small','res-branch-rank',['I','II','III','IV','V'][i]);
+  rank.setAttribute('aria-hidden','true');button.append(rank,copy,art);
   picker.append(button);button.onclick=()=>choose(b);
  }
  const treeTop=dom('div','res-tree-top'),branchBack=dom('button','res-back','Branches'),branchName=dom('h2'),board=dom('div','res-board');

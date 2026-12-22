@@ -201,13 +201,18 @@
     (!area||len(sub(p,area.center))>area.footprint+2)&&(!i||emp.clear(candidate.tab[i-1].p,p,fields,1));
   })):null;
   const orbit=partial??baseOrbit,activeWorkMs=partial?workMs*partial.length/baseOrbit.length:workMs;
-  const want=orbit?Math.min(1,(orbit.length/activeWorkMs)/(distance/duration)):0,flow=clamp(want*.835/(1-want*.08),0,1);
-  const useWorkTime=orbit&&want>=.9999?Math.max(activeWorkMs,orbit.length*duration/distance):activeWorkMs;
+  const exactGatherWork=opts.action==='gather'&&Number.isFinite(opts.travelWorkMs);
+  const travelWork=exactGatherWork?opts.travelWorkMs:activeWorkMs;
+  const want=orbit?Math.min(1,(orbit.length/travelWork)/(distance/duration)):0,flow=clamp(want*.835/(1-want*.08),0,1);
+  const useWorkTime=!exactGatherWork&&orbit&&want>=.9999?Math.max(activeWorkMs,orbit.length*duration/distance):activeWorkMs;
   const rampOut=inverse(cabin/distance,flow);
   const throatFraction=clamp((cabin+21)/distance,0,1),throatTime=duration*inverse(throatFraction,flow);
   // Stretch the open leg, keeping the apron and target approach at their original speed.
   const cruiseStart=Math.max(throatTime,duration*.17),cruiseEnd=duration*.84;
-  const extra=opts.campaign&&cruiseEnd-cruiseStart>duration*.15?duration*.12:0;
+  // v2 is carried with the order. Tickets that were already in flight keep
+  // the previous reconstruction, including saved traffic windows and contact.
+  const cruiseExtra=opts.cruisePacing===2?.2544:.12;
+  const extra=opts.campaign&&cruiseEnd-cruiseStart>duration*.15?duration*cruiseExtra:0;
   const legMs=duration+extra;
   function outboundDistance(elapsed){
    if(!extra||elapsed<=cruiseStart)return motion(elapsed/duration,flow)*distance;

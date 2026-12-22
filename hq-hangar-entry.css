@@ -1,0 +1,15 @@
+#foundation-hq-hangar{margin:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;background:#0a1010;color:#efd9aa;overflow:hidden}
+#foundation-hq-hangar[open]{display:block;position:fixed;inset:0;width:100vw;height:100dvh}
+#foundation-hq-hangar::backdrop{background:#060a0adb}
+#foundation-hq-hangar .hq-hangar-rail{position:absolute;z-index:2;bottom:max(9px,env(safe-area-inset-bottom));left:max(9px,env(safe-area-inset-left));margin:0;padding:0;background:none}
+#foundation-hq-hangar .hq-hangar-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#foundation-hq-hangar .hq-hangar-back{width:48px;height:48px;padding:2px;display:grid;place-items:center;background:none;border:0;cursor:pointer;border-radius:6px}
+#foundation-hq-hangar .hq-hangar-back img{display:block;width:44px;height:44px}
+#foundation-hq-hangar .hq-hangar-back:active img{content:url(pilot/art/pilot-back-active.webp)}
+#foundation-hq-hangar:focus,#foundation-hq-hangar .hq-hangar-back:focus{outline:none;box-shadow:none}
+#foundation-hq-hangar .hq-hangar-back{-webkit-tap-highlight-color:transparent}
+#foundation-hq-hangar .hq-hangar-back:focus-visible img{filter:drop-shadow(0 0 4px #f6d994);transform:scale(1.045)}
+#foundation-hq-hangar .hq-hangar-movie-panel{position:absolute;inset:0;background:#0a1010}
+#foundation-hq-hangar .hq-hangar-movie{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent;display:block}
+#foundation-hq-hangar .hq-hangar-loop[hidden]{display:none}
+@media (max-width:650px) and (orientation:portrait){#foundation-hq-hangar .hq-hangar-movie{object-fit:cover}}

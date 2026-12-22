@@ -99,7 +99,7 @@ export function createFleetLive(canvas,{redwingFinish=false}={}){
   if(jobs.has(id))return jobs.get(id);
   const job=(async()=>{try{
    // Preserve save/store IDs. The richer Redwing remains an explicit art-only opt-in.
-   const artwork=redwingFinish&&id==='redwing-script'?'redwing-finish':id;
+   const artwork=id==='redwing-script'?'redwing-codex-v1':id;
    const getMesh=(name)=>fetch(new URL('./meshes/'+name+'.mesh?v='+(name==='ashglass-sablewing'?'ashglass-final-v3':'fleet-material-v2')+'-packed-gzip-v1',import.meta.url));
    let response;
    try{response=await getMesh(artwork);}catch(e){if(artwork===id)throw e;}

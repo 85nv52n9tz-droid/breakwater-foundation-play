@@ -1,26 +1,35 @@
-import {drawHeartFront,heartFrontURL,heartFrontState,makeHeartMotion} from './heart-health.mjs?rev=reboot-1-idle-1';
+import {createCauterVisit} from './cauter-visit.mjs?rev=4-salvage-long-departure-1';
+import {currentHQHangarBridge, houseHit, openHQHangar, paintHQHangarKey, HQ_HANGAR_EVENT} from './hq-hangar-map.mjs?v=3d-emblems-2';
+import {paintCitadel,citadelEmitter} from './citadel-art.mjs?rev=animated-v2';
+import {drawHeartFront,heartFrontURL,heartFrontState,makeHeartMotion,heartAllowsXL,HEART_IDLE_RATE} from './heart-health.mjs?rev=reboot-1-idle-fluid-2';
 const heartMotion=makeHeartMotion();
-import {fanPixel} from './heart-pulse-visual.mjs?rev=tail-chase-1';
+import {fanPixel} from './heart-pulse-visual.mjs?rev=tail-red-1';
 import {arrival as ashglassArrival,seconds as ashglassArrivalSeconds} from './ashglass-arrival.mjs';
 import {padPose,berth,berthHQClearance,lightPad,persistOrders,resumeOrders} from './berth.mjs?rev=heart-tail-volley-5';
-import {createAshglassPreview} from './ashglass-preview.mjs?rev=foundation-cosmetics-4-native-cosmetics-2';
-import {drawCombatSurge,paintVolleyImpact} from './combat-surge.mjs?rev=tail-chase-1';
+import {createAshglassPreview} from './ashglass-preview.mjs?rev=foundation-cosmetics-4-native-cosmetics-2-district-play-1-detail-2';
+import {drawCombatSurge,paintVolleyImpact} from './combat-surge.mjs?rev=tail-red-1-node-retaliation-1-heart-flanks-readability-2';
 import {drawCombatIndicator,combatIndicatorVisible} from './combat-indicator.mjs';
-import {createFleetDrawer} from './fleet-drawer.mjs?rev=foundation-catalog-1';
+import {createFleetDrawer} from './fleet-drawer.mjs?rev=redwing-codex-1';
 import {drawWorkFinish} from './work-finish.mjs?rev=3';
-import {siteCardLayout,siteCardTheme} from './site-card.mjs';
-import {trackedCenter,trackDuration,trackSample,trackedCard} from './objective-track.mjs?v=1';
-import {breakwaterSurgeEnvelope,formatSurgeEta} from './grid-surge.mjs?rev=13';
+import {siteCardLayout,siteCardTheme,counterattackCopy,heartDuration,relayRecoveryCopy} from './site-card.mjs?v=counterattack-card-1-heart-timeline-1-middle-site-1-runoff-fragments-1';
+import {trackedCenter,trackDuration,trackSample} from './objective-track.mjs?v=1';
+import {breakwaterSurgeEnvelope} from './grid-surge.mjs?rev=13';
 import {makeSurgeVisual} from './surge-visual.mjs?rev=gentle-wake-1';
-import {makeSurgeTimerList} from './surge-timers.mjs';
+import {makeSurgeTimerList,showMapAlert} from './surge-timers.mjs?rev=launch-stack-1';
 const paintSurge=makeSurgeVisual();
-import {createCampaign} from './campaign-ui.mjs?rev=heart-health-hq-plus-2-reboot-1-tail-chase-1-track-1';
+import {createCampaign} from './campaign-ui.mjs?rev=salvage-clear-1';
 import {createMarchSlots} from './march-slots.mjs';
-import {drawWorkEffect} from './work-effects.mjs?rev=33';
+import {drawWorkEffect} from './work-effects.mjs?rev=player-pulse-1-contact-1';
+import {readyEquippedMarch} from './ready-march-selection.mjs?v=1';
+import {mapMarchFocusToken,matchingMarch,beginMarchFocus,marchFocusCenter} from './map-march-focus.mjs';
+import {mapMarchStatus} from './map-march-status.mjs?v=1';
 import {reserveHangar,marchPose} from './hangar-traffic.mjs?rev=heart-tail-1';
 import {paintPose} from './fleet-gl/fallback-pose.mjs';
 import {createDataColumn} from './fleet-gl/data-column.mjs?rev=9';
+import {flightVisualScale} from './flight-display.mjs?rev=3';
+import {createFlightSpacing} from './flight-spacing.mjs';
 import {chooseBuildingDetail,cameraZoom,shipCameraCenter,pinchIntent,pinchCamera,stableMapRatio,reuseCameraScene} from './map-zoom.mjs?rev=36';
+import {createTerrainTileCache} from './terrain-tile-cache.mjs?v=1';
 const $=s=>document.querySelector(s),canvas=$('#land'),layer=$('#actors'),act=layer.getContext('2d');
 // Keep terrain and its anchored models in one presented surface. The lower-resolution
 // terrain is cached offscreen and repainted only when camera or visible tiles change.
@@ -29,6 +38,10 @@ const {sites,bounds}=atlas,hq=sites.find(d=>d.id==='hq'),zones=new Map(sites.map
 const colors={home:'#ffcb82',occupied:'#e88a6f',ordinary:'#e8dcc0',reclaimed:'#a8c9ac'};
 const objectivePanel=$('#empPanel'),siteCard=$('#details');
 const siteCardOpen=()=>!siteCard.hidden&&siteCard.dataset.transition!=='dispatch';
+const cauterVisit=createCauterVisit({
+ actions:$('#site-action-buttons'),visit:$('#cauter-visit-button'),cockpit:$('#cauter-cockpit-button'),selected:()=>target,visible:site=>campaign?.see(site)===true,
+ cleared:site=>campaign?.cleared(site.zone)===true, cardOpen:siteCardOpen,fallbackFocus:canvas
+});
 let prismExitTimer,siteDispatchFailure,objectivePan,pendingTrack;
 function closeCardForDispatch(){
  if(reduced.matches){siteCard.hidden=true;return;}
@@ -50,7 +63,7 @@ function readPlayerHQ(){
 function siegeFlightCredits(outcome){
  if(!outcome?.ok)return [];
  const {type}=outcome;
- if(type==='gather'&&Number.isSafeInteger(outcome.amount)&&outcome.amount>0)return [['gather-haul',outcome.amount]];
+ if(type==='gather'){const committed=outcome.siegeGatherCredit??outcome.amount;return Number.isSafeInteger(committed)&&committed>0?[['gather-haul',committed]]:[];}
  if(type==='scout')return [['recon',1]];
  if(type==='support-offline')return [['assault',1]];
  if(type==='heart-offline')return outcome.firstClear?[['assault',1],['campaign',1]]:[['assault',1]];
@@ -80,11 +93,11 @@ const ashglassIV=()=>ashglass.state.current.district==='ashglass';
 const marchCount=()=>ashglassIV()||!!fleet.slots[3]?4:3;
 let ashglassRevealAt=null,sablewingLive=false;
 const sablewingDemo={ship:ASHGLASS_MARCH,slot:3,model3d:false,exactBank:true};
-let selectedMarch=0,followMarch=0,cameraMarch=-1,followSince=0;
+let selectedMarch=0,followMarch=0,cameraMarch=-1,followSince=0,marchHudFocus=null;
 const landmarks=new Map();
 for(const b of placements){const old=landmarks.get(b.zone);if(!old||b.role==='heart'||old.role!=='heart'&&b.bw*b.bd>old.bw*old.bd)landmarks.set(b.zone,b);}
-const AIR=$('#flightSprite'),air=AIR.getContext('2d'),tiles=new Map();
-const apron=44,buildingDetail=new Map(),buildingUltra=new Map();let viewSnapshot=null,lastRasterAt=0,detailDirty=true,pinchStarted=0,detailSettle=0,cameraInputUntil=0;
+const AIR=$('#flightSprite'),air=AIR.getContext('2d');
+const apron=44,buildingDetail=new Map(),buildingUltra=new Map();let viewSnapshot=null,lastRasterAt=0,detailDirty=true,detailSettle=0,cameraInputUntil=0;
 const stillRates={earth:1.69,buildings:1.55};
 const terrainTile={size:1024,unit:5,cols:8,rows:5,threshold:2.8};
 let lastStatusDraw=0,launchPending=false,flight3d=null;
@@ -92,7 +105,7 @@ const SOLID=$('#flightModel');
 let flight3dLoad;
 async function prepare3d(id){
  if(!flight3dLoad){
-  flight3dLoad=import('./fleet-gl/fleet-live.mjs?rev=alpha-lossless-1').then(m=>flight3d=m.createFleetLive(SOLID)).catch(()=>null);
+  flight3dLoad=import('./fleet-gl/fleet-live.mjs?rev=redwing-codex-1').then(m=>flight3d=m.createFleetLive(SOLID)).catch(()=>null);
  }
  try{return !!(await (await flight3dLoad)?.prepare(id));}catch{return false;}
 }
@@ -107,29 +120,34 @@ function bound(){center[0]=limited(center[0],bounds.x+99,bounds.x+bounds.w-99);c
 // A camera change only invalidates. Terrain, water alignment and actor projection all
 // commit from the same frame, including unthrottled pointer/pinch camera frames.
 function draw(){baseDirty=true;}
-function highDetail(left,top,right,bottom,x,y){
+const terrain=createTerrainTileCache({
+ load:key=>new Promise((resolve,reject)=>{
+  const pic=new Image();pic.decoding='async';
+  pic.onload=()=>{
+   // Safari can reject decode under pressure; a valid loaded image is a safe fallback.
+   Promise.resolve().then(()=>pic.decode?.()).catch(()=>{}).then(()=>pic.naturalWidth>0?resolve(pic):reject(Error('Empty terrain tile')));
+  };
+  pic.onerror=()=>reject(Error('Terrain tile could not load'));
+  pic.src='clifftop-detail/'+key+'.webp?rev=cliffworks-1';
+ }),
+ ready:()=>{detailDirty=true;}
+});
+function highDetail(left,top,right,bottom,x,y,settling){
  const d=terrainTile;
- if(scale*ratio<d.threshold)return 0;
+ if(scale*ratio<d.threshold){terrain.visit([], {settling});return 0;}
  const a=Math.max(0,Math.floor(left*d.unit/d.size)),b=Math.max(0,Math.floor(top*d.unit/d.size));
  const c=Math.min(d.cols-1,Math.floor(right*d.unit/d.size)),e=Math.min(d.rows-1,Math.floor(bottom*d.unit/d.size));
- let n=0;
- for(let row=b;row<=e;row++)for(let col=a;col<=c;col++){
-   const k=col+'-'+row;
-   let o=tiles.get(k);
-   if(!o){
-    o=new Image();o.decoding='async';o.onload=()=>{detailDirty=true;};o.src='clifftop-detail/'+k+'.webp';
-    tiles.set(k,o);
-   }else{tiles.delete(k);tiles.set(k,o);}
-   if(on(o)){
-    const px=col*d.size,py=row*d.size;
-    ctx.drawImage(o,x+px*scale/d.unit,y+py*scale/d.unit,o.naturalWidth*scale/d.unit,o.naturalHeight*scale/d.unit);
-    n++;
-   }
- }
- while(tiles.size>Math.max(16,(c-a+1)*(e-b+1)+3))tiles.delete(tiles.keys().next().value);
- return n;
+ const desired=[],mx=(left+right)*d.unit/(2*d.size),my=(top+bottom)*d.unit/(2*d.size);
+ for(let row=b;row<=e;row++)for(let col=a;col<=c;col++)desired.push({
+  key:col+'-'+row,px:col*d.size,py:row*d.size,distance:(col+.5-mx)**2+(row+.5-my)**2
+ });
+ desired.sort((aa,bb)=>aa.distance-bb.distance);
+ const loaded=terrain.visit(desired,{settling});
+ for(const {pic,px,py} of loaded)
+  ctx.drawImage(pic,x+px*scale/d.unit,y+py*scale/d.unit,pic.naturalWidth*scale/d.unit,pic.naturalHeight*scale/d.unit);
+ return loaded.length;
 }
-function paintBase(){
+function paintBase(settling){
  if(!center)return;
  const rx=landCache.width/(w+2*apron),ry=landCache.height/(h+2*apron);
  ctx.setTransform(rx,0,0,ry,apron*rx,apron*ry);
@@ -142,11 +160,14 @@ function paintBase(){
   const right=limited((w+apron-x)/scale,0,bounds.w),bottom=limited((h+apron-y)/scale,0,bounds.h);
   if(right>left&&bottom>top){
     ctx.drawImage(img,left*img.naturalWidth/bounds.w,top*img.naturalHeight/bounds.h,(right-left)*img.naturalWidth/bounds.w,(bottom-top)*img.naturalHeight/bounds.h,x+left*scale,y+top*scale,(right-left)*scale,(bottom-top)*scale);
-    const total=highDetail(left,top,right,bottom,x,y);
+    const total=highDetail(left,top,right,bottom,x,y,settling);
     if(canvas.dataset.detail!==String(total))canvas.dataset.detail=String(total);
   }
  }
- baseDirty=false;detailDirty=false;
+ baseDirty=false;
+ // A last moving render may run after the final background decode and before
+ // the gesture timer elapses. Preserve that pending detail through the settle.
+ detailDirty=settling&&terrain.pendingAdmission();
 }
 function image(path){
  if(imgs.has(path))return imgs.get(path);
@@ -171,43 +192,53 @@ const ashglass=createAshglassPreview({
 });
 
 const isMobile=()=>w<=840||/iPhone|iPad|Android/i.test(navigator.userAgent)||new URLSearchParams(location.search).has('tiles');
-small.onload=large.onload=()=>{detailDirty=true;};small.src='clifftops-map.webp';
+small.onload=large.onload=()=>{detailDirty=true;};small.src='clifftops-map.webp?rev=cliffworks-1';
 function sizeActorBuffer(){
  const fullW=w+2*apron,fullH=h+2*apron;
  actorRatio=stableMapRatio(fullW,fullH,isMobile(),devicePixelRatio);
  const W=Math.round(fullW*actorRatio),H=Math.round(fullH*actorRatio);
  if(layer.width!==W||layer.height!==H){layer.width=W;layer.height=H;return true;}return false;
 }
+let lastShellDPR=0;
 function shellSize(){
- w=innerWidth;h=innerHeight;
+ const dpr=devicePixelRatio||1, W=innerWidth,H=innerHeight;
+ if(w===W&&h===H&&lastShellDPR===dpr)return;
+ w=W;h=H;lastShellDPR=dpr;
  const fullW=w+2*apron,fullH=h+2*apron;
  ratio=Math.min(1.72,devicePixelRatio||1,Math.sqrt(2.2e6/(fullW*fullH)));
 
- landCache.width=Math.round(fullW*ratio);landCache.height=Math.round(fullH*ratio);
+const landW=Math.round(fullW*ratio),landH=Math.round(fullH*ratio);
+ if(landCache.width!==landW)landCache.width=landW;
+ if(landCache.height!==landH)landCache.height=landH;
  sizeActorBuffer();
  Object.assign(layer.style,{left:-apron+'px',top:-apron+'px',width:fullW+'px',height:fullH+'px',transform:'none'});
  viewSnapshot=null;detailDirty=true;
  if(!center)focusHQ();
- if(siteCardOpen()&&target)placeSiteCard(target,true);
+ if(siteCardOpen()&&target)placeSiteCard(target);
  draw();
 }
 function focusHQ(){cancelObjectivePan();center=[hq.u,hq.v+22];scale=w<650?Math.min(2.75,(w-22)/152):Math.min(2.88,(h-172)/207);scale=Math.max(1.15,scale);draw();}
 function overview(){cancelObjectivePan();center=[bounds.x+bounds.w/2,bounds.y+bounds.h/2];scale=Math.max(.175,Math.min((w-22)/bounds.w,(h-154)/bounds.h));draw();}
-function setFollow(v){if(v)cancelObjectivePan();if(v&&!follow)cameraMarch=-1;follow=v;$('#follow').setAttribute('aria-pressed',String(v));}
+function setFollow(v){marchHudFocus=null;if(v)cancelObjectivePan();if(v&&!follow)cameraMarch=-1;follow=v;$('#follow').setAttribute('aria-pressed',String(v));}
 function zoom(f,x=w/2,y=h/2){
  cancelObjectivePan();
  const c=cameraZoom(center,scale,scale*f,[x,y],w,h,bounds);center=c.center;scale=c.scale;detailSettle=performance.now()+150;draw();
 }
 function note(text){if(text===activeLabel)return;activeLabel=text;state.textContent=text;}
+const gatherOccupied=b=>campaign?.action(b)==='gather'&&campaign.destinationBusy(b);
 function phaseControls(){
  const selected=skinMenu.value&&shops.get(skinMenu.value);const art=selected&&image(prefix.fleet+selected.url);
  const busy=fleet.slots[selectedMarch],skinLocked=campaign?.skinLocked('march-'+selectedMarch),all=fleet.count()===marchCount();
- const permitted=target&&campaign?.usable(target);
- const label=ashglass.blocking?'District assembly':all?'All marches out':permitted?.reason==='ship-repairing'?'Ship repairing':launchPending?'Preparing…':campaign?.button(target)??'Dispatch';
- $('#action').disabled=!ready||all||launchPending||ashglass.blocking||!target||!on(art)||!permitted?.ok;
+ const permitted=target&&campaign?.usable(target),action=campaign?.action(target);
+ const occupied=gatherOccupied(target),name=campaign?.button(target)??'Dispatch';
+ const label=ashglass.blocking?'District assembly':occupied?(name.startsWith('Gather')?name:'Gather'):all?'All marches out':permitted?.reason==='ship-repairing'?'Ship repairing':launchPending?'Preparing…':name;
+ // An occupied Gather remains tappable to explain the reservation, even if no march is free.
+ $('#action').disabled=!ready||ashglass.blocking||!target||(!occupied&&(all||launchPending||!on(art)||!permitted?.ok));
  $('#action').textContent=label;
  const desc=$('#desc');
- const problem=target&&permitted&&!permitted.ok?campaign.reason(permitted):siteDispatchFailure?.id===target?.id?siteDispatchFailure?.message:'';
+ if(siteDispatchFailure?.reason==='destination-busy'&&siteDispatchFailure.id===target?.id&&!occupied)siteDispatchFailure=null;
+ const failure=siteDispatchFailure?.id===target?.id?siteDispatchFailure:null;
+ const problem=occupied&&failure?.reason==='destination-busy'?failure.message:target&&permitted&&!permitted.ok?campaign.reason(permitted):failure?.message??campaign?.supportHint(target)??'';
  desc.hidden=!problem;if(problem)desc.textContent=problem;
  skinMenu.disabled=!!busy||launchPending||!!skinLocked||(ashglassIV()&&selectedMarch===3);
  if(ashglassOption)ashglassOption.disabled=ashglassIV()&&selectedMarch!==3;
@@ -215,11 +246,37 @@ function phaseControls(){
  for(let n=0;n<fleet.size;n++){
   const button=marchButtons[n],plan=fleet.slots[n];
   button.hidden=n>=marchCount();button.disabled=launchPending||button.hidden;button.dataset.active=String(!!plan);button.setAttribute('aria-pressed',String(n===selectedMarch));
-  button.textContent=(n+1)+' · '+(plan?.uiPhase??(plan?'Away':campaign?.shipReady('march-'+n)===false?'Repairing':'Ready'));
+  const gatherOnly=action==='gather'&&permitted?.ok&&campaign?.shipReady('march-'+n)===false&&
+   (!campaign.skinLocked('march-'+n)||!campaign.shipState('march-'+n).nameId||campaign.shipState('march-'+n).nameId===fleet.skins[n]);
+  button.textContent=(n+1)+' · '+(plan?.uiPhase??(plan?'Away':gatherOnly?'Ready to gather':campaign?.shipReady('march-'+n)===false?'Repairing':'Ready'));
   button.title=plan?'Follow '+plan.target.name:'Select march '+(n+1);
  }
  fleetDrawer.update();ashglass.update();
 }
+function readyMarchAlternative(action=campaign?.action?.(target)){
+ if(!ready||!campaign||launchPending||ashglass.blocking)return -1;
+ return readyEquippedMarch({
+  slots:fleet.slots,skins:fleet.skins,count:marchCount(),selected:selectedMarch,
+  canLaunch:n=>campaign.shipReady('march-'+n,action),
+  skinLocked:(n,id)=>{const hull='march-'+n,held=campaign.shipState(hull).nameId;return campaign.skinLocked(hull)&&!!held&&held!==id;},
+  canUseSkin:(n,id)=>shops.has(id)&&(n!==3||ashglassIV())&&
+   (!ashglassIV()||(n===3?id===ASHGLASS_MARCH:id!==ASHGLASS_MARCH))&&
+   Array.from(skinMenu.options).some(opt=>opt.value===id)
+ });
+}
+function selectEquippedAlternative({busy=false,action=campaign?.action?.(target)}={}){
+ if(!ready||!campaign||launchPending||ashglass.blocking)return false;
+ const selectedActive=!!fleet.slots[selectedMarch],healing=campaign.shipReady('march-'+selectedMarch,action)===false;
+ if(selectedActive?!busy:!healing)return false;
+ const n=readyMarchAlternative(action);
+ if(n<0)return false;
+ // Do not call selectMarch()/onchange: that route also stores skin and repair preferences.
+ selectedMarch=n;skinMenu.value=fleet.skins[n];
+ const art=image(prefix.fleet+shops.get(skinMenu.value).url);
+ if(!on(art))art.addEventListener('load',phaseControls,{once:true});
+ return true;
+}
+
 function selectMarch(n,focus=false){
  if(n>=marchCount())return;selectedMarch=n;
  const plan=fleet.slots[n];
@@ -235,7 +292,7 @@ marchButtons.forEach((b,n)=>b.onclick=()=>selectMarch(n,true));
 const dockTop=()=>$('#map-dock')?.getBoundingClientRect().top??h;
 function cancelObjectivePan(){objectivePan=null;pendingTrack=null;}
 function finishObjectivePan(pan){
- if(target!==pan.target)return;
+ if(target!==pan.target||pan.inspect)return;
  openInfo(pan.target,'tracked');
  const action=$('#action');
  if(pan.fromTrackKeyboard&&document.activeElement===$('#emp-mission')&&!action.disabled)
@@ -244,7 +301,9 @@ function finishObjectivePan(pan){
 function tickObjectivePan(time){
  const pan=objectivePan;if(!pan)return;
  const frame=trackSample(pan.from,pan.to,pan.start,reduced.matches?0:pan.duration,time);
- center=frame.center;draw();
+ center=frame.center;
+ if(pan.inspect&&siteCardOpen()&&target===pan.target)placeSiteCard(target);
+ draw();
  if(frame.done){
   objectivePan=null;
   detailSettle=performance.now()+100;
@@ -267,24 +326,73 @@ function chooseObjective(t,{tracked=false}={}){
  objectivePan={from,to,start,duration:trackDuration(from,to,scale,reduced.matches),target:t,fromTrackKeyboard};
  if(!objectivePan.duration)tickObjectivePan(start);
 }
-function placeSiteCard(t,reveal=false){
- const roof=t.v-(t.height??8)*.60;
- let [x,y]=position(t.u,roof);
- const cw=siteCard.offsetWidth,ch=siteCard.offsetHeight;
- const tracked=siteCard.dataset.placement==='tracked';
- if(reveal&&!tracked){
-  const tx=limited(x,32,Math.max(32,w-32)),ty=limited(y,Math.min(h*.68,ch+36),Math.max(ch+36,h-72));
-  if(x!==tx||y!==ty){
-   center[0]+=(x-tx)/scale;center[1]+=(y-ty)/scale;bound();
-   [x,y]=position(t.u,roof);draw();
+function upperSiteHudBottom(){
+ const alert=$('#map-alert-stack')?.getBoundingClientRect();
+ let bottom=alert?.height?alert.bottom:0;
+ try{
+  const iframe=window.frameElement?.getBoundingClientRect();
+  if(iframe&&window.parent!==window)for(const id of ['pilot-entry','map-march-timers']){
+   const el=window.parent.document.getElementById(id),rect=el?.getBoundingClientRect();
+   if(el&&!el.hidden&&rect?.height)bottom=Math.max(bottom,rect.bottom-iframe.top);
   }
- }
- const pos=tracked
-  ?trackedCard({x,y,groundY:position(t.u,t.v)[1],width:w,height:h,dockTop:dockTop(),cardWidth:cw,cardHeight:ch})
-  :siteCardLayout({x,y,width:w,height:h,cardWidth:cw,cardHeight:ch});
+ }catch{/* Standalone and cross-origin embeds still use their own usable area. */}
+ return bottom;
+}
+function placeSiteCard(t){
+ const roof=t.v-(t.height??8)*.60,pan=objectivePan;
+ // Use the destination while panning so the centered card cannot flip.
+ const aim=pan?.inspect&&pan.target===t?pan.to:center;
+ const x=(t.u-aim[0])*scale+w/2,y=(roof-aim[1])*scale+h/2;
+ const groundY=(t.v-aim[1])*scale+h/2;
+ const cardHeight=Math.max(siteCard.offsetHeight,siteCard.scrollHeight+2);
+ const pos=siteCardLayout({x,y,groundY,width:w,height:h,dockTop:dockTop(),hudBottom:upperSiteHudBottom(),cardWidth:siteCard.offsetWidth,cardHeight});
  if(pos.opensBelow)siteCard.dataset.pinEdge='top';else delete siteCard.dataset.pinEdge;
- Object.assign(siteCard.style,{left:pos.left+'px',top:pos.top+'px'});
+ siteCard.toggleAttribute('data-pin-hidden',!pos.showPin);
+ const maxHeight=pos.maxHeight<cardHeight?pos.maxHeight+'px':'';
+ Object.assign(siteCard.style,{left:pos.left+'px',top:pos.top+'px',maxHeight,overflowY:maxHeight?'auto':''});
  siteCard.style.setProperty('--pin',pos.pin+'px');
+}
+function paintGatherPreview(t){
+ const row=$('#gather-preview'),quote=campaign?.gatherPreview(t);
+ row.hidden=!quote;
+ if(!quote)return;
+ const write=(selector,value)=>{const el=row.querySelector(selector);if(el.textContent!==value)el.textContent=value;};
+ const keys=['Signal data','AI salvage','Cells'];
+ for(const [i,kind] of keys.entries()){
+  const quantity=quote.supplies[kind],base=quote.baseSupplies[kind];
+  write('.gather-supply-'+i,`${quantity>base?base+' → ':''}${quantity} ${kind}`);
+ }
+ write('.gather-work',`Work: ${quote.workMs/1000}s`);
+ write('.gather-boost',quote.multiplier>1?`${quote.multiplier}× ${quote.focus}`:'');
+}
+function paintHeartCounterattack(t){
+ const el=$('#heart-counterattack'),timing=campaign?.heartRetaliation(t);
+ el.hidden=!timing;
+ if(!timing)return;
+ const lines={
+  '.heart-state':counterattackCopy(timing.phase,null,timing),
+  '.heart-reboot':heartDuration(timing.rebootMs),
+  '.heart-charge':heartDuration(timing.chargeMs),
+  '.heart-flight':`~${heartDuration(timing.flightMs)}`
+ };
+ for(const [selector,value] of Object.entries(lines)){
+  const field=el.querySelector(selector);if(field.textContent!==value)field.textContent=value;
+ }
+}
+function paintRelayRecovery(t){
+ const detail=$('#relay-recovery'),text=relayRecoveryCopy(campaign?.relayRecovery(t));
+ detail.hidden=!text;
+ if(text){const copy=detail.querySelector('span');if(copy.textContent!==text)copy.textContent=text;}
+}
+function paintFirstDefeat(t){
+ const row=$('#first-defeat'),bonus=campaign?.firstDefeatPreview(t);
+ row.hidden=!bonus;
+ if(!bonus)return;
+ row.dataset.status=bonus.status;
+ const set=(selector,text)=>{const el=row.querySelector(selector);if(el.textContent!==text)el.textContent=text;};
+ const available=bonus.status==='available';
+ set('.first-defeat-state',available?'One-time reward':bonus.status==='paid'?'Already collected':'Already defeated');
+ for(const [index,kind] of ['Signal data','AI salvage','Cells'].entries())set('.first-defeat-supply-'+index,available?`+${bonus.supplies[kind]} ${kind}`:'');
 }
 function openInfo(t,placement){
  if(!t){siteCard.hidden=true;return;}
@@ -296,16 +404,31 @@ function openInfo(t,placement){
  const name=siteCard.querySelector('h2');
  name.textContent=t.name;name.title=t.name;
  $('#status').textContent=({heart:'AI HOSTILE',support:'AI HOSTILE',gather:'SALVAGE LINK',scout:'FIELD SCAN'})[siteCard.dataset.theme];
- placeSiteCard(t,opening);
+ paintGatherPreview(t);
+ paintHeartCounterattack(t);
+ paintRelayRecovery(t);
+ paintFirstDefeat(t);
+ cauterVisit.update(t);
+ placeSiteCard(t);
 }
 function pick(t,info=false){
  if(!t)return;
  cancelObjectivePan();
- siteDispatchFailure=null;target=t;campaign?.select(t);if(!t.scout)destMenu.value=t.id;phaseControls();if(info)openInfo(t,'normal');draw();
+ siteDispatchFailure=null;target=t;selectEquippedAlternative();campaign?.select(t);if(!t.scout)destMenu.value=t.id;phaseControls();if(info)openInfo(t,'normal');draw();
+}
+function inspectSite(t){
+ // Reuse the animated camera track at the existing zoom.
+ setFollow(false);pick(t,false);
+ const from=[...center],to=trackedCenter(t,scale,w,h,dockTop(),bounds),start=performance.now();
+ objectivePan={from,to,start,duration:trackDuration(from,to,scale,reduced.matches),target:t,inspect:true};
+ openInfo(t,'normal');
+ if(!objectivePan.duration)tickObjectivePan(start);
 }
 function inspect(x,y){
  const v=world(x,y);
- if(Math.hypot(v[0]-hq.u,v[1]-hq.v)<6.5){focusHQ();$('#details').hidden=true;return;}
+ const nearHQ=Math.hypot(v[0]-hq.u,v[1]-hq.v)<6.5;
+ if(ready&&currentHQHangarBridge(window)&&(nearHQ||houseHit(hqBox(),x,y))&&openHQHangar(window)){$('#details').hidden=true;return;}
+ if(nearHQ){focusHQ();$('#details').hidden=true;return;}
  let best=null,val=Infinity;
  for(const p of placements){
   if(campaign&&!campaign.see(p))continue;
@@ -314,7 +437,7 @@ function inspect(x,y){
   const near=Math.hypot((x-sx)/rx,(y-sy+p.height*.40*scale)/ry);
   if(near<val&&near<=1){best=p;val=near;}
  }
- if(best)pick(best,true);else{$('#details').hidden=true;if(campaign?.fogged(...v))campaign.blockedClick();}
+ if(best)inspectSite(best);else{const wasOpen=siteCardOpen();siteCard.hidden=true;if(!wasOpen&&campaign?.fogged(...v))campaign.blockedClick();}
 }
 function svgArc(cx,cy,rad,stroke,fill){
  act.beginPath();act.ellipse(cx,cy,rad,rad*.51,0,0,2*Math.PI);
@@ -322,7 +445,8 @@ function svgArc(cx,cy,rad,stroke,fill){
  if(stroke){act.lineWidth=1;act.strokeStyle=stroke;act.stroke()}
 }
 function model(p,t,engaging=false,wall=Date.now()){
- const s=buildings?.sprites[p.role],img=s&&image(prefix.buildings+(buildings.image));
+ // Placement artwork may differ from gameplay role, which still owns actions and hitboxes.
+ const s=buildings?.sprites[p.artRole??p.role],img=s&&image(prefix.buildings+(buildings.image));
  const [x,y]=position(p.u,p.v);
  if(!s||!on(img))return;
  const pix=buildings.cellSize*scale*p.sc*PLANE/buildings.defaultScalePixelsPerWorldUnit;
@@ -333,9 +457,9 @@ function model(p,t,engaging=false,wall=Date.now()){
  const offline=campaign?.offline(p);
  const isHeart=p.role==='heart',hp=isHeart?campaign?.heartIntegrity(p):null;
  const offset=(p.u*13.73)%5.21;
- const phase=isHeart?heartMotion(p.id,t,hp,offline,reduced.matches,stillRates.buildings,s.cycleSeconds,offset):
+ const phase=isHeart?heartMotion(p.id,t,hp,offline,reduced.matches,HEART_IDLE_RATE,s.cycleSeconds,offset):
   offline?0:((t*.001*stillRates.buildings+offset)%s.cycleSeconds)/s.cycleSeconds;
- const demand=pix*actorRatio, wantHD=s.motionHD, wantXL=s.motionXL;
+ const demand=pix*actorRatio, wantHD=s.motionHD, wantXL=heartAllowsXL(isHeart,offline)?s.motionXL:undefined;
  const hi=wantHD&&(demand>=95||buildingDetail.get(p.id))?image(prefix.buildings+wantHD.file):null;
  const ultra=wantXL&&(demand>=205||buildingUltra.get(p.id))?image(prefix.buildings+wantXL.file):null;
  const locked=touches.size>0||t<detailSettle,nextHD=chooseBuildingDetail(demand,buildingDetail.get(p.id),locked,on(hi));
@@ -354,6 +478,7 @@ function model(p,t,engaging=false,wall=Date.now()){
  svgArc(x,y,Math.max(1.9,pix*.19),null,'#0c141655');
  const left=x-pix*s.anchor[0]/160,top=y-pix*s.anchor[1]/160;
  const front=isHeart?heartFrontState({hp,offline,engaging,reboot:campaign?.heartReboot(p),now:wall,reduced:reduced.matches}):null;
+ if(isHeart&&paintCitadel(act,p.id,x,y,scale*PLANE,phase,offline,front,f=>image(prefix.buildings+f),on))return;
  if(offline){
    const key=fidelity&&on(darkHD)?(fidelity===wantXL?'motionxl':'motionhd'):'static';
    const overlay=()=>{
@@ -453,11 +578,11 @@ function drawHQ(t,slot,box,transition){
  const at=position(hq.u,hq.v);
  for(const q of ashglass.pickHangar(transition,scale)){
   ashglass.drawLift(act,at,scale,transition,q);
-  if(q.id==='breakwater'||!ashglass.drawHangar(act,slot,at,scale,q.alpha,q.dy,q.id)){
+  if(q.id==='breakwater'){
    act.save();act.globalAlpha=q.alpha;
    drawBreakwaterHQ(t,slot,{...box,top:box.top-q.dy});
    act.restore();
-  }
+  }else ashglass.drawHangar(act,slot,at,scale,q.alpha,q.dy,q.id);
   ashglass.railCut(act,at,scale,q);
   ashglass.drawLift(act,at,scale,transition,q,true);
  }
@@ -495,6 +620,9 @@ function doorwayMask(f,s,x,y,dim,angle){
   const X=tx+fx*u+nx*v-x,Y=ty+fy*u+ny*v-y;
   return ((X*c+Y*sn)*100/dim+50).toFixed(2)+'% '+((-X*sn+Y*c)*100/dim+50).toFixed(2)+'%';
  }).join(',')+')';
+}
+function flightDisplaySize(plan,pose,zoom=scale){
+ return core.displaySize(zoom,pose.body)*flightVisualScale(zoom,plan,pose);
 }
 function flightVisualPlacement(f,s,dim,x,y){
  if(f.slot!==3&&ashglass.state.current.hangar!=='breakwater' && ashglass.manifest && s.rampDistance<36){
@@ -535,7 +663,7 @@ function spritePose(f,s,tile,heading,bank,exhaust){
 }
 function openAirframe(f,s,t){
  if(!f||!s?.visible){AIR.hidden=true;SOLID.hidden=true;return;}
- const angle=Math.atan2(s.dir[1],s.dir[0]),bank=smoothBank(f,s,t),power=reduced.matches?0:(s.exhaust??0),dim=core.displaySize(scale,s.body);
+ const angle=Math.atan2(s.dir[1],s.dir[0]),bank=smoothBank(f,s,t),power=reduced.matches?0:(s.exhaust??0),dim=flightDisplaySize(f,s);
  const [x,groundY]=q(s.p),y=groundY-(s.altitude??0)*scale;
  if(f.model3d&&flight3d?.draw(f.ship,angle,bank,power,s.viewElevation??62)){
   f.renderer='Live 3D';AIR.hidden=true;document.body.dataset.flightRenderer='live-3d';placeFlightCanvas(SOLID,f,s,dim,0,x,y);return;
@@ -546,7 +674,7 @@ function openAirframe(f,s,t){
 function openAux(n,f,s,t){
  const tile=aux[n],{canvas,context}=tile;
  if(!f||!s?.visible){canvas.hidden=true;return;}
- const [x,y]=q(s.p),dim=core.displaySize(scale,s.body),alt=(s.altitude??0)*scale,heading=Math.atan2(s.dir[1],s.dir[0]);
+ const [x,y]=q(s.p),dim=flightDisplaySize(f,s),alt=(s.altitude??0)*scale,heading=Math.atan2(s.dir[1],s.dir[0]);
  if(x<-dim||x>w+dim||y<-dim||y>h+dim){canvas.hidden=true;return;}
  const bank=f.exactBank?(s.bank??0)*28:smoothBank(f,s,t),power=reduced.matches?0:(s.exhaust??0);
  if(f.model3d&&flight3d?.draw(f.ship,heading,bank,power,s.viewElevation??62)){
@@ -576,11 +704,14 @@ function paintDataLink(a,b,kind,age,remain){
 function workEffect(plan,s,t){
  if(s?.phase!=='At destination'||!['attack','gather','recover'].includes(plan.task))return;
  const [x,groundY]=q(s.p), [bx,by]=position(plan.target.u,plan.target.v-(plan.target.height??8)*.46);
- const y=groundY-(s.altitude??0)*scale+Math.max(1.3,scale*1.5);
+ const y=groundY-(s.altitude??0)*scale+Math.max(1.3,scale*1.5)*flightVisualScale(scale,plan,s);
  if(Math.max(x,bx)<-22||Math.min(x,bx)>w+22||Math.max(y,by)<-22||Math.min(y,by)>h+22)return;
  const remain=(plan.contactMs==null?plan.ts[4]:plan.ts[3]+plan.contactMs)-s.t;if(remain<=0)return;
  const spec={kind:plan.task,ship:[x,y],target:[bx,by],scale,time:t,age:s.t-plan.ts[3],remain,heart:plan.target.role==='heart',reduced:reduced.matches};
- drawWorkFinish(act,{...spec,textures:plan.task==='attack'?readySurgeTextures():null});
+ // The controlled ship's pulse stays crisp in one directional pass.
+ // Do not layer the old spherical WebGL attack or radial impact beneath it.
+ if(plan.task==='attack'){drawWorkEffect(act,spec);return;}
+ drawWorkFinish(act,spec);
  if(paintDataLink(spec.ship,spec.target,plan.task,spec.age,spec.remain))return;
  drawWorkEffect(act,spec);
 }
@@ -600,8 +731,7 @@ function readySurgeTextures(){
  const get=key=>{const im=image('assets/surge/'+key+'.webp');return on(im)?im:null;};
  return {sphere:get('ion-sphere'),lens:get('beam-lens'),bloom:get('bloom'),dust:[get('dust-0'),get('dust-1'),get('dust-2')]};
 }
-const surgeAlert=$('#grid-surge-alert'),surgeClock=$('#grid-surge-clock'),updateSurgeTimers=makeSurgeTimerList(surgeClock);
-let priorSurgeStack=-1;
+const mapAlertStack=$('#map-alert-stack'),surgeAlert=$('#grid-surge-alert'),updateSurgeTimers=makeSurgeTimerList($('#map-launch-timers'));
 let surgePhase='',surgeIdentity='',surgeOpenUntil=0;
 
 function showActors(t,s,poses){
@@ -633,33 +763,18 @@ function showActors(t,s,poses){
  campaign?.draw(act,{center,scale,w,h,apron});
  campaign?.drawBonuses(act,{center,scale,w,h},t);
  for(const surge of surges)paintSurge(act,surge,{...fx,depthPass:'front',paintHQScan:(y,opacity)=>{if(!transition&&ashglass.state.current.hangar==='breakwater')paintHQScan(box,y,opacity);},paintHQFlash:(x,y,opacity)=>{if(!transition&&ashglass.state.current.hangar==='breakwater')paintHQFlash(box,x,y,opacity);}},reduced.matches);
- const surge=surges[0]??(siteCardOpen()?campaign?.surgePreview(target):null);
+ // Site-card education takes the place of speculative / offline notices.
+ const surge=surges.find(s=>s.phase==='primed'||s.phase==='incoming'||s.phase==='impact');
  const phase=surge?.phase??'',id=surge?surge.id+':'+(surge.start??'target'):'';
  if(phase!==surgePhase||id!==surgeIdentity){
   surgePhase=phase;surgeIdentity=id;surgeAlert.dataset.phase=phase;surgeOpenUntil=t+5500;
-  surgeAlert.querySelector('strong').textContent=({warning:'Shutdown arms a counterattack',offline:'Raid armed',primed:'Heart powering up',incoming:`Incoming attack · Tier ${surge?.tier??1}`,impact:'Surge reached Breakwater'})[phase]??'';
+  surgeAlert.querySelector('strong').textContent=({primed:'Heart powering up',incoming:`Incoming attack · Tier ${surge?.tier??1}`,impact:'Surge reached Breakwater'})[phase]??'';
   surgeAlert.title=surge?`${surge.name} · Tier ${surge.tier}`:'';
  }
- surgeAlert.hidden=!surge||t>=surgeOpenUntil;
- const countdown=surgeAlert.querySelector('.surge-eta');
- const eta=phase==='primed'||phase==='offline'?`Launch in ${formatSurgeEta(surge.seconds)}`:phase==='incoming'?`HQ arrival in ${formatSurgeEta(surge.seconds)}`:'';
- if(countdown.textContent!==eta)countdown.textContent=eta;
- const rowCount=updateSurgeTimers(surges),stack=Math.min(4,rowCount);
- if(stack!==priorSurgeStack){
-  priorSurgeStack=stack;
-  surgeAlert.style.setProperty('--surge-offset',stack?(stack*25+12)+'px':'0px');
- }
+ showMapAlert(mapAlertStack,surgeAlert,!!surge&&t<surgeOpenUntil);
+ updateSurgeTimers(surges);
  for(let n=0;n<fleet.size;n++){volleyTiles[n].canvas.hidden=true;if(fleet.slots[n]){workEffect(fleet.slots[n],poses[n],t);if(fleet.slots[n].task==='attack')drawReturnFire(fleet.slots[n],poses[n]);}}
 
- const labelFade=surges.reduce((fade,s)=>Math.min(fade,s.phase==='impact'
-  ?limited((s.impact-.70)*3.34,0,1)
-  :s.phase==='incoming'?1-limited((s.progress-.89)/.11,0,1):1),1);
- if(labelFade>.01&&!transition){
-  act.save();act.globalAlpha=labelFade;
-  if(scale<.65)write({...hq,v:hq.v-30},ashglass.state.current.hangar==='ashglass'?'Ashglass Vault HQ':ashglass.state.current.hangar==='breakwater'?'Breakwater HQ':ashglass.state.current.hangar+' HQ',colors.home);
-  else if(scale>=.85)write({...hq,v:hq.v-30},ashglass.state.current.hangar==='ashglass'?'Ashglass Vault HQ':ashglass.state.current.hangar==='breakwater'?'Breakwater HQ':ashglass.state.current.hangar+' HQ',colors.home);
-  act.restore();
- }
  if(target&&!target.scout&&campaign?.see(target)&&scale>1&&$('#details').hidden&&!flight)write({...target,v:target.v-10.1},target.name,colors[target.faction]);
 }
 function canChangeMarchSkin(n,id){
@@ -729,7 +844,7 @@ function paintCombatBars(poses,t){
  for(let i=0;i<fleet.size;i++){
   const f=fleet.slots[i],p=poses[i],bar=combatBars[i],{box,pen}=bar;
   if(!f||!campaign||!combatIndicatorVisible(f.task,p,scale,f.contactMs,f.ts[3])){box.hidden=true;bar.values='';continue;}
-  const [x,y0]=q(p.p),y=y0-(p.altitude??0)*scale-Math.max(10,core.displaySize(scale,p.body)*.36);
+  const [x,y0]=q(p.p),y=y0-(p.altitude??0)*scale-Math.max(10,flightDisplaySize(f,p)*.36);
   if(x<0||x>w||y<0||y>h){box.hidden=true;continue;}
   const s=campaign.shipState('march-'+i),key=s.hull+':'+s.shield,width=limited(scale*13+9,22,32);
   if(bar.values&&key!==bar.values)bar.impactAt=t;bar.values=key;
@@ -747,30 +862,32 @@ const volleyTiles=Array.from({length:fleet.size},()=>{
 function drawReturnFire(plan,p){
  const o=plan.combatOrigin;if(!o||!p?.visible||plan.contactMs==null)return;
  const [x,y]=q(p.p),fanShot=plan.target.role==='heart'&&plan.volleyMs===5000,heart=buildings?.sprites?.heart;
- const source=fanShot&&heart?fanPixel(position(o.u,o.v),buildings.cellSize*scale*(o.sc??1)*PLANE/buildings.defaultScalePixelsPerWorldUnit,heart.anchor):position(o.u,o.v-(o.height??17)*.64);
- const cover=flightVisualPlacement(plan,p,core.displaySize(scale,p.body),x,y-(p.altitude??0)*scale);
+ const aligned=fanShot?citadelEmitter(plan.target.id,...position(o.u,o.v),scale*PLANE):null;
+ const source=aligned??(fanShot&&heart?fanPixel(position(o.u,o.v),buildings.cellSize*scale*(o.sc??1)*PLANE/buildings.defaultScalePixelsPerWorldUnit,heart.anchor):position(o.u,o.v-(o.height??17)*.64));
+ const cover=flightVisualPlacement(plan,p,flightDisplaySize(plan,p),x,y-(p.altitude??0)*scale);
  const ship=[cover.x,cover.y],shield=campaign.shipState('march-'+plan.slot).shield>0;
  const tile=volleyTiles[plan.slot];
  drawCombatSurge(act,{source,ship,age:p.t-plan.ts[3],limit:plan.contactMs,volleyMs:plan.volleyMs,fanShot,dir:p.dir,shipSize:cover.dim,tailDamage:plan.tailDamage,
   orbitSample:plan.orbit?lag=>{
    const sample=core.sample(plan,plan.epoch+Math.max(plan.ts[3],p.t-lag));
-   const [ox,oy]=q(sample.p);return [ox,oy-(sample.altitude??0)*scale];
+   const [ox,oy]=q(sample.p);return [ox,oy-((sample.altitude??0)+(p.visualLift??0))*scale];
   }:undefined,scale,w,h,reduced:reduced.matches,shield,textures:readySurgeTextures(),
   onImpact:tile?.ctx?(impact,at=ship,follow=false)=>{
    const {canvas,ctx}=tile,half=56;ctx.clearRect(0,0,112,112);
-   paintVolleyImpact(ctx,{source:[source[0]-at[0]+half,source[1]-at[1]+half],ship:[half,half],impact,scale:follow?scale*.83:scale,reduced:reduced.matches,shield:follow?false:shield});
+   paintVolleyImpact(ctx,{source:[source[0]-at[0]+half,source[1]-at[1]+half],ship:[half,half],impact,scale:follow?scale*.83:scale,reduced:reduced.matches,shield:follow?false:shield,tailShot:follow});
    canvas.style.transform=`translate3d(${at[0]-half}px,${at[1]-half}px,0)`;
    canvas.hidden=false;
   }:undefined});
 
 }
+const separateFlights=createFlightSpacing();
 let prevFrame=0, frameStart=0, bonusTick=-1;
 function loop(t){
  requestAnimationFrame(loop);if(document.hidden||!center)return;
- tickObjectivePan(t);
+ flushPinch();tickObjectivePan(t);
  const dt=Math.max(0,Math.min(45,t-(frameStart||t)));frameStart=t;
  const second=Math.floor(t/1000);
- if(second!==bonusTick){bonusTick=second;campaign?.refreshTestHQ();if(campaign?.syncPlayerHQ()){phaseControls();rebuildDestinations();}if(campaign?.repair()){campaign.refresh();phaseControls();}fleetDrawer.update();if(ready&&target&&(['gather','attack'].includes(campaign?.action(target)))){phaseControls();if(siteCardOpen())openInfo(target);}}
+ if(second!==bonusTick){bonusTick=second;campaign?.refreshTestHQ();if(campaign?.syncPlayerHQ()){phaseControls();rebuildDestinations();}if(campaign?.repair()){campaign.refresh();phaseControls();}fleetDrawer.update();if(ready&&target&&(['gather','attack'].includes(campaign?.action(target)))){phaseControls();if(siteCardOpen())openInfo(target);}else if(ready&&target&&siteCardOpen())placeSiteCard(target);}
  const poses=Array(fleet.size).fill(null);let modified=false;
  for(let n=0;n<fleet.size;n++){
   const plan=fleet.slots[n];if(!plan)continue;
@@ -798,6 +915,7 @@ function loop(t){
    campaign?.dock('march-'+n);
    recordSiegeDock(plan,t);
    fleet.release(n,plan);persistOrders(fleet.slots);
+   if(n===selectedMarch&&$('#fleet-drawer').hidden)selectEquippedAlternative();
    if(n===0)flight=null;
    modified=true;baseDirty=true;
   }else{
@@ -806,6 +924,11 @@ function loop(t){
   }
  }
  if(modified){if(selectedMarch>=marchCount())selectMarch(0);phaseControls();campaign?.refresh();rebuildDestinations();}
+ const spacingZoom=Math.max(1.15,scale);
+ const drawn=separateFlights(fleet.slots,poses,(plan,p)=>
+  flightDisplaySize(plan,p,spacingZoom)/spacingZoom,
+  (plan,ms)=>{const p=marchPose(plan,t+ms,core.sample);return plan.slot===3?padPose(p):p;},dt);
+ if(marchHudFocus&&fleet.slots[followMarch]!==marchHudFocus.plan)setFollow(false);
  const followed=fleet.slots[followMarch]?followMarch:fleet.slots.findIndex(Boolean);
  const chosen=followed>=0?fleet.slots[followed]:null,sample=followed>=0?poses[followed]:null;
  if(chosen&&sample){
@@ -813,7 +936,10 @@ function loop(t){
   const phase=sample.queued?'Queued at hangar':sample.orbiting?'Holding above HQ':sample.holding?'Slowing to dock':sample.phase==='At destination'?chosen.uiPhase+' · '+eta+'s':sample.phase;
   note('M'+(followed+1)+' · '+phase+' · '+(chosen.renderer??'Loading model'));
   if(t-lastStatusDraw>48){lastStatusDraw=t;$('#flightbar div').style.width=(sample.progress*100).toFixed(1)+'%';}
-  if(follow&&!siteCardOpen()&&!sample.queued&&sample.visible){
+  if(follow&&marchHudFocus&&drawn[followed]){
+   const aim=marchFocusCenter(marchHudFocus,drawn[followed],t);
+   if(Math.hypot(aim[0]-center[0],aim[1]-center[1])>.0001){center=aim;draw();}
+  }else if(follow&&!siteCardOpen()&&!sample.queued&&sample.visible){
    if(cameraMarch!==followed){cameraMarch=followed;followSince=t;}
    const aim=shipCameraCenter(sample);
    const easing=t-followSince>=320?1:1-Math.exp(-dt/72);
@@ -822,7 +948,7 @@ function loop(t){
    }
   }
  }else if(modified){note('All marches home');$('#flightbar div').style.width='100%';}
- const s=flight?poses[0]:null;
+ const s=flight?drawn[0]:null;
  // Show the aligned, overscanned map immediately while feeding the expensive
  // terrain + actors raster on a budget. Never transform terrain alone or keep
  // stretching old pixels after release. An active work beam needs fresh ship alignment.
@@ -840,31 +966,37 @@ function loop(t){
  }
  const changed=baseDirty&&!deferred;
  if(changed){
-  paintBase();layer.style.transform='none';lastRasterAt=t;
+  paintBase(settle);layer.style.transform='none';lastRasterAt=t;
   viewSnapshot=anchor;
  }
  if(changed||deferred){
   const stamp=center.map(n=>n.toFixed(3)).join(',')+':'+scale.toFixed(4);
-  canvas.dataset.camera=layer.dataset.camera=stamp;
+  if(canvas.dataset.camera!==stamp)canvas.dataset.camera=layer.dataset.camera=stamp;
  }
- if(!deferred&&(changed||t-prevFrame>=31)){prevFrame=t;showActors(t,s,poses);}
+ if(!deferred&&(changed||t-prevFrame>=31)){prevFrame=t;showActors(t,s,drawn);}
  for(let n=1;n<fleet.size;n++){
   if(n===3&&!fleet.slots[3]&&ashglassIV()&&!ashglass.state.swap&&ready){
    const idle=sablewingDemo;idle.model3d=sablewingLive;
    const age=ashglassRevealAt==null?Infinity:(t-ashglassRevealAt)/1000;
    const f=ashglassArrival(!reduced.matches&&age<ashglassArrivalSeconds?age:ashglassArrivalSeconds);
    openAux(3,idle,{p:[hq.u+f.p[0],hq.v+f.p[1]],dir:[Math.cos(f.heading),Math.sin(f.heading)],visible:true,alpha:f.alpha,altitude:f.alt,bank:f.bank/28,body:.64,viewElevation:56,exhaust:age<5?.25:0},t);
-  }else openAux(n,fleet.slots[n],poses[n],t);
+  }else openAux(n,fleet.slots[n],drawn[n],t);
  }
- openAirframe(flight,s,t);paintCombatBars(poses,t);
+ openAirframe(flight,s,t);paintCombatBars(drawn,t);
 }
-function showDispatchFailure(chosen,message){
- siteDispatchFailure={id:chosen.id,message};
+function showDispatchFailure(chosen,message,reason){
+ siteDispatchFailure={id:chosen.id,message,reason};
  campaign.say(message);phaseControls();openInfo(chosen);
 }
 $('#action').onclick=async()=>{
+ if(ready&&!ashglass.blocking&&gatherOccupied(target)){
+  showDispatchFailure(target,campaign.reason({reason:'destination-busy'}),'destination-busy');
+  return;
+ }
  if(ashglass.blocking||selectedMarch>=marchCount()||(selectedMarch===3&&!ashglassIV()))return;
- if(fleet.slots[selectedMarch]){const free=fleet.slots.findIndex((p,i)=>i<marchCount()&&!p&&campaign?.shipReady('march-'+i));if(free<0)return;selectMarch(free,false);}
+ const action=campaign?.action(target);
+ const shouldSelect=!!fleet.slots[selectedMarch]||campaign?.shipReady('march-'+selectedMarch,action)===false;
+ if(shouldSelect&&!selectEquippedAlternative({busy:true}))return;
  const k=skinMenu.value,chosen=target,slot=selectedMarch;
  if(!ready||fleet.slots[slot]||fleet.activeSkin(k,slot)||launchPending||!chosen||!campaign)return;
  const permitted=campaign.usable(chosen);
@@ -887,12 +1019,13 @@ $('#action').onclick=async()=>{
  const orbitLimit=Math.min(...fields.map(f=>Math.hypot(dest.u-f.x,dest.v-10.5-f.y)-f.r-7),100);
  const anchors=slot===3?berth(hq):{approach:anchorWorld('Approach'),threshold:anchorWorld('Threshold'),dock:anchorWorld('Dock')};
  const routeFields=slot===3?[...fields,berthHQClearance(hq,HQ_WIDTH)]:fields;
- const ticket={ship:k,dest:{...dest,orbitLimit:Math.max(0,Math.min(dest.orbitLimit??100,orbitLimit))},anchors,home:[hq.u,hq.v],opts:{campaign:true,action:task,taskMs:campaign.duration(chosen),attackContactMs:strike?.ms,heartVolleyMs:strike?.volleyMs,heartTailDamage:strike?.tailDamage,...(quickHeartReturn?{quickHeartReturn}:{}),fields:routeFields,bounds}};
+ const gather=task==='gather'?campaign.gatherPreview(chosen):null;
+ const ticket={ship:k,dest:{...dest,orbitLimit:Math.max(0,Math.min(dest.orbitLimit??100,orbitLimit))},anchors,home:[hq.u,hq.v],opts:{campaign:true,cruisePacing:2,action:task,taskMs:gather?.workMs??campaign.duration(chosen),...(gather?{travelWorkMs:gather.travelWorkMs}:{}),attackContactMs:strike?.ms,heartVolleyMs:strike?.volleyMs,heartTailDamage:strike?.tailDamage,...(quickHeartReturn?{quickHeartReturn}:{}),fields:routeFields,bounds}};
  ticket.seen=[];
  const planned=core.plan(performance.now(),k,ticket.dest,HQ_WIDTH,anchors,ticket.home,{...ticket.opts,isSeen:(u,v)=>{const seen=!campaign.fogged(u,v);ticket.seen.push(+seen);return seen}});
  if(!planned){showDispatchFailure(chosen,slot===3?'No safe route from Berth IV. Try one of the main-hangar marches.':'No safe route to this site. Check its approach or EMP protection.');return;}
  const now=performance.now();reserveHangar(planned,now,slot===3?[]:fleet.slots.slice(0,3),core.holdingOrbit);
- const reservation=campaign.reserve(chosen,Math.max(0,Math.floor(planned.epoch-now+(strike?planned.ts[3]+strike.ms:planned.ts[4]))-60));
+ const reservation=campaign.reserve(chosen,Math.max(0,Math.floor(planned.epoch-now+(strike?planned.ts[3]+strike.ms:planned.ts[4]))-60),gather);
  if(!reservation.ok){showDispatchFailure(chosen,campaign.reason(reservation));return;}
  const first=!fleet.any();
  if(!keepView&&first&&Math.hypot(center[0]-hq.u,center[1]-hq.v)>55)focusHQ();
@@ -902,12 +1035,14 @@ $('#action').onclick=async()=>{
  planned.ticket=ticket;fleet.start(slot,planned);persistOrders(fleet.slots);if(slot===0)flight=planned;
  if(!rendered)renderJob.then(ok=>{if(ok&&fleet.slots[slot]===planned){planned.model3d=true;planned.renderer='Live 3D';draw();}});
  if(first){followMarch=slot;note(slot===3?'M4 · Berth IV ready':'M'+(slot+1)+' · Doors opening');$('#flightbar div').style.width='0%';}
- const next=fleet.slots.findIndex((p,i)=>i<marchCount()&&!p&&campaign?.shipReady('march-'+i));if(next>=0)selectMarch(next,false);
+ selectEquippedAlternative({busy:true});
  phaseControls();campaign.refresh();
 };
-$('#close').onclick=()=>$('#details').hidden=true;
+$('#close').onclick=()=>{if(objectivePan?.inspect)cancelObjectivePan();$('#details').hidden=true;};
 $('#home').onclick=()=>{if(siteCardOpen())return;if(fleet.any())setFollow(false);focusHQ();};
-$('#fit').onclick=()=>{if(siteCardOpen())return;if(fleet.any())setFollow(false);overview();};
+const hqHangarKey=$('#fit'),refreshHQHangarKey=()=>paintHQHangarKey(window,hqHangarKey);
+addEventListener(HQ_HANGAR_EVENT,refreshHQHangarKey);refreshHQHangarKey();
+hqHangarKey.onclick=()=>{if(siteCardOpen())return;if(ready&&openHQHangar(window))return;if(hqHangarKey.dataset.hqHangar==='true')return;if(fleet.any())setFollow(false);overview();};
 $('#plus').onclick=()=>{if(!siteCardOpen())zoom(1.35);};$('#minus').onclick=()=>{if(!siteCardOpen())zoom(1/1.35);};
 $('#follow').onclick=()=>setFollow(!follow);
 destMenu.onchange=()=>{if(target?.scout&&target.id===destMenu.value)return;pick(placements.find(x=>x.id===destMenu.value),false);};
@@ -929,38 +1064,48 @@ skinMenu.onchange=()=>{
  }
  campaign?.refresh();phaseControls();draw();
 };
-const touches=new Map();let initial,moved,pinchBase=null,pinchActive=false;
+const touches=new Map();let initial,moved,pinchBase=null,pinchActive=false,pendingPinch=null;
+function flushPinch(){
+ if(!pendingPinch||!pinchBase)return;
+ const b=pendingPinch,a=pinchBase;pendingPinch=null;
+ if(fleet.any()&&follow)setFollow(false);
+ const c=pinchCamera(a.anchor,a.scale,a.d,b,w,h,bounds);
+ center=c.center;scale=c.scale;draw();
+}
 function endPointer(id){
+ if(touches.has(id))flushPinch();
  const wasDown=touches.delete(id);
  if(wasDown&&moved){detailSettle=performance.now()+150;draw();}
- if(pinchStarted&&touches.size<2){
-  pinchStarted=0;pinchBase=null;pinchActive=false;draw();
+ if(pinchBase&&touches.size<2){
+  pinchBase=null;pinchActive=false;pendingPinch=null;draw();
  }
 }
-
 const cluster=()=>{const [a,b]=touches.values();return b?{x:(a[0]+b[0])*.5,y:(a[1]+b[1])*.5,d:Math.hypot(a[0]-b[0],a[1]-b[1])}:{x:a[0],y:a[1],d:0};};
-canvas.addEventListener('pointerdown',e=>{if(e.button>0||siteCardOpen())return;cancelObjectivePan();canvas.setPointerCapture(e.pointerId);if(!touches.size){initial=[e.clientX,e.clientY];moved=false;}touches.set(e.pointerId,[e.clientX,e.clientY]);if(touches.size===2){moved=true;pinchStarted=performance.now();const start=cluster();pinchBase={...start,scale,anchor:world(start.x,start.y)};pinchActive=false;}});
+canvas.addEventListener('pointerdown',e=>{if(e.button>0)return;cancelObjectivePan();canvas.setPointerCapture(e.pointerId);if(!touches.size){initial=[e.clientX,e.clientY];moved=false;}touches.set(e.pointerId,[e.clientX,e.clientY]);if(touches.size===2){moved=true;const start=cluster();pinchBase={...start,scale,anchor:world(start.x,start.y)};pinchActive=false;pendingPinch=null;}});
 canvas.addEventListener('pointermove',e=>{
  if(!touches.has(e.pointerId))return;
+ const xy=touches.get(e.pointerId);if(xy[0]===e.clientX&&xy[1]===e.clientY)return;
  const previous=cluster();touches.set(e.pointerId,[e.clientX,e.clientY]);const b=cluster();
  if(touches.size>1){
   const a=pinchBase;
   if(!a?.d||!b.d||(!pinchActive&&!pinchIntent(a,b)))return;
-  pinchActive=true;
-  if(fleet.any())setFollow(false);
-  const c=pinchCamera(a.anchor,a.scale,a.d,b,w,h,bounds);
-  center=c.center;scale=c.scale;draw();
+  // Both reports can arrive inside one display interval. Commit the latest
+  // joint state to hit-testing and rendering on the same animation frame.
+  if(siteCardOpen())siteCard.hidden=true;
+  pinchActive=true;pendingPinch=b;
   return;
  }
- if(!moved&&Math.hypot(b.x-initial[0],b.y-initial[1])<5)return;moved=true;
- if(fleet.any())setFollow(false);
+ if(!moved&&Math.hypot(b.x-initial[0],b.y-initial[1])<5)return;
+ if(!moved&&siteCardOpen())siteCard.hidden=true;
+ moved=true;
+ if(fleet.any()&&follow)setFollow(false);
  center[0]-=(b.x-previous.x)/scale;center[1]-=(b.y-previous.y)/scale;bound();draw();
 });
 canvas.addEventListener('pointerup',e=>{if(touches.has(e.pointerId)&&touches.size===1&&!moved)inspect(e.clientX,e.clientY);endPointer(e.pointerId);if(!touches.size)draw();});
 for(const s of ['pointercancel','lostpointercapture'])canvas.addEventListener(s,e=>endPointer(e.pointerId));
-canvas.addEventListener('wheel',e=>{e.preventDefault();if(siteCardOpen())return;if(fleet.any())setFollow(false);cameraInputUntil=performance.now()+90;zoom(Math.exp(-.00145*e.deltaY),e.clientX,e.clientY);},{passive:false});
+canvas.addEventListener('wheel',e=>{e.preventDefault();if(siteCardOpen())siteCard.hidden=true;if(fleet.any()&&follow)setFollow(false);cameraInputUntil=performance.now()+90;zoom(Math.exp(-.00145*e.deltaY),e.clientX,e.clientY);},{passive:false});
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&objectivePan){cancelObjectivePan();e.preventDefault();return;}
+ if(e.key==='Escape'&&objectivePan){const sitePan=objectivePan.inspect;cancelObjectivePan();e.preventDefault();if(!sitePan)return;}
  if(e.key==='Escape'&&fleetDrawer.close()){e.preventDefault();return;}
  if(e.key!=='Escape'||!siteCardOpen())return;
  e.preventDefault();siteCard.hidden=true;canvas.focus({preventScroll:true});draw();
@@ -985,13 +1130,14 @@ function rebuildDestinations(){
  }
  if(previous)destMenu.value=previous;
 }
-Promise.all([j(prefix.buildings+'manifest.json?rev=30'),j(prefix.fleet+'manifest-v7.json?rev=alpha-finish'),j(prefix.earth+'earth-sharp-v6.json?rev=fleet-hq-finish-v2'),j('assets/blackout-rails/manifest.json').catch(()=>({})),j(prefix.fleet+'ashglass-march.json?rev=alpha-finish').catch(()=>null)]).then(async data=>{
+const savedAppearanceReady=ashglass.load();
+Promise.all([j(prefix.buildings+'manifest.json?rev=30'),j(prefix.fleet+'manifest-v7.json?rev=redwing-codex-1'),j(prefix.earth+'earth-sharp-v6.json?rev=fleet-hq-finish-v2'),j('assets/blackout-rails/manifest.json').catch(()=>({})),j(prefix.fleet+'ashglass-march.json?rev=alpha-finish').catch(()=>null)]).then(async data=>{
  [buildings,ships,earth,darkRails,ashglassMarch]=data;
  for(const id of ['cauter','driftgate','rivet-ward','northwest-shards','north-watch'])if(darkRails[id])image('assets/blackout-rails/'+darkRails[id].low);
  const {sprites}=buildings;
  for(const a of ships.ships){shops.set(a.id,a);skinMenu.add(new Option(a.name,a.id));}
  skinMenu.value=ships.ships.find(s=>s.name.toLowerCase().includes('redwing'))?.id??ships.ships[0].id;
- campaign=createCampaign({atlas,placements,home:hq,readPlayerHQ,onTestHQChange:()=>{phaseControls();rebuildDestinations();},choose:chooseObjective,chooseScout:chooseObjective,dirty:draw,activeShip:()=>skinMenu.value,activeHull:()=>'march-'+selectedMarch,isBusy:()=>!!fleet.slots[selectedMarch]||launchPending,hasFlights:()=>fleet.any()||launchPending});
+ campaign=createCampaign({atlas,placements,home:hq,readPlayerHQ,onTestHQChange:()=>{phaseControls();rebuildDestinations();},choose:chooseObjective,chooseScout:chooseObjective,dirty:draw,activeShip:()=>skinMenu.value,activeHull:()=>'march-'+selectedMarch,isBusy:()=>!!fleet.slots[selectedMarch]||launchPending,hasFlights:()=>fleet.any()||launchPending,trackingBlocked:()=>launchPending||ashglass.blocking,hasReadyMarch:()=>fleet.slots.some((plan,i)=>i<marchCount()&&!plan&&campaign?.shipReady('march-'+i)!==false),mapTargetAssigned:(zone,id)=>fleet.slots.some(plan=>!plan?.resolved&&plan?.target?.zone===zone&&plan?.target?.id===id)});
   fleet.skins[0]=skinMenu.value;
  fleet.skins[1]=ships.ships.find(s=>s.name.toLowerCase().includes('aster'))?.id??'';
  fleet.skins[2]=ships.ships.find(s=>s.name.toLowerCase().includes('kestrel'))?.id??'';
@@ -1013,18 +1159,22 @@ Promise.all([j(prefix.buildings+'manifest.json?rev=30'),j(prefix.fleet+'manifest
   skinMenu.value=fleet.skins[0];
  }
  if(!fleet.skins[3])fleet.skins[3]=[...shops.keys()].find(id=>!fleet.skins.includes(id));
- await ashglass.load();
+ await savedAppearanceReady;
  if(ashglassIV())ensureSablewingIV();
  else if(ashglassMarch?.id===ASHGLASS_MARCH){image(prefix.fleet+ashglassMarch.url);void prepare3d(ASHGLASS_MARCH).then(ok=>{sablewingLive=ok;});}
  try{resumeOrders({core,storage:window.localStorage,campaign,shops,fleet,count:ashglass.state.current.district==='Crownline'?4:marchCount(),landmarks,prepare:k=>image(prefix.fleet+shops.get(k).url)});flight=fleet.slots[0]}catch{}
+ // Old saved orders keep their exact approach and mission data; refresh only this display label.
+ const yard=placements.find(p=>p.id==='west-front-atlas-relay');
+ if(yard)for(const p of fleet.slots)if(p?.target?.id===yard.id&&p.target.name!==yard.name)p.target={...p.target,name:yard.name};
  const start=placements.find(p=>p.id==='siltstep-atlas-relay'&&campaign.button(p)==='Gather relay')??placements.find(p=>p.zone==='morrow'&&campaign.button(p)==='Gather')??placements.find(p=>campaign.button(p)==='Gather')??placements.find(campaign.see);
  if(!pendingTrack)pick(start,false);rebuildDestinations();skinMenu.onchange();
- const pictures=[image(prefix.buildings+buildings.image),image(prefix.buildings+'stream-buildings-offline.webp'),image(prefix.earth+earth.doorSheet),image(prefix.earth+earth.poster),image(prefix.fleet+shops.get(skinMenu.value).url)];
+ const pictures=[image(prefix.buildings+buildings.image),image(prefix.buildings+'stream-buildings-offline.webp'),image(prefix.fleet+shops.get(skinMenu.value).url)];
+ if(ashglass.state.current.hangar==='breakwater')pictures.push(image(prefix.earth+earth.poster));
  // Decode only the tiny front-glass overlays so a first zoom cannot flash stock purple.
  const frontReady=['static','motion','motionhd','motionxl'].flatMap(key=>['dark','green','red'].map(kind=>image(prefix.buildings+heartFrontURL(key,kind)+(kind==='green'?'?rev=brighter2':kind==='red'?'?rev=reboot-1':''))));
  const [ok]=await Promise.all([Promise.allSettled(pictures.map(p=>p.decode())),Promise.allSettled(frontReady.map(p=>p.decode()))]);
  if(ok.some(r=>r.status==='rejected')){note('Some art didn’t load. Please refresh.');return;}
- earth.globe.sheets.forEach(name=>image(prefix.earth+name));ready=true;phaseControls();document.body.dataset.ready='true';note('Ready · Breakwater HQ');
+ ready=true;selectEquippedAlternative();phaseControls();document.body.dataset.ready='true';note('Ready · HQ');
  if(pendingTrack)chooseObjective(pendingTrack,{tracked:true});
  // Read-only dock view; this does not dispatch, repair or write a save.
  window.FoundationDockStatus=()=>{
@@ -1036,6 +1186,25 @@ Promise.all([j(prefix.buildings+'manifest.json?rev=30'),j(prefix.fleet+'manifest
     return {name:shops.get(f.ship)?.name??'March',label:f.target?.name??pose.phase??'In flight',
        arrivalAt:wall+Math.max(0,f.epoch+f.ts[7]-clock)};
    })};
+ };
+ // Independent small HUD reading. No Ops data or Flight Division labels change.
+ window.FoundationMapMarchStatus=()=>{
+  const clock=performance.now();
+  return fleet.slots.flatMap((f,slot)=>{
+   if(!f)return [];
+   const row=mapMarchStatus(f,marchPose(f,clock,core.sample),clock,slot,shops.get(f.ship)?.name);
+   return row?[{...row,focusToken:mapMarchFocusToken(f)}]:[];
+  });
+ };
+ window.FoundationFocusMapMarch=(slot,token)=>{
+  if(!ready||document.hidden||!center)return false;
+  const plan=matchingMarch(fleet.slots,slot,token);
+  if(!plan)return false;
+  const now=performance.now(),sample=marchPose(plan,now,core.sample);
+  if(sample.done)return false;
+  siteCard.hidden=true;setFollow(true);followMarch=slot;
+  marchHudFocus=beginMarchFocus(plan,slot===3?padPose(sample):sample,center,scale,now,reduced.matches);
+  return true;
  };
  window.ViceEmberAppearance=Object.freeze({
   setAshglassMarch,

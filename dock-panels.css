@@ -4,11 +4,29 @@
  --accent:#c19e66;--panel:#344439;--grain:url(ember-frontier/assets/fleet-ui/brushed-metal.svg);
  scrollbar-width:thin;background:var(--grain),linear-gradient(150deg,#3b4640,#1a2522 28%,#202a25 76%,#423d31);
  border:1px solid #897557;border-radius:10px;box-shadow:inset 0 0 0 2px #222a23,inset 0 0 0 3px #766344,0 6px 18px #0c151497}
-.dock-screen[data-panel=packets]{--accent:#92b9ab;--panel:#304641}
-.dock-screen[data-panel=nano]{--accent:#c3b780;--panel:#3a4734}
-.dock-screen[data-panel=events]{--accent:#d7ac77;--panel:#484234}
-.dock-screen[data-panel=champ]{--accent:#bf9db4;--panel:#403744}
-.dock-screen[data-panel=alliance]{--accent:#aeb897;--panel:#374538}
+/* A restrained page tint, not a nav/button or gameplay skin. Championship
+   mauve is the existing reference; matching values keep the other five quiet. */
+.dock-screen[data-panel=ops]{--accent:#a8bfce;--panel:#323e48;--dock-shoulder:#424d55;--dock-edge:#78838a;--dock-shadow-trim:#4e626b;--dock-shine:#b0c7d251}
+.dock-screen[data-panel=packets]{--accent:#a7c6bb;--panel:#304642;--dock-shoulder:#3e5350;--dock-edge:#75897f;--dock-shadow-trim:#48685e;--dock-shine:#a2c8b955}
+.dock-screen[data-panel=nano]{--accent:#c4c69a;--panel:#3d4634;--dock-shoulder:#505644;--dock-edge:#858568;--dock-shadow-trim:#60674a;--dock-shine:#c6cc9251}
+.dock-screen[data-panel=events]{--accent:#d7ac77;--panel:#484234;--dock-shoulder:#594b39;--dock-edge:#9b825f;--dock-shadow-trim:#785e43;--dock-shine:#efc08452}
+.dock-screen[data-panel=champ]{--accent:#bf9db4;--panel:#403744;--dock-shoulder:#514353;--dock-edge:#8b7487;--dock-shadow-trim:#685367;--dock-shine:#d5afcc53}
+.dock-screen[data-panel=alliance]{--accent:#cbb0a7;--panel:#493a38;--dock-shoulder:#554742;--dock-edge:#907975;--dock-shadow-trim:#704f4a;--dock-shine:#d9b6a654}
+
+.dock-screen:is([data-panel=ops],[data-panel=packets],[data-panel=nano],[data-panel=events],[data-panel=champ],[data-panel=alliance]){
+ background:var(--grain),linear-gradient(150deg,var(--dock-shoulder),#1a2522 31%,#202a25 78%,#3c3931);
+ border-color:var(--dock-edge);
+ box-shadow:inset 0 0 0 2px #202825,inset 0 0 0 3px var(--dock-shadow-trim),0 6px 18px #0c151497;
+}
+.dock-screen:is([data-panel=ops],[data-panel=packets],[data-panel=nano],[data-panel=events],[data-panel=champ],[data-panel=alliance]) > .dock-screen-head{
+ background:var(--grain),linear-gradient(160deg,var(--dock-shoulder),var(--panel) 63%,#2b322c);
+ border-color:var(--dock-edge);
+ box-shadow:inset 0 1px var(--dock-shine),inset 0 -3px #222b25;
+}
+.dock-screen:is([data-panel=ops],[data-panel=packets],[data-panel=nano],[data-panel=events],[data-panel=champ],[data-panel=alliance]) > .dock-screen-stack > .dock-screen-tray{
+ border-color:var(--dock-shadow-trim);
+ box-shadow:inset 1px 2px 6px #172018,inset 0 1px var(--dock-shine),inset 0 -2px #202821;
+}
 .dock-screen h1,.dock-screen h2{font:400 30px/1 DockStamp,Jost,sans-serif;letter-spacing:.065em;color:#f1d9ae}
 .dock-screen h2{font-size:20px}.dock-screen p{margin:2px 0;overflow-wrap:anywhere}
 .dock-screen small{font:11px/1.35 DM,monospace;color:#d4c29c;letter-spacing:.025em}

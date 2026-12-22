@@ -1,8 +1,18 @@
 const $=id=>document.getElementById(id),scene=$('scene'),stage=$('pilot-stage'),ctx=stage.getContext('2d',{alpha:false}),target=$('pilot-targets'),status=$('pilot-status'),summary=$('pilot-dossier');
+const firstArt=$('pilot-first-art');
 const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
 const bits=new Map(),buttons=[];let art,epoch=0,pending=0,selectedPilot=null;
 const appoint=$('pilot-appoint'),appointNote=$('appoint-note');
 const W=540,H=960;
+let latestPaint=null;
+function resizePilotCanvas(){
+ const width=scene.clientWidth||W;
+ const scale=Math.max(1,Math.min(2.5,width*(window.devicePixelRatio||1)/W));
+ const bw=Math.round(W*scale),bh=Math.round(H*scale);
+ if(stage.width!==bw||stage.height!==bh){stage.width=bw;stage.height=bh;}
+ ctx.setTransform(bw/W,0,0,bh/H,0,0);
+}
+window.addEventListener('resize',()=>{if(latestPaint)paint(...latestPaint);},{passive:true});
 function nowRound(x){const d=Math.floor(x),f=x-d;return f===.5?d+(d%2):Math.round(x);}
 function ease(a,b,t){const u=Math.max(0,Math.min(1,(t-a)/(b-a)));return u*u*(3-2*u);}
 function asset(file){
@@ -18,33 +28,92 @@ function geometry(p,t){
  const move=ease(.54,1.07,t),shift=ease(.16,.79,t);
  return {move,x:nowRound(273-130*shift),py:599-p.hero.h,px:nowRound(nowRound(273-130*shift)-p.hero.w/2),dx:nowRound(W-283*move),dy:150+nowRound(11*(1-move))};
 }
+function label(txt,x,y,size=14,tone='#d1dbcf',kind='mono',align='left'){
+ ctx.font=kind==='mono'?size+'px PilotMono, monospace':'700 '+size+'px PilotEngraved, system-ui, sans-serif';
+ ctx.textAlign=align;ctx.textBaseline='top';
+ ctx.fillStyle='#081519';ctx.fillText(txt,x,y+1);
+ ctx.fillStyle=tone;ctx.fillText(txt,x,y);
+}
+const benefitDisplay={"+15% reinforcement travel speed":["Reinforcements 15% faster"],"+15 pp gear discovery odds":["Gear discovery odds +15 pp"],"3 s shorter scan cooldown":["3s shorter scan cooldown"],"+30 s garrison time":["+30s garrison time"],"Prevents loss of 2 payload bots":["Prevents loss of","2 payload bots"],"+50% supply rewards from special-event chests":["Special-event chests:","+50% supply rewards"],"25% lower Prism Core costs in special events":["Special events:","Prism Core costs \u221225%"]};
+function benefitLines(original){
+ const explicit=benefitDisplay[original];
+ if(explicit)return explicit;
+ const display=original.replace(/\b(\d+)\s+s\b/g,'$1s');
+ ctx.font='700 15px PilotEngraved, system-ui, sans-serif';
+ if(ctx.measureText(display).width<=219)return [display];
+ const lines=[];let line='';
+ for(const word of display.split(' ')){
+  const next=line?line+' '+word:word;
+  if(line&&ctx.measureText(next).width>219){lines.push(line);line=word;}
+  else line=next;
+ }
+ if(line)lines.push(line);
+ return lines;
+}
 function paint(p,frames,t){
- const {base,shadow,still,rail,name,hero,pane,early}=frames;
- ctx.drawImage(base,0,0);
- // Move only the narrow authored title strip. Background, dossier and hit areas stay registered.
- ctx.drawImage(base,0,0,W,72,0,7,W,72);
- ctx.drawImage(base,0,0,W,1,0,0,W,7);
- if(t>=1.08){put(still,p.still);return;}
+ latestPaint=[p,frames,t];resizePilotCanvas();
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+ const {shell,roster,hero,heading}=frames;
+ ctx.drawImage(shell,0,0);
+ if(heading)ctx.drawImage(heading,0,0);
+ label('10 DOSSIERS',445,93,12,'#c7d5c8','mono','center');
  const q=geometry(p,t);
- put(shadow,art.shadow,art.shadow.x+q.x-143);
- put(hero,p.hero,q.px,q.py);
- put(name,p.nameplate);
- if(q.move>0)put(q.move>.92?pane:early,p.pane,q.dx,q.dy);
- put(rail,p.rail);
+ const x=nowRound(143+Math.max(0,q.x-143)*.31-hero.width/2),y=599-p.hero.h;
+ ctx.save();ctx.beginPath();ctx.rect(26,147,214,452);ctx.clip();
+ ctx.filter='contrast(1.07) brightness(1.035)';
+ ctx.drawImage(hero,x,y);ctx.restore();
+ label(p.cls.toUpperCase(),42,597,12,p.tone);
+ label(p.name.toUpperCase(),42,611,21,'#eff0dc','face');
+ ctx.save();ctx.beginPath();ctx.rect(270,150,240,459);ctx.clip();
+ const dx=(1-q.move)*17;
+ ctx.globalAlpha=.7+.3*q.move;
+ for(const [i,line] of p.perks.entries()){
+  const lines=benefitLines(line);
+  const y=209+i*50+(lines.length===1?8:0);
+  for(const [r,text] of lines.entries())label(text,283,y+r*17,15,'#f6f8ef','face');
+ }
+ label(p.ship.toUpperCase(),283+dx,487,24,'#eadcba','face');
+ for(const [i,line] of p.pair.entries())label(line,283+dx,520+i*19,15,'#f6f8ef','face');
+ label('Proposed · not active',283+dx,565,12,'#aabbb7');
+ ctx.restore();
+ label('01–10',497,682,11,'#aabbb7','mono','right');
+ for(const [i,d] of art.pilots.entries()){
+  const col=i%5,row=Math.floor(i/5),rx=29+col*97,ry=707+row*98;
+  ctx.save();ctx.filter='contrast(1.09) brightness(1.04)';
+  ctx.drawImage(roster,col*68,row*56,68,56,rx+11,ry+7,68,56);ctx.restore();
+  ctx.strokeStyle=d===p?d.tone:'#65746d';ctx.lineWidth=d===p?2:1;
+  if(ctx.roundRect){ctx.beginPath();ctx.roundRect(rx+8,ry+4,74,61,4);ctx.stroke();}
+  else ctx.strokeRect(rx+8,ry+4,74,61);
+  label(d.gate,rx+46,ry+70,14,d.tone,'face','center');
+ }
+ label('FLIGHT COMMAND',34,928,11,'#a8b9af');
 }
 function describe(p){
  const name=Object.assign(document.createElement('h2'),{textContent:p.name+' · '+p.cls});
- const gate=Object.assign(document.createElement('p'),{textContent:'Commission: '+p.gate+'; '+p.field+'. Preview only.'});
  const benefits=Object.assign(document.createElement('h3'),{textContent:'Class benefits'});
  const list=()=>document.createElement('ul');const add=(ul,items)=>ul.append(...items.map(value=>Object.assign(document.createElement('li'),{textContent:value})));
  const perks=list();add(perks,p.perks);
  const ship=Object.assign(document.createElement('h3'),{textContent:'Proposed '+p.ship+' ship bonus — text only, not active.'});
  const pairs=list();add(pairs,p.pair);
- summary.replaceChildren(name,gate,benefits,perks,ship,pairs);
+ summary.replaceChildren(name,benefits,perks,ship,pairs);
 }
 async function ready(p){
- const names={base:art.base,shadow:art.shadow,still:p.still,rail:p.rail,name:p.nameplate,hero:p.hero,pane:p.pane,early:p.early};
- return Object.fromEntries(await Promise.all(Object.entries(names).map(async ([k,v])=>[k,await asset(file(v))])));
+ const [shell,roster,hero,heading]=await Promise.all([asset('flight-recast-shell-final-brass-v4.webp'),asset('flight-recast-portraits.webp'),asset(p.hero.file),asset('flight-heading-contrast-v1.webp').catch(()=>null),document.fonts?.load('700 17px PilotEngraved')?.catch(()=>{}),document.fonts?.load('14px PilotMono')?.catch(()=>{})]);
+ return {shell,roster,hero,heading};
+}
+function commitPilot(p,i){
+ buttons[i].setAttribute('aria-pressed','true');buttons[i].dataset.pending='false';scene.dataset.pilot=p.art;
+ selectedPilot=p;appoint.hidden=!!pane;
+ appoint.setAttribute('aria-label','Click to appoint '+p.name+' (preview only)');
+ const insert={x:p.pane.x+61,y:p.pane.y+441,w:142,h:30};
+ place(appoint,insert.x,insert.y,insert.w,64);
+ // Preserve the earlier full-nameplate shortcut without moving the visible insert.
+ appoint.style.setProperty('--name-x',(p.nameplate.x-insert.x)/insert.w*100+'%');
+ appoint.style.setProperty('--name-y',(p.nameplate.y-insert.y)/64*100+'%');
+ appoint.style.setProperty('--name-w',p.nameplate.w/insert.w*100+'%');
+ appoint.style.setProperty('--name-h',p.nameplate.h/64*100+'%');
+
+ status.hidden=true;scene.setAttribute('aria-busy','false');
 }
 async function show(i){
  const p=art.pilots[i],run=++epoch;
@@ -57,18 +126,7 @@ async function show(i){
 
  try{
   const artframes=await ready(p);if(run!==epoch)return;
-  buttons[i].dataset.pending='false';scene.dataset.pilot=p.art;
-  selectedPilot=p;appoint.hidden=!!pane;
-  appoint.setAttribute('aria-label','Click to appoint '+p.name+' (preview only)');
-  const insert={x:p.pane.x+61,y:p.pane.y+441,w:142,h:30};
-  place(appoint,insert.x,insert.y,insert.w,64);
-  // Preserve the earlier full-nameplate shortcut without moving the visible insert.
-  appoint.style.setProperty('--name-x',(p.nameplate.x-insert.x)/insert.w*100+'%');
-  appoint.style.setProperty('--name-y',(p.nameplate.y-insert.y)/64*100+'%');
-  appoint.style.setProperty('--name-w',p.nameplate.w/insert.w*100+'%');
-  appoint.style.setProperty('--name-h',p.nameplate.h/64*100+'%');
-
-  status.hidden=true;scene.setAttribute('aria-busy','false');
+  commitPilot(p,i);firstArt.hidden=true;
   if(motion.matches){paint(p,artframes,3);scene.dataset.motion='settled';return;}
   scene.dataset.motion='sliding';paint(p,artframes,0);
   let start=null;
@@ -108,7 +166,11 @@ const panes={hub:$('profile-hub'),cosmetics:$('profile-cosmetics')};
 let pane=null;
 function view(name,focus=false){
  pane=name;
- for(const [id,section] of Object.entries(panes))section.hidden=id!==pane;
+ for(const [id,section] of Object.entries(panes)){
+  section.hidden=id!==pane;
+  if(id===pane)for(const img of section.querySelectorAll('img[data-src]')){img.src=img.dataset.src;delete img.dataset.src;}
+ }
+
  for(const button of paneButtons){
   const selected=button.dataset.profilePane===pane;
   button.setAttribute('aria-pressed',String(selected));
@@ -158,12 +220,25 @@ async function init(){
  const r=await fetch('scene.json?rev=parity-1',{credentials:'same-origin'});if(!r.ok)throw Error('Pilot scene unavailable');
  art=await r.json();if(art.pilots.length!==10||!ctx)throw Error('Pilot scene incomplete');
  buttons.push(...art.pilots.map(tile));target.replaceChildren(...buttons);
- // Starts on the same Rafe inspection shown in the film. This is a viewer selection, never an equip.
- await show(0);
- // Prime the seen-at-rest frame first, then the moving pieces in bounded
- // groups. New clicks reuse decoded frames and start the original slide.
- void Promise.allSettled(art.pilots.map(p=>asset(file(p.still)))).then(async()=>{
-  for(let i=1;i<art.pilots.length;i+=2)await Promise.allSettled(art.pilots.slice(i,i+2).map(ready));
- });
+ // The first poster is the exact default settled composition at screen resolution.
+ // Default selection is a viewer selection, never an equip or portrait rewrite.
+ const p=art.pilots[0];describe(p);commitPilot(p,0);scene.dataset.motion='settled';
+ try{await firstArt.decode();}
+ catch{if(epoch===0)await show(0);}
+ if(!firstArt.naturalWidth&&!firstArt.hidden)throw Error('Pilot presentation unavailable');
+ if(window.parent!==window)window.parent.postMessage({type:'vice-pilot-ready'},location.origin);
+ if(epoch===0&&!firstArt.hidden)ready(p).then(frames=>{
+  if(epoch!==0||selectedPilot!==p)return;
+  paint(p,frames,3);firstArt.hidden=true;
+ }).catch(()=>{});
 }
-init().catch(()=>{status.textContent='The Pilot roster is unavailable. Return to the map and try again.';scene.setAttribute('aria-busy','false');});
+function unavailable(){
+ status.textContent='The Pilot roster is unavailable. Return to the map and try again.';status.hidden=false;
+ scene.setAttribute('aria-busy','false');
+ if(window.parent!==window)window.parent.postMessage({type:'vice-pilot-unavailable'},location.origin);
+}
+init().catch(unavailable);
+// Keep the old locally available CTA as fallback if optional native artwork is late.
+firstArt.decode().catch(()=>{}).then(()=>asset('flight-appoint-bare-v1.webp')).then(()=>{
+ appoint.dataset.castChip='ready';
+}).catch(()=>{});

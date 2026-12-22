@@ -1,0 +1,35 @@
+/* Keep all normal cards' action layout. Only the exact revealed Cauter card gets one row of three actions. */
+#site-action-buttons{display:contents}
+#details.prism-card #site-action-buttons.cauter-demo-actions{
+ display:grid;grid-template-columns:minmax(72px,1fr) minmax(60px,1fr) minmax(56px,1fr);
+ grid-row:6;grid-column:1/-1;gap:4px
+}
+#details.prism-card .cauter-demo-actions #action{grid-area:auto;justify-self:stretch;min-width:0;margin:0;padding-inline:4px}
+#details.prism-card :is(#cauter-visit-button,#cauter-cockpit-button)[hidden]{display:none}
+#details.prism-card :is(#cauter-visit-button,#cauter-cockpit-button){
+ position:relative;isolation:isolate;min-height:44px;min-width:0;margin:0;padding:1px 4px 5px;
+ border:0;background:none;color:#fff0cf;cursor:pointer;
+ font:700 clamp(14px,3.55vw,17px)/1 "Prism Condensed",system-ui;text-transform:uppercase;letter-spacing:.02em;text-shadow:0 1px 3px #090909;
+ filter:drop-shadow(0 3px 3px #000b)
+}
+#details.prism-card :is(#cauter-visit-button,#cauter-cockpit-button)::before{
+ content:"";position:absolute;inset:3px 0 5px;z-index:-1;pointer-events:none;
+ clip-path:var(--prism-cut);background:linear-gradient(170deg,#aa9980,#51473b 12%,#2c2922 35%,#19201b 77%,#72624c 97%)
+}
+:is(#cauter-visit-button,#cauter-cockpit-button,.cauter-visit-back):focus-visible{outline:2px solid #eacd88;outline-offset:2px}
+dialog.cauter-visit{
+ position:fixed;inset:0;margin:0;padding:0;border:0;box-sizing:border-box;
+ width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;
+ overflow:hidden;background:#111c21;color:#ece3cb
+}
+dialog.cauter-visit::backdrop{background:#111c21}
+.cauter-visit iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;background:#111c21}
+.cauter-visit-back{
+ position:absolute;z-index:1;left:max(9px,env(safe-area-inset-left));bottom:max(9px,env(safe-area-inset-bottom));
+ appearance:none;width:48px;height:48px;padding:2px;display:grid;place-items:center;
+ background:none;border:0;cursor:pointer;border-radius:6px;touch-action:manipulation;-webkit-tap-highlight-color:transparent
+}
+.cauter-visit-back img{display:block;width:44px;height:44px}
+.cauter-visit-back:active img{content:url(../pilot/art/pilot-back-active.webp)}
+
+.cauter-visit[data-demo=visit] .cauter-visit-back{bottom:max(148px,calc(env(safe-area-inset-bottom) + 126px))}

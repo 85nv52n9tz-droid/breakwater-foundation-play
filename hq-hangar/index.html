@@ -1,0 +1,28 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>Breakwater · On watch</title>
+<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#080d11">
+<style>
+*{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;background:#080d11;color:#e3e7ec;display:grid;grid-template-rows:minmax(0,1fr) auto}
+main{position:relative;overflow:hidden;touch-action:pan-y}img,video,canvas{position:absolute;inset:0;margin:auto;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+nav{display:flex;justify-content:center;align-items:center;gap:3px;padding:5px 0 max(5px,env(safe-area-inset-bottom));background:#10171d;border-top:1px solid #293339}
+button{border:1px solid transparent;font:500 13px system-ui;color:inherit;background:transparent;min-width:42px;height:44px;border-radius:5px;padding:0 9px;touch-action:manipulation;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#26313b;border-color:#46505a;color:#ffd497}button:disabled{opacity:.55}
+button[aria-label]{font-size:24px;line-height:1}button{padding:0 7px}
+
+main video{opacity:0;pointer-events:none}
+main video.motion-visible{opacity:1}
+#hq-play-motion{position:absolute;z-index:2;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));color:#ffdea7;background:#1a251dee;border-color:#ad905b;font-weight:650;padding:0 15px;white-space:nowrap}
+#hq-play-motion[hidden]{display:none}
+canvas{left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);margin:0}
+@media(max-width:650px) and (orientation:portrait){
+ body{overflow:hidden;overscroll-behavior:none}
+ body:not(.controls) nav{display:none}
+ main{touch-action:pinch-zoom}
+ main.entrance img,main.entrance video{object-fit:cover}
+}
+@media(max-aspect-ratio:457/1000){main.entrance img,main.entrance video{object-fit:contain}}
+</style><link rel=icon href="data:,">
+<main class="entrance" tabindex="0" aria-label="Tap to toggle review controls. Swipe to change view."><img alt="HQ interior" draggable=false src="hero.jpg" fetchpriority=high><video muted loop playsinline autoplay disablepictureinpicture></video><button id="hq-play-motion" type="button" hidden>Play animation</button></main>
+<nav><button aria-label="Previous view">‹</button><button>Reset</button><button>Wide</button><button>Before</button><button aria-pressed=false>3D</button><button aria-label="Next view">›</button></nav>
+<script src="scene-asset-adapter.js"></script><script src="review.js?v=ios-motion-1" defer></script></html>

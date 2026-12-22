@@ -1,0 +1,15 @@
+/* On touch screens, a pan or swipe through the game should never begin iOS
+   text selection or open the system Copy menu. Do not cancel touch events. */
+@media (hover: none) and (pointer: coarse) {
+  body, body * {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  body :is(input, textarea, [contenteditable]:not([contenteditable="false"]), [data-copyable]),
+  body :is([contenteditable]:not([contenteditable="false"]), [data-copyable]) * {
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+  }
+}
