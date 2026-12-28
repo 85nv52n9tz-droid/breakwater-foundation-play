@@ -411,6 +411,8 @@ function upperSiteHudBottom(){
  return bottom;
 }
 function placeSiteCard(t){
+ if(document.documentElement.classList.contains('coast-engine')){siteCard.dataset.pinHidden='';Object.assign(siteCard.style,{left:'50%',top:'50%',maxHeight:'78%',overflowY:'auto',transform:'translate(-50%,-50%)'});return;}
+
  const roof=t.v-(t.height??8)*.60,pan=objectivePan;
  // Use the destination while panning so the centered card cannot flip.
  const aim=pan?.inspect&&pan.target===t?pan.to:center;
@@ -1036,6 +1038,7 @@ function loop(t){
   const plan=fleet.slots[n];if(!plan)continue;
   const sampleAt=at=>marchPose(plan,at,core.sample);let pose=sampleAt(t);
   const resolved=plan.resolved,outcome=campaign?.tick(plan,pose,t,sampleAt);
+  if(outcome?.type==='heart-offline'&&outcome.firstClear===true){try{window.parent.dispatchEvent(new CustomEvent('breakwater-first-citadel-clear',{detail:{siteId:plan.target.id,zone:plan.target.zone,missionId:plan.missionId}}));}catch{}}
   if(outcome?.type==='recovery'&&outcome.obtained===true||outcome?.type==='research-facility-captured')playRelayEscape(plan,outcome);
   const sinceContact=pose.t-plan.ts[3]-plan.contactMs;
   // A covered tab may wake well past the hit. In that case preserve the old
@@ -1362,13 +1365,33 @@ Promise.all([j(prefix.buildings+'manifest.json?rev=foundry-native-realism-24-v1'
   if(!ready||typeof id!=='string')return false;
   const p=placements.find(x=>x.id===id);
   if(!p)return false;
-  if(campaign.see(p)){inspectSite(p);return true;}
+  if(campaign.see(p)){pick(p,true);return true;}
   const d=zones.get(p.zone);
   if(!d)return false;
   chooseObjective({id:'scout-'+d.id,role:'beacon',zone:d.id,name:'Scout '+d.name,u:d.u,v:d.v,scout:true,flightPoint:[d.u,d.v],orbitLimit:0});
   return true;
  };
- window.FoundationFieldSites=()=>placements.map(p=>({id:p.id,zone:p.zone,name:p.name}));
+ window.FoundationFieldSites=()=>placements.map(p=>({id:p.id,zone:p.zone,name:p.name,role:p.role}));
+ window.FoundationCoastSite=id=>{
+  const p=placements.find(x=>x.id===id); if(!p||!ready)return null;
+  const known=campaign.known(p.zone),visible=campaign.see(p),d=zones.get(p.zone);
+  const target=visible?p:{id:'scout-'+d.id,role:'beacon',zone:d.id,name:'Scout '+d.name,u:d.u,v:d.v,scout:true};
+  const permission=campaign.usable(target);
+  return {id:p.id,zone:p.zone,name:p.name,role:p.role,known,visible,action:campaign.action(target),permission,reason:permission.ok?'':campaign.reason(permission),status:{cleared:campaign.cleared(p.zone),offline:campaign.offline(p),boost:campaign.bonus(p)??null}};
+ };
+ window.FoundationCoastStatus=()=>{const s=campaign.status();return {objectives:s.objectives,discovered:s.discovered,hq:s.hq,facility:campaign.economy.facilityView(),resources:s.resources,owned:s.owned,district:ashglass.state.current.district,hangar:ashglass.state.current.hangar,discoveryTimes:s.discoveryTimes??{},reports:campaign.economy.mailView().map(m=>({id:m.id,targetId:m.targetId,districtId:m.districtId,at:m.at,type:m.type,outcome:m.outcome}))}};
+ window.FoundationCoastTrack=()=>{if(!ready)return false;$('#emp-mission').click();return true;};
+ window.FoundationCoastSelection=()=>target?{id:target.id,zone:target.zone,scout:!!target.scout}:null;
+ window.FoundationCoastDialog=()=>Boolean(siteCardOpen()||launchPending||document.querySelector('dialog[open]')||!$('#fleet-drawer').hidden);
+ window.FoundationCoastFlights=()=>{
+  const clock=performance.now();return fleet.slots.flatMap((f,slot)=>{
+   if(!f)return [];const pose=marchPose(f,clock,core.sample),t=pose.t;
+   const phase=pose.queued?'queued':t<f.ts[1]?'opening':t<f.ts[3]?'outbound':t<f.ts[4]?'work':t<f.ts[6]?'returning':'closing';
+   const bounds=phase==='opening'?[0,f.ts[1]]:phase==='outbound'?[f.ts[1],f.ts[3]]:phase==='work'?[f.ts[3],f.ts[4]]:phase==='returning'?[f.ts[4],f.ts[6]]:[f.ts[6],f.ts[7]];
+   const progress=Math.max(0,Math.min(1,(t-bounds[0])/Math.max(1,bounds[1]-bounds[0])));
+   return [{slot,task:f.task,targetId:f.target.id,zone:f.target.zone,ship:f.ship,phase,progress,resolved:!!f.resolved}];
+  });
+ };
  window.FoundationDockStatus=()=>{
   const s=campaign.status(),clock=performance.now(),wall=Date.now();
   return {objective:$('#emp-objective')?.textContent??'',hq:s.hq,resources:s.resources,shipModules:campaign.shipInventory?.()??[],empModules:campaign.empInventory?.()??[],
@@ -1389,6 +1412,7 @@ Promise.all([j(prefix.buildings+'manifest.json?rev=foundry-native-realism-24-v1'
   });
  };
  window.FoundationFocusMapMarch=(slot,token)=>{
+  if(document.documentElement.classList.contains('coast-engine'))return window.parent.BreakwaterMapShell?.focusMarch(slot)??false;
   window.parent.BreakwaterMapShell?.field();
   if(!ready||document.hidden||!center)return false;
   const plan=matchingMarch(fleet.slots,slot,token);
