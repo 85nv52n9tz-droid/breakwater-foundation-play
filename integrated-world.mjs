@@ -23,4 +23,4 @@ function trackObjective(){field();const ok=getApi()?.FoundationCoastTrack?.()===
 window.BreakwaterMapShell=Object.freeze({field,getSite,hasSite:id=>!!getSite(id),openSite,trackObjective,getObjective:()=>lastLabel,getFlights:()=>getApi()?.FoundationCoastFlights?.()||[],getStatus:()=>getApi()?.FoundationCoastStatus?.()||null,focusMarch:slot=>coastApi()?.coastFocusMarch?.(slot)??false,world(){if(location.hash!=='#map')location.hash='map';sync();}});
 objective.onclick=trackObjective;
 new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-screen']});engine.addEventListener('load',sync);window.addEventListener('hashchange',()=>queueMicrotask(sync));setInterval(sync,125);
-coast.src='solo-two/?coast-live=3';sync();
+coast.src='solo-two/?coast-live=4';sync();
