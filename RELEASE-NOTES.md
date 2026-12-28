@@ -7,3 +7,4 @@
 - Player fog and discovery gates are restored. The compact campaign objective guides starter missions; map march timers focus the active march. Pilot Account offers reversible, confirmed fresh-campaign and prior-save restore controls rather than resetting existing saves on update.
 - Public URL and canonical save keys are unchanged. Rollback source: hotfix 1.1 at 8ffc20698a044ad9b3fc0c498b154ecfa760746e. No private save is bundled.
 - Validation includes native geometry, camera and traffic checks, exact victory-film mapping, reclamation stages, save swap, and isolated authoritative engine playthroughs. Actual iPhone Safari GPU performance is not verified by these checks.
+- Release 2.0.1: browser smoke testing exposed an old card animation override that clipped the action modal off-screen. Unified-map modal centering now takes precedence, with scrollable height on smaller screens.
