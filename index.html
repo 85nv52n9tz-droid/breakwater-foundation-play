@@ -4,7 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>Breakwater Foundation · Solo Two</title>
+<title>Breakwater Foundation · Solo Two</title><script>
+(function(){
+ const params=new URLSearchParams(location.search);
+ if(params.get('newCampaign')!=='coast21')return;
+ try{
+ const s=localStorage,marker='breakwater-compact21-fresh-start',archive='breakwater:compact21-pre-reset-archive',oldArchive='breakwater:campaign-archive:v1',migration='breakwater-v103-v2-migrated-v1';
+ if(s.getItem(marker))return;
+ const exclude=new Set([marker,archive,oldArchive,migration,'breakwater-live-preconsolidation-backup-v1']);
+ const keys=Array.from({length:s.length},(_,i)=>s.key(i)).filter(k=>k&&/^(vice|breakwater|foundation)[-:]/i.test(k)&&!exclude.has(k));
+ const entries=Object.fromEntries(keys.map(k=>[k,s.getItem(k)])),payload=JSON.stringify({createdAt:Date.now(),entries});
+ s.setItem(archive,payload);if(s.getItem(archive)!==payload)throw Error('backup failed');
+ if(!s.getItem(oldArchive)){s.setItem(oldArchive,payload);if(s.getItem(oldArchive)!==payload)throw Error('archive failed');}
+ for(const k of keys)s.removeItem(k);
+ s.setItem(migration,JSON.stringify({v:1,source:'compact21-reset',at:Date.now()}));
+ s.setItem(marker,'1');
+ }catch(e){console.warn('Fresh start could not be completed safely',e);}
+})();
+</script>
 <link rel="stylesheet" href="screen.css?v=foundry-dock&daytime-batch-v20&release-v20">
 <link rel="preload" as="image" href="walkable-hangar-v12/bay-entry-v16.webp?fixed-bay-v23">
 <link rel="preload" as="style" href="ship-module-ui.css?daytime-service-1&fixed-bay-v23">
@@ -29,7 +46,7 @@
 <link rel="stylesheet" href="hq-hangar-entry.css?v=individual-stations-1&codex-hq-v13">
 <script type="module" src="hq-hangar-entry.mjs?v=individual-stations-1&codex-hq-v13&release-v20&curved-desk-v1"></script>
 <link rel="stylesheet" href="touch-selection.css?v=1">
-<link rel="stylesheet" href="economy-ui.css?v=cast-resource-rail-4"><script type="module" src="economy-ui.mjs?core-confirm-1&v=hq-room-3&offline-hq-2"></script><link rel="stylesheet" href="mail.css?v=1"><link rel="stylesheet" href="daily-missions.css?v=1"><link rel="stylesheet" href="core-confirm.css?v=1"><link rel="stylesheet" href="sector2.css?v=1&gameplay-review-v23"><link rel="stylesheet" href="sector4.css?v=1"><link rel="stylesheet" href="alliance.css?v=1"><script src="current-finish/review-mode.js"></script><link rel="stylesheet" href="integrated-world.css?v=3"><script src="save-snapshot.js?v=2"></script><script type="module" src="integrated-world.mjs?v=3"></script></head>
+<link rel="stylesheet" href="economy-ui.css?v=cast-resource-rail-4"><script type="module" src="economy-ui.mjs?core-confirm-1&v=hq-room-3&offline-hq-2"></script><link rel="stylesheet" href="mail.css?v=1"><link rel="stylesheet" href="daily-missions.css?v=1"><link rel="stylesheet" href="core-confirm.css?v=1"><link rel="stylesheet" href="sector2.css?v=1&gameplay-review-v23"><link rel="stylesheet" href="sector4.css?v=1"><link rel="stylesheet" href="alliance.css?v=1"><script src="current-finish/review-mode.js"></script><link rel="stylesheet" href="integrated-world.css?v=3"><script src="save-snapshot.js?v=2"></script><script type="module" src="integrated-world.mjs?v=4"></script></head>
 <body>
 <main class="station" id="game" data-screen="map">
   <iframe class="world" id="world" src="ember-frontier/?v=save-safety-1-mail-stats-1-map-cleanup-1-citadel-cycles-2-signal-siege-track-2-idle-1-district-play-1-detail-2-map-finish-1-depth-2-center-1-heart-fluid-2-auto-emp-1-terrain-smooth-1-active-hq-1-track-support-1-alert-inset-1-launch-stack-1-tail-red-1-map-march-timers-1-ready-march-1-salvage-signal-1-repair-supplies-1-flight-zoom-2-player-pulse-1-node-retaliation-1-lower-launch-1-frost-shield-name-1-player-contact-1-cruise-2-hq-hangar-hosted-2-heart-triple-1-repair-relief-2-fleet-objective-1-3d-emblems-2-cliffworks-1-relay-art-1-hq10-1-touch-1-scout-art-1-rivet-briefing-2-cauter-visit-3-logistics-research-1&offline-hq-2&scout-orbit-smooth-4&scout-visible-15&fleet-ai-material-review-1&fleet-geometry-detail-1&satin-codex-v2&fleet-realism-v1&fleet-orbit-v21&hangar-walkthrough-1&same-origin-v12-1&codex-hangar-v1&overnight-fleet-entitlements-review-1&alliance-world-v2&alliance-native-v3&cosmetic-realism-v1&walkaround-v23&gameplay-review-v23&native-realism-24-v1&consolidated-v1&release-hotfix-2&coastEngine=2" title="Campaign actions"></iframe>
