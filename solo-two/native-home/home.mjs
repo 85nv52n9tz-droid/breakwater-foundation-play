@@ -1,3 +1,4 @@
+import {decorateOriginalHQ} from '../cinematic-architecture.mjs';
 import * as T from '../three.module.js';
 import {scoutOrbitPose,scoutTransitPose,scoutTransitAttitude,scoutLegSeconds} from '../umbrafold/orbit.mjs?v=human-v24';
 import {createCatalogVariant,disposeDistrict,districtKeys} from './districts/catalog.mjs?v=default-meridian-v16';
@@ -40,9 +41,10 @@ export async function createNativeHome(scene,home,target,height,initialStyle='or
  const loads=await Promise.all(keys.map(k=>packed(k+'.qmesh.gz',meta.groups[k].vertices)));const frontSplit=splitEarthFrontSignals(loads[0]);loads[0]=frontSplit.body;let earthGreen=new T.Mesh(geometry(decode(frontSplit.lights)),new T.MeshBasicMaterial({color:0x37ff66,toneMapped:false,side:T.DoubleSide}));earthGreen.name='Original green human front dots';hq.add(earthGreen);const mesh=raw=>{let m=new T.Mesh(geometry(decode(raw)),mat);m.castShadow=true;m.receiveShadow=true;return m};
  for(let i=0;i<keys.length;i++){let k=keys[i],door=k==='earth-left'||k==='earth-right',seam=k==='earth-seam';groups[k]=mesh(door?stableDoorGeometry(loads[i]):loads[i]);if(door||seam){let m=mat.clone();m.polygonOffset=true;m.polygonOffsetFactor=seam?-2:-1;m.polygonOffsetUnits=seam?-3:-1;m.depthTest=true;m.depthWrite=true;groups[k].material=m;}hq.add(groups[k])}
  const originalPortal=originalOpenPortalIndex(groups['earth-static'].geometry.attributes.position.count);let portalMasked=false;
- const globe=groups['earth-globe'],spin=new T.Group();spin.position.set(...meta.globePivot);globe.position.set(...meta.globePivot.map(v=>-v));hq.remove(globe);spin.add(globe);hq.add(spin);
+ const globe=groups['earth-globe'],spin=new T.Group();globe.userData.noReachPatina=true;spin.userData.noReachPatina=true;spin.position.set(...meta.globePivot);globe.position.set(...meta.globePivot.map(v=>-v));hq.remove(globe);spin.add(globe);hq.add(spin);
  const [ab,ib,fb]=await Promise.all([packed(dm.static.file,dm.static.vertices),packed(dm.idle.file,dm.idle.vertices),packed(farMeta.file,farMeta.vertices)]);
  const stat=mesh(ab),idle=mesh(ib),far=mesh(fb);idle.geometry.setDrawRange(0,dm.idleVerticesPerFrame);district.add(stat,idle);far.visible=false;root.add(far);scene.add(root);
+ try{let patina=await new T.TextureLoader().loadAsync(new URL('../ruin-concrete.webp',ROOT));patina.wrapS=patina.wrapT=T.RepeatWrapping;patina.anisotropy=4;decorateOriginalHQ(T,root,patina)}catch(e){console.warn('HQ texture detail fallback',e)}
  let ship=null;try{ship=parseRedwing(await(await asset('redwing-final-v22.glb')).arrayBuffer());ship.visible=false;scene.add(ship)}catch(e){console.warn('Final Redwing unavailable',e)}
  let order=null,hangarDoor=null,buildStart=null,pieces=null,loading=false,wide=false,style='original',variants=new Map(),assemblies=new Map(),alternateLoading=false,wornTexture=null;
  const assembling=()=>buildStart!=null||Boolean(assemblies.get(style)?.isBuilding);
