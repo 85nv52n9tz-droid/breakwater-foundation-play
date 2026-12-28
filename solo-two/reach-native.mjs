@@ -1,16 +1,16 @@
-import {installLiveReclamation} from './reach-reclamation.mjs';
-import {createLiveCoastFlights} from './coast-live-flight.mjs';
+import {installLiveReclamation} from './reach-reclamation.mjs?v=compact21';
+import {createLiveCoastFlights} from './coast-live-flight.mjs?v=compact21';
 import * as T from "./three.module.js";
-import {createAmbientNPCs} from "./human-utilities/ambient-cast/ambient-reach.mjs";
-import {MIN_X,MAX_X,MIN_Z,MAX_Z,REGIONS,HOME,CROSS,SUPPORTS,LANES,RESERVED_REGIONS,coast,roadA,roadA as road,roadX,roadB,noise,height,roadDistance,inAI,inHome,buildHumanSites} from './reach-geography.mjs';
-import {cameraGeometry,horizonHeight,OUTER_PAD} from './reach-world-camera.mjs';
+import {createAmbientNPCs} from "./human-utilities/ambient-cast/ambient-reach.mjs?v=compact21";
+import {MIN_X,MAX_X,MIN_Z,MAX_Z,REGIONS,HOME,CROSS,SUPPORTS,LANES,RESERVED_REGIONS,coast,roadA,roadA as road,roadX,roadB,noise,height,roadDistance,inAI,inHome,buildHumanSites} from './reach-geography.mjs?v=compact21';
+import {cameraGeometry,horizonHeight,OUTER_PAD} from './reach-world-camera.mjs?v=compact21';
 import {configureReachFlightObstacles,prepareReachScout,scoutOrbitRadius} from './umbrafold/reach-orbit.mjs?v=reach-coast';
 import {installReachDistrictSelector} from './native-home/reach-district-selector.mjs';
 import {createNativeHome} from './native-home/reach-home.mjs';
 import {createCauter,createRivet,createCharred,createFlint,createFerro,createUmbrafold,createBlackstone,createIronspan,createVermilion,createCrown} from './umbrafold/umbrafold.mjs';
 import {createAINodes} from './ai-nodes/nodes.mjs';
 import {createUtilities} from './human-utilities/utilities.mjs';
-import {createCivilianTraffic} from './civilian-traffic/reach-traffic.mjs';
+import {createCivilianTraffic} from './civilian-traffic/reach-traffic.mjs?v=compact21';
 import {createAIFleet} from './ai-fleet/fleet.mjs';
 const $ = (id) => document.getElementById(id),
   V = T.Vector3,
@@ -24,7 +24,7 @@ let seed = 308,
   r = (a, b) => mix(a, b, rand()),
   pick = (a) => a[Math.floor(rand() * a.length)];
 const scene = new T.Scene(),
-  cam = new T.PerspectiveCamera(46, 1, 0.85, 9200),
+  cam = new T.PerspectiveCamera(46, 1, 0.85, 5200),
   R = new T.WebGLRenderer({ antialias: devicePixelRatio < 1.6, alpha: false }),
   canvas = R.domElement;
 document.body.append(canvas);
@@ -64,7 +64,7 @@ function tex(file, srgb = false, n = 1) {
 }
 const mat = (p) => new T.MeshStandardMaterial(p),
   sky = mesh(
-    new T.SphereGeometry(5000, 44, 24),
+    new T.SphereGeometry(2800, 44, 24),
     new T.ShaderMaterial({
       side: T.BackSide,
       vertexShader:
@@ -115,8 +115,8 @@ function add(
     m.id,
     g.id,
     lod,
-    Math.floor(x / (Math.hypot(x-HOME.x,z-HOME.z)<180?64:128)),
-    Math.floor(z / (Math.hypot(x-HOME.x,z-HOME.z)<180?64:128)),
+    Math.floor(x / 64),
+    Math.floor(z / 64),
   ].join("/");
   if (!pools.has(key)) pools.set(key, { g, m, lod, items: [] });
   dummy.position.set(x, y, z);
@@ -142,11 +142,11 @@ function beam(a, b, width, c, m = steel, lod = 0) {
   );
 }
 const HUMAN=buildHumanSites(await fetch('human-utilities/manifest.json').then(r=>r.json()));
-const FIELD=await fetch('field-world-manifest.json').then(r=>r.json());
-const RECLAIM=await fetch('reclamation-parcels.json').then(r=>r.json());
+const FIELD=await fetch('field-world-manifest.json?v=compact21').then(r=>r.json());
+const RECLAIM=await fetch('reclamation-parcels.json?v=compact21').then(r=>r.json());
 const EXTRA=FIELD.sites.filter(s=>!s.native),allSites=[HOME,...REGIONS,...SUPPORTS,...HUMAN,...EXTRA];
 const reserved=(x,z,w=3)=>inHome(x,z,w)||SUPPORTS.some(a=>hypot(x-a.x,z-a.z)<12+w)||HUMAN.some(a=>hypot(x-a.x,z-a.z)<8+w)||EXTRA.some(a=>hypot(x-a.x,z-a.z)<(a.radius||10)+w)||FIELD.reserved.some(a=>hypot(x-a.x,z-a.z)<a.radius+w)||RECLAIM.some(a=>hypot(x-a.x,z-a.z)<a.radius+w);
-let ground=new T.PlaneGeometry(MAX_X-MIN_X,MAX_Z-MIN_Z,520,500);ground.rotateX(-PI/2);ground.translate((MAX_X+MIN_X)/2,0,(MAX_Z+MIN_Z)/2);
+let ground=new T.PlaneGeometry(MAX_X-MIN_X,MAX_Z-MIN_Z,240,480);ground.rotateX(-PI/2);ground.translate((MAX_X+MIN_X)/2,0,(MAX_Z+MIN_Z)/2);
 let pos=ground.attributes.position,cols=[];for(let i=0;i<pos.count;i++){let x=pos.getX(i),z=pos.getZ(i),y=height(x,z),k=x-coast(z),u=noise(x,z);pos.setY(i,y);
 let ai=0;for(let a of REGIONS)ai=max(ai,1-smooth(a.radius*.70,a.radius+13,hypot(x-a.x,z-a.z)));
 let col=new T.Color(k<10?0xb9a98c:y>14?0x847b70:0x85814d).lerp(new T.Color(0x46583a),smooth(-1,1,u)*.88).lerp(new T.Color(0x76685a),1-smooth(5,15,roadDistance(x,z))).lerp(new T.Color(0x62594f),ai*.94).multiplyScalar(.82+.18*u+r(-.09,.09));
@@ -156,8 +156,8 @@ let grit=tex('ruin-concrete.webp',false);grit.repeat.set((MAX_X-MIN_X)*.1645,(MA
 mesh(ground,mat({map:grit,bumpMap:grit,bumpScale:.25,vertexColors:true})).receiveShadow=true;
 // Four stitched terrain bands share the exact playable edge vertices, with
 // progressively wider subdivisions away from the map. No floating slab.
-const edgeX=Array.from({length:521},(_,i)=>mix(MIN_X,MAX_X,i/520));
-const edgeZ=Array.from({length:501},(_,i)=>mix(MIN_Z,MAX_Z,i/500));
+const edgeX=Array.from({length:241},(_,i)=>mix(MIN_X,MAX_X,i/240));
+const edgeZ=Array.from({length:481},(_,i)=>mix(MIN_Z,MAX_Z,i/480));
 const spread=Array.from({length:45},(_,i)=>OUTER_PAD*(i/44)**1.75);
 const left=spread.slice().reverse().map(v=>MIN_X-v),right=spread.map(v=>MAX_X+v);
 const outerX=[...left.slice(0,-1),...edgeX,...right.slice(1)];
@@ -169,7 +169,7 @@ function horizonBand(xs,zs){
   vertices.push(x,y,z);uv.push((x-MIN_X)/(MAX_X-MIN_X),1-(z-MIN_Z)/(MAX_Z-MIN_Z));
   let c;
   if(x>=MIN_X-1e-5&&x<=MAX_X+1e-5&&z>=MIN_Z-1e-5&&z<=MAX_Z+1e-5){
-   const gx=Math.round((x-MIN_X)/(MAX_X-MIN_X)*520),gz=Math.round((z-MIN_Z)/(MAX_Z-MIN_Z)*500),i=(gz*521+gx)*3;
+   const gx=Math.round((x-MIN_X)/(MAX_X-MIN_X)*240),gz=Math.round((z-MIN_Z)/(MAX_Z-MIN_Z)*480),i=(gz*241+gx)*3;
    c=new T.Color().fromArray(cols,i)
   }else{c=new T.Color(k<10?0xb9a98c:y>14?0x847b70:0x85814d).lerp(new T.Color(0x46583a),smooth(-1,1,u)*.76).multiplyScalar(.82+.13*u)}
   colors.push(...c.toArray());
@@ -180,7 +180,7 @@ function horizonBand(xs,zs){
 horizonBand(left,edgeZ);horizonBand(right,edgeZ);horizonBand(outerX,top);horizonBand(outerX,bottom);
 
 let sea = mesh(
-  new T.PlaneGeometry(18000,18000),
+  new T.PlaneGeometry(11000,11000),
   new T.ShaderMaterial({
     uniforms: { t: { value: 0 } },
     vertexShader:
@@ -823,15 +823,15 @@ for (let i = 0; i < 115; i++) {
 }
 // Connected hinterland: the exact Cauter Reach street-building routine is used
 // around every Citadel. All footprints are placed away from the road and pads.
-for(let i=0;i<95;i++){let z=r(MIN_Z,MAX_Z),x=r(MAX_X-78,MAX_X+55),h=r(38,97);add(x,h*.10,z,r(35,85),h,r(43,93),0x827c70,wear,rock,i,.18,3)}
-for(let z=MAX_Z-20;z>MIN_Z-1;z-=3){
- for(let lane of LANES){if(lane===0&&z>-166&&z<145)continue;let x=roadX(lane,z),y=height(x,z),a=Math.atan2(roadX(lane,z+1)-roadX(lane,z-1),2);
-  add(x,y+.07,z,8,.16,3.25,0x666563,asphalt,box,a);
+for(let i=0;i<95;i++){let z=r(-1450,180),x=r(410,540),h=r(38,97);add(x,h*.10,z,r(35,85),h,r(43,93),0x827c70,wear,rock,i,.18,3)}
+for(let z=-166;z>MIN_Z-1;z-=2){
+ for(let lane of [0,1]){let x=roadX(lane,z),y=height(x,z),a=Math.atan2(roadX(lane,z+1)-roadX(lane,z-1),2);
+  add(x,y+.07,z,8,.16,2.25,0x666563,asphalt,box,a);
   if(Math.round(z)%6===0)add(x,y+.16,z,.13,.015,2.1,0xdcb77b,wear,box,a);
-  for(let s of [-1,1]){add(x+s*3.65,y+.17,z,.09,.015,3.17,0xd3cdbb,wear,box,a);if(REGIONS.some(a=>a.index&&a.lane===lane&&Math.abs(z-a.z)<100))add(x+s*5,y+.13,z,1.8,.28,3.12,0xa4a195,wear,box,a);}
+  for(let s of [-1,1]){add(x+s*3.65,y+.17,z,.09,.015,2.17,0xd3cdbb,wear,box,a);if(REGIONS.some(a=>a.index&&a.lane===lane&&Math.abs(z-a.z)<100))add(x+s*5,y+.13,z,1.8,.28,2.2,0xa4a195,wear,box,a);}
  }
 }
-for(let z of CROSS){let l=roadA(z),rr=roadX(7,z);for(let x=l;x<rr;x+=3){let y=height(x,z);add(x,y+.07,z,8,.16,3.25,0x676460,asphalt,box,PI/2);if(Math.round(x)%6===0)add(x,y+.18,z,.13,.015,2.1,0xdcb77b,wear,box,PI/2)}}
+for(let z of CROSS){let l=roadA(z),rr=roadB(z);for(let x=l;x<rr;x+=2){let y=height(x,z);add(x,y+.07,z,8,.16,2.25,0x676460,asphalt,box,PI/2);if(Math.round(x)%6===0)add(x,y+.18,z,.13,.015,2.1,0xdcb77b,wear,box,PI/2)}}
 for(let a of REGIONS.slice(1)){
  for(let s of [-1,1])for(let i=0;i<15;i++){let z=a.z-95+i*13.2+s*1.4,w=r(7,11),d=r(8,12),x=roadX(a.lane,z)+s*(9+w/2),ruin=i<4||i>11||rand()<.24;if(reserved(x,z,w*.65)||CROSS.some(c=>Math.abs(c-z)<10)||inAI(x,z,w*.7))continue;
   block(x,z,w,d,Math.floor(ruin?r(2,7):r(1,4)),-s,ruin)}
@@ -851,7 +851,7 @@ for(let a of REGIONS.slice(1)){
 }
 // New natural coastal and inland scenery: the original exact foliage and
 // rubble materials, with each prop excluded from roads, structure pads and AI.
-for(let i=0;i<32000;i++){let x=r(-75,MAX_X-30),z=r(MIN_Z+10,MAX_Z-10),y=height(x,z),k=x-coast(z),e=roadDistance(x,z);if(k<6&&k>-6){add(x,y+.14,z,r(.8,4),r(.4,2),r(1,4),0x817970,wear,rock,i,i,3);continue}if(k<8||reserved(x,z,3)||e<7||inAI(x,z,2)||roofs.some(([bx,bz,w,h])=>Math.abs(x-bx)<w+2&&Math.abs(z-bz)<h+2))continue;
+for(let i=0;i<10500;i++){let x=r(-75,425),z=r(MIN_Z+10,-163),y=height(x,z),k=x-coast(z),e=roadDistance(x,z);if(k<6&&k>-6){add(x,y+.14,z,r(.8,4),r(.4,2),r(1,4),0x817970,wear,rock,i,i,3);continue}if(k<8||reserved(x,z,3)||e<7||inAI(x,z,2)||roofs.some(([bx,bz,w,h])=>Math.abs(x-bx)<w+2&&Math.abs(z-bz)<h+2))continue;
  if(noise(x,z)>-.22&&e>22&&rand()<.28){let h=r(4,11),c=pick([0xc0b550,0x739753,0x78965b,0xe2b55e]);add(x,y+h*.36,z,.32,h*.82,.32,0xa39881,wood,pole);for(let j=0;j<5;j++)add(x+sin(j)*h*.13,y+h*r(.6,.89),z+cos(j)*h*.14,h*.7,h*.62,1,c,foliage,leaf,i+j,j*.46,2);add(x,y+h*.71,z,h*.51,h*.5,h*.49,0x566338,wear,rock,i,.32,3)}else if(rand()<.7)add(x,y+.08,z,r(.18,1.7),r(.12,.76),r(.23,1.34),pick([0x968877,0xada091,0x716d5c]),wear,rock,i,i,1);
 }
 // Canonical sites without an authored replacement asset are deliberately
@@ -889,7 +889,7 @@ function target(){return targetById.get(selector.value)||REGIONS[0]}
 let districtUi=null,lastDistrictBusy=null,liveStyleBusy=false,lastLiveStyle='',liveFX=null,followSlot=null,liveFlights=[],lastLiveSync=0;const live=window.parent!==window&&!!window.parent.BreakwaterMapShell;const shell=()=>window.parent.BreakwaterMapShell;
 let home=null,nodes=null,traffic=null,fleet=null,people=null,utilities=null,reclamation=null,flight=null,flightTarget=null,flightStart=0,quality=1,fogOn=false,active=false,time=0,selected=REGIONS[0],lastScoutState='';
 let X=HOME.x,Z=HOME.z,D=104,A=0,x=X,z=Z,d=D,a=A;
-const far=()=>max(2850,2500/cam.aspect),view=()=>({x,z,span:d,datum:height(x,z)});
+const far=()=>max(1240,960/cam.aspect),view=()=>({x,z,span:d,datum:height(x,z)});
 // Ground-anchored fog colors world surfaces in situ (not a transparent
 // plane at a fixed Y). A single low-resolution map stores revealed circles.
 const fogCanvas=document.createElement('canvas');fogCanvas.width=768;fogCanvas.height=768;
