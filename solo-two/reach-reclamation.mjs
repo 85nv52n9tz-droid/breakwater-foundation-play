@@ -1,7 +1,7 @@
 import * as T from './three.module.js';
 import {designs,evaluate} from './human-reclamation/model.mjs';
 import {loadReclamation,createReclamationRig} from './human-reclamation/runtime.mjs';
-import {HOME,MIN_X,MAX_X,MIN_Z,MAX_Z,coast,height,roadDistance} from './reach-geography.mjs';
+import {HOME,MIN_X,MAX_X,MIN_Z,MAX_Z,coast,height,roadDistance} from './reach-geography.mjs?v=compact21';
 
 const HOUR=3600000;
 // Only real inspected sites can contribute to reclamation. The original seven
