@@ -1,7 +1,7 @@
 // Ambient settlement citizens. Exact original safe centerlines; no economy/state effects.
 import {parseCivilianCast} from '../civilian-v30.mjs';
 import * as T from '../../three.module.js';
-import {REGIONS,roadA,roadB} from '../../reach-geography.mjs';
+import {REGIONS,roadA,roadB} from '../../reach-geography.mjs?v=compact21';
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x)}, tau=Math.PI*2;
 const wrap=x=>((x+Math.PI)%tau+tau)%tau-Math.PI, mixYaw=(a,b,t)=>a+wrap(b-a)*smooth(t);
 function hash(s){let h=2166136261;for(let c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
@@ -96,7 +96,7 @@ export function pedestrianGround(x,z,height){
  return y;
 }
 export async function createAmbientNPCs(scene,height,visibleAt=()=>true,applyFog=()=>{},opts={}){
- const base=new URL('./',import.meta.url);const [roster,layout,stops]=await Promise.all([fetch(new URL('roster.json',base)).then(r=>r.json()),fetch(new URL('ambient-routes-reach.json',base)).then(r=>r.json()),fetch(new URL('errand-destinations-reach.json',base)).then(r=>r.json())]);
+ const base=new URL('./',import.meta.url);const [roster,layout,stops]=await Promise.all([fetch(new URL('roster.json',base)).then(r=>r.json()),fetch(new URL('ambient-routes-reach.json?v=compact21',base)).then(r=>r.json()),fetch(new URL('errand-destinations-reach.json?v=compact21',base)).then(r=>r.json())]);
  const routes=layout.routes.map(r=>{let route=attachStops(prep(r),stops[r.id]||[]),index=(route.rosterIndex??route.siteNumber)%roster.length,speed=.63+(index%7)*.032;return {...route,index,speed,circuit:makeSchedule(route,speed)}});
  const actors=[],max=Math.min(5,Math.max(1,opts.maxActive??4));let lastNow=null,sim=0,lastPlan=-Infinity,pending=false,latest=null,disposed=false;
  // Contact shadows are small, terrain-aligned and only rendered with the actor.
