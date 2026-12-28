@@ -1,0 +1,2 @@
+let capable=false;try{let cv=document.createElement('canvas'),gl=cv.getContext('webgl2',{antialias:false});capable=!!gl;gl?.getExtension('WEBGL_lose_context')?.loseContext()}catch(e){}
+if(capable){try{await import('./reach-native.mjs')}catch(e){console.error(e);document.querySelectorAll('body>canvas').forEach(c=>c.remove());await import('./reach-fallback.mjs')}}else await import('./reach-fallback.mjs');
