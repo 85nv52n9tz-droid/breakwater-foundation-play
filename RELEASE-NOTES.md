@@ -1,3 +1,11 @@
+# Living Coast Original Layout — Release 2.1
+
+- Restores Living Coast V3 terrain, coastline, ten authored Citadel positions, camera, roads, civilian traffic and walking routes (580 × 1600). The wider 2.0.1 release remains available in Git history.
+- All 118 canonical field sites and 24 canonical hearts remain reachable; 14 legacy hearts and generic nodes are placed on the compact terrain. The original gameplay engine, support/EMP gates, resource and mail rewards, march timers and first-victory videos remain unchanged.
+- Twelve real reclamation parcels and all seven designs retain their authoritative timers.
+- Open the fresh-start link once to begin HQ1; local save is archived before removal. Standard entry does not reset other players.
+- Verified three independent starter sequences, 1770 flight samples, 96 reclamation checks and 36 native reclamation meshes. Physical Safari remains unverified.
+
 # Living Coast Wide — Release 2.0
 
 - A single expanded coastal World view replaces the prior two-view map. Its playable terrain is approximately 7.17 times the previous Living Coast footprint, with ten original detailed Citadels distributed across eight road corridors, 14 additional canonical Heart locations, and 26 unoccupied future regions (50 total). All 118 existing canonical field-site IDs are preserved.
