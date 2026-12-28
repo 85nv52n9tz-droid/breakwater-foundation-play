@@ -38,7 +38,7 @@
       </div>
       <form id="hub-alias-form" hidden><label for="hub-alias-input">Player alias</label><div><input id="hub-alias-input" maxlength="28" autocomplete="off" placeholder="Your Name"><button class="hub-small" type="submit">Save</button></div></form>
     </div>
-    <div class="hub-info" id="hub-account-page" data-hub-content="account" hidden><h2>Account</h2><p>This private preview saves progress in this browser and is separate from live VICE.</p></div>
+    <div class="hub-info" id="hub-account-page" data-hub-content="account" hidden><h2>Account</h2><p>Your campaign is saved in this browser.</p><button class="hub-small" id="campaign-new" type="button">Start new campaign</button><button class="hub-small" id="campaign-restore" type="button" hidden>Restore previous campaign</button></div>
     <div class="hub-info" id="hub-alerts-page" data-hub-content="alerts" hidden><h2>Alerts</h2><p>Active campaign and surge alerts appear on the Ember Frontier map.</p></div>
     <div class="hub-info" id="hub-gameplay-page" data-hub-content="gameplay" hidden><h2>Gameplay</h2><p id="hub-motion-status"></p></div>
     <div class="hub-info" id="hub-career-page" data-hub-content="career" hidden><h2>Career Record</h2><p>Career tracking is not connected in Foundation yet.</p></div>
@@ -55,4 +55,4 @@
   <div class="sr-only" id="pilot-dossier" aria-live="polite" aria-atomic="true"><p>Tap a dossier to inspect. Preview only; no changes to unlocks, equips, or bonuses.</p></div>
  </section>
 </main>
-</body></html>
+<script type="module">const slots=()=>window.parent.BreakwaterCampaignSlots;document.querySelector("#campaign-new").onclick=()=>slots()?.choose(false);const restore=document.querySelector("#campaign-restore");restore.hidden=!slots()?.hasArchive();restore.onclick=()=>slots()?.choose(true);</script></body></html>
