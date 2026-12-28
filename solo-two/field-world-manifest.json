@@ -1,9 +1,9 @@
 {
   "bounds": {
     "MIN_X": -125,
-    "MAX_X": 2515,
-    "MIN_Z": -2100,
-    "MAX_Z": 420
+    "MAX_X": 455,
+    "MIN_Z": -1408,
+    "MAX_Z": 192
   },
   "home": {
     "id": "hq",
@@ -28,15 +28,14 @@
       "v": 91.06254,
       "level": 7,
       "native": false,
-      "x": 994.5705225988228,
-      "z": -540,
-      "lane": 3,
-      "radius": 55,
+      "generic": true,
+      "x": 345,
+      "z": -858,
       "footprint": [
         42,
         42
       ],
-      "generic": true
+      "radius": 25
     },
     {
       "id": "frostteeth-vault-atlas-uplink",
@@ -48,13 +47,13 @@
       "v": 93.01254,
       "level": 7,
       "native": false,
-      "x": 1076.5705225988227,
-      "z": -540,
+      "generic": true,
+      "x": 370,
+      "z": -833,
       "footprint": [
         11,
         11
       ],
-      "generic": true,
       "parent": "frostteeth-vault-core"
     },
     {
@@ -67,8 +66,8 @@
       "v": 93.7326570930007,
       "key": "relay04",
       "displayName": "Scree Waystation Relay",
-      "x": 598.8373751462183,
-      "z": -480,
+      "x": 20.320271139068396,
+      "z": -475,
       "footprint": [
         11,
         10
@@ -87,8 +86,8 @@
       "v": 98.43252537470204,
       "key": "gather04",
       "displayName": "Scree Coolant Exchange",
-      "x": 538.6690159029902,
-      "z": -600,
+      "x": -24.001659454872694,
+      "z": -595,
       "footprint": [
         11,
         10
@@ -107,13 +106,13 @@
       "v": 101.7596,
       "level": 6,
       "native": false,
-      "x": 1070.3286442647484,
-      "z": -508.61995854606266,
+      "generic": true,
+      "x": 310,
+      "z": -873,
       "footprint": [
         11,
         11
       ],
-      "generic": true,
       "parent": "frostteeth-vault-core"
     },
     {
@@ -126,13 +125,14 @@
       "v": 118.5458816930007,
       "level": 9,
       "native": false,
-      "x": 1837.0651885373877,
-      "z": -1455,
+      "generic": true,
+      "x": 210,
+      "z": -1033,
       "footprint": [
         11,
         11
       ],
-      "generic": true
+      "parent": "brass-verge-archive"
     },
     {
       "id": "brass-verge-archive",
@@ -144,8 +144,8 @@
       "v": 123.24574997470204,
       "key": "gather09",
       "displayName": "Refuge Archive Stores",
-      "x": 1837.0651885373877,
-      "z": -1500,
+      "x": 201.6562169582651,
+      "z": -1065,
       "footprint": [
         11,
         10
@@ -164,8 +164,8 @@
       "v": 138.76005469300068,
       "key": "relay08",
       "displayName": "Black Flint Archive Relay",
-      "x": 1549.182304422031,
-      "z": -480,
+      "x": 1.2539904035209268,
+      "z": -945,
       "footprint": [
         11,
         10
@@ -184,8 +184,8 @@
       "v": 143.459922974702,
       "key": "gather08",
       "displayName": "Black Flint Alloy Works",
-      "x": 1537.323318734989,
-      "z": -600,
+      "x": -19.88715058263619,
+      "z": -1065,
       "footprint": [
         11,
         10
@@ -204,13 +204,13 @@
       "v": 148.0370776930007,
       "level": 9,
       "native": false,
-      "x": 2039.447798587335,
-      "z": -1440,
+      "generic": true,
+      "x": 250,
+      "z": -1043,
       "footprint": [
         11,
         11
-      ],
-      "generic": true
+      ]
     },
     {
       "id": "north-remote-gather",
@@ -222,13 +222,14 @@
       "v": 152.73694597470202,
       "level": 9,
       "native": false,
-      "x": 2084.447798587335,
-      "z": -1440,
+      "generic": true,
+      "x": 250,
+      "z": -1063,
       "footprint": [
         11,
         11
       ],
-      "generic": true
+      "parent": "north-remote-survey"
     },
     {
       "id": "fallow-array-core",
@@ -240,10 +241,10 @@
       "v": 175.20484,
       "index": 7,
       "regionName": "Ironspan Junction",
-      "lane": 5,
-      "z": -540,
-      "x": 1634.3888191708895,
-      "street": 1545.3888191708895,
+      "lane": 0,
+      "z": -1005,
+      "x": 72.15501400120398,
+      "street": -16.844985998796023,
       "footprint": [
         64,
         64
@@ -261,8 +262,8 @@
       "lvl": 7,
       "u": 675.63415,
       "v": 176.45321,
-      "x": 1666.3888191708895,
-      "z": -501,
+      "x": 104.15501400120398,
+      "z": -966,
       "footprint": [
         20,
         17
@@ -279,8 +280,8 @@
       "lvl": 7,
       "u": 669.26412,
       "v": 185.95302,
-      "x": 1666.3888191708895,
-      "z": -579,
+      "x": 104.15501400120398,
+      "z": -1044,
       "footprint": [
         20,
         17
@@ -299,15 +300,14 @@
       "v": 202.28342,
       "level": 5,
       "native": false,
-      "x": 318.5424590969865,
-      "z": -540,
-      "lane": 1,
-      "radius": 55,
+      "generic": true,
+      "x": 320,
+      "z": -443,
       "footprint": [
         42,
         42
       ],
-      "generic": true
+      "radius": 25
     },
     {
       "id": "north-bastion-atlas-uplink",
@@ -319,13 +319,13 @@
       "v": 204.23342,
       "level": 5,
       "native": false,
-      "x": 400.5424590969865,
-      "z": -540,
+      "generic": true,
+      "x": 295,
+      "z": -413,
       "footprint": [
         11,
         11
       ],
-      "generic": true,
       "parent": "north-bastion-survey"
     },
     {
@@ -338,13 +338,13 @@
       "v": 213.53342,
       "level": 4,
       "native": false,
-      "x": 394.300580762912,
-      "z": -508.61995854606266,
+      "generic": true,
+      "x": 280,
+      "z": -448,
       "footprint": [
         11,
         11
       ],
-      "generic": true,
       "parent": "north-bastion-survey"
     },
     {
@@ -357,10 +357,10 @@
       "v": 244.36779,
       "index": 3,
       "regionName": "Flint Quay",
-      "lane": 2,
-      "z": -540,
-      "x": 661.3126021050017,
-      "street": 572.3126021050017,
+      "lane": 0,
+      "z": -535,
+      "x": 96.60064054062332,
+      "street": 7.6006405406233135,
       "footprint": [
         48,
         48
@@ -378,8 +378,8 @@
       "lvl": 2,
       "u": 541.54989,
       "v": 246.31779,
-      "x": 693.3126021050017,
-      "z": -501,
+      "x": 128.60064054062332,
+      "z": -496,
       "footprint": [
         20,
         17
@@ -396,8 +396,8 @@
       "lvl": 2,
       "u": 535.6422,
       "v": 255.06485,
-      "x": 693.3126021050017,
-      "z": -579,
+      "x": 128.60064054062332,
+      "z": -574,
       "footprint": [
         20,
         17
@@ -416,10 +416,10 @@
       "v": 255.77552,
       "index": 4,
       "regionName": "Ironwood Parish",
-      "lane": 3,
-      "z": -240,
-      "x": 957.9578395610127,
-      "street": 868.9578395610127,
+      "lane": 1,
+      "z": -535,
+      "x": 319.75155854076166,
+      "street": 230.75155854076166,
       "footprint": [
         48,
         48
@@ -437,8 +437,8 @@
       "lvl": 3,
       "u": 348.07321,
       "v": 257.72552,
-      "x": 989.9578395610127,
-      "z": -201,
+      "x": 351.75155854076166,
+      "z": -496,
       "footprint": [
         20,
         17
@@ -455,8 +455,8 @@
       "lvl": 4,
       "u": 342.16552,
       "v": 266.47258,
-      "x": 989.9578395610127,
-      "z": -279,
+      "x": 351.75155854076166,
+      "z": -574,
       "footprint": [
         20,
         17
@@ -475,15 +475,14 @@
       "v": 281.74444,
       "level": 10,
       "native": false,
-      "x": 1318.6241205165666,
-      "z": -540,
-      "lane": 4,
-      "radius": 55,
+      "generic": true,
+      "x": 270,
+      "z": -1153,
       "footprint": [
         42,
         42
       ],
-      "generic": true
+      "radius": 25
     },
     {
       "id": "zenith-shelf-survey-node-1",
@@ -495,13 +494,13 @@
       "v": 286.44431,
       "level": 9,
       "native": false,
-      "x": 1400.6241205165666,
-      "z": -540,
+      "generic": true,
+      "x": 235,
+      "z": -1133,
       "footprint": [
         11,
         11
       ],
-      "generic": true,
       "parent": "zenith-shelf-survey"
     },
     {
@@ -514,13 +513,14 @@
       "v": 290.8437796930007,
       "level": 10,
       "native": false,
-      "x": 2265.279484539629,
-      "z": -1654.999339514118,
+      "generic": true,
+      "x": 240,
+      "z": -1203,
       "footprint": [
         11,
         11
       ],
-      "generic": true
+      "parent": "pale-signal-shelf-survey"
     },
     {
       "id": "open-obsidian-scrambler",
@@ -532,13 +532,13 @@
       "v": 292.06570269300073,
       "level": 8,
       "native": false,
-      "x": 1739.3888191708895,
-      "z": -540,
+      "generic": true,
+      "x": 145,
+      "z": -968,
       "footprint": [
         11,
         11
-      ],
-      "generic": true
+      ]
     },
     {
       "id": "pale-signal-shelf-survey",
@@ -550,8 +550,8 @@
       "v": 295.543647974702,
       "key": "relay10",
       "displayName": "Reliquary Pillars Relay",
-      "x": 2227.863351986014,
-      "z": -1680,
+      "x": 238.50273373943966,
+      "z": -1180,
       "footprint": [
         11,
         10
@@ -570,13 +570,14 @@
       "v": 296.76557097470203,
       "level": 8,
       "native": false,
-      "x": 1784.3888191708895,
-      "z": -540,
+      "generic": true,
+      "x": 165,
+      "z": -963,
       "footprint": [
         11,
         11
       ],
-      "generic": true
+      "parent": "open-obsidian-scrambler"
     },
     {
       "id": "rivet-ward-core",
@@ -588,10 +589,10 @@
       "v": 298.69117,
       "index": 1,
       "regionName": "Rivet Foundry",
-      "lane": 2,
-      "z": -1140,
-      "x": 633.9265842971644,
-      "street": 544.9265842971644,
+      "lane": 0,
+      "z": -300,
+      "x": 82.76460539321909,
+      "street": -6.2353946067809085,
       "footprint": [
         48,
         48
@@ -609,8 +610,8 @@
       "lvl": 2,
       "u": 482.55945,
       "v": 300.64117,
-      "x": 665.9265842971644,
-      "z": -1101,
+      "x": 114.76460539321909,
+      "z": -261,
       "footprint": [
         20,
         17
@@ -629,8 +630,8 @@
       "v": 309.1898486930007,
       "key": "gather05",
       "displayName": "Kiln Verge Cell Banks",
-      "x": 847.5230473824361,
-      "z": -300,
+      "x": 199.52507492093895,
+      "z": -595,
       "footprint": [
         11,
         10
@@ -647,8 +648,8 @@
       "lvl": 2,
       "u": 476.65175,
       "v": 309.38823,
-      "x": 665.9265842971644,
-      "z": -1179,
+      "x": 114.76460539321909,
+      "z": -339,
       "footprint": [
         20,
         17
@@ -667,8 +668,8 @@
       "v": 313.889716974702,
       "key": "relay05",
       "displayName": "Kiln Verge Signal Mast",
-      "x": 900.2459474714573,
-      "z": -180,
+      "x": 263.85620305743527,
+      "z": -475,
       "footprint": [
         11,
         10
@@ -687,10 +688,10 @@
       "v": 319.29868,
       "index": 2,
       "regionName": "Ashwater Borough",
-      "lane": 0,
-      "z": -540,
-      "x": 96.17777327377843,
-      "street": 7.177773273778424,
+      "lane": 1,
+      "z": -300,
+      "x": 327.8552809385098,
+      "street": 238.8552809385098,
       "footprint": [
         48,
         48
@@ -710,8 +711,8 @@
       "v": 320.1931446930007,
       "key": "original-relay",
       "displayName": "Wayfarer Signal Mast",
-      "x": 35.527926274519274,
-      "z": -536,
+      "x": 265.89395188052134,
+      "z": -296,
       "footprint": [
         11,
         10
@@ -728,8 +729,8 @@
       "lvl": 2,
       "u": 750.62399,
       "v": 321.24868,
-      "x": 128.17777327377843,
-      "z": -501,
+      "x": 359.8552809385098,
+      "z": -261,
       "footprint": [
         20,
         17
@@ -748,13 +749,14 @@
       "v": 324.893012974702,
       "level": 2,
       "native": false,
-      "x": -1.8882062790952645,
-      "z": -510.9993395141179,
+      "generic": true,
+      "x": 255,
+      "z": -263,
       "footprint": [
         11,
         11
       ],
-      "generic": true
+      "parent": "slate-fringe-survey"
     },
     {
       "id": "quartz-switch-survey",
@@ -766,8 +768,8 @@
       "v": 326.49683980950834,
       "key": "relay02",
       "displayName": "Quartz Switch Relay",
-      "x": 577.5287424798619,
-      "z": -1080,
+      "x": 26.255392858296524,
+      "z": -240,
       "footprint": [
         11,
         10
@@ -784,8 +786,8 @@
       "lvl": 2,
       "u": 744.7163,
       "v": 329.99574,
-      "x": 128.17777327377843,
-      "z": -579,
+      "x": 359.8552809385098,
+      "z": -339,
       "footprint": [
         20,
         17
@@ -804,8 +806,8 @@
       "v": 330.69738669300074,
       "key": "relay03",
       "displayName": "West Static Survey Relay",
-      "x": 21.53069442488985,
-      "z": -480,
+      "x": 243.53302879417507,
+      "z": -240,
       "footprint": [
         11,
         10
@@ -824,13 +826,14 @@
       "v": 334.5526777423895,
       "level": 4,
       "native": false,
-      "x": 614.9448750334764,
-      "z": -1054.999339514118,
+      "generic": true,
+      "x": 25,
+      "z": -213,
       "footprint": [
         11,
         11
       ],
-      "generic": true
+      "parent": "quartz-switch-survey"
     },
     {
       "id": "west-static-gather",
@@ -842,8 +845,8 @@
       "v": 335.39725497470204,
       "key": "gather03",
       "displayName": "West Static Salvage Yard",
-      "x": -25.470722661095937,
-      "z": -600,
+      "x": 231.37034110590406,
+      "z": -360,
       "footprint": [
         11,
         10
@@ -862,10 +865,10 @@
       "v": 349.15063,
       "index": 9,
       "regionName": "Crownhead",
-      "lane": 7,
-      "z": -1740,
-      "x": 2297.0844525955295,
-      "street": 2208.0844525955295,
+      "lane": 1,
+      "z": -1240,
+      "x": 321.3308523687811,
+      "street": 232.3308523687811,
       "footprint": [
         64,
         64
@@ -883,8 +886,8 @@
       "lvl": 10,
       "u": 1156.32422,
       "v": 350.75133,
-      "x": 2329.0844525955295,
-      "z": -1701,
+      "x": 353.3308523687811,
+      "z": -1201,
       "footprint": [
         20,
         17
@@ -903,15 +906,14 @@
       "v": 355.15427,
       "level": 7,
       "native": false,
-      "x": 96.0113799571427,
-      "z": -1140,
-      "lane": 0,
-      "radius": 55,
+      "generic": true,
+      "x": 305,
+      "z": -678,
       "footprint": [
         42,
         42
       ],
-      "generic": true
+      "radius": 25
     },
     {
       "id": "northeast-crown-atlas-uplink",
@@ -923,13 +925,13 @@
       "v": 357.10427,
       "level": 7,
       "native": false,
-      "x": 178.0113799571427,
-      "z": -1140,
+      "generic": true,
+      "x": 270,
+      "z": -673,
       "footprint": [
         11,
         11
       ],
-      "generic": true,
       "parent": "northeast-crown-survey"
     },
     {
@@ -940,8 +942,8 @@
       "lvl": 9,
       "u": 1149.81127,
       "v": 360.50032,
-      "x": 2329.0844525955295,
-      "z": -1779,
+      "x": 353.3308523687811,
+      "z": -1279,
       "footprint": [
         20,
         17
@@ -960,13 +962,13 @@
       "v": 366.40427,
       "level": 6,
       "native": false,
-      "x": 171.7695016230682,
-      "z": -1108.6199585460627,
+      "generic": true,
+      "x": 260,
+      "z": -653,
       "footprint": [
         11,
         11
       ],
-      "generic": true,
       "parent": "northeast-crown-survey"
     },
     {
@@ -979,10 +981,10 @@
       "v": 368.16675,
       "index": 8,
       "regionName": "Vermilion Valley",
-      "lane": 6,
-      "z": -1440,
-      "x": 1934.447798587335,
-      "street": 1845.447798587335,
+      "lane": 1,
+      "z": -1005,
+      "x": 323.02604166467074,
+      "street": 234.02604166467071,
       "footprint": [
         64,
         64
@@ -1000,8 +1002,8 @@
       "lvl": 9,
       "u": 1055.1968,
       "v": 370.11675,
-      "x": 1966.447798587335,
-      "z": -1401,
+      "x": 355.02604166467074,
+      "z": -966,
       "footprint": [
         20,
         17
@@ -1020,13 +1022,14 @@
       "v": 375.9231981277151,
       "level": 2,
       "native": false,
-      "x": 566.0394669456728,
-      "z": -1200,
+      "generic": true,
+      "x": -35,
+      "z": -393,
       "footprint": [
         11,
         11
       ],
-      "generic": true
+      "parent": "hollow-reclaimed-switch"
     },
     {
       "id": "iron-veil-survey-node-3",
@@ -1036,8 +1039,8 @@
       "lvl": 8,
       "u": 1049.28911,
       "v": 378.86381,
-      "x": 1966.447798587335,
-      "z": -1479,
+      "x": 355.02604166467074,
+      "z": -1044,
       "footprint": [
         20,
         17
@@ -1056,8 +1059,8 @@
       "v": 383.56220086962713,
       "key": "gather02",
       "displayName": "Hollow Parts Switchyard",
-      "x": 521.0394669456728,
-      "z": -1200,
+      "x": -38.39936816008584,
+      "z": -360,
       "footprint": [
         11,
         10
@@ -1076,10 +1079,10 @@
       "v": 391.27667,
       "index": 5,
       "regionName": "Umbra Crossing",
-      "lane": 1,
-      "z": -240,
-      "x": 313.53302879417504,
-      "street": 224.53302879417507,
+      "lane": 0,
+      "z": -770,
+      "x": 89.24081085229305,
+      "street": 0.24081085229305454,
       "footprint": [
         48,
         48
@@ -1097,8 +1100,8 @@
       "lvl": 1,
       "u": 624.37131,
       "v": 393.05354,
-      "x": 345.53302879417504,
-      "z": -201,
+      "x": 121.24081085229305,
+      "z": -731,
       "footprint": [
         20,
         17
@@ -1115,8 +1118,8 @@
       "lvl": 2,
       "u": 618.05601,
       "v": 402.57174,
-      "x": 345.53302879417504,
-      "z": -279,
+      "x": 121.24081085229305,
+      "z": -809,
       "footprint": [
         20,
         17
@@ -1135,13 +1138,13 @@
       "v": 422.6779466930007,
       "level": 8,
       "native": false,
-      "x": 1731.3961700845746,
-      "z": -499.8182396016656,
+      "generic": true,
+      "x": 125,
+      "z": -1068,
       "footprint": [
         11,
         11
-      ],
-      "generic": true
+      ]
     },
     {
       "id": "static-runoff-intake",
@@ -1153,13 +1156,14 @@
       "v": 427.377814974702,
       "level": 8,
       "native": false,
-      "x": 1776.3961700845746,
-      "z": -499.8182396016656,
+      "generic": true,
+      "x": 125,
+      "z": -1093,
       "footprint": [
         11,
         11
       ],
-      "generic": true
+      "parent": "static-runoff-yard"
     },
     {
       "id": "cauter-grid-heart",
@@ -1230,10 +1234,10 @@
       "v": 449.74729,
       "index": 6,
       "regionName": "Blackstone Heights",
-      "lane": 4,
-      "z": -840,
-      "x": 1281.7034943801382,
-      "street": 1192.7034943801382,
+      "lane": 1,
+      "z": -770,
+      "x": 324.6172594477862,
+      "street": 235.61725944778615,
       "footprint": [
         48,
         48
@@ -1251,8 +1255,8 @@
       "lvl": 6,
       "u": 1007.09231,
       "v": 451.69729,
-      "x": 1313.7034943801382,
-      "z": -801,
+      "x": 356.6172594477862,
+      "z": -731,
       "footprint": [
         20,
         17
@@ -1269,8 +1273,8 @@
       "lvl": 6,
       "u": 1001.18462,
       "v": 460.44435,
-      "x": 1313.7034943801382,
-      "z": -879,
+      "x": 356.6172594477862,
+      "z": -809,
       "footprint": [
         20,
         17
@@ -1329,15 +1333,14 @@
       "v": 497.00152,
       "level": 5,
       "native": false,
-      "x": 96.0964279738833,
-      "z": -840,
-      "lane": 0,
-      "radius": 55,
+      "generic": true,
+      "x": 345,
+      "z": -633,
       "footprint": [
         42,
         42
       ],
-      "generic": true
+      "radius": 25
     },
     {
       "id": "spindle-atlas-uplink",
@@ -1349,13 +1352,13 @@
       "v": 498.60222,
       "level": 4,
       "native": false,
-      "x": 178.0964279738833,
-      "z": -840,
+      "generic": true,
+      "x": 340,
+      "z": -668,
       "footprint": [
         11,
         11
       ],
-      "generic": true,
       "parent": "spindle-post"
     },
     {
@@ -1368,13 +1371,13 @@
       "v": 508.11429,
       "level": 4,
       "native": false,
-      "x": 171.8545496398088,
-      "z": -808.6199585460627,
+      "generic": true,
+      "x": 365,
+      "z": -663,
       "footprint": [
         11,
         11
       ],
-      "generic": true,
       "parent": "spindle-post"
     },
     {
@@ -1387,13 +1390,13 @@
       "v": 509.96665512771517,
       "level": 3,
       "native": false,
+      "generic": true,
       "x": 29,
       "z": 112,
       "footprint": [
         11,
         11
-      ],
-      "generic": true
+      ]
     },
     {
       "id": "razor-hound-runoff",
@@ -1405,13 +1408,14 @@
       "v": 510.26504369300073,
       "level": 5,
       "native": false,
-      "x": 1901.9729217278389,
-      "z": -1354.999339514118,
+      "generic": true,
+      "x": 280,
+      "z": -928,
       "footprint": [
         11,
         11
       ],
-      "generic": true
+      "parent": "southwest-run-survey"
     },
     {
       "id": "southwest-run-survey",
@@ -1423,8 +1427,8 @@
       "v": 514.9649119747021,
       "key": "relay09",
       "displayName": "Morrow Runoff Relay",
-      "x": 1864.5567891742244,
-      "z": -1380,
+      "x": 266.3808097856685,
+      "z": -945,
       "footprint": [
         11,
         10
@@ -1443,13 +1447,13 @@
       "v": 517.6056578696272,
       "level": 3,
       "native": false,
+      "generic": true,
       "x": 34,
       "z": 145,
       "footprint": [
         11,
         11
-      ],
-      "generic": true
+      ]
     },
     {
       "id": "runoff-lock-core",
@@ -1461,15 +1465,14 @@
       "v": 528.98372,
       "level": 4,
       "native": false,
-      "x": 629.222204679906,
-      "z": -240,
-      "lane": 2,
-      "radius": 55,
+      "generic": true,
+      "x": 135,
+      "z": -453,
       "footprint": [
         42,
         42
       ],
-      "generic": true
+      "radius": 25
     },
     {
       "id": "runoff-lock-atlas-uplink",
@@ -1481,13 +1484,13 @@
       "v": 530.23209,
       "level": 4,
       "native": false,
-      "x": 711.222204679906,
-      "z": -240,
+      "generic": true,
+      "x": 165,
+      "z": -478,
       "footprint": [
         11,
         11
       ],
-      "generic": true,
       "parent": "runoff-lock-core"
     },
     {
@@ -1500,13 +1503,13 @@
       "v": 539.7319,
       "level": 3,
       "native": false,
-      "x": 704.9803263458315,
-      "z": -208.61995854606263,
+      "generic": true,
+      "x": 175,
+      "z": -448,
       "footprint": [
         11,
         11
       ],
-      "generic": true,
       "parent": "runoff-lock-core"
     },
     {
@@ -1519,8 +1522,8 @@
       "v": 542.7439866930007,
       "key": "original-research",
       "displayName": "Morrow Field Laboratory",
-      "x": 1873.084558632444,
-      "z": -1436,
+      "x": 263.01356033819934,
+      "z": -1001,
       "footprint": [
         11,
         10
@@ -1539,13 +1542,14 @@
       "v": 547.443854974702,
       "level": 6,
       "native": false,
-      "x": 1831.509979669436,
-      "z": -1418.779245543571,
+      "generic": true,
+      "x": 210,
+      "z": -998,
       "footprint": [
         11,
         11
       ],
-      "generic": true
+      "parent": "southwest-pillar-survey"
     },
     {
       "id": "helio-antenna",
@@ -1557,15 +1561,14 @@
       "v": 562.45823,
       "level": 9,
       "native": false,
-      "x": 1294.7086687876777,
-      "z": -240,
-      "lane": 4,
-      "radius": 55,
+      "generic": true,
+      "x": 290,
+      "z": -1098,
       "footprint": [
         42,
         42
       ],
-      "generic": true
+      "radius": 25
     },
     {
       "id": "helio-antenna-node-4",
@@ -1577,13 +1580,13 @@
       "v": 564.40823,
       "level": 7,
       "native": false,
-      "x": 1376.7086687876777,
-      "z": -240,
+      "generic": true,
+      "x": 330,
+      "z": -1088,
       "footprint": [
         11,
         11
       ],
-      "generic": true,
       "parent": "helio-antenna"
     },
     {
@@ -1596,15 +1599,14 @@
       "v": 570.47001,
       "level": 9,
       "native": false,
-      "x": 963.6284113098586,
-      "z": -840,
-      "lane": 3,
-      "radius": 55,
+      "generic": true,
+      "x": 350,
+      "z": -908,
       "footprint": [
         42,
         42
       ],
-      "generic": true
+      "radius": 25
     },
     {
       "id": "southwest-guard-atlas-uplink",
@@ -1616,13 +1618,13 @@
       "v": 572.42001,
       "level": 9,
       "native": false,
-      "x": 1045.6284113098586,
-      "z": -840,
+      "generic": true,
+      "x": 385,
+      "z": -908,
       "footprint": [
         11,
         11
       ],
-      "generic": true,
       "parent": "southwest-guard-survey"
     },
     {
@@ -1635,13 +1637,13 @@
       "v": 573.70823,
       "level": 8,
       "native": false,
-      "x": 1370.4667904536032,
-      "z": -208.61995854606263,
+      "generic": true,
+      "x": 245,
+      "z": -1113,
       "footprint": [
         11,
         11
       ],
-      "generic": true,
       "parent": "helio-antenna"
     },
     {
@@ -1654,8 +1656,8 @@
       "v": 578.9461356930008,
       "key": "original-recovery",
       "displayName": "Haven Recovery Vault",
-      "x": 195.68958885356895,
-      "z": -236,
+      "x": -28.832648464804375,
+      "z": -766,
       "footprint": [
         11,
         10
@@ -1674,13 +1676,13 @@
       "v": 581.16707,
       "level": 8,
       "native": false,
-      "x": 1039.3865329757841,
-      "z": -808.6199585460627,
+      "generic": true,
+      "x": 320,
+      "z": -888,
       "footprint": [
         11,
         11
       ],
-      "generic": true,
       "parent": "southwest-guard-survey"
     },
     {
@@ -1693,13 +1695,14 @@
       "v": 583.6460039747021,
       "level": 2,
       "native": false,
-      "x": 233.1057214071835,
-      "z": -210.9993395141179,
+      "generic": true,
+      "x": -40,
+      "z": -748,
       "footprint": [
         11,
         11
       ],
-      "generic": true
+      "parent": "south-recovery-survey"
     },
     {
       "id": "reedlock-core",
@@ -1711,15 +1714,14 @@
       "v": 583.80166,
       "level": 2,
       "native": false,
-      "x": 96.25539285829652,
-      "z": -240,
-      "lane": 0,
-      "radius": 55,
+      "generic": true,
+      "x": 160,
+      "z": -348,
       "footprint": [
         42,
         42
       ],
-      "generic": true
+      "radius": 25
     },
     {
       "id": "reedlock-core-node-1",
@@ -1731,13 +1733,13 @@
       "v": 588.50153,
       "level": 2,
       "native": false,
-      "x": 172.01351452422205,
-      "z": -208.61995854606263,
+      "generic": true,
+      "x": 150,
+      "z": -383,
       "footprint": [
         11,
         11
       ],
-      "generic": true,
       "parent": "reedlock-core"
     },
     {
@@ -1750,13 +1752,14 @@
       "v": 606.5085126930007,
       "level": 3,
       "native": false,
-      "x": 19,
-      "z": 39,
+      "generic": true,
+      "x": -35,
+      "z": 22,
       "footprint": [
         11,
         11
       ],
-      "generic": true
+      "parent": "southeast-cache-gather"
     },
     {
       "id": "red-sluice-core",
@@ -1768,15 +1771,14 @@
       "v": 606.96036,
       "level": 5,
       "native": false,
-      "x": 338.9387170834069,
-      "z": -840,
-      "lane": 1,
-      "radius": 55,
+      "generic": true,
+      "x": 280,
+      "z": -623,
       "footprint": [
         42,
         42
       ],
-      "generic": true
+      "radius": 25
     },
     {
       "id": "southeast-cache-gather",
@@ -1808,13 +1810,13 @@
       "v": 611.66022,
       "level": 4,
       "native": false,
-      "x": 420.9387170834069,
-      "z": -840,
+      "generic": true,
+      "x": 260,
+      "z": -593,
       "footprint": [
         11,
         11
       ],
-      "generic": true,
       "parent": "red-sluice-core"
     },
     {
@@ -1827,8 +1829,8 @@
       "v": 624.1983326930007,
       "key": "gather06",
       "displayName": "Cinder Separator Works",
-      "x": 219.8552809385098,
-      "z": -300,
+      "x": -11.159810651356649,
+      "z": -830,
       "footprint": [
         11,
         10
@@ -1847,13 +1849,14 @@
       "v": 628.898200974702,
       "level": 8,
       "native": false,
-      "x": 211.07621644778402,
-      "z": -255.86466238185463,
+      "generic": true,
+      "x": -25,
+      "z": -813,
       "footprint": [
         11,
         11
       ],
-      "generic": true
+      "parent": "basin-separator"
     },
     {
       "id": "south-glass-survey",
@@ -1865,13 +1868,13 @@
       "v": 656.1029956930007,
       "level": 5,
       "native": false,
-      "x": 1062.9578395610129,
-      "z": -240,
+      "generic": true,
+      "x": 370,
+      "z": -478,
       "footprint": [
         11,
         11
-      ],
-      "generic": true
+      ]
     },
     {
       "id": "south-glass-gather",
@@ -1883,13 +1886,14 @@
       "v": 660.8028639747021,
       "level": 5,
       "native": false,
-      "x": 1107.9578395610129,
-      "z": -240,
+      "generic": true,
+      "x": 370,
+      "z": -453,
       "footprint": [
         11,
         11
       ],
-      "generic": true
+      "parent": "south-glass-survey"
     },
     {
       "id": "low-sundial-yard",
@@ -1901,13 +1905,13 @@
       "v": 680.7276296930007,
       "level": 6,
       "native": false,
-      "x": 418.53302879417504,
-      "z": -240,
+      "generic": true,
+      "x": 165,
+      "z": -793,
       "footprint": [
         11,
         11
-      ],
-      "generic": true
+      ]
     },
     {
       "id": "low-sundial-intake",
@@ -1919,13 +1923,14 @@
       "v": 685.4274979747021,
       "level": 6,
       "native": false,
-      "x": 463.53302879417504,
-      "z": -240,
+      "generic": true,
+      "x": 175,
+      "z": -763,
       "footprint": [
         11,
         11
       ],
-      "generic": true
+      "parent": "low-sundial-yard"
     },
     {
       "id": "gantry-annex-core",
@@ -1937,15 +1942,14 @@
       "v": 692.05204,
       "level": 6,
       "native": false,
-      "x": 650.9015640865272,
-      "z": -840,
-      "lane": 2,
-      "radius": 55,
+      "generic": true,
+      "x": 135,
+      "z": -848,
       "footprint": [
         42,
         42
       ],
-      "generic": true
+      "radius": 25
     },
     {
       "id": "gantry-annex-atlas-uplink",
@@ -1957,13 +1961,13 @@
       "v": 694.00204,
       "level": 6,
       "native": false,
-      "x": 732.9015640865272,
-      "z": -840,
+      "generic": true,
+      "x": 100,
+      "z": -848,
       "footprint": [
         11,
         11
       ],
-      "generic": true,
       "parent": "gantry-annex-core"
     },
     {
@@ -1976,13 +1980,13 @@
       "v": 702.7491,
       "level": 5,
       "native": false,
-      "x": 726.6596857524527,
-      "z": -808.6199585460627,
+      "generic": true,
+      "x": 170,
+      "z": -848,
       "footprint": [
         11,
         11
       ],
-      "generic": true,
       "parent": "gantry-annex-core"
     },
     {
@@ -1995,13 +1999,14 @@
       "v": 716.3525076930007,
       "level": 6,
       "native": false,
-      "x": 276.2589020361114,
-      "z": -162.77924554357097,
+      "generic": true,
+      "x": 35,
+      "z": -708,
       "footprint": [
         11,
         11
       ],
-      "generic": true
+      "parent": "southeast-array-survey"
     },
     {
       "id": "ossuary-yard-relay",
@@ -2013,8 +2018,8 @@
       "v": 720.4931936930008,
       "key": "relay07",
       "displayName": "Ossuary Service Relay",
-      "x": 1213.5841229661783,
-      "z": -780,
+      "x": 240.83591717182213,
+      "z": -710,
       "footprint": [
         11,
         10
@@ -2033,8 +2038,8 @@
       "v": 721.052375974702,
       "key": "relay06",
       "displayName": "Sunken Freight Relay",
-      "x": 234.68432307310349,
-      "z": -180,
+      "x": 2.976901612600514,
+      "z": -710,
       "footprint": [
         11,
         10
@@ -2053,8 +2058,8 @@
       "v": 723.9635916930007,
       "key": "gather10",
       "displayName": "Deep Keel Crane Yard",
-      "x": 2177.849612369392,
-      "z": -1800,
+      "x": 227.124026964611,
+      "z": -1300,
       "footprint": [
         11,
         10
@@ -2073,8 +2078,8 @@
       "v": 725.1930619747021,
       "key": "gather07",
       "displayName": "Terrace Cell Store",
-      "x": 1182.9795828708423,
-      "z": -900,
+      "x": 229.46354609999673,
+      "z": -830,
       "footprint": [
         11,
         10
@@ -2093,15 +2098,14 @@
       "v": 725.30765,
       "level": 10,
       "native": false,
-      "x": 95.92265326894709,
-      "z": -1440,
-      "lane": 0,
-      "radius": 55,
+      "generic": true,
+      "x": 335,
+      "z": -1133,
       "footprint": [
         42,
         42
       ],
-      "generic": true
+      "radius": 25
     },
     {
       "id": "south-atlas-atlas-uplink",
@@ -2113,13 +2117,13 @@
       "v": 727.25765,
       "level": 10,
       "native": false,
-      "x": 177.9226532689471,
-      "z": -1440,
+      "generic": true,
+      "x": 355,
+      "z": -1098,
       "footprint": [
         11,
         11
       ],
-      "generic": true,
       "parent": "south-atlas-survey"
     },
     {
@@ -2132,13 +2136,14 @@
       "v": 728.663459974702,
       "level": 10,
       "native": false,
-      "x": 2222.849612369392,
-      "z": -1800,
+      "generic": true,
+      "x": 210,
+      "z": -1283,
       "footprint": [
         11,
         11
       ],
-      "generic": true
+      "parent": "south-keel-yard"
     },
     {
       "id": "south-atlas-survey-node-3",
@@ -2150,13 +2155,13 @@
       "v": 736.00471,
       "level": 9,
       "native": false,
-      "x": 171.6807749348726,
-      "z": -1408.6199585460627,
+      "generic": true,
+      "x": 370,
+      "z": -1128,
       "footprint": [
         11,
         11
       ],
-      "generic": true,
       "parent": "south-atlas-survey"
     },
     {
@@ -2169,13 +2174,13 @@
       "v": 757.8376756930007,
       "level": 8,
       "native": false,
-      "x": 1708.635031195477,
-      "z": -465.75378797541254,
+      "generic": true,
+      "x": 60,
+      "z": -923,
       "footprint": [
         11,
         11
-      ],
-      "generic": true
+      ]
     },
     {
       "id": "southeast-core-gather",
@@ -2187,13 +2192,14 @@
       "v": 762.5375439747021,
       "level": 8,
       "native": false,
-      "x": 1753.635031195477,
-      "z": -465.75378797541254,
+      "generic": true,
+      "x": 35,
+      "z": -918,
       "footprint": [
         11,
         11
       ],
-      "generic": true
+      "parent": "open-copper-coolant"
     },
     {
       "id": "coalglass-core",
@@ -2205,15 +2211,14 @@
       "v": 770.14493,
       "level": 8,
       "native": false,
-      "x": 304.3166816663101,
-      "z": -1140,
-      "lane": 1,
-      "radius": 55,
+      "generic": true,
+      "x": 160,
+      "z": -1058,
       "footprint": [
         42,
         42
       ],
-      "generic": true
+      "radius": 25
     },
     {
       "id": "coalglass-core-node-1",
@@ -2225,13 +2230,13 @@
       "v": 774.84479,
       "level": 7,
       "native": false,
-      "x": 386.3166816663101,
-      "z": -1140,
+      "generic": true,
+      "x": 175,
+      "z": -1098,
       "footprint": [
         11,
         11
       ],
-      "generic": true,
       "parent": "coalglass-core"
     },
     {
@@ -2244,15 +2249,14 @@
       "v": 843.91617,
       "level": 10,
       "native": false,
-      "x": 334.18693157275356,
-      "z": -1440,
-      "lane": 1,
-      "radius": 55,
+      "generic": true,
+      "x": 320,
+      "z": -1348,
       "footprint": [
         42,
         42
       ],
-      "generic": true
+      "radius": 25
     },
     {
       "id": "emberbreak-atlas-uplink",
@@ -2264,13 +2268,13 @@
       "v": 845.86617,
       "level": 10,
       "native": false,
-      "x": 416.18693157275356,
-      "z": -1440,
+      "generic": true,
+      "x": 355,
+      "z": -1353,
       "footprint": [
         11,
         11
       ],
-      "generic": true,
       "parent": "emberbreak-core"
     },
     {
@@ -2283,252 +2287,17 @@
       "v": 854.61323,
       "level": 9,
       "native": false,
-      "x": 409.94505323867907,
-      "z": -1408.6199585460627,
+      "generic": true,
+      "x": 290,
+      "z": -1318,
       "footprint": [
         11,
         11
       ],
-      "generic": true,
       "parent": "emberbreak-core"
     }
   ],
-  "reserved": [
-    {
-      "lane": 3,
-      "z": -1140,
-      "x": 971.9394845616785,
-      "radius": 67,
-      "id": "future-region-25",
-      "role": "reserved",
-      "chapter": 25
-    },
-    {
-      "lane": 5,
-      "z": -240,
-      "x": 1634.4184093882598,
-      "radius": 67,
-      "id": "future-region-26",
-      "role": "reserved",
-      "chapter": 26
-    },
-    {
-      "lane": 2,
-      "z": -1440,
-      "x": 668.9829947001249,
-      "radius": 67,
-      "id": "future-region-27",
-      "role": "reserved",
-      "chapter": 27
-    },
-    {
-      "lane": 4,
-      "z": -1140,
-      "x": 1311.391793058708,
-      "radius": 67,
-      "id": "future-region-28",
-      "role": "reserved",
-      "chapter": 28
-    },
-    {
-      "lane": 3,
-      "z": -1440,
-      "x": 990.8150427385032,
-      "radius": 67,
-      "id": "future-region-29",
-      "role": "reserved",
-      "chapter": 29
-    },
-    {
-      "lane": 0,
-      "z": -1740,
-      "x": 95.83027299474756,
-      "radius": 67,
-      "id": "future-region-30",
-      "role": "reserved",
-      "chapter": 30
-    },
-    {
-      "lane": 5,
-      "z": -840,
-      "x": 1608.8540255596563,
-      "radius": 67,
-      "id": "future-region-31",
-      "role": "reserved",
-      "chapter": 31
-    },
-    {
-      "lane": 1,
-      "z": -1740,
-      "x": 325.4414083066133,
-      "radius": 67,
-      "id": "future-region-32",
-      "role": "reserved",
-      "chapter": 32
-    },
-    {
-      "lane": 2,
-      "z": -1740,
-      "x": 635.0608129278739,
-      "radius": 67,
-      "id": "future-region-33",
-      "role": "reserved",
-      "chapter": 33
-    },
-    {
-      "lane": 6,
-      "z": -240,
-      "x": 1970.639156137699,
-      "radius": 67,
-      "id": "future-region-34",
-      "role": "reserved",
-      "chapter": 34
-    },
-    {
-      "lane": 4,
-      "z": -1440,
-      "x": 1305.209029060104,
-      "radius": 67,
-      "id": "future-region-35",
-      "role": "reserved",
-      "chapter": 35
-    },
-    {
-      "lane": 0,
-      "z": -1940,
-      "x": 81.59251883494075,
-      "radius": 67,
-      "id": "future-region-36",
-      "role": "reserved",
-      "chapter": 36
-    },
-    {
-      "lane": 6,
-      "z": -540,
-      "x": 1946.678440715659,
-      "radius": 67,
-      "id": "future-region-37",
-      "role": "reserved",
-      "chapter": 37
-    },
-    {
-      "lane": 1,
-      "z": -1940,
-      "x": 330.62131543751786,
-      "radius": 67,
-      "id": "future-region-38",
-      "role": "reserved",
-      "chapter": 38
-    },
-    {
-      "lane": 5,
-      "z": -1140,
-      "x": 1645.9566789039816,
-      "radius": 67,
-      "id": "future-region-39",
-      "role": "reserved",
-      "chapter": 39
-    },
-    {
-      "lane": 3,
-      "z": -1740,
-      "x": 955.0992146059509,
-      "radius": 67,
-      "id": "future-region-40",
-      "role": "reserved",
-      "chapter": 40
-    },
-    {
-      "lane": 2,
-      "z": -1940,
-      "x": 668.337762930507,
-      "radius": 67,
-      "id": "future-region-41",
-      "role": "reserved",
-      "chapter": 41
-    },
-    {
-      "lane": 6,
-      "z": -840,
-      "x": 1944.53889205714,
-      "radius": 67,
-      "id": "future-region-42",
-      "role": "reserved",
-      "chapter": 42
-    },
-    {
-      "lane": 5,
-      "z": -1440,
-      "x": 1617.6234432468448,
-      "radius": 67,
-      "id": "future-region-43",
-      "role": "reserved",
-      "chapter": 43
-    },
-    {
-      "lane": 4,
-      "z": -1740,
-      "x": 1284.4972666131987,
-      "radius": 67,
-      "id": "future-region-44",
-      "role": "reserved",
-      "chapter": 44
-    },
-    {
-      "lane": 3,
-      "z": -1940,
-      "x": 993.0784308416278,
-      "radius": 67,
-      "id": "future-region-45",
-      "role": "reserved",
-      "chapter": 45
-    },
-    {
-      "lane": 6,
-      "z": -1140,
-      "x": 1971.605942454434,
-      "radius": 67,
-      "id": "future-region-46",
-      "role": "reserved",
-      "chapter": 46
-    },
-    {
-      "lane": 4,
-      "z": -1940,
-      "x": 1309.316530244657,
-      "radius": 67,
-      "id": "future-region-47",
-      "role": "reserved",
-      "chapter": 47
-    },
-    {
-      "lane": 5,
-      "z": -1740,
-      "x": 1621.6568119945814,
-      "radius": 67,
-      "id": "future-region-48",
-      "role": "reserved",
-      "chapter": 48
-    },
-    {
-      "lane": 5,
-      "z": -1940,
-      "x": 1621.6432355242544,
-      "radius": 67,
-      "id": "future-region-49",
-      "role": "reserved",
-      "chapter": 49
-    },
-    {
-      "lane": 6,
-      "z": -1740,
-      "x": 1961.329342184528,
-      "radius": 67,
-      "id": "future-region-50",
-      "role": "reserved",
-      "chapter": 50
-    }
-  ],
+  "reserved": [],
   "reclamation": [
     {
       "id": "reclaim-wash-condensers",
@@ -2540,64 +2309,64 @@
     {
       "id": "reclaim-hollow-reclaimed-switch",
       "siteId": "hollow-reclaimed-switch",
-      "x": 521.0394669456728,
-      "z": -1200,
+      "x": -38.39936816008584,
+      "z": -360,
       "project": 1
     },
     {
       "id": "reclaim-west-static-gather",
       "siteId": "west-static-gather",
-      "x": -25.470722661095937,
-      "z": -600,
+      "x": 231.37034110590406,
+      "z": -360,
       "project": 2
     },
     {
       "id": "reclaim-scree-waystation-intake",
       "siteId": "scree-waystation-intake",
-      "x": 538.6690159029902,
-      "z": -600,
+      "x": -24.001659454872694,
+      "z": -595,
       "project": 3
     },
     {
       "id": "reclaim-kiln-verge-intake",
       "siteId": "kiln-verge-intake",
-      "x": 847.5230473824361,
-      "z": -300,
+      "x": 199.52507492093895,
+      "z": -595,
       "project": 4
     },
     {
       "id": "reclaim-basin-separator",
       "siteId": "basin-separator",
-      "x": 219.8552809385098,
-      "z": -300,
+      "x": -11.159810651356649,
+      "z": -830,
       "project": 5
     },
     {
       "id": "reclaim-ossuary-yard-cell-store",
       "siteId": "ossuary-yard-cell-store",
-      "x": 1182.9795828708423,
-      "z": -900,
+      "x": 229.46354609999673,
+      "z": -830,
       "project": 6
     },
     {
       "id": "reclaim-northwest-vault-gather",
       "siteId": "northwest-vault-gather",
-      "x": 1537.323318734989,
-      "z": -600,
+      "x": -19.88715058263619,
+      "z": -1065,
       "project": 0
     },
     {
       "id": "reclaim-brass-verge-archive",
       "siteId": "brass-verge-archive",
-      "x": 1837.0651885373877,
-      "z": -1500,
+      "x": 201.6562169582651,
+      "z": -1065,
       "project": 1
     },
     {
       "id": "reclaim-south-keel-yard",
       "siteId": "south-keel-yard",
-      "x": 2177.849612369392,
-      "z": -1800,
+      "x": 227.124026964611,
+      "z": -1300,
       "project": 2
     },
     {
@@ -2610,8 +2379,8 @@
     {
       "id": "reclaim-south-recovery-survey",
       "siteId": "south-recovery-survey",
-      "x": 195.68958885356895,
-      "z": -236,
+      "x": -28.832648464804375,
+      "z": -766,
       "project": 4
     }
   ]
