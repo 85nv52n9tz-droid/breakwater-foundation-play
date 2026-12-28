@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0c2931">
+<title>Breakwater · Alliance populated sample review</title>
+<link rel="stylesheet" href="style.css">
+<script src="../current-finish/review-mode.js"></script></head>
+<body>
+<main id="map" aria-label="Editable Alliance coastal terrain map">
+  <canvas id="terrain" aria-label="Interactive three-dimensional Alliance terrain" tabindex="0"></canvas>
+  <header>
+    <div class="label">BREAKWATER / ALLIANCE</div>
+    <h1>Coastal Alliance · sample district</h1>
+    <p id="mode" role="status">Preparing terrain…</p><p id="region" class="region"></p><p id="bridgeState" hidden></p>
+  </header>
+  <div id="siteLabels" aria-hidden="true"></div>
+  <div class="focusControls"><button id="focus">Expanded district</button><button id="inspect">Focus Earth HQ</button></div>
+  <aside class="controls" aria-label="Map controls">
+    <button id="zoomIn" type="button" aria-label="Zoom in">+</button>
+    <button id="zoomOut" type="button" aria-label="Zoom out">−</button>
+    <button id="fit" type="button" aria-label="Fit all terrain" title="Fit all terrain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6 M14 4h6v6 M20 14v6h-6 M10 20H4v-6"/></svg></button>
+    <button id="pitch" type="button" aria-label="Toggle overhead / perspective" title="Toggle overhead / perspective"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 14l10-8 10 8-10 5z M2 14l10 1 10-1 M12 6v9"/></svg></button>
+  </aside>
+  <footer>
+     <span id="scale"></span>
+     <span class="hint">Pinch into terrain · drag to neighboring sites</span>
+  </footer>
+  <div id="loading" role="status"><div class="loader"></div>Preparing coastal terrain</div>
+  <noscript>JavaScript is needed for the terrain viewer.</noscript>
+</main>
+<script type="module" src="viewer.mjs"></script>
+</body>
+</html>

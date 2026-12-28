@@ -1,18 +1,23 @@
-/* Keep all normal cards' action layout. Only the exact revealed Cauter card gets one row of three actions. */
-#site-action-buttons{display:contents}
-#details.prism-card #site-action-buttons.cauter-demo-actions{
- display:grid;grid-template-columns:minmax(72px,1fr) minmax(60px,1fr) minmax(56px,1fr);
- grid-row:6;grid-column:1/-1;gap:4px
+/* Site information owns rows 1–6, including Economy progression. Actions never overlap it. */
+#details.prism-card #site-action-buttons{
+ display:flex;grid-area:7/1/8/-1;justify-content:flex-end;align-items:stretch;gap:6px;min-width:0
 }
-#details.prism-card .cauter-demo-actions #action{grid-area:auto;justify-self:stretch;min-width:0;margin:0;padding-inline:4px}
-#details.prism-card :is(#cauter-visit-button,#cauter-cockpit-button)[hidden]{display:none}
-#details.prism-card :is(#cauter-visit-button,#cauter-cockpit-button){
+#details.prism-card #site-action-buttons #action{margin:0;min-width:min(106px,100%);max-width:100%}
+#details.prism-card #site-action-buttons.cauter-demo-actions>button{flex:1 1 0;min-width:0}
+#map-dock #tools #cauter-cockpit-button{
+ position:absolute;right:0;bottom:calc(100% + 5px);width:88px;min-height:44px;
+ color:#f0d59f;font:400 14px/1 MapControlCut,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;
+ background-image:url(assets/map-controls/track-plate-v2.svg);text-shadow:0 1px #17110b
+}
+#map-dock #tools #cauter-cockpit-button[hidden]{display:none}
+#details.prism-card #cauter-visit-button[hidden]{display:none}
+#details.prism-card #cauter-visit-button{
  position:relative;isolation:isolate;min-height:44px;min-width:0;margin:0;padding:1px 4px 5px;
  border:0;background:none;color:#fff0cf;cursor:pointer;
  font:700 clamp(14px,3.55vw,17px)/1 "Prism Condensed",system-ui;text-transform:uppercase;letter-spacing:.02em;text-shadow:0 1px 3px #090909;
  filter:drop-shadow(0 3px 3px #000b)
 }
-#details.prism-card :is(#cauter-visit-button,#cauter-cockpit-button)::before{
+#details.prism-card #cauter-visit-button::before{
  content:"";position:absolute;inset:3px 0 5px;z-index:-1;pointer-events:none;
  clip-path:var(--prism-cut);background:linear-gradient(170deg,#aa9980,#51473b 12%,#2c2922 35%,#19201b 77%,#72624c 97%)
 }
@@ -33,3 +38,30 @@ dialog.cauter-visit::backdrop{background:#111c21}
 .cauter-visit-back:active img{content:url(../pilot/art/pilot-back-active.webp)}
 
 .cauter-visit[data-demo=visit] .cauter-visit-back{bottom:max(148px,calc(env(safe-area-inset-bottom) + 126px))}
+
+/* A separate walkthrough link preserves the installed HQ management key and
+   Cockpit. A same-origin full-screen dialog keeps the current map instance/save alive.
+   Use the same metal plate, touch target and row as Cockpit. */
+#map-dock #tools #hangar-walkthrough{
+ position:absolute;isolation:isolate;top:auto;right:92px;bottom:calc(100% + 5px);
+ display:grid;place-items:center;box-sizing:border-box;width:104px;height:44px;min-height:44px;min-width:44px;
+ margin:0;padding:0 4px;border:0;border-radius:8px 6px 8px 6px;white-space:nowrap;
+ color:#f0d59f;font:400 14px/1 MapControlCut,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;
+ background:url(assets/map-controls/track-plate-v2.svg) center/100% 100% no-repeat;
+ box-shadow:0 3px 5px #080e0c9c;text-shadow:0 1px #17110b;text-decoration:none;touch-action:manipulation;
+}
+#map-dock #tools #cauter-cockpit-button[hidden]+#hangar-walkthrough{right:0}
+#map-dock #tools:has(#daily-shortcut:not([hidden])) #hangar-walkthrough{bottom:calc(100% + 55px)}
+#map-dock #tools #hangar-walkthrough:hover{filter:brightness(1.14)}
+#map-dock #tools #hangar-walkthrough:active{filter:brightness(.86);box-shadow:0 1px 2px #080c0b}
+#map-dock #tools #hangar-walkthrough:focus-visible{outline:2px solid #eacd88;outline-offset:2px}
+/* Reserve the complete 196px two-key row plus margins; timers remain readable
+   and clickable in their own column on the narrowest screens. */
+#map-dock:has(#cauter-cockpit-button:not([hidden])) #map-launch-timers{
+ max-width:min(176px,calc(100% - 208px - var(--launch-inset)))
+}
+
+/* Walkable runtime owns its header Back. The host adds an emergency Back
+   only if the expected runtime document cannot load. */
+.walkable-hangar-fallback{position:absolute;top:12px;right:12px;z-index:2;min-height:44px;min-width:44px;padding:8px 12px;background:#1a282a;color:#eed7a2;border:1px solid #8a7450;border-radius:6px;font:600 14px system-ui;cursor:pointer;touch-action:manipulation}
+.walkable-hangar-fallback[hidden]{display:none!important}

@@ -1,0 +1,4270 @@
+{
+  "cycleSeconds": 1200,
+  "dt": 0.25,
+  "actors": 50,
+  "schedule": [
+    {
+      "id": "hq-neutral-59",
+      "model": "pebble",
+      "radius": 1.9716564894778195,
+      "home": [
+        423.0,
+        1347.0
+      ],
+      "homeRoute": "hq-neutral-59",
+      "trips": [
+        {
+          "start": 69.0,
+          "legs": [
+            {
+              "route": "hq-neutral-59",
+              "reverse": false,
+              "travel": 41.75,
+              "wait": 12,
+              "endFraction": 0.9520138260386034
+            },
+            {
+              "route": "hq-neutral-59",
+              "reverse": true,
+              "travel": 41.75,
+              "wait": 4,
+              "startFraction": 0.047986173961396594
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hq-neutral-62",
+      "model": "service",
+      "radius": 1.518636271461998,
+      "home": [
+        459.0,
+        1308.0
+      ],
+      "homeRoute": "hq-neutral-62",
+      "trips": [
+        {
+          "start": 29.0,
+          "legs": [
+            {
+              "route": "hq-neutral-62",
+              "reverse": false,
+              "travel": 27.0,
+              "wait": 12.0
+            },
+            {
+              "route": "hq-neutral-62",
+              "reverse": true,
+              "travel": 27.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 601.0,
+          "legs": [
+            {
+              "route": "hq-neutral-62",
+              "reverse": false,
+              "travel": 27.0,
+              "wait": 8.0
+            },
+            {
+              "route": "hq-neutral-62",
+              "reverse": true,
+              "travel": 27.0,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hq-neutral-63",
+      "model": "wagon",
+      "radius": 2.348866229162487,
+      "home": [
+        450.0,
+        1266.0
+      ],
+      "homeRoute": "hq-neutral-63",
+      "trips": [
+        {
+          "start": 41.0,
+          "legs": [
+            {
+              "route": "hq-neutral-63",
+              "reverse": false,
+              "travel": 16.75,
+              "wait": 20.0
+            },
+            {
+              "route": "hq-neutral-63",
+              "reverse": true,
+              "travel": 16.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 615.0,
+          "legs": [
+            {
+              "route": "hq-neutral-63",
+              "reverse": false,
+              "travel": 16.75,
+              "wait": 8.0
+            },
+            {
+              "route": "hq-neutral-63",
+              "reverse": true,
+              "travel": 16.75,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hq-neutral-60",
+      "model": "van",
+      "radius": 2.0286038456288105,
+      "home": [
+        465.0,
+        1407.0
+      ],
+      "homeRoute": "hq-neutral-60",
+      "trips": [
+        {
+          "start": 1.0,
+          "legs": [
+            {
+              "route": "hq-neutral-60",
+              "reverse": false,
+              "travel": 38.5,
+              "wait": 12,
+              "endFraction": 0.9479920188854078
+            },
+            {
+              "route": "hq-neutral-60",
+              "reverse": true,
+              "travel": 38.5,
+              "wait": 4,
+              "startFraction": 0.05200798111459215
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hq-neutral-61",
+      "model": "pickup",
+      "radius": 2.06459470901676,
+      "home": [
+        486.0,
+        1395.0
+      ],
+      "homeRoute": "hq-neutral-61",
+      "trips": [
+        {
+          "start": 1.0,
+          "legs": [
+            {
+              "route": "hq-neutral-61",
+              "reverse": false,
+              "travel": 8.0,
+              "wait": 12,
+              "endFraction": 0.7447870469144471
+            },
+            {
+              "route": "hq-neutral-61",
+              "reverse": true,
+              "travel": 8.0,
+              "wait": 4,
+              "startFraction": 0.2552129530855529
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-21",
+      "model": "pickup",
+      "radius": 2.06459470901676,
+      "home": [
+        561.0,
+        615.0
+      ],
+      "homeRoute": "road-21",
+      "trips": [
+        {
+          "start": 47.0,
+          "legs": [
+            {
+              "route": "road-21",
+              "reverse": false,
+              "travel": 40.75,
+              "wait": 12.0
+            },
+            {
+              "route": "road-21",
+              "reverse": true,
+              "travel": 40.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 281.0,
+          "legs": [
+            {
+              "route": "road-34",
+              "reverse": true,
+              "travel": 62.0,
+              "wait": 20.0
+            },
+            {
+              "route": "road-34",
+              "reverse": false,
+              "travel": 62.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 495.0,
+          "legs": [
+            {
+              "route": "road-21",
+              "reverse": false,
+              "travel": 40.75,
+              "wait": 20.0
+            },
+            {
+              "route": "road-21",
+              "reverse": true,
+              "travel": 40.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 733.0,
+          "legs": [
+            {
+              "route": "road-34",
+              "reverse": true,
+              "travel": 62.0,
+              "wait": 16.0
+            },
+            {
+              "route": "road-34",
+              "reverse": false,
+              "travel": 62.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 1031.0,
+          "legs": [
+            {
+              "route": "road-21",
+              "reverse": false,
+              "travel": 40.75,
+              "wait": 8.0
+            },
+            {
+              "route": "road-21",
+              "reverse": true,
+              "travel": 40.75,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-34",
+      "model": "heath",
+      "radius": 1.728768148856289,
+      "home": [
+        687.0,
+        681.0
+      ],
+      "homeRoute": "road-34",
+      "trips": [
+        {
+          "start": 335.0,
+          "legs": [
+            {
+              "route": "road-35",
+              "reverse": true,
+              "travel": 13.75,
+              "wait": 8.0
+            },
+            {
+              "route": "road-35",
+              "reverse": false,
+              "travel": 13.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 515.0,
+          "legs": [
+            {
+              "route": "road-35",
+              "reverse": true,
+              "travel": 13.75,
+              "wait": 12.0
+            },
+            {
+              "route": "road-35",
+              "reverse": false,
+              "travel": 13.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 707.0,
+          "legs": [
+            {
+              "route": "road-35",
+              "reverse": true,
+              "travel": 13.75,
+              "wait": 8.0
+            },
+            {
+              "route": "road-35",
+              "reverse": false,
+              "travel": 13.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 779.0,
+          "legs": [
+            {
+              "route": "road-36",
+              "reverse": true,
+              "travel": 22.25,
+              "wait": 8.0
+            },
+            {
+              "route": "road-36",
+              "reverse": false,
+              "travel": 22.25,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 1001.0,
+          "legs": [
+            {
+              "route": "road-34",
+              "reverse": false,
+              "travel": 62.0,
+              "wait": 20.0
+            },
+            {
+              "route": "road-34",
+              "reverse": true,
+              "travel": 62.0,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-50",
+      "model": "alderflat",
+      "radius": 2.5987246992515387,
+      "home": [
+        669.0,
+        1254.0
+      ],
+      "homeRoute": "road-50",
+      "trips": [
+        {
+          "start": 97.0,
+          "legs": [
+            {
+              "route": "road-50",
+              "reverse": false,
+              "travel": 23.0,
+              "wait": 20.0
+            },
+            {
+              "route": "road-50",
+              "reverse": true,
+              "travel": 23.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 573.0,
+          "legs": [
+            {
+              "route": "road-50",
+              "reverse": false,
+              "travel": 23.0,
+              "wait": 4.0
+            },
+            {
+              "route": "road-51",
+              "reverse": false,
+              "travel": 35.0,
+              "wait": 8.0
+            },
+            {
+              "route": "road-51",
+              "reverse": true,
+              "travel": 35.0,
+              "wait": 4.0
+            },
+            {
+              "route": "road-50",
+              "reverse": true,
+              "travel": 23.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 835.0,
+          "legs": [
+            {
+              "route": "road-49",
+              "reverse": true,
+              "travel": 56.0,
+              "wait": 16.0
+            },
+            {
+              "route": "road-49",
+              "reverse": false,
+              "travel": 56.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 1031.0,
+          "legs": [
+            {
+              "route": "road-50",
+              "reverse": false,
+              "travel": 23.0,
+              "wait": 4.0
+            },
+            {
+              "route": "road-53",
+              "reverse": false,
+              "travel": 29.5,
+              "wait": 12.0
+            },
+            {
+              "route": "road-53",
+              "reverse": true,
+              "travel": 29.5,
+              "wait": 4.0
+            },
+            {
+              "route": "road-50",
+              "reverse": true,
+              "travel": 23.0,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-06",
+      "model": "bracken",
+      "radius": 1.9116734324931126,
+      "home": [
+        210.0,
+        891.0
+      ],
+      "homeRoute": "road-06",
+      "trips": [
+        {
+          "start": 637.0,
+          "legs": [
+            {
+              "route": "road-06",
+              "reverse": false,
+              "travel": 42.5,
+              "wait": 20.0
+            },
+            {
+              "route": "road-06",
+              "reverse": true,
+              "travel": 42.5,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 759.0,
+          "legs": [
+            {
+              "route": "road-01",
+              "reverse": true,
+              "travel": 109.0,
+              "wait": 8.0
+            },
+            {
+              "route": "road-01",
+              "reverse": false,
+              "travel": 109.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 995.0,
+          "legs": [
+            {
+              "route": "road-06",
+              "reverse": false,
+              "travel": 42.5,
+              "wait": 20.0
+            },
+            {
+              "route": "road-06",
+              "reverse": true,
+              "travel": 42.5,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-49",
+      "model": "thorn",
+      "radius": 2.4031297951837725,
+      "home": [
+        738.0,
+        1152.0
+      ],
+      "homeRoute": "road-49",
+      "trips": [
+        {
+          "start": 59.0,
+          "legs": [
+            {
+              "route": "road-49",
+              "reverse": false,
+              "travel": 56.0,
+              "wait": 16.0
+            },
+            {
+              "route": "road-49",
+              "reverse": true,
+              "travel": 56.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 611.0,
+          "legs": [
+            {
+              "route": "road-48",
+              "reverse": true,
+              "travel": 27.75,
+              "wait": 20.0
+            },
+            {
+              "route": "road-48",
+              "reverse": false,
+              "travel": 27.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 759.0,
+          "legs": [
+            {
+              "route": "road-48",
+              "reverse": true,
+              "travel": 27.75,
+              "wait": 12.0
+            },
+            {
+              "route": "road-48",
+              "reverse": false,
+              "travel": 27.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 847.0,
+          "legs": [
+            {
+              "route": "road-48",
+              "reverse": true,
+              "travel": 27.75,
+              "wait": 16.0
+            },
+            {
+              "route": "road-48",
+              "reverse": false,
+              "travel": 27.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 1019.0,
+          "legs": [
+            {
+              "route": "road-49",
+              "reverse": false,
+              "travel": 56.0,
+              "wait": 8.0
+            },
+            {
+              "route": "road-49",
+              "reverse": true,
+              "travel": 56.0,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-19",
+      "model": "pebble",
+      "radius": 1.9716564894778195,
+      "home": [
+        525.0,
+        321.0
+      ],
+      "homeRoute": "road-19",
+      "trips": [
+        {
+          "start": 179.0,
+          "legs": [
+            {
+              "route": "road-18",
+              "reverse": true,
+              "travel": 32.25,
+              "wait": 8.0
+            },
+            {
+              "route": "road-18",
+              "reverse": false,
+              "travel": 32.25,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 337.0,
+          "legs": [
+            {
+              "route": "road-18",
+              "reverse": true,
+              "travel": 32.25,
+              "wait": 16.0
+            },
+            {
+              "route": "road-18",
+              "reverse": false,
+              "travel": 32.25,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 713.0,
+          "legs": [
+            {
+              "route": "road-18",
+              "reverse": true,
+              "travel": 32.25,
+              "wait": 12.0
+            },
+            {
+              "route": "road-18",
+              "reverse": false,
+              "travel": 32.25,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 803.0,
+          "legs": [
+            {
+              "route": "road-19",
+              "reverse": false,
+              "travel": 18.75,
+              "wait": 20.0
+            },
+            {
+              "route": "road-19",
+              "reverse": true,
+              "travel": 18.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 1105.0,
+          "legs": [
+            {
+              "route": "road-18",
+              "reverse": true,
+              "travel": 32.25,
+              "wait": 12.0
+            },
+            {
+              "route": "road-18",
+              "reverse": false,
+              "travel": 32.25,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-14",
+      "model": "heath",
+      "radius": 1.728768148856289,
+      "home": [
+        225.0,
+        579.0
+      ],
+      "homeRoute": "road-14",
+      "trips": [
+        {
+          "start": 253.0,
+          "legs": [
+            {
+              "route": "road-14",
+              "reverse": false,
+              "travel": 120.75,
+              "wait": 8.0
+            },
+            {
+              "route": "road-14",
+              "reverse": true,
+              "travel": 120.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 821.0,
+          "legs": [
+            {
+              "route": "road-12",
+              "reverse": true,
+              "travel": 32.25,
+              "wait": 16.0
+            },
+            {
+              "route": "road-12",
+              "reverse": false,
+              "travel": 32.25,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 913.0,
+          "legs": [
+            {
+              "route": "road-12",
+              "reverse": true,
+              "travel": 32.25,
+              "wait": 20.0
+            },
+            {
+              "route": "road-12",
+              "reverse": false,
+              "travel": 32.25,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-15",
+      "model": "granite",
+      "radius": 2.603224742987051,
+      "home": [
+        540.0,
+        525.0
+      ],
+      "homeRoute": "road-15",
+      "trips": [
+        {
+          "start": 81.0,
+          "legs": [
+            {
+              "route": "road-15",
+              "reverse": false,
+              "travel": 15.5,
+              "wait": 16.0
+            },
+            {
+              "route": "road-15",
+              "reverse": true,
+              "travel": 15.5,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 315.0,
+          "legs": [
+            {
+              "route": "road-21",
+              "reverse": true,
+              "travel": 40.75,
+              "wait": 16.0
+            },
+            {
+              "route": "road-21",
+              "reverse": false,
+              "travel": 40.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 523.0,
+          "legs": [
+            {
+              "route": "road-15",
+              "reverse": false,
+              "travel": 15.5,
+              "wait": 16.0
+            },
+            {
+              "route": "road-15",
+              "reverse": true,
+              "travel": 15.5,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 733.0,
+          "legs": [
+            {
+              "route": "road-21",
+              "reverse": true,
+              "travel": 40.75,
+              "wait": 12.0
+            },
+            {
+              "route": "road-21",
+              "reverse": false,
+              "travel": 40.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 1057.0,
+          "legs": [
+            {
+              "route": "road-15",
+              "reverse": false,
+              "travel": 15.5,
+              "wait": 12.0
+            },
+            {
+              "route": "road-15",
+              "reverse": true,
+              "travel": 15.5,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-36",
+      "model": "lark",
+      "radius": 2.3794724861825993,
+      "home": [
+        747.0,
+        672.0
+      ],
+      "homeRoute": "road-36",
+      "trips": [
+        {
+          "start": 223.0,
+          "legs": [
+            {
+              "route": "road-37",
+              "reverse": false,
+              "travel": 39.25,
+              "wait": 12.0
+            },
+            {
+              "route": "road-37",
+              "reverse": true,
+              "travel": 39.25,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 399.0,
+          "legs": [
+            {
+              "route": "road-37",
+              "reverse": false,
+              "travel": 39.25,
+              "wait": 20.0
+            },
+            {
+              "route": "road-37",
+              "reverse": true,
+              "travel": 39.25,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 509.0,
+          "legs": [
+            {
+              "route": "road-36",
+              "reverse": false,
+              "travel": 22.25,
+              "wait": 12.0
+            },
+            {
+              "route": "road-36",
+              "reverse": true,
+              "travel": 22.25,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 745.0,
+          "legs": [
+            {
+              "route": "road-37",
+              "reverse": false,
+              "travel": 39.25,
+              "wait": 20.0
+            },
+            {
+              "route": "road-37",
+              "reverse": true,
+              "travel": 39.25,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 1033.0,
+          "legs": [
+            {
+              "route": "road-37",
+              "reverse": false,
+              "travel": 39.25,
+              "wait": 20.0
+            },
+            {
+              "route": "road-37",
+              "reverse": true,
+              "travel": 39.25,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-17",
+      "model": "gorse",
+      "radius": 2.631999299486989,
+      "home": [
+        450.0,
+        480.0
+      ],
+      "homeRoute": "road-17",
+      "trips": [
+        {
+          "start": 41.0,
+          "legs": [
+            {
+              "route": "road-17",
+              "reverse": false,
+              "travel": 38.25,
+              "wait": 16.0
+            },
+            {
+              "route": "road-17",
+              "reverse": true,
+              "travel": 38.25,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 309.0,
+          "legs": [
+            {
+              "route": "road-16",
+              "reverse": true,
+              "travel": 35.25,
+              "wait": 8.0
+            },
+            {
+              "route": "road-16",
+              "reverse": false,
+              "travel": 35.25,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 507.0,
+          "legs": [
+            {
+              "route": "road-17",
+              "reverse": false,
+              "travel": 38.25,
+              "wait": 8.0
+            },
+            {
+              "route": "road-17",
+              "reverse": true,
+              "travel": 38.25,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 765.0,
+          "legs": [
+            {
+              "route": "road-17",
+              "reverse": false,
+              "travel": 38.25,
+              "wait": 8.0
+            },
+            {
+              "route": "road-17",
+              "reverse": true,
+              "travel": 38.25,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 1047.0,
+          "legs": [
+            {
+              "route": "road-17",
+              "reverse": false,
+              "travel": 38.25,
+              "wait": 8.0
+            },
+            {
+              "route": "road-17",
+              "reverse": true,
+              "travel": 38.25,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-11",
+      "model": "moss",
+      "radius": 2.502091625020954,
+      "home": [
+        135.0,
+        801.0
+      ],
+      "homeRoute": "road-11",
+      "trips": [
+        {
+          "start": 361.0,
+          "legs": [
+            {
+              "route": "road-11",
+              "reverse": false,
+              "travel": 75.5,
+              "wait": 20.0
+            },
+            {
+              "route": "road-11",
+              "reverse": true,
+              "travel": 75.5,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 639.0,
+          "legs": [
+            {
+              "route": "road-04",
+              "reverse": true,
+              "travel": 44.0,
+              "wait": 20.0
+            },
+            {
+              "route": "road-04",
+              "reverse": false,
+              "travel": 44.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 907.0,
+          "legs": [
+            {
+              "route": "road-04",
+              "reverse": true,
+              "travel": 44.0,
+              "wait": 16.0
+            },
+            {
+              "route": "road-04",
+              "reverse": false,
+              "travel": 44.0,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-31",
+      "model": "moss",
+      "radius": 2.502091625020954,
+      "home": [
+        762.0,
+        471.0
+      ],
+      "homeRoute": "road-31",
+      "trips": [
+        {
+          "start": 45.0,
+          "legs": [
+            {
+              "route": "road-31",
+              "reverse": false,
+              "travel": 76.25,
+              "wait": 12.0
+            },
+            {
+              "route": "road-31",
+              "reverse": true,
+              "travel": 76.25,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 645.0,
+          "legs": [
+            {
+              "route": "road-31",
+              "reverse": false,
+              "travel": 76.25,
+              "wait": 4.0
+            },
+            {
+              "route": "road-20",
+              "reverse": false,
+              "travel": 42.75,
+              "wait": 12.0
+            },
+            {
+              "route": "road-20",
+              "reverse": true,
+              "travel": 42.75,
+              "wait": 4.0
+            },
+            {
+              "route": "road-31",
+              "reverse": true,
+              "travel": 76.25,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 1011.0,
+          "legs": [
+            {
+              "route": "road-31",
+              "reverse": false,
+              "travel": 76.25,
+              "wait": 16.0
+            },
+            {
+              "route": "road-31",
+              "reverse": true,
+              "travel": 76.25,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-51",
+      "model": "moss",
+      "radius": 2.502091625020954,
+      "home": [
+        669.0,
+        1299.0
+      ],
+      "homeRoute": "road-51",
+      "trips": [
+        {
+          "start": 87.0,
+          "legs": [
+            {
+              "route": "road-51",
+              "reverse": false,
+              "travel": 35.0,
+              "wait": 8.0
+            },
+            {
+              "route": "road-51",
+              "reverse": true,
+              "travel": 35.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 321.0,
+          "legs": [
+            {
+              "route": "road-53",
+              "reverse": false,
+              "travel": 29.5,
+              "wait": 8.0
+            },
+            {
+              "route": "road-53",
+              "reverse": true,
+              "travel": 29.5,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 533.0,
+          "legs": [
+            {
+              "route": "road-51",
+              "reverse": false,
+              "travel": 35.0,
+              "wait": 4.0
+            },
+            {
+              "route": "road-54",
+              "reverse": false,
+              "travel": 33.75,
+              "wait": 16.0
+            },
+            {
+              "route": "road-54",
+              "reverse": true,
+              "travel": 33.75,
+              "wait": 4.0
+            },
+            {
+              "route": "road-51",
+              "reverse": true,
+              "travel": 35.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 891.0,
+          "legs": [
+            {
+              "route": "road-50",
+              "reverse": true,
+              "travel": 23.0,
+              "wait": 12.0
+            },
+            {
+              "route": "road-50",
+              "reverse": false,
+              "travel": 23.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 1015.0,
+          "legs": [
+            {
+              "route": "road-51",
+              "reverse": false,
+              "travel": 35.0,
+              "wait": 4.0
+            },
+            {
+              "route": "road-54",
+              "reverse": false,
+              "travel": 33.75,
+              "wait": 20.0
+            },
+            {
+              "route": "road-54",
+              "reverse": true,
+              "travel": 33.75,
+              "wait": 4.0
+            },
+            {
+              "route": "road-51",
+              "reverse": true,
+              "travel": 35.0,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-40",
+      "model": "van",
+      "radius": 2.0286038456288105,
+      "home": [
+        129.0,
+        297.0
+      ],
+      "homeRoute": "road-40",
+      "trips": [
+        {
+          "start": 281.0,
+          "legs": [
+            {
+              "route": "road-39",
+              "reverse": true,
+              "travel": 72.5,
+              "wait": 16.0
+            },
+            {
+              "route": "road-39",
+              "reverse": false,
+              "travel": 72.5,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 781.0,
+          "legs": [
+            {
+              "route": "road-39",
+              "reverse": true,
+              "travel": 72.5,
+              "wait": 12.0
+            },
+            {
+              "route": "road-39",
+              "reverse": false,
+              "travel": 72.5,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-16",
+      "model": "lark",
+      "radius": 2.3794724861825993,
+      "home": [
+        510.0,
+        507.0
+      ],
+      "homeRoute": "road-16",
+      "trips": [
+        {
+          "start": 67.0,
+          "legs": [
+            {
+              "route": "road-16",
+              "reverse": false,
+              "travel": 35.25,
+              "wait": 8.0
+            },
+            {
+              "route": "road-16",
+              "reverse": true,
+              "travel": 35.25,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 327.0,
+          "legs": [
+            {
+              "route": "road-15",
+              "reverse": true,
+              "travel": 15.5,
+              "wait": 16.0
+            },
+            {
+              "route": "road-15",
+              "reverse": false,
+              "travel": 15.5,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 505.0,
+          "legs": [
+            {
+              "route": "road-16",
+              "reverse": false,
+              "travel": 35.25,
+              "wait": 20.0
+            },
+            {
+              "route": "road-16",
+              "reverse": true,
+              "travel": 35.25,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 757.0,
+          "legs": [
+            {
+              "route": "road-15",
+              "reverse": true,
+              "travel": 15.5,
+              "wait": 20.0
+            },
+            {
+              "route": "road-15",
+              "reverse": false,
+              "travel": 15.5,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 1035.0,
+          "legs": [
+            {
+              "route": "road-16",
+              "reverse": false,
+              "travel": 35.25,
+              "wait": 8.0
+            },
+            {
+              "route": "road-16",
+              "reverse": true,
+              "travel": 35.25,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-25",
+      "model": "cairn",
+      "radius": 1.68532730500636,
+      "home": [
+        564.0,
+        297.0
+      ],
+      "homeRoute": "road-25",
+      "trips": [
+        {
+          "start": 89.0,
+          "legs": [
+            {
+              "route": "road-25",
+              "reverse": false,
+              "travel": 67.0,
+              "wait": 12.0
+            },
+            {
+              "route": "road-25",
+              "reverse": true,
+              "travel": 67.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 333.0,
+          "legs": [
+            {
+              "route": "road-19",
+              "reverse": true,
+              "travel": 18.75,
+              "wait": 8.0
+            },
+            {
+              "route": "road-19",
+              "reverse": false,
+              "travel": 18.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 421.0,
+          "legs": [
+            {
+              "route": "road-25",
+              "reverse": false,
+              "travel": 67.0,
+              "wait": 16.0
+            },
+            {
+              "route": "road-25",
+              "reverse": true,
+              "travel": 67.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 711.0,
+          "legs": [
+            {
+              "route": "road-25",
+              "reverse": false,
+              "travel": 67.0,
+              "wait": 12.0
+            },
+            {
+              "route": "road-25",
+              "reverse": true,
+              "travel": 67.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 1107.0,
+          "legs": [
+            {
+              "route": "road-19",
+              "reverse": true,
+              "travel": 18.75,
+              "wait": 16.0
+            },
+            {
+              "route": "road-19",
+              "reverse": false,
+              "travel": 18.75,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-35",
+      "model": "granite",
+      "radius": 2.603224742987051,
+      "home": [
+        696.0,
+        714.0
+      ],
+      "homeRoute": "road-35",
+      "trips": [
+        {
+          "start": 111.0,
+          "legs": [
+            {
+              "route": "road-38",
+              "reverse": false,
+              "travel": 54.75,
+              "wait": 20.0
+            },
+            {
+              "route": "road-38",
+              "reverse": true,
+              "travel": 54.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 293.0,
+          "legs": [
+            {
+              "route": "road-38",
+              "reverse": false,
+              "travel": 54.75,
+              "wait": 20.0
+            },
+            {
+              "route": "road-38",
+              "reverse": true,
+              "travel": 54.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 437.0,
+          "legs": [
+            {
+              "route": "road-38",
+              "reverse": false,
+              "travel": 54.75,
+              "wait": 8.0
+            },
+            {
+              "route": "road-38",
+              "reverse": true,
+              "travel": 54.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 697.0,
+          "legs": [
+            {
+              "route": "road-38",
+              "reverse": false,
+              "travel": 54.75,
+              "wait": 12.0
+            },
+            {
+              "route": "road-38",
+              "reverse": true,
+              "travel": 54.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 1017.0,
+          "legs": [
+            {
+              "route": "road-35",
+              "reverse": false,
+              "travel": 13.75,
+              "wait": 4.0
+            },
+            {
+              "route": "road-36",
+              "reverse": true,
+              "travel": 22.25,
+              "wait": 8.0
+            },
+            {
+              "route": "road-36",
+              "reverse": false,
+              "travel": 22.25,
+              "wait": 4.0
+            },
+            {
+              "route": "road-35",
+              "reverse": true,
+              "travel": 13.75,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-01",
+      "model": "pickup",
+      "radius": 2.06459470901676,
+      "home": [
+        432.0,
+        1074.0
+      ],
+      "homeRoute": "road-01",
+      "trips": [
+        {
+          "start": 99.0,
+          "legs": [
+            {
+              "route": "road-00",
+              "reverse": false,
+              "travel": 24.5,
+              "wait": 20.0
+            },
+            {
+              "route": "road-00",
+              "reverse": true,
+              "travel": 24.5,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 363.0,
+          "legs": [
+            {
+              "route": "road-00",
+              "reverse": false,
+              "travel": 24.5,
+              "wait": 16.0
+            },
+            {
+              "route": "road-00",
+              "reverse": true,
+              "travel": 24.5,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 597.0,
+          "legs": [
+            {
+              "route": "road-01",
+              "reverse": false,
+              "travel": 109.0,
+              "wait": 16.0
+            },
+            {
+              "route": "road-01",
+              "reverse": true,
+              "travel": 109.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 837.0,
+          "legs": [
+            {
+              "route": "road-00",
+              "reverse": false,
+              "travel": 24.5,
+              "wait": 20.0
+            },
+            {
+              "route": "road-00",
+              "reverse": true,
+              "travel": 24.5,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 1007.0,
+          "legs": [
+            {
+              "route": "road-00",
+              "reverse": false,
+              "travel": 24.5,
+              "wait": 20.0
+            },
+            {
+              "route": "road-00",
+              "reverse": true,
+              "travel": 24.5,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "local-south-recovery",
+      "model": "service",
+      "radius": 1.518636271461998,
+      "home": [
+        479.7177240711488,
+        1228.9579025033831
+      ],
+      "homeRoute": "local-south-recovery",
+      "trips": [
+        {
+          "start": 13.0,
+          "legs": [
+            {
+              "route": "local-south-recovery",
+              "reverse": false,
+              "travel": 5.5,
+              "wait": 12.0
+            },
+            {
+              "route": "local-south-recovery",
+              "reverse": true,
+              "travel": 5.5,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 53.0,
+          "legs": [
+            {
+              "route": "local-south-recovery",
+              "reverse": false,
+              "travel": 5.5,
+              "wait": 16.0
+            },
+            {
+              "route": "local-south-recovery",
+              "reverse": true,
+              "travel": 5.5,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 533.0,
+          "legs": [
+            {
+              "route": "local-south-recovery",
+              "reverse": false,
+              "travel": 5.5,
+              "wait": 8.0
+            },
+            {
+              "route": "local-south-recovery",
+              "reverse": true,
+              "travel": 5.5,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 619.0,
+          "legs": [
+            {
+              "route": "local-south-recovery",
+              "reverse": false,
+              "travel": 5.5,
+              "wait": 20.0
+            },
+            {
+              "route": "local-south-recovery",
+              "reverse": true,
+              "travel": 5.5,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 1005.0,
+          "legs": [
+            {
+              "route": "local-south-recovery",
+              "reverse": false,
+              "travel": 5.5,
+              "wait": 8.0
+            },
+            {
+              "route": "local-south-recovery",
+              "reverse": true,
+              "travel": 5.5,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-20",
+      "model": "van",
+      "radius": 2.0286038456288105,
+      "home": [
+        648.0,
+        333.0
+      ],
+      "homeRoute": "road-20",
+      "trips": [
+        {
+          "start": 85.0,
+          "legs": [
+            {
+              "route": "road-20",
+              "reverse": false,
+              "travel": 42.75,
+              "wait": 8.0
+            },
+            {
+              "route": "road-20",
+              "reverse": true,
+              "travel": 42.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 397.0,
+          "legs": [
+            {
+              "route": "road-20",
+              "reverse": false,
+              "travel": 42.75,
+              "wait": 8.0
+            },
+            {
+              "route": "road-20",
+              "reverse": true,
+              "travel": 42.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 687.0,
+          "legs": [
+            {
+              "route": "road-20",
+              "reverse": false,
+              "travel": 42.75,
+              "wait": 4.0
+            },
+            {
+              "route": "road-19",
+              "reverse": true,
+              "travel": 18.75,
+              "wait": 20.0
+            },
+            {
+              "route": "road-19",
+              "reverse": false,
+              "travel": 18.75,
+              "wait": 4.0
+            },
+            {
+              "route": "road-20",
+              "reverse": true,
+              "travel": 42.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 1075.0,
+          "legs": [
+            {
+              "route": "road-20",
+              "reverse": false,
+              "travel": 42.75,
+              "wait": 12.0
+            },
+            {
+              "route": "road-20",
+              "reverse": true,
+              "travel": 42.75,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-02",
+      "model": "service",
+      "radius": 1.518636271461998,
+      "home": [
+        192.0,
+        885.0
+      ],
+      "homeRoute": "road-02",
+      "trips": [
+        {
+          "start": 677.0,
+          "legs": [
+            {
+              "route": "road-02",
+              "reverse": false,
+              "travel": 7.75,
+              "wait": 12.0
+            },
+            {
+              "route": "road-02",
+              "reverse": true,
+              "travel": 7.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 825.0,
+          "legs": [
+            {
+              "route": "road-02",
+              "reverse": false,
+              "travel": 7.75,
+              "wait": 12.0
+            },
+            {
+              "route": "road-02",
+              "reverse": true,
+              "travel": 7.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 875.0,
+          "legs": [
+            {
+              "route": "road-02",
+              "reverse": false,
+              "travel": 7.75,
+              "wait": 20.0
+            },
+            {
+              "route": "road-02",
+              "reverse": true,
+              "travel": 7.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 935.0,
+          "legs": [
+            {
+              "route": "road-02",
+              "reverse": false,
+              "travel": 7.75,
+              "wait": 16.0
+            },
+            {
+              "route": "road-02",
+              "reverse": true,
+              "travel": 7.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 1035.0,
+          "legs": [
+            {
+              "route": "road-02",
+              "reverse": false,
+              "travel": 7.75,
+              "wait": 8.0
+            },
+            {
+              "route": "road-02",
+              "reverse": true,
+              "travel": 7.75,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-08",
+      "model": "briar",
+      "radius": 2.5589270822944523,
+      "home": [
+        105.0,
+        1011.0
+      ],
+      "homeRoute": "road-08",
+      "trips": [
+        {
+          "start": 229.0,
+          "legs": [
+            {
+              "route": "road-08",
+              "reverse": false,
+              "travel": 42.25,
+              "wait": 12.0
+            },
+            {
+              "route": "road-08",
+              "reverse": true,
+              "travel": 42.25,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 637.0,
+          "legs": [
+            {
+              "route": "road-08",
+              "reverse": false,
+              "travel": 42.25,
+              "wait": 12.0
+            },
+            {
+              "route": "road-08",
+              "reverse": true,
+              "travel": 42.25,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 747.0,
+          "legs": [
+            {
+              "route": "road-07",
+              "reverse": true,
+              "travel": 28.0,
+              "wait": 12.0
+            },
+            {
+              "route": "road-07",
+              "reverse": false,
+              "travel": 28.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 867.0,
+          "legs": [
+            {
+              "route": "road-07",
+              "reverse": true,
+              "travel": 28.0,
+              "wait": 8.0
+            },
+            {
+              "route": "road-07",
+              "reverse": false,
+              "travel": 28.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 1021.0,
+          "legs": [
+            {
+              "route": "road-08",
+              "reverse": false,
+              "travel": 42.25,
+              "wait": 12.0
+            },
+            {
+              "route": "road-08",
+              "reverse": true,
+              "travel": 42.25,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-23",
+      "model": "wagon",
+      "radius": 2.348866229162487,
+      "home": [
+        270.0,
+        459.0
+      ],
+      "homeRoute": "road-23",
+      "trips": [
+        {
+          "start": 1.0,
+          "legs": [
+            {
+              "route": "road-23",
+              "reverse": false,
+              "travel": 68.75,
+              "wait": 12.0
+            },
+            {
+              "route": "road-23",
+              "reverse": true,
+              "travel": 68.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 261.0,
+          "legs": [
+            {
+              "route": "road-23",
+              "reverse": false,
+              "travel": 68.75,
+              "wait": 20.0
+            },
+            {
+              "route": "road-23",
+              "reverse": true,
+              "travel": 68.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 741.0,
+          "legs": [
+            {
+              "route": "road-23",
+              "reverse": false,
+              "travel": 68.75,
+              "wait": 8.0
+            },
+            {
+              "route": "road-23",
+              "reverse": true,
+              "travel": 68.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 1035.0,
+          "legs": [
+            {
+              "route": "road-23",
+              "reverse": false,
+              "travel": 68.75,
+              "wait": 8.0
+            },
+            {
+              "route": "road-23",
+              "reverse": true,
+              "travel": 68.75,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-22",
+      "model": "service",
+      "radius": 1.518636271461998,
+      "home": [
+        543.0,
+        630.0
+      ],
+      "homeRoute": "road-22",
+      "trips": [
+        {
+          "start": 297.0,
+          "legs": [
+            {
+              "route": "road-22",
+              "reverse": false,
+              "travel": 9.5,
+              "wait": 20.0
+            },
+            {
+              "route": "road-22",
+              "reverse": true,
+              "travel": 9.5,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 377.0,
+          "legs": [
+            {
+              "route": "road-22",
+              "reverse": false,
+              "travel": 9.5,
+              "wait": 12.0
+            },
+            {
+              "route": "road-22",
+              "reverse": true,
+              "travel": 9.5,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 569.0,
+          "legs": [
+            {
+              "route": "road-22",
+              "reverse": false,
+              "travel": 9.5,
+              "wait": 8.0
+            },
+            {
+              "route": "road-22",
+              "reverse": true,
+              "travel": 9.5,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 735.0,
+          "legs": [
+            {
+              "route": "road-22",
+              "reverse": false,
+              "travel": 9.5,
+              "wait": 16.0
+            },
+            {
+              "route": "road-22",
+              "reverse": true,
+              "travel": 9.5,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 801.0,
+          "legs": [
+            {
+              "route": "road-22",
+              "reverse": false,
+              "travel": 9.5,
+              "wait": 16.0
+            },
+            {
+              "route": "road-22",
+              "reverse": true,
+              "travel": 9.5,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-07",
+      "model": "sable",
+      "radius": 1.9626719032991733,
+      "home": [
+        156.0,
+        1005.0
+      ],
+      "homeRoute": "road-07",
+      "trips": [
+        {
+          "start": 265.0,
+          "legs": [
+            {
+              "route": "road-07",
+              "reverse": false,
+              "travel": 28.0,
+              "wait": 8.0
+            },
+            {
+              "route": "road-07",
+              "reverse": true,
+              "travel": 28.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 665.0,
+          "legs": [
+            {
+              "route": "road-07",
+              "reverse": false,
+              "travel": 28.0,
+              "wait": 16.0
+            },
+            {
+              "route": "road-07",
+              "reverse": true,
+              "travel": 28.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 757.0,
+          "legs": [
+            {
+              "route": "road-06",
+              "reverse": true,
+              "travel": 42.5,
+              "wait": 16.0
+            },
+            {
+              "route": "road-06",
+              "reverse": false,
+              "travel": 42.5,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 879.0,
+          "legs": [
+            {
+              "route": "road-06",
+              "reverse": true,
+              "travel": 42.5,
+              "wait": 8.0
+            },
+            {
+              "route": "road-06",
+              "reverse": false,
+              "travel": 42.5,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 1023.0,
+          "legs": [
+            {
+              "route": "road-07",
+              "reverse": false,
+              "travel": 28.0,
+              "wait": 8.0
+            },
+            {
+              "route": "road-07",
+              "reverse": true,
+              "travel": 28.0,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-32",
+      "model": "reed",
+      "radius": 2.746282783145246,
+      "home": [
+        771.0,
+        495.0
+      ],
+      "homeRoute": "road-32",
+      "trips": [
+        {
+          "start": 55.0,
+          "legs": [
+            {
+              "route": "road-32",
+              "reverse": false,
+              "travel": 10.0,
+              "wait": 12.0
+            },
+            {
+              "route": "road-32",
+              "reverse": true,
+              "travel": 10.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 141.0,
+          "legs": [
+            {
+              "route": "road-32",
+              "reverse": false,
+              "travel": 10.0,
+              "wait": 20.0
+            },
+            {
+              "route": "road-32",
+              "reverse": true,
+              "travel": 10.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 651.0,
+          "legs": [
+            {
+              "route": "road-32",
+              "reverse": false,
+              "travel": 10.0,
+              "wait": 4.0
+            },
+            {
+              "route": "road-31",
+              "reverse": false,
+              "travel": 76.25,
+              "wait": 12.0
+            },
+            {
+              "route": "road-31",
+              "reverse": true,
+              "travel": 76.25,
+              "wait": 4.0
+            },
+            {
+              "route": "road-32",
+              "reverse": true,
+              "travel": 10.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 851.0,
+          "legs": [
+            {
+              "route": "road-32",
+              "reverse": false,
+              "travel": 10.0,
+              "wait": 20.0
+            },
+            {
+              "route": "road-32",
+              "reverse": true,
+              "travel": 10.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 1117.0,
+          "legs": [
+            {
+              "route": "road-32",
+              "reverse": false,
+              "travel": 10.0,
+              "wait": 8.0
+            },
+            {
+              "route": "road-32",
+              "reverse": true,
+              "travel": 10.0,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-12",
+      "model": "reed",
+      "radius": 2.746282783145246,
+      "home": [
+        183.0,
+        639.0
+      ],
+      "homeRoute": "road-12",
+      "trips": [
+        {
+          "start": 299.0,
+          "legs": [
+            {
+              "route": "road-12",
+              "reverse": false,
+              "travel": 32.25,
+              "wait": 20.0
+            },
+            {
+              "route": "road-12",
+              "reverse": true,
+              "travel": 32.25,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 425.0,
+          "legs": [
+            {
+              "route": "road-12",
+              "reverse": false,
+              "travel": 32.25,
+              "wait": 20.0
+            },
+            {
+              "route": "road-12",
+              "reverse": true,
+              "travel": 32.25,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 633.0,
+          "legs": [
+            {
+              "route": "road-11",
+              "reverse": true,
+              "travel": 75.5,
+              "wait": 20.0
+            },
+            {
+              "route": "road-11",
+              "reverse": false,
+              "travel": 75.5,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 845.0,
+          "legs": [
+            {
+              "route": "road-11",
+              "reverse": true,
+              "travel": 75.5,
+              "wait": 20.0
+            },
+            {
+              "route": "road-11",
+              "reverse": false,
+              "travel": 75.5,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-26",
+      "model": "bracken",
+      "radius": 1.9116734324931126,
+      "home": [
+        426.0,
+        159.0
+      ],
+      "homeRoute": "road-26",
+      "trips": [
+        {
+          "start": 115.0,
+          "legs": [
+            {
+              "route": "road-26",
+              "reverse": false,
+              "travel": 6.5,
+              "wait": 12.0
+            },
+            {
+              "route": "road-26",
+              "reverse": true,
+              "travel": 6.5,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 331.0,
+          "legs": [
+            {
+              "route": "road-26",
+              "reverse": false,
+              "travel": 6.5,
+              "wait": 12.0
+            },
+            {
+              "route": "road-26",
+              "reverse": true,
+              "travel": 6.5,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 387.0,
+          "legs": [
+            {
+              "route": "road-26",
+              "reverse": false,
+              "travel": 6.5,
+              "wait": 16.0
+            },
+            {
+              "route": "road-26",
+              "reverse": true,
+              "travel": 6.5,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 801.0,
+          "legs": [
+            {
+              "route": "road-26",
+              "reverse": false,
+              "travel": 6.5,
+              "wait": 20.0
+            },
+            {
+              "route": "road-26",
+              "reverse": true,
+              "travel": 6.5,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 989.0,
+          "legs": [
+            {
+              "route": "road-26",
+              "reverse": false,
+              "travel": 6.5,
+              "wait": 20.0
+            },
+            {
+              "route": "road-26",
+              "reverse": true,
+              "travel": 6.5,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-39",
+      "model": "pebble",
+      "radius": 1.9716564894778195,
+      "home": [
+        282.0,
+        402.0
+      ],
+      "homeRoute": "road-39",
+      "trips": [
+        {
+          "start": 15.0,
+          "legs": [
+            {
+              "route": "road-24",
+              "reverse": true,
+              "travel": 42.0,
+              "wait": 16.0
+            },
+            {
+              "route": "road-24",
+              "reverse": false,
+              "travel": 42.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 309.0,
+          "legs": [
+            {
+              "route": "road-24",
+              "reverse": true,
+              "travel": 42.0,
+              "wait": 12.0
+            },
+            {
+              "route": "road-24",
+              "reverse": false,
+              "travel": 42.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 809.0,
+          "legs": [
+            {
+              "route": "road-24",
+              "reverse": true,
+              "travel": 42.0,
+              "wait": 8.0
+            },
+            {
+              "route": "road-24",
+              "reverse": false,
+              "travel": 42.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 1083.0,
+          "legs": [
+            {
+              "route": "road-24",
+              "reverse": true,
+              "travel": 42.0,
+              "wait": 12.0
+            },
+            {
+              "route": "road-24",
+              "reverse": false,
+              "travel": 42.0,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-33",
+      "model": "silt",
+      "radius": 2.373981676424652,
+      "home": [
+        810.0,
+        411.0
+      ],
+      "homeRoute": "road-33",
+      "trips": [
+        {
+          "start": 69.0,
+          "legs": [
+            {
+              "route": "road-33",
+              "reverse": false,
+              "travel": 53.75,
+              "wait": 12.0
+            },
+            {
+              "route": "road-33",
+              "reverse": true,
+              "travel": 53.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 663.0,
+          "legs": [
+            {
+              "route": "road-33",
+              "reverse": false,
+              "travel": 53.75,
+              "wait": 4.0
+            },
+            {
+              "route": "road-32",
+              "reverse": true,
+              "travel": 10.0,
+              "wait": 8.0
+            },
+            {
+              "route": "road-32",
+              "reverse": false,
+              "travel": 10.0,
+              "wait": 4.0
+            },
+            {
+              "route": "road-33",
+              "reverse": true,
+              "travel": 53.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 1037.0,
+          "legs": [
+            {
+              "route": "road-33",
+              "reverse": false,
+              "travel": 53.75,
+              "wait": 12.0
+            },
+            {
+              "route": "road-33",
+              "reverse": true,
+              "travel": 53.75,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-43",
+      "model": "wagon",
+      "radius": 2.348866229162487,
+      "home": [
+        477.0,
+        1206.0
+      ],
+      "homeRoute": "road-43",
+      "trips": [
+        {
+          "start": 163.0,
+          "legs": [
+            {
+              "route": "road-43",
+              "reverse": false,
+              "travel": 123.75,
+              "wait": 20.0
+            },
+            {
+              "route": "road-43",
+              "reverse": true,
+              "travel": 123.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 683.0,
+          "legs": [
+            {
+              "route": "road-43",
+              "reverse": false,
+              "travel": 123.75,
+              "wait": 16.0
+            },
+            {
+              "route": "road-43",
+              "reverse": true,
+              "travel": 123.75,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-45",
+      "model": "cairn",
+      "radius": 1.68532730500636,
+      "home": [
+        270.0,
+        1371.0
+      ],
+      "homeRoute": "road-45",
+      "trips": [
+        {
+          "start": 209.0,
+          "legs": [
+            {
+              "route": "road-45",
+              "reverse": false,
+              "travel": 20.0,
+              "wait": 4.0
+            },
+            {
+              "route": "road-46",
+              "reverse": false,
+              "travel": 48.25,
+              "wait": 16.0
+            },
+            {
+              "route": "road-46",
+              "reverse": true,
+              "travel": 48.25,
+              "wait": 4.0
+            },
+            {
+              "route": "road-45",
+              "reverse": true,
+              "travel": 20.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 415.0,
+          "legs": [
+            {
+              "route": "road-45",
+              "reverse": false,
+              "travel": 20.0,
+              "wait": 4.0
+            },
+            {
+              "route": "road-46",
+              "reverse": false,
+              "travel": 48.25,
+              "wait": 8.0
+            },
+            {
+              "route": "road-46",
+              "reverse": true,
+              "travel": 48.25,
+              "wait": 4.0
+            },
+            {
+              "route": "road-45",
+              "reverse": true,
+              "travel": 20.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 685.0,
+          "legs": [
+            {
+              "route": "road-45",
+              "reverse": false,
+              "travel": 20.0,
+              "wait": 4.0
+            },
+            {
+              "route": "road-46",
+              "reverse": false,
+              "travel": 48.25,
+              "wait": 8.0
+            },
+            {
+              "route": "road-46",
+              "reverse": true,
+              "travel": 48.25,
+              "wait": 4.0
+            },
+            {
+              "route": "road-45",
+              "reverse": true,
+              "travel": 20.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 969.0,
+          "legs": [
+            {
+              "route": "road-45",
+              "reverse": false,
+              "travel": 20.0,
+              "wait": 12.0
+            },
+            {
+              "route": "road-45",
+              "reverse": true,
+              "travel": 20.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 1031.0,
+          "legs": [
+            {
+              "route": "road-45",
+              "reverse": false,
+              "travel": 20.0,
+              "wait": 4.0
+            },
+            {
+              "route": "road-46",
+              "reverse": false,
+              "travel": 48.25,
+              "wait": 12.0
+            },
+            {
+              "route": "road-46",
+              "reverse": true,
+              "travel": 48.25,
+              "wait": 4.0
+            },
+            {
+              "route": "road-45",
+              "reverse": true,
+              "travel": 20.0,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-52",
+      "model": "reed",
+      "radius": 2.746282783145246,
+      "home": [
+        699.0,
+        1221.0
+      ],
+      "homeRoute": "road-52",
+      "trips": [
+        {
+          "start": 575.0,
+          "legs": [
+            {
+              "route": "road-52",
+              "reverse": false,
+              "travel": 32.75,
+              "wait": 4.0
+            },
+            {
+              "route": "road-50",
+              "reverse": false,
+              "travel": 23.0,
+              "wait": 12.0
+            },
+            {
+              "route": "road-50",
+              "reverse": true,
+              "travel": 23.0,
+              "wait": 4.0
+            },
+            {
+              "route": "road-52",
+              "reverse": true,
+              "travel": 32.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 835.0,
+          "legs": [
+            {
+              "route": "road-52",
+              "reverse": false,
+              "travel": 32.75,
+              "wait": 8.0
+            },
+            {
+              "route": "road-52",
+              "reverse": true,
+              "travel": 32.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 1067.0,
+          "legs": [
+            {
+              "route": "road-52",
+              "reverse": false,
+              "travel": 32.75,
+              "wait": 8.0
+            },
+            {
+              "route": "road-52",
+              "reverse": true,
+              "travel": 32.75,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-09",
+      "model": "thorn",
+      "radius": 2.4031297951837725,
+      "home": [
+        132.0,
+        1134.0
+      ],
+      "homeRoute": "road-09",
+      "trips": [
+        {
+          "start": 179.0,
+          "legs": [
+            {
+              "route": "road-09",
+              "reverse": false,
+              "travel": 15.25,
+              "wait": 12.0
+            },
+            {
+              "route": "road-09",
+              "reverse": true,
+              "travel": 15.25,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 231.0,
+          "legs": [
+            {
+              "route": "road-10",
+              "reverse": false,
+              "travel": 29.75,
+              "wait": 8.0
+            },
+            {
+              "route": "road-10",
+              "reverse": true,
+              "travel": 29.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 669.0,
+          "legs": [
+            {
+              "route": "road-09",
+              "reverse": false,
+              "travel": 15.25,
+              "wait": 8.0
+            },
+            {
+              "route": "road-09",
+              "reverse": true,
+              "travel": 15.25,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 733.0,
+          "legs": [
+            {
+              "route": "road-08",
+              "reverse": true,
+              "travel": 42.25,
+              "wait": 16.0
+            },
+            {
+              "route": "road-08",
+              "reverse": false,
+              "travel": 42.25,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 1049.0,
+          "legs": [
+            {
+              "route": "road-10",
+              "reverse": false,
+              "travel": 29.75,
+              "wait": 12.0
+            },
+            {
+              "route": "road-10",
+              "reverse": true,
+              "travel": 29.75,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-04",
+      "model": "recovery",
+      "radius": 2.177543397960188,
+      "home": [
+        141.0,
+        924.0
+      ],
+      "homeRoute": "road-04",
+      "trips": [
+        {
+          "start": 659.0,
+          "legs": [
+            {
+              "route": "road-03",
+              "reverse": true,
+              "travel": 24.25,
+              "wait": 12.0
+            },
+            {
+              "route": "road-03",
+              "reverse": false,
+              "travel": 24.25,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 813.0,
+          "legs": [
+            {
+              "route": "road-03",
+              "reverse": true,
+              "travel": 24.25,
+              "wait": 8.0
+            },
+            {
+              "route": "road-03",
+              "reverse": false,
+              "travel": 24.25,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 919.0,
+          "legs": [
+            {
+              "route": "road-03",
+              "reverse": true,
+              "travel": 24.25,
+              "wait": 16.0
+            },
+            {
+              "route": "road-03",
+              "reverse": false,
+              "travel": 24.25,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-28",
+      "model": "briar",
+      "radius": 2.5589270822944523,
+      "home": [
+        420.0,
+        87.0
+      ],
+      "homeRoute": "road-28",
+      "trips": [
+        {
+          "start": 135.0,
+          "legs": [
+            {
+              "route": "road-28",
+              "reverse": false,
+              "travel": 15.75,
+              "wait": 20.0
+            },
+            {
+              "route": "road-28",
+              "reverse": true,
+              "travel": 15.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 277.0,
+          "legs": [
+            {
+              "route": "road-27",
+              "reverse": true,
+              "travel": 27.75,
+              "wait": 16.0
+            },
+            {
+              "route": "road-27",
+              "reverse": false,
+              "travel": 27.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 483.0,
+          "legs": [
+            {
+              "route": "road-28",
+              "reverse": false,
+              "travel": 15.75,
+              "wait": 8.0
+            },
+            {
+              "route": "road-28",
+              "reverse": true,
+              "travel": 15.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 783.0,
+          "legs": [
+            {
+              "route": "road-28",
+              "reverse": false,
+              "travel": 15.75,
+              "wait": 20.0
+            },
+            {
+              "route": "road-28",
+              "reverse": true,
+              "travel": 15.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 969.0,
+          "legs": [
+            {
+              "route": "road-28",
+              "reverse": false,
+              "travel": 15.75,
+              "wait": 8.0
+            },
+            {
+              "route": "road-28",
+              "reverse": true,
+              "travel": 15.75,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-27",
+      "model": "sable",
+      "radius": 1.9626719032991733,
+      "home": [
+        429.0,
+        144.0
+      ],
+      "homeRoute": "road-27",
+      "trips": [
+        {
+          "start": 115.0,
+          "legs": [
+            {
+              "route": "road-27",
+              "reverse": false,
+              "travel": 27.75,
+              "wait": 16.0
+            },
+            {
+              "route": "road-27",
+              "reverse": true,
+              "travel": 27.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 293.0,
+          "legs": [
+            {
+              "route": "road-25",
+              "reverse": true,
+              "travel": 67.0,
+              "wait": 12.0
+            },
+            {
+              "route": "road-25",
+              "reverse": false,
+              "travel": 67.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 465.0,
+          "legs": [
+            {
+              "route": "road-27",
+              "reverse": false,
+              "travel": 27.75,
+              "wait": 12.0
+            },
+            {
+              "route": "road-27",
+              "reverse": true,
+              "travel": 27.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 765.0,
+          "legs": [
+            {
+              "route": "road-27",
+              "reverse": false,
+              "travel": 27.75,
+              "wait": 16.0
+            },
+            {
+              "route": "road-27",
+              "reverse": true,
+              "travel": 27.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 959.0,
+          "legs": [
+            {
+              "route": "road-27",
+              "reverse": false,
+              "travel": 27.75,
+              "wait": 8.0
+            },
+            {
+              "route": "road-27",
+              "reverse": true,
+              "travel": 27.75,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-55",
+      "model": "granite",
+      "radius": 2.603224742987051,
+      "home": [
+        720.0,
+        1422.0
+      ],
+      "homeRoute": "road-55",
+      "trips": [
+        {
+          "start": 271.0,
+          "legs": [
+            {
+              "route": "road-54",
+              "reverse": true,
+              "travel": 33.75,
+              "wait": 4.0
+            },
+            {
+              "route": "road-51",
+              "reverse": true,
+              "travel": 35.0,
+              "wait": 20.0
+            },
+            {
+              "route": "road-51",
+              "reverse": false,
+              "travel": 35.0,
+              "wait": 4.0
+            },
+            {
+              "route": "road-54",
+              "reverse": false,
+              "travel": 33.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 457.0,
+          "legs": [
+            {
+              "route": "road-54",
+              "reverse": true,
+              "travel": 33.75,
+              "wait": 16.0
+            },
+            {
+              "route": "road-54",
+              "reverse": false,
+              "travel": 33.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 589.0,
+          "legs": [
+            {
+              "route": "road-55",
+              "reverse": false,
+              "travel": 18.25,
+              "wait": 16.0
+            },
+            {
+              "route": "road-55",
+              "reverse": true,
+              "travel": 18.25,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 931.0,
+          "legs": [
+            {
+              "route": "road-54",
+              "reverse": true,
+              "travel": 33.75,
+              "wait": 8.0
+            },
+            {
+              "route": "road-54",
+              "reverse": false,
+              "travel": 33.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 1073.0,
+          "legs": [
+            {
+              "route": "road-55",
+              "reverse": false,
+              "travel": 18.25,
+              "wait": 12.0
+            },
+            {
+              "route": "road-55",
+              "reverse": true,
+              "travel": 18.25,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-05",
+      "model": "cairn",
+      "radius": 1.68532730500636,
+      "home": [
+        93.0,
+        726.0
+      ],
+      "homeRoute": "road-05",
+      "trips": [
+        {
+          "start": 621.0,
+          "legs": [
+            {
+              "route": "road-05",
+              "reverse": false,
+              "travel": 37.0,
+              "wait": 8.0
+            },
+            {
+              "route": "road-05",
+              "reverse": true,
+              "travel": 37.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 923.0,
+          "legs": [
+            {
+              "route": "road-05",
+              "reverse": false,
+              "travel": 37.0,
+              "wait": 8.0
+            },
+            {
+              "route": "road-05",
+              "reverse": true,
+              "travel": 37.0,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-42",
+      "model": "service",
+      "radius": 1.518636271461998,
+      "home": [
+        258.0,
+        177.0
+      ],
+      "homeRoute": "road-42",
+      "trips": [
+        {
+          "start": 269.0,
+          "legs": [
+            {
+              "route": "road-42",
+              "reverse": false,
+              "travel": 15.0,
+              "wait": 12.0
+            },
+            {
+              "route": "road-42",
+              "reverse": true,
+              "travel": 15.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 721.0,
+          "legs": [
+            {
+              "route": "road-42",
+              "reverse": false,
+              "travel": 15.0,
+              "wait": 16.0
+            },
+            {
+              "route": "road-42",
+              "reverse": true,
+              "travel": 15.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 815.0,
+          "legs": [
+            {
+              "route": "road-42",
+              "reverse": false,
+              "travel": 15.0,
+              "wait": 12.0
+            },
+            {
+              "route": "road-42",
+              "reverse": true,
+              "travel": 15.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 865.0,
+          "legs": [
+            {
+              "route": "road-42",
+              "reverse": false,
+              "travel": 15.0,
+              "wait": 4.0
+            },
+            {
+              "route": "road-41",
+              "reverse": false,
+              "travel": 6.0,
+              "wait": 16.0
+            },
+            {
+              "route": "road-41",
+              "reverse": true,
+              "travel": 6.0,
+              "wait": 4.0
+            },
+            {
+              "route": "road-42",
+              "reverse": true,
+              "travel": 15.0,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-30",
+      "model": "alderflat",
+      "radius": 2.5987246992515387,
+      "home": [
+        381.0,
+        93.0
+      ],
+      "homeRoute": "road-30",
+      "trips": [
+        {
+          "start": 129.0,
+          "legs": [
+            {
+              "route": "road-29",
+              "reverse": false,
+              "travel": 24.75,
+              "wait": 16.0
+            },
+            {
+              "route": "road-29",
+              "reverse": true,
+              "travel": 24.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 247.0,
+          "legs": [
+            {
+              "route": "road-30",
+              "reverse": false,
+              "travel": 29.0,
+              "wait": 12.0
+            },
+            {
+              "route": "road-30",
+              "reverse": true,
+              "travel": 29.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 451.0,
+          "legs": [
+            {
+              "route": "road-29",
+              "reverse": false,
+              "travel": 24.75,
+              "wait": 20.0
+            },
+            {
+              "route": "road-29",
+              "reverse": true,
+              "travel": 24.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 783.0,
+          "legs": [
+            {
+              "route": "road-30",
+              "reverse": false,
+              "travel": 29.0,
+              "wait": 12.0
+            },
+            {
+              "route": "road-30",
+              "reverse": true,
+              "travel": 29.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 937.0,
+          "legs": [
+            {
+              "route": "road-30",
+              "reverse": false,
+              "travel": 29.0,
+              "wait": 12.0
+            },
+            {
+              "route": "road-30",
+              "reverse": true,
+              "travel": 29.0,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-44",
+      "model": "recovery",
+      "radius": 2.177543397960188,
+      "home": [
+        330.0,
+        1377.0
+      ],
+      "homeRoute": "road-44",
+      "trips": [
+        {
+          "start": 217.0,
+          "legs": [
+            {
+              "route": "road-44",
+              "reverse": false,
+              "travel": 21.25,
+              "wait": 4.0
+            },
+            {
+              "route": "road-45",
+              "reverse": false,
+              "travel": 20.0,
+              "wait": 8.0
+            },
+            {
+              "route": "road-45",
+              "reverse": true,
+              "travel": 20.0,
+              "wait": 4.0
+            },
+            {
+              "route": "road-44",
+              "reverse": true,
+              "travel": 21.25,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 453.0,
+          "legs": [
+            {
+              "route": "road-44",
+              "reverse": false,
+              "travel": 21.25,
+              "wait": 4.0
+            },
+            {
+              "route": "road-45",
+              "reverse": false,
+              "travel": 20.0,
+              "wait": 8.0
+            },
+            {
+              "route": "road-45",
+              "reverse": true,
+              "travel": 20.0,
+              "wait": 4.0
+            },
+            {
+              "route": "road-44",
+              "reverse": true,
+              "travel": 21.25,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 717.0,
+          "legs": [
+            {
+              "route": "road-44",
+              "reverse": false,
+              "travel": 21.25,
+              "wait": 4.0
+            },
+            {
+              "route": "road-45",
+              "reverse": false,
+              "travel": 20.0,
+              "wait": 8.0
+            },
+            {
+              "route": "road-45",
+              "reverse": true,
+              "travel": 20.0,
+              "wait": 4.0
+            },
+            {
+              "route": "road-44",
+              "reverse": true,
+              "travel": 21.25,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 957.0,
+          "legs": [
+            {
+              "route": "road-44",
+              "reverse": false,
+              "travel": 21.25,
+              "wait": 20.0
+            },
+            {
+              "route": "road-44",
+              "reverse": true,
+              "travel": 21.25,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 1043.0,
+          "legs": [
+            {
+              "route": "road-44",
+              "reverse": false,
+              "travel": 21.25,
+              "wait": 4.0
+            },
+            {
+              "route": "road-45",
+              "reverse": false,
+              "travel": 20.0,
+              "wait": 12.0
+            },
+            {
+              "route": "road-45",
+              "reverse": true,
+              "travel": 20.0,
+              "wait": 4.0
+            },
+            {
+              "route": "road-44",
+              "reverse": true,
+              "travel": 21.25,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-13",
+      "model": "silt",
+      "radius": 2.373981676424652,
+      "home": [
+        114.0,
+        636.0
+      ],
+      "homeRoute": "road-13",
+      "trips": [
+        {
+          "start": 283.0,
+          "legs": [
+            {
+              "route": "road-13",
+              "reverse": false,
+              "travel": 24.25,
+              "wait": 16.0
+            },
+            {
+              "route": "road-13",
+              "reverse": true,
+              "travel": 24.25,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 469.0,
+          "legs": [
+            {
+              "route": "road-13",
+              "reverse": false,
+              "travel": 24.25,
+              "wait": 8.0
+            },
+            {
+              "route": "road-13",
+              "reverse": true,
+              "travel": 24.25,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 899.0,
+          "legs": [
+            {
+              "route": "road-13",
+              "reverse": false,
+              "travel": 24.25,
+              "wait": 12.0
+            },
+            {
+              "route": "road-13",
+              "reverse": true,
+              "travel": 24.25,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-41",
+      "model": "pickup",
+      "radius": 2.06459470901676,
+      "home": [
+        231.0,
+        156.0
+      ],
+      "homeRoute": "road-41",
+      "trips": [
+        {
+          "start": 229.0,
+          "legs": [
+            {
+              "route": "road-41",
+              "reverse": false,
+              "travel": 6.0,
+              "wait": 12.0
+            },
+            {
+              "route": "road-41",
+              "reverse": true,
+              "travel": 6.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 277.0,
+          "legs": [
+            {
+              "route": "road-41",
+              "reverse": false,
+              "travel": 6.0,
+              "wait": 12.0
+            },
+            {
+              "route": "road-41",
+              "reverse": true,
+              "travel": 6.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 729.0,
+          "legs": [
+            {
+              "route": "road-41",
+              "reverse": false,
+              "travel": 6.0,
+              "wait": 20.0
+            },
+            {
+              "route": "road-41",
+              "reverse": true,
+              "travel": 6.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 781.0,
+          "legs": [
+            {
+              "route": "road-41",
+              "reverse": false,
+              "travel": 6.0,
+              "wait": 8.0
+            },
+            {
+              "route": "road-41",
+              "reverse": true,
+              "travel": 6.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 809.0,
+          "legs": [
+            {
+              "route": "road-40",
+              "reverse": true,
+              "travel": 65.0,
+              "wait": 12.0
+            },
+            {
+              "route": "road-40",
+              "reverse": false,
+              "travel": 65.0,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-48",
+      "model": "briar",
+      "radius": 2.5589270822944523,
+      "home": [
+        768.0,
+        1113.0
+      ],
+      "homeRoute": "road-48",
+      "trips": [
+        {
+          "start": 71.0,
+          "legs": [
+            {
+              "route": "road-48",
+              "reverse": false,
+              "travel": 27.75,
+              "wait": 12.0
+            },
+            {
+              "route": "road-48",
+              "reverse": true,
+              "travel": 27.75,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 145.0,
+          "legs": [
+            {
+              "route": "road-47",
+              "reverse": false,
+              "travel": 11.0,
+              "wait": 12.0
+            },
+            {
+              "route": "road-47",
+              "reverse": true,
+              "travel": 11.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 625.0,
+          "legs": [
+            {
+              "route": "road-47",
+              "reverse": false,
+              "travel": 11.0,
+              "wait": 20.0
+            },
+            {
+              "route": "road-47",
+              "reverse": true,
+              "travel": 11.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 779.0,
+          "legs": [
+            {
+              "route": "road-47",
+              "reverse": false,
+              "travel": 11.0,
+              "wait": 8.0
+            },
+            {
+              "route": "road-47",
+              "reverse": true,
+              "travel": 11.0,
+              "wait": 4.0
+            }
+          ]
+        },
+        {
+          "start": 865.0,
+          "legs": [
+            {
+              "route": "road-47",
+              "reverse": false,
+              "travel": 11.0,
+              "wait": 16.0
+            },
+            {
+              "route": "road-47",
+              "reverse": true,
+              "travel": 11.0,
+              "wait": 4.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

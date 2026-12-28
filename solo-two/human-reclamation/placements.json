@@ -1,0 +1,128 @@
+[
+  {
+    "id": "shelter",
+    "siteId": "hollow-reclaimed-switch",
+    "siteNumber": 34,
+    "houseIndex": 5,
+    "scale": 0.4927376886929149,
+    "x": 462.36440751501146,
+    "z": 1091.3179011668665,
+    "angle": 2.550585062632224,
+    "baseHeight": 22.0,
+    "groundLow": 21.938431115696435,
+    "groundVariation": 0.061568884303564886,
+    "footprint": [
+      4.28345836987719,
+      3.7305034711956977
+    ],
+    "radius": 4.298931983446789
+  },
+  {
+    "id": "clinic",
+    "siteId": "southwest-pillar-survey",
+    "siteNumber": 77,
+    "houseIndex": 8,
+    "scale": 0.4925836158841848,
+    "x": 189.36962703956155,
+    "z": 650.8806135269232,
+    "angle": 3.9508951875969123,
+    "baseHeight": 30.02691545861269,
+    "groundLow": 29.974801528968502,
+    "groundVariation": 0.05211392964418948,
+    "footprint": [
+      5.343712406326086,
+      3.078647599276155
+    ],
+    "radius": 4.620297285836247
+  },
+  {
+    "id": "greenhouse",
+    "siteId": "south-recovery-survey",
+    "siteNumber": 84,
+    "houseIndex": 2,
+    "scale": 0.460348991272971,
+    "x": 432.2624417774634,
+    "z": 1218.396421029131,
+    "angle": 4.964157034103412,
+    "baseHeight": 12.0,
+    "groundLow": 11.9609010005347,
+    "groundVariation": 0.03909899946530082,
+    "footprint": [
+      4.977484707906842,
+      2.877181195456069
+    ],
+    "radius": 4.294484915331063
+  },
+  {
+    "id": "depot",
+    "siteId": "west-static-gather",
+    "siteNumber": 27,
+    "houseIndex": 9,
+    "scale": 0.4428406400259292,
+    "x": 100.07446591796332,
+    "z": 678.4948981335219,
+    "angle": 2.3658241518613683,
+    "baseHeight": 12.0,
+    "groundLow": 11.969236157773611,
+    "groundVariation": 0.030763842226388505,
+    "footprint": [
+      3.912597508262843,
+      3.7091548406518995
+    ],
+    "radius": 4.108266153346378
+  },
+  {
+    "id": "water",
+    "siteId": "wash-condensers",
+    "siteNumber": 40,
+    "houseIndex": 9,
+    "scale": 0.39076165424130493,
+    "x": 272.35646495997776,
+    "z": 1330.6962926723188,
+    "angle": 3.780208856803913,
+    "baseHeight": 15.0,
+    "groundLow": 14.985181190926275,
+    "groundVariation": 0.014818809073725348,
+    "footprint": [
+      3.596783154271543,
+      3.2229487813077866
+    ],
+    "radius": 3.7374821392064144
+  },
+  {
+    "id": "power",
+    "siteId": "kiln-verge-intake",
+    "siteNumber": 48,
+    "houseIndex": 4,
+    "scale": 0.44515086696532513,
+    "x": 706.6737694354058,
+    "z": 741.8813267527246,
+    "angle": 1.5367713997501418,
+    "baseHeight": 26.038146150301205,
+    "groundLow": 25.980849731439157,
+    "groundVariation": 0.05729641886204817,
+    "footprint": [
+      3.869777471292764,
+      3.059815730142873
+    ],
+    "radius": 3.755991451337239
+  },
+  {
+    "id": "relay",
+    "siteId": "pale-signal-shelf-survey",
+    "siteNumber": 53,
+    "houseIndex": 2,
+    "scale": 0.43396780324207423,
+    "x": 313.28856631179247,
+    "z": 48.77904462013459,
+    "angle": 3.2772192182853987,
+    "baseHeight": 34.10940782379477,
+    "groundLow": 34.043904128120516,
+    "groundVariation": 0.06550369567425207,
+    "footprint": [
+      3.7725610638502984,
+      2.9132723807939325
+    ],
+    "radius": 3.645879663133776
+  }
+]

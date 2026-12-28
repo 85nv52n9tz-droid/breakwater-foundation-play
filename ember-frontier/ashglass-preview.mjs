@@ -1,9 +1,9 @@
-import {mountCosmetics} from './cosmetics.mjs?rev=route-4-native-cosmetics-2-district-assembly-detail-2';
+import {mountCosmetics} from './cosmetics.mjs?rev=route-4-native-cosmetics-2-district-assembly-detail-2-sidegrades-1&codex-hangar-v1&cosmetic-realism-v1';
 import {paintAshglassLift} from './ashglass-chain-detail.mjs?rev=ripple-1';
-import {createBoundedDistrictFrames} from './bounded-frame-loader.mjs?rev=district-native-detail-2';
+import {createBoundedDistrictFrames} from './bounded-frame-loader.mjs?rev=district-native-detail-2&cosmetic-realism-v1';
 /* Ashglass owner-preview cosmetics. Does not own flight, event, or campaign state. */
 const ALLOWED={"district": ["breakwater", "Kindle", "Anvil", "Beacon", "Bastion", "Argent", "Titan", "Tempest", "Imperial", "Eclipse", "Zenith", "Aegis", "Meridian", "Noel", "Hollow", "Jade", "Sakura", "Solstice", "Crownline", "ashglass"], "hangar": ["breakwater", "Kindle", "Anvil", "Beacon", "Bastion", "Argent", "Titan", "Tempest", "Imperial", "Eclipse", "Zenith", "Aegis", "Meridian", "Noel", "Hollow", "Jade", "Sakura", "Solstice", "ashglass"]};
-const vip=()=>Number(globalThis.VICE_PROFILE?.vip??0)>=10;
+const vip=()=>Math.max(Number(globalThis.FoundationEconomy?.weeklyView?.()?.vip?.rank??0),Number(globalThis.VICE_PROFILE?.vip??0))>=10;
 const SAVE='vice-blackout-appearance-v15';
 const matchHQ=d=>d==='Crownline'?'breakwater':d;
 // Preserve the three distinct ramp/door families; do not silently accept an unverified fit.
@@ -49,7 +49,7 @@ export function createAshglassPreview({byId,getJSON,image,on,focus,ready,blocked
  const close=byId('ashglass-close');
  const district=byId('district'),hangar=byId('hangar'),apply=byId('assemble');
  const show=s=>{if(status.textContent!==s)status.textContent=s};
- const media=p=>image(base+p);
+ const media=p=>image(base+p+(/(?:-(?:hq|doors)-sharp|closed|aligned|open)-finish-v2\.webp$/.test(p)?'?rev=codex-hangar-v1&cosmetic-realism-v1':''));
  let m=null,assets=null,waiting=false,stage='',bad=false,apronMeta=null,legacyApronMeta=null,nearApronMeta=null;
  const loaded=new Set(['breakwater']);
  const target=(type,id)=>type==='district'?{district:id,hangar:matchHQ(id)}:{...state.current,hangar:id};

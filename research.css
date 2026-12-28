@@ -113,3 +113,70 @@
 }
 .res-node[data-open=false]::before{filter:saturate(.60) brightness(.77)}
 .res-node[aria-pressed=true]::before{border-image-source:url(assets/lab/command-match/cap-brass.webp);filter:brightness(.88)}
+/* Expanded review retains cast surfaces while adding actual rank inspection. */
+.res-frontier,.res-preview-note,.res-lab{border:1px solid #788575;background:#182827e8;padding:7px 9px;border-radius:4px;color:#e6ddc8;margin:0 0 7px;font:500 .73rem/1.5 system-ui,sans-serif}
+.res-preview-note{border-color:#987645;color:#eed8a7}
+.res-lab h3{font-size:.93rem;margin:0 0 5px;color:#f1dab0}.res-lab p{margin:0 0 7px}.res-lab button{display:inline-grid;min-height:34px;margin-right:4px}
+.res-ranks{display:flex;gap:5px;flex-wrap:wrap}.res-rank-button{min-width:40px;min-height:36px;background:#273a39;color:#e8e4d1;border:1px solid #7c8e83;border-radius:4px}
+.res-rank-button[aria-pressed=true]{background:#917443;color:#fff0c5;border-color:#d1c293}
+.res-node[data-future=true]{border-style:dashed;opacity:.77}.res-node{min-height:60px}
+.res-branch .res-branch-title-fallback{white-space:normal;line-height:1.1}
+.res-tabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px}
+.res-tab{flex:1 1 28%;min-height:33px;padding:4px;background:#223a39;color:#cbd7cc;border:1px solid #617771;border-radius:4px;font:600 12px/1.2 system-ui,sans-serif}
+.res-tab[aria-pressed=true]{background:#705d36;color:#f9e4b5;border-color:#ba9858}
+.res-tier{align-self:center;text-align:center;letter-spacing:.09em;color:#e6c78e;font-weight:700;font-size:.8rem;background:linear-gradient(90deg,transparent,#182b29 22%,#182b29 78%,transparent);padding:5px;z-index:1}
+.res-node{min-height:72px;height:auto;position:relative}
+.res-badge{justify-self:center;font-size:1.17rem;color:#d1bd86;line-height:1.05;text-shadow:0 1px 2px #000}
+.res-node[data-open=false] .res-badge{color:#83938a}
+.res-node small{font-size:11px;background:#172b29;border-radius:3px;padding:2px 3px;justify-self:center}
+.res-detail:not([hidden]){position:fixed;z-index:30;bottom:max(74px,calc(env(safe-area-inset-bottom) + 52px));left:50%;transform:translateX(-50%);width:min(94vw,416px);max-height:63vh;overflow:auto;margin:0;box-shadow:0 0 0 1px #94a28a,0 7px 30px #000c}
+.res-close{justify-self:end;appearance:none;border:1px solid #718278;background:#263d38;color:#f0e3c8;border-radius:4px;padding:6px 10px;min-height:34px}
+.res-job:not([hidden]){position:sticky;bottom:0;z-index:8;box-shadow:0 -6px 18px #000b}
+.res-lab summary{font-weight:700;cursor:pointer;color:#e9d6ac}.res-lab p{margin:8px 0}
+/* Hexagonal die-cast technology emblems: deliberately separate from titles. */
+.res-board{grid-auto-rows:clamp(108px,29.5cqw,128px);background:radial-gradient(ellipse at 50% 0%,#243e3b,#172827 75%)}
+.res-node,.res-node[data-open=false],.res-node[aria-pressed=true]{
+ width:100%;padding:0 2px;min-height:0;background:transparent;border:0;box-shadow:none;gap:2px;display:flex;flex-direction:column;align-items:center;justify-content:center
+}
+.res-node::before,.res-node[data-open=false]::before,.res-node[aria-pressed=true]::before{content:none}
+.res-hex{position:relative;display:grid;place-items:center;width:clamp(57px,18cqw,80px);aspect-ratio:1;isolation:isolate;filter:drop-shadow(0 3px 3px #071310)}
+.res-hex::before,.res-hex::after{content:'';position:absolute;clip-path:polygon(50% 0,92% 24%,92% 76%,50% 100%,8% 76%,8% 24%);z-index:-1;background:linear-gradient(145deg,#dac697,#5c5a43 37%,#759c93 65%,#283b38);inset:0}
+.res-hex::after{inset:4px;background:radial-gradient(ellipse at 45% 35%,#52756e,#162926 80%)}
+.res-node-art{width:92%;height:92%;object-fit:contain;filter:drop-shadow(1px 2px 1px #071410);pointer-events:none}
+.res-node[data-open=false] .res-hex{filter:brightness(.69) saturate(.7)}
+.res-node[aria-pressed=true] .res-hex,.res-node[data-upgrading=true] .res-hex{filter:drop-shadow(0 0 6px #d1bb69)}
+.res-node[data-upgrading=true] .res-hex::before{background:#e8d486}
+.res-node b{font:700 clamp(11px,3cqw,13px)/1.05 Jost,system-ui,sans-serif;color:#ecdfbd;text-shadow:0 1px 2px #071310}
+.res-roman{display:block;font:600 11px/1.1 Jost,system-ui,sans-serif;color:#cbb885}
+.res-node .res-hex small{position:absolute;bottom:-3px;z-index:2;border:1px solid #83928a;border-radius:12px;padding:1px 6px;font:bold 11px/1.1 system-ui,sans-serif;color:#e8e5d2;background:#243932;box-shadow:0 2px 3px #0009}
+.res-hq-label{font:500 10px/1 system-ui,sans-serif;color:#a2b8ae}
+.res-node[data-future=true]{opacity:.82}
+.res-tier{background:linear-gradient(90deg,transparent,#203b36 20%,#203b36 80%,transparent);align-self:end;margin-bottom:6px}
+.res-detail-art{width:76px;height:76px;object-fit:contain;justify-self:center}
+.res-detail h3{text-align:center}
+.res-tabs{position:sticky;top:0;z-index:6;background:#172c29f5;padding:5px 0;box-shadow:0 4px 10px #020d0990}
+.res-job .res-action{font-size:clamp(.7rem,3.2cqw,.84rem)}
+/* Ian's frameless render preference: preserve the dimensional model, separate rank and title. */
+.res-hex::before,.res-hex::after,.res-node[data-upgrading=true] .res-hex::before{content:none}
+.res-node-art{width:100%;height:100%}
+.res-node[data-open=false] .res-hex{filter:brightness(.81) saturate(.8)}
+.res-node[aria-pressed=true] .res-hex,.res-node[data-upgrading=true] .res-hex{filter:drop-shadow(0 0 5px #a8914c)}
+/* Only uncollected completed research alerts, driven by the actual persisted job clock. */
+/* Same counted gold badge as Signal Siege claims, not a separate alert style. */
+[data-key=hq][data-research-ready=true]::after,[data-command=research][data-research-ready=true]::after,.res-branch[data-research-ready=true]::after,.res-tab[data-research-ready=true]::after{
+ content:'1';position:absolute;z-index:2;pointer-events:none;
+ min-width:16px;height:16px;padding:0 2px;box-sizing:border-box;border-radius:8px;
+ background:linear-gradient(#ffdc98,#d79445);color:#241a14;border:1px solid #452b19;
+ box-shadow:0 2px 5px #0a100ed0;font:700 10px/14px system-ui;letter-spacing:0;text-align:center}
+[data-key=hq][data-research-ready=true]::after{top:1px;right:4px}
+[data-command=research][data-research-ready=true]::after,.res-branch[data-research-ready=true]::after,.res-tab[data-research-ready=true]::after{top:50%;right:6px;transform:translateY(-50%)}
+.command-tray-link,.res-tab{position:relative}
+
+/* Stable rows on mobile: never let replaced images set their own row size. Separate each tier's short wiring. */
+.res-board{grid-template-rows:repeat(15,124px);grid-auto-rows:124px;align-content:start}
+.res-board svg{pointer-events:none;display:block;overflow:hidden}
+.res-node{min-width:0;max-width:100%;height:112px;overflow:hidden;justify-content:center}
+.res-hex{flex:0 0 auto;width:clamp(55px,16cqw,73px);max-width:100%;max-height:73px}
+.res-node b{max-width:100%;overflow-wrap:normal;word-break:normal;min-width:0}
+.res-tier{grid-column:1/-1;align-self:end;margin-bottom:10px}
+@media(max-width:350px){.res-node b{font-size:10px}.res-hex{width:56px}}

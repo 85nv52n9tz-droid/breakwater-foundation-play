@@ -12,6 +12,11 @@ export const EXTENDED={
  [GLOAM]:{hq:10,requires:[RELIQUARY],survey:RELIQUARY,moduleId:RELIQUARY_MODULE.id}
 };
 const all=(s,items)=>items.every(id=>s.objectives.includes(id));
+// A real ship workshop milestone turns HQ7 into preparation for Coalglass.
+export function fallowPreparationComplete(s){
+ const w=s.shipWorkshop??{};
+ return Object.entries(w.installed??{}).some(([ship,slots])=>['hull','shield','drive','systems'].some(slot=>(slots?.[slot]??0)>=2&&(w.built?.[ship]?.[slot]??0)>=2));
+}
 export function canAdvanceFrontierHQ(s){
  const owns=id=>s.owned.includes(id);
  switch(s.hq){
@@ -20,7 +25,8 @@ export function canAdvanceFrontierHQ(s){
   case 3: return owns(WEST_STATIC_MODULE);
   case 4: return all(s,['basalt-shear']);
   case 5: return all(s,['basalt-shear','frostteeth-vault']);
-  case 6: case 7: return all(s,['basalt-shear','frostteeth-vault','fallow-array']);
+  case 6: return all(s,['basalt-shear','frostteeth-vault','fallow-array']);
+  case 7: return all(s,['basalt-shear','frostteeth-vault','fallow-array'])&&fallowPreparationComplete(s);
   case 8: return all(s,['coalglass']);
   case 9: return all(s,[RUNOFF]);
   default: return false;

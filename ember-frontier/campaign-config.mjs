@@ -1,4 +1,4 @@
-import {EXTENDED,OSSUARY,OSSUARY_MODULE,EXTENSION_MODULES,WEST_STATIC_MODULE,canAdvanceFrontierHQ} from './frontier-chapter.mjs?rev=hq10-1-runoff-fragments-1';
+import {EXTENDED,OSSUARY,OSSUARY_MODULE,EXTENSION_MODULES,WEST_STATIC_MODULE,canAdvanceFrontierHQ} from './frontier-chapter.mjs?rev=hq10-1-runoff-fragments-1&daytime-batch-v20';
 export const starters=['driftgate','cauter','morrow','siltstep','south-recovery','low-sundial'];
 export const firstGroup=['rivet-ward','northwest-shards','north-watch'];
 export const secondGroup=['basalt-shear','frostteeth-vault','fallow-array'];
@@ -33,8 +33,11 @@ export function campaignConfig(sites,placements){
   const reusableRelay=d.id==='quartz-switch'||d.id===OSSUARY;
   const extension=EXTENDED[d.id];
   const adjacent=d.id==='south-glass'||d.id==='west-front'||d.id==='static-runoff'||d.id==='southeast-cache';
-  const gather=Object.fromEntries(bs.filter(b=>!heart&&(b.id!==recovery?.site||reusableRelay)).map((b,i)=>[b.id,{kind:resources[b.role]??'Materials',amount:8+3*i,yieldNudge:siteYieldNudge(b.id)%3}]));
-  return {...d,type:heart?'ai':white?'white':'beige',future:!(begin||first||second||recovery||adjacent||late||side||extension),minHQ:extension?extension.hq:side?side.hq:late?8:begin||!heart&&!white?1:second||d.id==='west-static'||adjacent?3:2,
+  const gatherSites=bs.filter(b=>!heart&&(b.id!==recovery?.site||reusableRelay));
+  // Morrow's visual ordering changed to seat both buildings on their pads; preserve original reward ordering.
+  if(d.id==='morrow')gatherSites.sort((a,b)=> Number(a.id!=='wash-beacon')-Number(b.id!=='wash-beacon'));
+  const gather=Object.fromEntries(gatherSites.map((b,i)=>[b.id,{kind:resources[b.role]??'Materials',amount:8+3*i,yieldNudge:siteYieldNudge(b.id)%3}]));
+  return {...d,...(d.id==='morrow'&&bs.some(b=>b.facility)?{researchFacility:'wash-beacon'}:{}),type:heart?'ai':white?'white':'beige',future:!(begin||first||second||recovery||adjacent||late||side||extension),minHQ:extension?extension.hq:side?side.hq:late?8:begin||!heart&&!white?1:second||d.id==='west-static'||adjacent?3:2,
    requires:extension?extension.requires:side?side.requires:late?secondGroup:d.id==='west-static'?firstGroup:second?['west-static']:first?['quartz-switch']:[],
    ...(heart?{heartId:heart.id,supportIds:bs.filter(b=>b.role!=='heart').map(b=>b.id),field:{x:d.u,y:d.v,r:Math.max(26,Math.min(36,d.width*.76))},rebootMs:60000+Math.max(0,(d.tier??1)-1)*25000,boostWindowMs:40000+Math.max(0,(d.tier??1)-1)*12000,boostCooldownMs:150000+Math.max(0,(d.tier??1)-1)*25000,bonusRadius:(d.tier??1)<=3?125:145,moduleId:extension?extension.moduleId:first?moduleSpecs[0].id:second||d.id===lateHeart?moduleSpecs[1].id:null}:{}),
    practice:practice.includes(d.id),requiresSurvey:extension?.survey??(d.id==='west-static'?'west-front':null),reusableRelay,recovery,gather};

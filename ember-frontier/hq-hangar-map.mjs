@@ -19,3 +19,13 @@ export function paintHQHangarKey(win,key){
  const icon=key.querySelector('img');if(icon)icon.src='assets/map-controls/hq-hangar.webp?rev=relief-2';
  return true;
 }
+
+export function openShipHangar(win){
+ try{
+  if(win.parent!==win&&win.parent.location.origin===win.location.origin&&typeof win.parent.FoundationShipHangar?.open==='function')return win.parent.FoundationShipHangar.open();
+ }catch{}
+ return false;
+}
+if(typeof document!=='undefined'){
+ document.getElementById('ship-hangar-shortcut')?.addEventListener('click',()=>openShipHangar(window));
+}

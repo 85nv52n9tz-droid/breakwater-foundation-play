@@ -1,0 +1,1189 @@
+{
+  "assetCount": 20,
+  "nativeTriangleTotal": 132654,
+  "testedAnimationVertices": 22772690,
+  "allPreviewOnly": true,
+  "assets": [
+    {
+      "id": "node-01",
+      "theme": "Cauter",
+      "name": "Cinder Circulator",
+      "suggestedExistingRole": "power",
+      "shape": "twin vertical impellers",
+      "idle": "counterrotating impellers",
+      "boundsBlenderZUp": [
+        [
+          -3.66,
+          -2.425,
+          -0.16
+        ],
+        [
+          3.66,
+          2.425,
+          2.1649999618530273
+        ]
+      ],
+      "nativeTriangles": 7364,
+      "draws": 12,
+      "authoredFootprint": [
+        7.32,
+        4.85
+      ],
+      "scaleContract": {
+        "mapXZ": 2.8,
+        "maxAboveGradeHeight": 13
+      },
+      "axis": "GLB Y-up, +Z front, pivot at ground centre",
+      "mechanics": "Visual only; no assignment to existing site ID",
+      "animation": "Idle 12s seamless rotation, named PULSE_RED material separate for current dim/pulse binding",
+      "glbSHA256": "3fb41bb41a86e19737532557acfcd656d6884ab17fe720ed541359dd9c2ad40e",
+      "glbBytes": 781280,
+      "actualDraws": 12,
+      "actualMaterials": 8,
+      "idleDurationSeconds": 12.041666984558105,
+      "idleChannels": 2,
+      "sampledAnimatedBoundsYUp": [
+        [
+          -3.6600000858306885,
+          -0.1599999964237213,
+          -2.424999952316284
+        ],
+        [
+          3.6600000858306885,
+          2.1649999618530273,
+          2.424999952316284
+        ]
+      ],
+      "sampledVertices": 1260612,
+      "zeroDegenerateTriangles": true,
+      "runtimeCompatibleRotationOnly": true,
+      "mapFootprintAt2_8": [
+        20.496000480651855,
+        13.57999973297119
+      ],
+      "mapHeightAt2_8": 6.061999893188476,
+      "visualFunction": "cooling"
+    },
+    {
+      "id": "node-02",
+      "theme": "Cauter",
+      "name": "Soot Exchange",
+      "suggestedExistingRole": "power",
+      "shape": "recessed horizontal heat exchanger",
+      "idle": "axial cooling drum",
+      "boundsBlenderZUp": [
+        [
+          -3.66,
+          -2.425,
+          -0.16
+        ],
+        [
+          3.66,
+          2.425,
+          2.74
+        ]
+      ],
+      "nativeTriangles": 8276,
+      "draws": 10,
+      "authoredFootprint": [
+        7.32,
+        4.85
+      ],
+      "scaleContract": {
+        "mapXZ": 2.8,
+        "maxAboveGradeHeight": 13
+      },
+      "axis": "GLB Y-up, +Z front, pivot at ground centre",
+      "mechanics": "Visual only; no assignment to existing site ID",
+      "animation": "Idle 12s seamless rotation, named PULSE_RED material separate for current dim/pulse binding",
+      "glbSHA256": "46cd5ef9ba64e2c58c1f0dc67e7e88cee128aa8115aa490e8f396fb3728a7780",
+      "glbBytes": 827436,
+      "actualDraws": 10,
+      "actualMaterials": 8,
+      "idleDurationSeconds": 12.041666984558105,
+      "idleChannels": 1,
+      "sampledAnimatedBoundsYUp": [
+        [
+          -3.6600000858306885,
+          -0.1599999964237213,
+          -2.424999952316284
+        ],
+        [
+          3.6600000858306885,
+          2.740000009536743,
+          2.424999952316284
+        ]
+      ],
+      "sampledVertices": 1395248,
+      "zeroDegenerateTriangles": true,
+      "runtimeCompatibleRotationOnly": true,
+      "mapFootprintAt2_8": [
+        20.496000480651855,
+        13.57999973297119
+      ],
+      "mapHeightAt2_8": 7.6720000267028805
+    },
+    {
+      "id": "node-03",
+      "theme": "Rivet Ward",
+      "name": "Rivet Dynamo",
+      "suggestedExistingRole": "power",
+      "shape": "riveted stepped paired dynamo",
+      "idle": "exposed flywheel",
+      "boundsBlenderZUp": [
+        [
+          -3.66,
+          -2.425,
+          -0.16
+        ],
+        [
+          3.66,
+          2.425,
+          2.4699999999999998
+        ]
+      ],
+      "nativeTriangles": 6076,
+      "draws": 10,
+      "authoredFootprint": [
+        7.32,
+        4.85
+      ],
+      "scaleContract": {
+        "mapXZ": 2.8,
+        "maxAboveGradeHeight": 13
+      },
+      "axis": "GLB Y-up, +Z front, pivot at ground centre",
+      "mechanics": "Visual only; no assignment to existing site ID",
+      "animation": "Idle 12s seamless rotation, named PULSE_RED material separate for current dim/pulse binding",
+      "glbSHA256": "0d6ce34f558408c6448b58da6f3413c94cc3207fac909ecd3057af0db64312da",
+      "glbBytes": 703380,
+      "actualDraws": 10,
+      "actualMaterials": 8,
+      "idleDurationSeconds": 12.041666984558105,
+      "idleChannels": 1,
+      "sampledAnimatedBoundsYUp": [
+        [
+          -3.6600000858306885,
+          -0.1599999964237213,
+          -2.424999952316284
+        ],
+        [
+          3.6600000858306885,
+          2.4700000286102295,
+          2.424999952316284
+        ]
+      ],
+      "sampledVertices": 1059240,
+      "zeroDegenerateTriangles": true,
+      "runtimeCompatibleRotationOnly": true,
+      "mapFootprintAt2_8": [
+        20.496000480651855,
+        13.57999973297119
+      ],
+      "mapHeightAt2_8": 6.916000080108642
+    },
+    {
+      "id": "node-04",
+      "theme": "Rivet Ward",
+      "name": "Ward Signal Loom",
+      "suggestedExistingRole": "uplink",
+      "shape": "forked relay mast with chain braces",
+      "idle": "rolling signal collar",
+      "boundsBlenderZUp": [
+        [
+          -3.66,
+          -2.425,
+          -0.16
+        ],
+        [
+          3.66,
+          2.425,
+          3.8800000000000003
+        ]
+      ],
+      "nativeTriangles": 5408,
+      "draws": 10,
+      "authoredFootprint": [
+        7.32,
+        4.85
+      ],
+      "scaleContract": {
+        "mapXZ": 2.8,
+        "maxAboveGradeHeight": 13
+      },
+      "axis": "GLB Y-up, +Z front, pivot at ground centre",
+      "mechanics": "Visual only; no assignment to existing site ID",
+      "animation": "Idle 12s seamless rotation, named PULSE_RED material separate for current dim/pulse binding",
+      "glbSHA256": "47b0dc437696513a17a22acaf687d68c60f1d403648ba5ae60bb8cb5963f1718",
+      "glbBytes": 657900,
+      "actualDraws": 10,
+      "actualMaterials": 8,
+      "idleDurationSeconds": 12.041666984558105,
+      "idleChannels": 1,
+      "sampledAnimatedBoundsYUp": [
+        [
+          -3.6600000858306885,
+          -0.1599999964237213,
+          -2.424999952316284
+        ],
+        [
+          3.6600000858306885,
+          3.880000114440918,
+          2.424999952316284
+        ]
+      ],
+      "sampledVertices": 933528,
+      "zeroDegenerateTriangles": true,
+      "runtimeCompatibleRotationOnly": true,
+      "mapFootprintAt2_8": [
+        20.496000480651855,
+        13.57999973297119
+      ],
+      "mapHeightAt2_8": 10.86400032043457
+    },
+    {
+      "id": "node-05",
+      "theme": "Charred Watch",
+      "name": "Ashen Scanner",
+      "suggestedExistingRole": "uplink",
+      "shape": "elevated segmented survey dish",
+      "idle": "sweeping dish collar",
+      "boundsBlenderZUp": [
+        [
+          -3.66,
+          -2.425,
+          -0.16
+        ],
+        [
+          3.66,
+          2.425,
+          3.5899999141693115
+        ]
+      ],
+      "nativeTriangles": 6376,
+      "draws": 12,
+      "authoredFootprint": [
+        7.32,
+        4.85
+      ],
+      "scaleContract": {
+        "mapXZ": 2.8,
+        "maxAboveGradeHeight": 13
+      },
+      "axis": "GLB Y-up, +Z front, pivot at ground centre",
+      "mechanics": "Visual only; no assignment to existing site ID",
+      "animation": "Idle 12s seamless rotation, named PULSE_RED material separate for current dim/pulse binding",
+      "glbSHA256": "641fb2bd59a1ecc24e6ece20684ee95bb2984d9f7036b8326e57831902544705",
+      "glbBytes": 724312,
+      "actualDraws": 12,
+      "actualMaterials": 8,
+      "idleDurationSeconds": 12.041666984558105,
+      "idleChannels": 1,
+      "sampledAnimatedBoundsYUp": [
+        [
+          -3.6600000858306885,
+          -0.1599999964237213,
+          -2.424999952316284
+        ],
+        [
+          3.6600000858306885,
+          3.5899999141693115,
+          2.424999952316284
+        ]
+      ],
+      "sampledVertices": 1112396,
+      "zeroDegenerateTriangles": true,
+      "runtimeCompatibleRotationOnly": true,
+      "mapFootprintAt2_8": [
+        20.496000480651855,
+        13.57999973297119
+      ],
+      "mapHeightAt2_8": 10.051999759674072
+    },
+    {
+      "id": "node-06",
+      "theme": "Charred Watch",
+      "name": "Charcoal Reservoir",
+      "suggestedExistingRole": "backup",
+      "shape": "armored horizontal service reservoir",
+      "idle": "pressure indicator rotator",
+      "boundsBlenderZUp": [
+        [
+          -3.66,
+          -2.425,
+          -0.16
+        ],
+        [
+          3.66,
+          2.425,
+          2.225
+        ]
+      ],
+      "nativeTriangles": 5880,
+      "draws": 10,
+      "authoredFootprint": [
+        7.32,
+        4.85
+      ],
+      "scaleContract": {
+        "mapXZ": 2.8,
+        "maxAboveGradeHeight": 13
+      },
+      "axis": "GLB Y-up, +Z front, pivot at ground centre",
+      "mechanics": "Visual only; no assignment to existing site ID",
+      "animation": "Idle 12s seamless rotation, named PULSE_RED material separate for current dim/pulse binding",
+      "glbSHA256": "31bf02e812a66850c9fca6ac2051812dc5d84f6721cf2d2dc6d5d647e4df0086",
+      "glbBytes": 686084,
+      "actualDraws": 10,
+      "actualMaterials": 8,
+      "idleDurationSeconds": 12.041666984558105,
+      "idleChannels": 1,
+      "sampledAnimatedBoundsYUp": [
+        [
+          -3.6600000858306885,
+          -0.1599999964237213,
+          -2.424999952316284
+        ],
+        [
+          3.6600000858306885,
+          2.2249999046325684,
+          2.424999952316284
+        ]
+      ],
+      "sampledVertices": 1010352,
+      "zeroDegenerateTriangles": true,
+      "runtimeCompatibleRotationOnly": true,
+      "mapFootprintAt2_8": [
+        20.496000480651855,
+        13.57999973297119
+      ],
+      "mapHeightAt2_8": 6.229999732971191
+    },
+    {
+      "id": "node-07",
+      "theme": "Flint Shards",
+      "name": "Flint Splitter",
+      "suggestedExistingRole": "power",
+      "shape": "angular split cooling fins",
+      "idle": "recessed rotor",
+      "boundsBlenderZUp": [
+        [
+          -3.66,
+          -2.425,
+          -0.16
+        ],
+        [
+          3.66,
+          2.425,
+          3.8000000000000003
+        ]
+      ],
+      "nativeTriangles": 5804,
+      "draws": 10,
+      "authoredFootprint": [
+        7.32,
+        4.85
+      ],
+      "scaleContract": {
+        "mapXZ": 2.8,
+        "maxAboveGradeHeight": 13
+      },
+      "axis": "GLB Y-up, +Z front, pivot at ground centre",
+      "mechanics": "Visual only; no assignment to existing site ID",
+      "animation": "Idle 12s seamless rotation, named PULSE_RED material separate for current dim/pulse binding",
+      "glbSHA256": "3f5f052a1eee1a3a0d83b45883103ccafe56fa3fa482392226b011b9c79775d0",
+      "glbBytes": 683332,
+      "actualDraws": 10,
+      "actualMaterials": 8,
+      "idleDurationSeconds": 12.041666984558105,
+      "idleChannels": 1,
+      "sampledAnimatedBoundsYUp": [
+        [
+          -3.6600000858306885,
+          -0.1599999964237213,
+          -2.424999952316284
+        ],
+        [
+          3.6600000858306885,
+          3.799999952316284,
+          2.424999952316284
+        ]
+      ],
+      "sampledVertices": 1003368,
+      "zeroDegenerateTriangles": true,
+      "runtimeCompatibleRotationOnly": true,
+      "mapFootprintAt2_8": [
+        20.496000480651855,
+        13.57999973297119
+      ],
+      "mapHeightAt2_8": 10.639999866485596
+    },
+    {
+      "id": "node-08",
+      "theme": "Flint Shards",
+      "name": "Shards Screen",
+      "suggestedExistingRole": "shield",
+      "shape": "sloping segmented shield pylons",
+      "idle": "rotating inner field disc",
+      "boundsBlenderZUp": [
+        [
+          -3.66,
+          -2.425,
+          -0.16
+        ],
+        [
+          3.66,
+          2.425,
+          2.5812344551086426
+        ]
+      ],
+      "nativeTriangles": 5620,
+      "draws": 10,
+      "authoredFootprint": [
+        7.32,
+        4.85
+      ],
+      "scaleContract": {
+        "mapXZ": 2.8,
+        "maxAboveGradeHeight": 13
+      },
+      "axis": "GLB Y-up, +Z front, pivot at ground centre",
+      "mechanics": "Visual only; no assignment to existing site ID",
+      "animation": "Idle 12s seamless rotation, named PULSE_RED material separate for current dim/pulse binding",
+      "glbSHA256": "668b4bb561a1ff33071c1c0a6d799e8c98c579c92cfb5964abc656a2693f16b4",
+      "glbBytes": 672208,
+      "actualDraws": 10,
+      "actualMaterials": 8,
+      "idleDurationSeconds": 12.041666984558105,
+      "idleChannels": 1,
+      "sampledAnimatedBoundsYUp": [
+        [
+          -3.6600000858306885,
+          -0.1599999964237213,
+          -2.424999952316284
+        ],
+        [
+          3.6600000858306885,
+          2.5812344551086426,
+          2.424999952316284
+        ]
+      ],
+      "sampledVertices": 973104,
+      "zeroDegenerateTriangles": true,
+      "runtimeCompatibleRotationOnly": true,
+      "mapFootprintAt2_8": [
+        20.496000480651855,
+        13.57999973297119
+      ],
+      "mapHeightAt2_8": 7.227456474304199
+    },
+    {
+      "id": "node-09",
+      "theme": "Ferroclast",
+      "name": "Slag Conveyor",
+      "suggestedExistingRole": "power",
+      "shape": "low segmented material processing line",
+      "idle": "conveyor drum",
+      "boundsBlenderZUp": [
+        [
+          -3.66,
+          -2.425,
+          -0.16
+        ],
+        [
+          3.66,
+          2.425,
+          2.2
+        ]
+      ],
+      "nativeTriangles": 5980,
+      "draws": 10,
+      "authoredFootprint": [
+        7.32,
+        4.85
+      ],
+      "scaleContract": {
+        "mapXZ": 2.8,
+        "maxAboveGradeHeight": 13
+      },
+      "axis": "GLB Y-up, +Z front, pivot at ground centre",
+      "mechanics": "Visual only; no assignment to existing site ID",
+      "animation": "Idle 12s seamless rotation, named PULSE_RED material separate for current dim/pulse binding",
+      "glbSHA256": "3211ec547c81a4830e8468b6ef68b9b10c2308a4f5e03e990f5eb02768eddb71",
+      "glbBytes": 699732,
+      "actualDraws": 10,
+      "actualMaterials": 8,
+      "idleDurationSeconds": 12.041666984558105,
+      "idleChannels": 1,
+      "sampledAnimatedBoundsYUp": [
+        [
+          -3.6600000858306885,
+          -0.1599999964237213,
+          -2.424999952316284
+        ],
+        [
+          3.6600000858306885,
+          2.200000047683716,
+          2.424999952316284
+        ]
+      ],
+      "sampledVertices": 1049928,
+      "zeroDegenerateTriangles": true,
+      "runtimeCompatibleRotationOnly": true,
+      "mapFootprintAt2_8": [
+        20.496000480651855,
+        13.57999973297119
+      ],
+      "mapHeightAt2_8": 6.160000133514404
+    },
+    {
+      "id": "node-10",
+      "theme": "Ferroclast",
+      "name": "Basalt Pumpworks",
+      "suggestedExistingRole": "backup",
+      "shape": "three offset pump cylinders",
+      "idle": "central crank",
+      "boundsBlenderZUp": [
+        [
+          -3.66,
+          -2.425,
+          -0.16
+        ],
+        [
+          3.66,
+          2.425,
+          3.7750000953674316
+        ]
+      ],
+      "nativeTriangles": 7972,
+      "draws": 10,
+      "authoredFootprint": [
+        7.32,
+        4.85
+      ],
+      "scaleContract": {
+        "mapXZ": 2.8,
+        "maxAboveGradeHeight": 13
+      },
+      "axis": "GLB Y-up, +Z front, pivot at ground centre",
+      "mechanics": "Visual only; no assignment to existing site ID",
+      "animation": "Idle 12s seamless rotation, named PULSE_RED material separate for current dim/pulse binding",
+      "glbSHA256": "93bfa486fa1e1e3ef4e1fdd4fe26a9e857b3c664fad61ad242b8abb9f281888b",
+      "glbBytes": 810000,
+      "actualDraws": 10,
+      "actualMaterials": 8,
+      "idleDurationSeconds": 12.041666984558105,
+      "idleChannels": 1,
+      "sampledAnimatedBoundsYUp": [
+        [
+          -3.6600000858306885,
+          -0.1599999964237213,
+          -2.424999952316284
+        ],
+        [
+          3.6600000858306885,
+          3.7750000953674316,
+          2.424999952316284
+        ]
+      ],
+      "sampledVertices": 1347912,
+      "zeroDegenerateTriangles": true,
+      "runtimeCompatibleRotationOnly": true,
+      "mapFootprintAt2_8": [
+        20.496000480651855,
+        13.57999973297119
+      ],
+      "mapHeightAt2_8": 10.570000267028808
+    },
+    {
+      "id": "node-11",
+      "theme": "Umbrafold",
+      "name": "Umbra Fold Relay",
+      "suggestedExistingRole": "uplink",
+      "shape": "folded asymmetric protective arches",
+      "idle": "suspended signal hub",
+      "boundsBlenderZUp": [
+        [
+          -3.66,
+          -2.425,
+          -0.16
+        ],
+        [
+          3.66,
+          2.425,
+          3.5399999618530273
+        ]
+      ],
+      "nativeTriangles": 5684,
+      "draws": 10,
+      "authoredFootprint": [
+        7.32,
+        4.85
+      ],
+      "scaleContract": {
+        "mapXZ": 2.8,
+        "maxAboveGradeHeight": 13
+      },
+      "axis": "GLB Y-up, +Z front, pivot at ground centre",
+      "mechanics": "Visual only; no assignment to existing site ID",
+      "animation": "Idle 12s seamless rotation, named PULSE_RED material separate for current dim/pulse binding",
+      "glbSHA256": "6ece50fa93329f11ec988972a2eb6e84d8210ce5e4ac3cc4895e00089cd251de",
+      "glbBytes": 674156,
+      "actualDraws": 10,
+      "actualMaterials": 8,
+      "idleDurationSeconds": 12.041666984558105,
+      "idleChannels": 1,
+      "sampledAnimatedBoundsYUp": [
+        [
+          -3.6600000858306885,
+          -0.1599999964237213,
+          -2.424999952316284
+        ],
+        [
+          3.6600000858306885,
+          3.5399999618530273,
+          2.424999952316284
+        ]
+      ],
+      "sampledVertices": 977760,
+      "zeroDegenerateTriangles": true,
+      "runtimeCompatibleRotationOnly": true,
+      "mapFootprintAt2_8": [
+        20.496000480651855,
+        13.57999973297119
+      ],
+      "mapHeightAt2_8": 9.911999893188476
+    },
+    {
+      "id": "node-12",
+      "theme": "Umbrafold",
+      "name": "Obsidian Vault",
+      "suggestedExistingRole": "backup",
+      "shape": "low armored ribbed octagonal chamber",
+      "idle": "vault cooling iris",
+      "boundsBlenderZUp": [
+        [
+          -3.66,
+          -2.425,
+          -0.16
+        ],
+        [
+          3.66,
+          2.425,
+          2.115000009536743
+        ]
+      ],
+      "nativeTriangles": 5088,
+      "draws": 10,
+      "authoredFootprint": [
+        7.32,
+        4.85
+      ],
+      "scaleContract": {
+        "mapXZ": 2.8,
+        "maxAboveGradeHeight": 13
+      },
+      "axis": "GLB Y-up, +Z front, pivot at ground centre",
+      "mechanics": "Visual only; no assignment to existing site ID",
+      "animation": "Idle 12s seamless rotation, named PULSE_RED material separate for current dim/pulse binding",
+      "glbSHA256": "cef547b6ae26253cc052f236f47d59717a8642f675ca2104c9d1e039958f1726",
+      "glbBytes": 636752,
+      "actualDraws": 10,
+      "actualMaterials": 8,
+      "idleDurationSeconds": 12.041666984558105,
+      "idleChannels": 1,
+      "sampledAnimatedBoundsYUp": [
+        [
+          -3.6600000858306885,
+          -0.1599999964237213,
+          -2.424999952316284
+        ],
+        [
+          3.6600000858306885,
+          2.115000009536743,
+          2.424999952316284
+        ]
+      ],
+      "sampledVertices": 875328,
+      "zeroDegenerateTriangles": true,
+      "runtimeCompatibleRotationOnly": true,
+      "mapFootprintAt2_8": [
+        20.496000480651855,
+        13.57999973297119
+      ],
+      "mapHeightAt2_8": 5.9220000267028805
+    },
+    {
+      "id": "node-13",
+      "theme": "Blackstone",
+      "name": "Blackstone Switchyard",
+      "suggestedExistingRole": "control",
+      "shape": "parallel electrical switch racks",
+      "idle": "switch collar",
+      "boundsBlenderZUp": [
+        [
+          -3.66,
+          -2.425,
+          -0.16
+        ],
+        [
+          3.66,
+          2.425,
+          2.5
+        ]
+      ],
+      "nativeTriangles": 10548,
+      "draws": 10,
+      "authoredFootprint": [
+        7.32,
+        4.85
+      ],
+      "scaleContract": {
+        "mapXZ": 2.8,
+        "maxAboveGradeHeight": 13
+      },
+      "axis": "GLB Y-up, +Z front, pivot at ground centre",
+      "mechanics": "Visual only; no assignment to existing site ID",
+      "animation": "Idle 12s seamless rotation, named PULSE_RED material separate for current dim/pulse binding",
+      "glbSHA256": "8344625023e9fcd1edebcefdaaa2807dc031ca49fc263dd37f87f372d06c6bec",
+      "glbBytes": 962904,
+      "actualDraws": 10,
+      "actualMaterials": 8,
+      "idleDurationSeconds": 12.041666984558105,
+      "idleChannels": 1,
+      "sampledAnimatedBoundsYUp": [
+        [
+          -3.6600000858306885,
+          -0.1599999964237213,
+          -2.424999952316284
+        ],
+        [
+          3.6600000858306885,
+          2.5,
+          2.424999952316284
+        ]
+      ],
+      "sampledVertices": 1764624,
+      "zeroDegenerateTriangles": true,
+      "runtimeCompatibleRotationOnly": true,
+      "mapFootprintAt2_8": [
+        20.496000480651855,
+        13.57999973297119
+      ],
+      "mapHeightAt2_8": 7.0
+    },
+    {
+      "id": "node-14",
+      "theme": "Blackstone",
+      "name": "Blind Dish Anchor",
+      "suggestedExistingRole": "uplink",
+      "shape": "low recessed tilted signal reflector",
+      "idle": "reflector azimuth",
+      "boundsBlenderZUp": [
+        [
+          -3.66,
+          -2.425,
+          -0.16
+        ],
+        [
+          3.66,
+          2.425,
+          2.859999895095825
+        ]
+      ],
+      "nativeTriangles": 6218,
+      "draws": 12,
+      "authoredFootprint": [
+        7.32,
+        4.85
+      ],
+      "scaleContract": {
+        "mapXZ": 2.8,
+        "maxAboveGradeHeight": 13
+      },
+      "axis": "GLB Y-up, +Z front, pivot at ground centre",
+      "mechanics": "Visual only; no assignment to existing site ID",
+      "animation": "Idle 12s seamless rotation, named PULSE_RED material separate for current dim/pulse binding",
+      "glbSHA256": "e8317a488ba5413c0077c7dfa1300cd71cbdf7c57a22387f6728a7f08efc15bb",
+      "glbBytes": 717812,
+      "actualDraws": 12,
+      "actualMaterials": 8,
+      "idleDurationSeconds": 12.041666984558105,
+      "idleChannels": 1,
+      "sampledAnimatedBoundsYUp": [
+        [
+          -3.6600000858306885,
+          -0.1599999964237213,
+          -2.424999952316284
+        ],
+        [
+          3.6600000858306885,
+          2.859999895095825,
+          2.424999952316284
+        ]
+      ],
+      "sampledVertices": 1095518,
+      "zeroDegenerateTriangles": true,
+      "runtimeCompatibleRotationOnly": true,
+      "mapFootprintAt2_8": [
+        20.496000480651855,
+        13.57999973297119
+      ],
+      "mapHeightAt2_8": 8.00799970626831
+    },
+    {
+      "id": "node-15",
+      "theme": "Ironspan",
+      "name": "Spanline Tensioner",
+      "suggestedExistingRole": "shield",
+      "shape": "twin structural gantry braces",
+      "idle": "suspended stabilizer",
+      "boundsBlenderZUp": [
+        [
+          -3.66,
+          -2.425,
+          -0.16
+        ],
+        [
+          3.66,
+          2.425,
+          3.1700000762939453
+        ]
+      ],
+      "nativeTriangles": 6620,
+      "draws": 10,
+      "authoredFootprint": [
+        7.32,
+        4.85
+      ],
+      "scaleContract": {
+        "mapXZ": 2.8,
+        "maxAboveGradeHeight": 13
+      },
+      "axis": "GLB Y-up, +Z front, pivot at ground centre",
+      "mechanics": "Visual only; no assignment to existing site ID",
+      "animation": "Idle 12s seamless rotation, named PULSE_RED material separate for current dim/pulse binding",
+      "glbSHA256": "21732568922086858c4261da6490f8790fe0f5ff9cd220067d26a522c8556538",
+      "glbBytes": 730412,
+      "actualDraws": 10,
+      "actualMaterials": 8,
+      "idleDurationSeconds": 12.041666984558105,
+      "idleChannels": 1,
+      "sampledAnimatedBoundsYUp": [
+        [
+          -3.6600000858306885,
+          -0.1599999964237213,
+          -2.424999952316284
+        ],
+        [
+          3.6600000858306885,
+          3.1700000762939453,
+          2.424999952316284
+        ]
+      ],
+      "sampledVertices": 1131408,
+      "zeroDegenerateTriangles": true,
+      "runtimeCompatibleRotationOnly": true,
+      "mapFootprintAt2_8": [
+        20.496000480651855,
+        13.57999973297119
+      ],
+      "mapHeightAt2_8": 8.876000213623046
+    },
+    {
+      "id": "node-16",
+      "theme": "Ironspan",
+      "name": "Ironspan Cooling Cage",
+      "suggestedExistingRole": "power",
+      "shape": "suspended caged coolant turbine",
+      "idle": "cage rotor",
+      "boundsBlenderZUp": [
+        [
+          -3.66,
+          -2.425,
+          -0.16
+        ],
+        [
+          3.66,
+          2.425,
+          3.027
+        ]
+      ],
+      "nativeTriangles": 6540,
+      "draws": 10,
+      "authoredFootprint": [
+        7.32,
+        4.85
+      ],
+      "scaleContract": {
+        "mapXZ": 2.8,
+        "maxAboveGradeHeight": 13
+      },
+      "axis": "GLB Y-up, +Z front, pivot at ground centre",
+      "mechanics": "Visual only; no assignment to existing site ID",
+      "animation": "Idle 12s seamless rotation, named PULSE_RED material separate for current dim/pulse binding",
+      "glbSHA256": "60e837a8028b461781b02c670bf68ac01eb32c5065f77552ff26d6a086c46446",
+      "glbBytes": 725120,
+      "actualDraws": 10,
+      "actualMaterials": 8,
+      "idleDurationSeconds": 12.041666984558105,
+      "idleChannels": 1,
+      "sampledAnimatedBoundsYUp": [
+        [
+          -3.6600000858306885,
+          -0.1599999964237213,
+          -2.424999952316284
+        ],
+        [
+          3.6600000858306885,
+          3.0269999504089355,
+          2.424999952316284
+        ]
+      ],
+      "sampledVertices": 1116664,
+      "zeroDegenerateTriangles": true,
+      "runtimeCompatibleRotationOnly": true,
+      "mapFootprintAt2_8": [
+        20.496000480651855,
+        13.57999973297119
+      ],
+      "mapHeightAt2_8": 8.47559986114502
+    },
+    {
+      "id": "node-17",
+      "theme": "Vermilion",
+      "name": "Vermilion Heat Sink",
+      "suggestedExistingRole": "power",
+      "shape": "paired micro-monoliths and central trench",
+      "idle": "roof circulating collars",
+      "boundsBlenderZUp": [
+        [
+          -3.66,
+          -2.425,
+          -0.16
+        ],
+        [
+          3.66,
+          2.425,
+          2.924999952316284
+        ]
+      ],
+      "nativeTriangles": 6976,
+      "draws": 12,
+      "authoredFootprint": [
+        7.32,
+        4.85
+      ],
+      "scaleContract": {
+        "mapXZ": 2.8,
+        "maxAboveGradeHeight": 13
+      },
+      "axis": "GLB Y-up, +Z front, pivot at ground centre",
+      "mechanics": "Visual only; no assignment to existing site ID",
+      "animation": "Idle 12s seamless rotation, named PULSE_RED material separate for current dim/pulse binding",
+      "glbSHA256": "2ee22ae3f38da1c787a6a32f194fe516df53b105de887aea50b6fb0f37b89abc",
+      "glbBytes": 765124,
+      "actualDraws": 12,
+      "actualMaterials": 8,
+      "idleDurationSeconds": 12.041666984558105,
+      "idleChannels": 2,
+      "sampledAnimatedBoundsYUp": [
+        [
+          -3.6600000858306885,
+          -0.1599999964237213,
+          -2.424999952316284
+        ],
+        [
+          3.6600000858306885,
+          2.924999952316284,
+          2.424999952316284
+        ]
+      ],
+      "sampledVertices": 1218708,
+      "zeroDegenerateTriangles": true,
+      "runtimeCompatibleRotationOnly": true,
+      "mapFootprintAt2_8": [
+        20.496000480651855,
+        13.57999973297119
+      ],
+      "mapHeightAt2_8": 8.189999866485595
+    },
+    {
+      "id": "node-18",
+      "theme": "Vermilion",
+      "name": "Confluence Valvebank",
+      "suggestedExistingRole": "backup",
+      "shape": "low interlinked coolant manifolds",
+      "idle": "valve rotor",
+      "boundsBlenderZUp": [
+        [
+          -3.66,
+          -2.425,
+          -0.16
+        ],
+        [
+          3.66,
+          2.425,
+          2.2350000000000003
+        ]
+      ],
+      "nativeTriangles": 7680,
+      "draws": 10,
+      "authoredFootprint": [
+        7.32,
+        4.85
+      ],
+      "scaleContract": {
+        "mapXZ": 2.8,
+        "maxAboveGradeHeight": 13
+      },
+      "axis": "GLB Y-up, +Z front, pivot at ground centre",
+      "mechanics": "Visual only; no assignment to existing site ID",
+      "animation": "Idle 12s seamless rotation, named PULSE_RED material separate for current dim/pulse binding",
+      "glbSHA256": "a2711c87117494b98d622643be102cd9e07b62fb254762bc16783ad68d8497a7",
+      "glbBytes": 792376,
+      "actualDraws": 10,
+      "actualMaterials": 8,
+      "idleDurationSeconds": 12.041666984558105,
+      "idleChannels": 1,
+      "sampledAnimatedBoundsYUp": [
+        [
+          -3.6600000858306885,
+          -0.1599999964237213,
+          -2.424999952316284
+        ],
+        [
+          3.6600000858306885,
+          2.234999895095825,
+          2.424999952316284
+        ]
+      ],
+      "sampledVertices": 1299800,
+      "zeroDegenerateTriangles": true,
+      "runtimeCompatibleRotationOnly": true,
+      "mapFootprintAt2_8": [
+        20.496000480651855,
+        13.57999973297119
+      ],
+      "mapHeightAt2_8": 6.25799970626831
+    },
+    {
+      "id": "node-19",
+      "theme": "Black Crown",
+      "name": "Crown Spindle",
+      "suggestedExistingRole": "control",
+      "shape": "crownlike interlocking vertical arms",
+      "idle": "central spindle",
+      "boundsBlenderZUp": [
+        [
+          -3.66,
+          -2.425,
+          -0.16
+        ],
+        [
+          3.66,
+          2.425,
+          3.7699999809265137
+        ]
+      ],
+      "nativeTriangles": 6108,
+      "draws": 10,
+      "authoredFootprint": [
+        7.32,
+        4.85
+      ],
+      "scaleContract": {
+        "mapXZ": 2.8,
+        "maxAboveGradeHeight": 13
+      },
+      "axis": "GLB Y-up, +Z front, pivot at ground centre",
+      "mechanics": "Visual only; no assignment to existing site ID",
+      "animation": "Idle 12s seamless rotation, named PULSE_RED material separate for current dim/pulse binding",
+      "glbSHA256": "9edbb666a567270946f8f330d907f34b0927c4a3d164e3c93f8253de47da8f88",
+      "glbBytes": 698968,
+      "actualDraws": 10,
+      "actualMaterials": 8,
+      "idleDurationSeconds": 12.041666984558105,
+      "idleChannels": 1,
+      "sampledAnimatedBoundsYUp": [
+        [
+          -3.6600000858306885,
+          -0.1599999964237213,
+          -2.424999952316284
+        ],
+        [
+          3.6600000858306885,
+          3.7699999809265137,
+          2.424999952316284
+        ]
+      ],
+      "sampledVertices": 1045272,
+      "zeroDegenerateTriangles": true,
+      "runtimeCompatibleRotationOnly": true,
+      "mapFootprintAt2_8": [
+        20.496000480651855,
+        13.57999973297119
+      ],
+      "mapHeightAt2_8": 10.555999946594238
+    },
+    {
+      "id": "node-20",
+      "theme": "Black Crown",
+      "name": "Nexus Grounding Array",
+      "suggestedExistingRole": "shield",
+      "shape": "four armored clamps and recessed ring",
+      "idle": "shield inner annulus",
+      "boundsBlenderZUp": [
+        [
+          -3.66,
+          -2.425,
+          -0.16
+        ],
+        [
+          3.66,
+          2.425,
+          2.388824224472046
+        ]
+      ],
+      "nativeTriangles": 6436,
+      "draws": 10,
+      "authoredFootprint": [
+        7.32,
+        4.85
+      ],
+      "scaleContract": {
+        "mapXZ": 2.8,
+        "maxAboveGradeHeight": 13
+      },
+      "axis": "GLB Y-up, +Z front, pivot at ground centre",
+      "mechanics": "Visual only; no assignment to existing site ID",
+      "animation": "Idle 12s seamless rotation, named PULSE_RED material separate for current dim/pulse binding",
+      "glbSHA256": "510787ddacd2b51cd6a34b630bd76b58ce5dedba262e6a3ccdab443b0172e903",
+      "glbBytes": 719628,
+      "actualDraws": 10,
+      "actualMaterials": 8,
+      "idleDurationSeconds": 12.041666984558105,
+      "idleChannels": 1,
+      "sampledAnimatedBoundsYUp": [
+        [
+          -3.6600000858306885,
+          -0.1599999964237213,
+          -2.424999952316284
+        ],
+        [
+          3.6600000858306885,
+          2.388824224472046,
+          2.424999952316284
+        ]
+      ],
+      "sampledVertices": 1101920,
+      "zeroDegenerateTriangles": true,
+      "runtimeCompatibleRotationOnly": true,
+      "mapFootprintAt2_8": [
+        20.496000480651855,
+        13.57999973297119
+      ],
+      "mapHeightAt2_8": 6.6887078285217285
+    }
+  ]
+}

@@ -26,7 +26,7 @@ if(entry&&shell){
   const candidate=frame;reveal('pending');
   frame.addEventListener('error',()=>fail(candidate),{once:true});
   frame.addEventListener('load',()=>syncInput(candidate.contentDocument),{once:true});
-  frame.src='./pilot/?rev=flight-division-direct-2-final-brass-v4-crisp-1-native-labels-1-touch-1';shell.append(frame);
+  frame.src='./pilot/?rev=flight-division-direct-2-final-brass-v4-crisp-1-native-labels-1-touch-1-appointment-1';shell.append(frame);
   timer=setTimeout(()=>fail(candidate),15000);
  }
  function showPilot(){
@@ -102,6 +102,7 @@ if(entry&&shell){
   shell.close();
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
    if(serial!==route)return;
+   window.BreakwaterMapShell?.field();
    if(kind!=='march'){showCosmetics(kind,input);return;}
    // Explicitly dismiss an older district/hangar view before opening Fleet Skins.
    showCosmetics('close',input);

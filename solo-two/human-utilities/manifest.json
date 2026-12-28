@@ -1,0 +1,1816 @@
+[
+  {
+    "visualId": "human.chapter.01.gather",
+    "assetKey": "gather01",
+    "displayName": "Breakwater Condenser Yard",
+    "chapterProposal": 1,
+    "roleProposal": "coolant",
+    "compatibleRoleExamples": [
+      "coolant"
+    ],
+    "mechanicId": null,
+    "assignedSiteId": null,
+    "assetUri": "gather01.glb.gz",
+    "encoding": "gzip-lossless-glb",
+    "sha256UncompressedGLB": "dcecd23a99570e3c151542b19b8dbac0c987824f9826ca2743c8f083190c4b04",
+    "nativeScale": 1,
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "boundsAnimatedYUp": [
+      [
+        -3.3299999237060547,
+        -0.24499999731779099,
+        -2.621999979019165
+      ],
+      [
+        3.3299999237060547,
+        2.174999885261059,
+        3.0779999494552612
+      ]
+    ],
+    "nativeFootprintMetres": [
+      6.659999847412109,
+      5.699999928474426
+    ],
+    "heightMetres": 2.41999988257885,
+    "minimumPadRecommendedMetres": [
+      7.16,
+      6.2
+    ],
+    "buriedFoundationDepthMetres": 0.245,
+    "visualInteractionAnchor": [
+      0,
+      0.15,
+      3.428
+    ],
+    "visualApproachAnchor": [
+      0,
+      2.3,
+      4.328
+    ],
+    "landingAnchor": null,
+    "landingAnchorNote": "No authored landing pad in these small utilities; host may retain existing surveyed landing location, not infer a new landing mechanic.",
+    "buildClip": null,
+    "idleClips": [
+      {
+        "name": "IDLE_gather01Action",
+        "seconds": 4
+      }
+    ],
+    "humanStatusMaterial": "GREEN_HUMAN_SIGNAL",
+    "visualOnly": true,
+    "key": "gather01",
+    "siteId": "wash-condensers",
+    "siteNumber": 40,
+    "siteRole": "coolant",
+    "siteTier": 1,
+    "siteName": "Morrow Condensers",
+    "siteFaction": "reclaimed",
+    "assetSource": {
+      "sourceSHA256": "dcecd23a99570e3c151542b19b8dbac0c987824f9826ca2743c8f083190c4b04",
+      "packedSHA256": "dd4d6a3bdae82b4f4fce876a75a10490342f6c9bc1b88f6d8a35a09c526b6be2",
+      "sourceBytes": 2267356,
+      "packedBytes": 99192,
+      "imageCount": 18,
+      "geometryAndAnimationBufferViewsByteIdentical": true
+    },
+    "previewOnly": true
+  },
+  {
+    "visualId": "human.chapter.01.relay",
+    "assetKey": "relay01",
+    "displayName": "Siltstep Recovery Beacon",
+    "chapterProposal": 1,
+    "roleProposal": "beacon",
+    "compatibleRoleExamples": [
+      "beacon",
+      "relay",
+      "station",
+      "tower"
+    ],
+    "mechanicId": null,
+    "assignedSiteId": null,
+    "assetUri": "relay01.glb.gz",
+    "encoding": "gzip-lossless-glb",
+    "sha256UncompressedGLB": "1b6fd5139842e0359ca5de495ff5d8ad9195a945c0777ff7cccc3b1796f26554",
+    "nativeScale": 1,
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "boundsAnimatedYUp": [
+      [
+        -3.3299999237060547,
+        -0.24499999731779099,
+        -2.6679999828338623
+      ],
+      [
+        3.3299999237060547,
+        3.250000074505806,
+        3.131999969482422
+      ]
+    ],
+    "nativeFootprintMetres": [
+      6.659999847412109,
+      5.799999952316284
+    ],
+    "heightMetres": 3.495000071823597,
+    "minimumPadRecommendedMetres": [
+      7.16,
+      6.3
+    ],
+    "buriedFoundationDepthMetres": 0.245,
+    "visualInteractionAnchor": [
+      0,
+      0.15,
+      3.482
+    ],
+    "visualApproachAnchor": [
+      0,
+      2.3,
+      4.382
+    ],
+    "landingAnchor": null,
+    "landingAnchorNote": "No authored landing pad in these small utilities; host may retain existing surveyed landing location, not infer a new landing mechanic.",
+    "buildClip": null,
+    "idleClips": [
+      {
+        "name": "IDLE_relay01Action",
+        "seconds": 4
+      }
+    ],
+    "humanStatusMaterial": "BLUE_HUMAN_SIGNAL",
+    "visualOnly": true,
+    "key": "relay01",
+    "siteId": "wash-beacon",
+    "siteNumber": 41,
+    "siteRole": "beacon",
+    "siteTier": 3,
+    "siteName": "Silt Beacon",
+    "siteFaction": "reclaimed",
+    "assetSource": {
+      "sourceSHA256": "1b6fd5139842e0359ca5de495ff5d8ad9195a945c0777ff7cccc3b1796f26554",
+      "packedSHA256": "ab0e6777d786ad5b49340521d6bf60b0fc6db9e3bfd25f93815e4115b8290ef2",
+      "sourceBytes": 1922064,
+      "packedBytes": 72776,
+      "imageCount": 16,
+      "geometryAndAnimationBufferViewsByteIdentical": true
+    },
+    "previewOnly": true
+  },
+  {
+    "visualId": "human.chapter.02.gather",
+    "assetKey": "gather02",
+    "displayName": "Hollow Parts Switchyard",
+    "chapterProposal": 2,
+    "roleProposal": "parts",
+    "compatibleRoleExamples": [
+      "parts"
+    ],
+    "mechanicId": null,
+    "assignedSiteId": null,
+    "assetUri": "gather02.glb.gz",
+    "encoding": "gzip-lossless-glb",
+    "sha256UncompressedGLB": "fcde43fb288bb02670d165693a87d431786ba8a051fa457249066b185484e75d",
+    "nativeScale": 1,
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "boundsAnimatedYUp": [
+      [
+        -3.4200000762939453,
+        -0.24499999731779099,
+        -2.6772000789642334
+      ],
+      [
+        3.4200000762939453,
+        2.8450000062584877,
+        3.142799973487854
+      ]
+    ],
+    "nativeFootprintMetres": [
+      6.840000152587891,
+      5.820000052452087
+    ],
+    "heightMetres": 3.0900000035762787,
+    "minimumPadRecommendedMetres": [
+      7.34,
+      6.32
+    ],
+    "buriedFoundationDepthMetres": 0.245,
+    "visualInteractionAnchor": [
+      0,
+      0.15,
+      3.493
+    ],
+    "visualApproachAnchor": [
+      0,
+      2.3,
+      4.393
+    ],
+    "landingAnchor": null,
+    "landingAnchorNote": "No authored landing pad in these small utilities; host may retain existing surveyed landing location, not infer a new landing mechanic.",
+    "buildClip": null,
+    "idleClips": [
+      {
+        "name": "IDLE_gather02Action",
+        "seconds": 4
+      }
+    ],
+    "humanStatusMaterial": "GREEN_HUMAN_SIGNAL",
+    "visualOnly": true,
+    "key": "gather02",
+    "siteId": "hollow-reclaimed-switch",
+    "siteNumber": 34,
+    "siteRole": "parts",
+    "siteTier": 2,
+    "siteName": "Hollow Reclaimed Switchyard",
+    "siteFaction": "reclaimed",
+    "assetSource": {
+      "sourceSHA256": "fcde43fb288bb02670d165693a87d431786ba8a051fa457249066b185484e75d",
+      "packedSHA256": "f5373095d4a028c8cee7d834846ea96fed42abf6bf5bc60ce68b17b54c5d5340",
+      "sourceBytes": 2277012,
+      "packedBytes": 89369,
+      "imageCount": 16,
+      "geometryAndAnimationBufferViewsByteIdentical": true
+    },
+    "previewOnly": true
+  },
+  {
+    "visualId": "human.chapter.02.relay",
+    "assetKey": "relay02",
+    "displayName": "Quartz Switch Relay",
+    "chapterProposal": 2,
+    "roleProposal": "relay",
+    "compatibleRoleExamples": [
+      "beacon",
+      "relay",
+      "station",
+      "tower"
+    ],
+    "mechanicId": null,
+    "assignedSiteId": null,
+    "assetUri": "relay02.glb.gz",
+    "encoding": "gzip-lossless-glb",
+    "sha256UncompressedGLB": "527fd9f02a0c7c0953be2cb335b50dd9ce6f08c89ce4f85362bcbf6ebdaa10a8",
+    "nativeScale": 1,
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "boundsAnimatedYUp": [
+      [
+        -3.3975000381469727,
+        -0.24499999731779099,
+        -2.7232000827789307
+      ],
+      [
+        3.3975000381469727,
+        3.560000017285347,
+        3.19679993391037
+      ]
+    ],
+    "nativeFootprintMetres": [
+      6.795000076293945,
+      5.9200000166893005
+    ],
+    "heightMetres": 3.805000014603138,
+    "minimumPadRecommendedMetres": [
+      7.295,
+      6.42
+    ],
+    "buriedFoundationDepthMetres": 0.245,
+    "visualInteractionAnchor": [
+      0,
+      0.15,
+      3.547
+    ],
+    "visualApproachAnchor": [
+      0,
+      2.3,
+      4.447
+    ],
+    "landingAnchor": null,
+    "landingAnchorNote": "No authored landing pad in these small utilities; host may retain existing surveyed landing location, not infer a new landing mechanic.",
+    "buildClip": null,
+    "idleClips": [
+      {
+        "name": "IDLE_relay02Action",
+        "seconds": 4
+      }
+    ],
+    "humanStatusMaterial": "BLUE_HUMAN_SIGNAL",
+    "visualOnly": true,
+    "key": "relay02",
+    "siteId": "quartz-switch-survey",
+    "siteNumber": 36,
+    "siteRole": "relay",
+    "siteTier": 4,
+    "siteName": "Quartz Rectifier Block",
+    "siteFaction": "reclaimed",
+    "assetSource": {
+      "sourceSHA256": "527fd9f02a0c7c0953be2cb335b50dd9ce6f08c89ce4f85362bcbf6ebdaa10a8",
+      "packedSHA256": "6b1ee1cbc82567fbddb1022c6aed3d7c9af9bfa295daf64ac4f320d7a76c01be",
+      "sourceBytes": 2332608,
+      "packedBytes": 95266,
+      "imageCount": 18,
+      "geometryAndAnimationBufferViewsByteIdentical": true
+    },
+    "previewOnly": true
+  },
+  {
+    "visualId": "human.chapter.03.gather",
+    "assetKey": "gather03",
+    "displayName": "West Static Salvage Yard",
+    "chapterProposal": 3,
+    "roleProposal": "salvage",
+    "compatibleRoleExamples": [
+      "salvage"
+    ],
+    "mechanicId": null,
+    "assignedSiteId": null,
+    "assetUri": "gather03.glb.gz",
+    "encoding": "gzip-lossless-glb",
+    "sha256UncompressedGLB": "d5816fa9328904b94c7fb922b294f5fb85e80a4ce4d6a0274730a47960142e2b",
+    "nativeScale": 1,
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "boundsAnimatedYUp": [
+      [
+        -3.509999990463257,
+        -0.24499999731779099,
+        -2.7323999404907227
+      ],
+      [
+        3.5950000882148743,
+        3.2003821949577054,
+        3.207599937915802
+      ]
+    ],
+    "nativeFootprintMetres": [
+      7.105000078678131,
+      5.939999878406525
+    ],
+    "heightMetres": 3.4453821922754964,
+    "minimumPadRecommendedMetres": [
+      7.605,
+      6.44
+    ],
+    "buriedFoundationDepthMetres": 0.245,
+    "visualInteractionAnchor": [
+      0,
+      0.15,
+      3.558
+    ],
+    "visualApproachAnchor": [
+      0,
+      2.3,
+      4.458
+    ],
+    "landingAnchor": null,
+    "landingAnchorNote": "No authored landing pad in these small utilities; host may retain existing surveyed landing location, not infer a new landing mechanic.",
+    "buildClip": null,
+    "idleClips": [
+      {
+        "name": "IDLE_gather03Action",
+        "seconds": 4
+      }
+    ],
+    "humanStatusMaterial": "GREEN_HUMAN_SIGNAL",
+    "visualOnly": true,
+    "key": "gather03",
+    "siteId": "west-static-gather",
+    "siteNumber": 27,
+    "siteRole": "salvage",
+    "siteTier": 5,
+    "siteName": "Old Static Exchange Works",
+    "siteFaction": "ordinary",
+    "assetSource": {
+      "sourceSHA256": "d5816fa9328904b94c7fb922b294f5fb85e80a4ce4d6a0274730a47960142e2b",
+      "packedSHA256": "1790c35cc76cfcef101c4655ab6f935140453a9615bdd918e66a3734a2ec2400",
+      "sourceBytes": 2584184,
+      "packedBytes": 94106,
+      "imageCount": 18,
+      "geometryAndAnimationBufferViewsByteIdentical": true
+    },
+    "previewOnly": true
+  },
+  {
+    "visualId": "human.chapter.03.relay",
+    "assetKey": "relay03",
+    "displayName": "West Static Survey Relay",
+    "chapterProposal": 3,
+    "roleProposal": "station",
+    "compatibleRoleExamples": [
+      "beacon",
+      "relay",
+      "station",
+      "tower"
+    ],
+    "mechanicId": null,
+    "assignedSiteId": null,
+    "assetUri": "relay03.glb.gz",
+    "encoding": "gzip-lossless-glb",
+    "sha256UncompressedGLB": "a1e136f42ec3955817f3e9813174355e117f31f9c0a75ee45521093770c09ed5",
+    "nativeScale": 1,
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "boundsAnimatedYUp": [
+      [
+        -3.4649999141693115,
+        -0.24499999731779099,
+        -2.77839994430542
+      ],
+      [
+        3.4649999141693115,
+        4.690000131726265,
+        3.261599898338318
+      ]
+    ],
+    "nativeFootprintMetres": [
+      6.929999828338623,
+      6.039999842643738
+    ],
+    "heightMetres": 4.935000129044056,
+    "minimumPadRecommendedMetres": [
+      7.43,
+      6.54
+    ],
+    "buriedFoundationDepthMetres": 0.245,
+    "visualInteractionAnchor": [
+      0,
+      0.15,
+      3.612
+    ],
+    "visualApproachAnchor": [
+      0,
+      2.3,
+      4.512
+    ],
+    "landingAnchor": null,
+    "landingAnchorNote": "No authored landing pad in these small utilities; host may retain existing surveyed landing location, not infer a new landing mechanic.",
+    "buildClip": null,
+    "idleClips": [
+      {
+        "name": "IDLE_relay03Action",
+        "seconds": 4
+      }
+    ],
+    "humanStatusMaterial": "BLUE_HUMAN_SIGNAL",
+    "visualOnly": true,
+    "key": "relay03",
+    "siteId": "west-static-survey",
+    "siteNumber": 26,
+    "siteRole": "station",
+    "siteTier": 5,
+    "siteName": "Old Static Exchange Relay",
+    "siteFaction": "ordinary",
+    "assetSource": {
+      "sourceSHA256": "a1e136f42ec3955817f3e9813174355e117f31f9c0a75ee45521093770c09ed5",
+      "packedSHA256": "7a0898cf67979b227a31133491ab4aefdb691f1dbf00a1940ae973824365b59d",
+      "sourceBytes": 2196176,
+      "packedBytes": 75194,
+      "imageCount": 18,
+      "geometryAndAnimationBufferViewsByteIdentical": true
+    },
+    "previewOnly": true
+  },
+  {
+    "visualId": "human.chapter.04.gather",
+    "assetKey": "gather04",
+    "displayName": "Scree Coolant Exchange",
+    "chapterProposal": 4,
+    "roleProposal": "coolant",
+    "compatibleRoleExamples": [
+      "coolant"
+    ],
+    "mechanicId": null,
+    "assignedSiteId": null,
+    "assetUri": "gather04.glb.gz",
+    "encoding": "gzip-lossless-glb",
+    "sha256UncompressedGLB": "28b8c6c336ab1acc56aa1961b2309664a2675f39ea490af4ccd860e3d71b173d",
+    "nativeScale": 1,
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "boundsAnimatedYUp": [
+      [
+        -3.5999999046325684,
+        -0.24499999731779099,
+        -2.787600040435791
+      ],
+      [
+        3.5999999046325684,
+        2.7550000473856926,
+        3.27239990234375
+      ]
+    ],
+    "nativeFootprintMetres": [
+      7.199999809265137,
+      6.059999942779541
+    ],
+    "heightMetres": 3.0000000447034836,
+    "minimumPadRecommendedMetres": [
+      7.7,
+      6.56
+    ],
+    "buriedFoundationDepthMetres": 0.245,
+    "visualInteractionAnchor": [
+      0,
+      0.15,
+      3.622
+    ],
+    "visualApproachAnchor": [
+      0,
+      2.3,
+      4.522
+    ],
+    "landingAnchor": null,
+    "landingAnchorNote": "No authored landing pad in these small utilities; host may retain existing surveyed landing location, not infer a new landing mechanic.",
+    "buildClip": null,
+    "idleClips": [
+      {
+        "name": "IDLE_gather040Action",
+        "seconds": 4
+      }
+    ],
+    "humanStatusMaterial": "GREEN_HUMAN_SIGNAL",
+    "visualOnly": true,
+    "key": "gather04",
+    "siteId": "scree-waystation-intake",
+    "siteNumber": 1,
+    "siteRole": "coolant",
+    "siteTier": 4,
+    "siteName": "Scree Condenser Yard",
+    "siteFaction": "ordinary",
+    "assetSource": {
+      "sourceSHA256": "28b8c6c336ab1acc56aa1961b2309664a2675f39ea490af4ccd860e3d71b173d",
+      "packedSHA256": "58454b2b6292c26360b7cc5e3f579bb59876040fe85b3e929294eea4e8165261",
+      "sourceBytes": 2406272,
+      "packedBytes": 121252,
+      "imageCount": 18,
+      "geometryAndAnimationBufferViewsByteIdentical": true
+    },
+    "previewOnly": true
+  },
+  {
+    "visualId": "human.chapter.04.relay",
+    "assetKey": "relay04",
+    "displayName": "Scree Waystation Relay",
+    "chapterProposal": 4,
+    "roleProposal": "beacon",
+    "compatibleRoleExamples": [
+      "beacon",
+      "relay",
+      "station",
+      "tower"
+    ],
+    "mechanicId": null,
+    "assignedSiteId": null,
+    "assetUri": "relay04.glb.gz",
+    "encoding": "gzip-lossless-glb",
+    "sha256UncompressedGLB": "79694cc4f5de74a006d506b46ffe853de75bd7ab3f81cd2813219d992fd57bea",
+    "nativeScale": 1,
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "boundsAnimatedYUp": [
+      [
+        -3.5325000286102295,
+        -0.24499999731779099,
+        -2.8336000442504883
+      ],
+      [
+        3.5325000286102295,
+        3.8767073525715086,
+        3.3263999223709106
+      ]
+    ],
+    "nativeFootprintMetres": [
+      7.065000057220459,
+      6.159999966621399
+    ],
+    "heightMetres": 4.1217073498892995,
+    "minimumPadRecommendedMetres": [
+      7.565,
+      6.66
+    ],
+    "buriedFoundationDepthMetres": 0.245,
+    "visualInteractionAnchor": [
+      0,
+      0.15,
+      3.676
+    ],
+    "visualApproachAnchor": [
+      0,
+      2.3,
+      4.576
+    ],
+    "landingAnchor": null,
+    "landingAnchorNote": "No authored landing pad in these small utilities; host may retain existing surveyed landing location, not infer a new landing mechanic.",
+    "buildClip": null,
+    "idleClips": [
+      {
+        "name": "IDLE_relay04Action",
+        "seconds": 4
+      }
+    ],
+    "humanStatusMaterial": "BLUE_HUMAN_SIGNAL",
+    "visualOnly": true,
+    "key": "relay04",
+    "siteId": "scree-waystation-survey",
+    "siteNumber": 2,
+    "siteRole": "beacon",
+    "siteTier": 4,
+    "siteName": "Scree Waystation Relay",
+    "siteFaction": "ordinary",
+    "assetSource": {
+      "sourceSHA256": "79694cc4f5de74a006d506b46ffe853de75bd7ab3f81cd2813219d992fd57bea",
+      "packedSHA256": "fe931f0763a864f7563103fe7e1c0785dd11488eea0f57f13e6091c74c690879",
+      "sourceBytes": 2090696,
+      "packedBytes": 78464,
+      "imageCount": 18,
+      "geometryAndAnimationBufferViewsByteIdentical": true
+    },
+    "previewOnly": true
+  },
+  {
+    "visualId": "human.chapter.05.gather",
+    "assetKey": "gather05",
+    "displayName": "Kiln Verge Cell Banks",
+    "chapterProposal": 5,
+    "roleProposal": "cells",
+    "compatibleRoleExamples": [
+      "cells"
+    ],
+    "mechanicId": null,
+    "assignedSiteId": null,
+    "assetUri": "gather05.glb.gz",
+    "encoding": "gzip-lossless-glb",
+    "sha256UncompressedGLB": "a4d8062197fd74a5d5dd4b1bf9fd7251846f7872bac6d9cd8a6c878c6da5dbc9",
+    "nativeScale": 1,
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "boundsAnimatedYUp": [
+      [
+        -3.690000057220459,
+        -0.24499999731779099,
+        -2.8427999019622803
+      ],
+      [
+        3.690000057220459,
+        1.934999966993928,
+        3.337199866771698
+      ]
+    ],
+    "nativeFootprintMetres": [
+      7.380000114440918,
+      6.179999768733978
+    ],
+    "heightMetres": 2.179999964311719,
+    "minimumPadRecommendedMetres": [
+      7.88,
+      6.68
+    ],
+    "buriedFoundationDepthMetres": 0.245,
+    "visualInteractionAnchor": [
+      0,
+      0.15,
+      3.687
+    ],
+    "visualApproachAnchor": [
+      0,
+      2.3,
+      4.587
+    ],
+    "landingAnchor": null,
+    "landingAnchorNote": "No authored landing pad in these small utilities; host may retain existing surveyed landing location, not infer a new landing mechanic.",
+    "buildClip": null,
+    "idleClips": [
+      {
+        "name": "IDLE_gather05Action",
+        "seconds": 4
+      }
+    ],
+    "humanStatusMaterial": "GREEN_HUMAN_SIGNAL",
+    "visualOnly": true,
+    "key": "gather05",
+    "siteId": "kiln-verge-intake",
+    "siteNumber": 48,
+    "siteRole": "cells",
+    "siteTier": 5,
+    "siteName": "Kiln Verge Cell Banks",
+    "siteFaction": "ordinary",
+    "assetSource": {
+      "sourceSHA256": "a4d8062197fd74a5d5dd4b1bf9fd7251846f7872bac6d9cd8a6c878c6da5dbc9",
+      "packedSHA256": "2296e076795fd0b35f6de56af155c18a726d4ca763879ed9b8b7cd45ce0287a5",
+      "sourceBytes": 1983164,
+      "packedBytes": 93413,
+      "imageCount": 14,
+      "geometryAndAnimationBufferViewsByteIdentical": true
+    },
+    "previewOnly": true
+  },
+  {
+    "visualId": "human.chapter.05.relay",
+    "assetKey": "relay05",
+    "displayName": "Kiln Verge Signal Mast",
+    "chapterProposal": 5,
+    "roleProposal": "tower",
+    "compatibleRoleExamples": [
+      "beacon",
+      "relay",
+      "station",
+      "tower"
+    ],
+    "mechanicId": null,
+    "assignedSiteId": null,
+    "assetUri": "relay05.glb.gz",
+    "encoding": "gzip-lossless-glb",
+    "sha256UncompressedGLB": "af38f3a319d874a38f58a1360fcc8e8d34c54d1c7648469d28c71c5bd4d6f6d9",
+    "nativeScale": 1,
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "boundsAnimatedYUp": [
+      [
+        -3.5999999046325684,
+        -0.24499999731779099,
+        -2.8887999057769775
+      ],
+      [
+        3.5999999046325684,
+        5.799999788403511,
+        3.3912001252174377
+      ]
+    ],
+    "nativeFootprintMetres": [
+      7.199999809265137,
+      6.280000030994415
+    ],
+    "heightMetres": 6.044999785721302,
+    "minimumPadRecommendedMetres": [
+      7.7,
+      6.78
+    ],
+    "buriedFoundationDepthMetres": 0.245,
+    "visualInteractionAnchor": [
+      0,
+      0.15,
+      3.741
+    ],
+    "visualApproachAnchor": [
+      0,
+      2.3,
+      4.641
+    ],
+    "landingAnchor": null,
+    "landingAnchorNote": "No authored landing pad in these small utilities; host may retain existing surveyed landing location, not infer a new landing mechanic.",
+    "buildClip": null,
+    "idleClips": [
+      {
+        "name": "IDLE_relay05Action",
+        "seconds": 4
+      }
+    ],
+    "humanStatusMaterial": "BLUE_HUMAN_SIGNAL",
+    "visualOnly": true,
+    "key": "relay05",
+    "siteId": "kiln-verge-survey",
+    "siteNumber": 49,
+    "siteRole": "tower",
+    "siteTier": 5,
+    "siteName": "Kiln Verge Survey Mast",
+    "siteFaction": "ordinary",
+    "assetSource": {
+      "sourceSHA256": "af38f3a319d874a38f58a1360fcc8e8d34c54d1c7648469d28c71c5bd4d6f6d9",
+      "packedSHA256": "d2a0f0314da0a67e83e0cdd71dcb992ec71b7b5373000ae3baf0ee29a18513ea",
+      "sourceBytes": 2451748,
+      "packedBytes": 99373,
+      "imageCount": 18,
+      "geometryAndAnimationBufferViewsByteIdentical": true
+    },
+    "previewOnly": true
+  },
+  {
+    "visualId": "human.chapter.06.gather",
+    "assetKey": "gather06",
+    "displayName": "Cinder Separator Works",
+    "chapterProposal": 6,
+    "roleProposal": "coolant",
+    "compatibleRoleExamples": [
+      "coolant"
+    ],
+    "mechanicId": null,
+    "assignedSiteId": null,
+    "assetUri": "gather06.glb.gz",
+    "encoding": "gzip-lossless-glb",
+    "sha256UncompressedGLB": "c39a658516b3e2d226139aecd8897ca22b41ed5100e052efcd5f6c862e6591a6",
+    "nativeScale": 1,
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "boundsAnimatedYUp": [
+      [
+        -3.7799999713897705,
+        -0.24499999731779099,
+        -2.8427999019622803
+      ],
+      [
+        3.7799999713897705,
+        3.070000128096127,
+        3.337199866771698
+      ]
+    ],
+    "nativeFootprintMetres": [
+      7.559999942779541,
+      6.179999768733978
+    ],
+    "heightMetres": 3.315000125413918,
+    "minimumPadRecommendedMetres": [
+      8.06,
+      6.68
+    ],
+    "buriedFoundationDepthMetres": 0.245,
+    "visualInteractionAnchor": [
+      0,
+      0.15,
+      3.687
+    ],
+    "visualApproachAnchor": [
+      0,
+      2.3,
+      4.587
+    ],
+    "landingAnchor": null,
+    "landingAnchorNote": "No authored landing pad in these small utilities; host may retain existing surveyed landing location, not infer a new landing mechanic.",
+    "buildClip": null,
+    "idleClips": [
+      {
+        "name": "IDLE_gather06Action",
+        "seconds": 4
+      }
+    ],
+    "humanStatusMaterial": "GREEN_HUMAN_SIGNAL",
+    "visualOnly": true,
+    "key": "gather06",
+    "siteId": "basin-separator",
+    "siteNumber": 95,
+    "siteRole": "coolant",
+    "siteTier": 6,
+    "siteName": "Cinder Separator",
+    "siteFaction": "reclaimed",
+    "assetSource": {
+      "sourceSHA256": "c39a658516b3e2d226139aecd8897ca22b41ed5100e052efcd5f6c862e6591a6",
+      "packedSHA256": "d955c756dda1e65be2238f894d264032bcc1bba75d423add2a17360f965d6569",
+      "sourceBytes": 2508128,
+      "packedBytes": 113019,
+      "imageCount": 20,
+      "geometryAndAnimationBufferViewsByteIdentical": true
+    },
+    "previewOnly": true
+  },
+  {
+    "visualId": "human.chapter.06.relay",
+    "assetKey": "relay06",
+    "displayName": "Sunken Freight Relay",
+    "chapterProposal": 6,
+    "roleProposal": "station",
+    "compatibleRoleExamples": [
+      "beacon",
+      "relay",
+      "station",
+      "tower"
+    ],
+    "mechanicId": null,
+    "assignedSiteId": null,
+    "assetUri": "relay06.glb.gz",
+    "encoding": "gzip-lossless-glb",
+    "sha256UncompressedGLB": "d59aaf36dd698fc1cc0d16b8f9be4446ceef654a67371b5e2f6b7ccab25aa2f9",
+    "nativeScale": 1,
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "boundsAnimatedYUp": [
+      [
+        -3.6675000190734863,
+        -0.24499999731779099,
+        -2.8887999057769775
+      ],
+      [
+        3.6675000190734863,
+        3.189999893307686,
+        3.3912001252174377
+      ]
+    ],
+    "nativeFootprintMetres": [
+      7.335000038146973,
+      6.280000030994415
+    ],
+    "heightMetres": 3.434999890625477,
+    "minimumPadRecommendedMetres": [
+      7.835,
+      6.78
+    ],
+    "buriedFoundationDepthMetres": 0.245,
+    "visualInteractionAnchor": [
+      0,
+      0.15,
+      3.741
+    ],
+    "visualApproachAnchor": [
+      0,
+      2.3,
+      4.641
+    ],
+    "landingAnchor": null,
+    "landingAnchorNote": "No authored landing pad in these small utilities; host may retain existing surveyed landing location, not infer a new landing mechanic.",
+    "buildClip": null,
+    "idleClips": [
+      {
+        "name": "IDLE_relay06Action",
+        "seconds": 4
+      }
+    ],
+    "humanStatusMaterial": "BLUE_HUMAN_SIGNAL",
+    "visualOnly": true,
+    "key": "relay06",
+    "siteId": "southeast-array-survey",
+    "siteNumber": 112,
+    "siteRole": "station",
+    "siteTier": 6,
+    "siteName": "Sunken Freight Array Relay",
+    "siteFaction": "reclaimed",
+    "assetSource": {
+      "sourceSHA256": "d59aaf36dd698fc1cc0d16b8f9be4446ceef654a67371b5e2f6b7ccab25aa2f9",
+      "packedSHA256": "6508448984a4e321b14d119c64362d1385e5045a77e98f5fce783d553321f917",
+      "sourceBytes": 1950536,
+      "packedBytes": 70200,
+      "imageCount": 16,
+      "geometryAndAnimationBufferViewsByteIdentical": true
+    },
+    "previewOnly": true
+  },
+  {
+    "visualId": "human.chapter.07.gather",
+    "assetKey": "gather07",
+    "displayName": "Terrace Cell Store",
+    "chapterProposal": 7,
+    "roleProposal": "cells",
+    "compatibleRoleExamples": [
+      "cells"
+    ],
+    "mechanicId": null,
+    "assignedSiteId": null,
+    "assetUri": "gather07.glb.gz",
+    "encoding": "gzip-lossless-glb",
+    "sha256UncompressedGLB": "07bfc7d71b486f7ac2b035a0b1f0ce16c0ed2a856416234198e312094eb57211",
+    "nativeScale": 1,
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "boundsAnimatedYUp": [
+      [
+        -3.7799999713897705,
+        -0.24499999731779099,
+        -2.8427999019622803
+      ],
+      [
+        3.7799999713897705,
+        2.9850001111626625,
+        3.337199866771698
+      ]
+    ],
+    "nativeFootprintMetres": [
+      7.559999942779541,
+      6.179999768733978
+    ],
+    "heightMetres": 3.2300001084804535,
+    "minimumPadRecommendedMetres": [
+      8.06,
+      6.68
+    ],
+    "buriedFoundationDepthMetres": 0.245,
+    "visualInteractionAnchor": [
+      0,
+      0.15,
+      3.687
+    ],
+    "visualApproachAnchor": [
+      0,
+      2.3,
+      4.587
+    ],
+    "landingAnchor": null,
+    "landingAnchorNote": "No authored landing pad in these small utilities; host may retain existing surveyed landing location, not infer a new landing mechanic.",
+    "buildClip": null,
+    "idleClips": [
+      {
+        "name": "IDLE_gather07Action",
+        "seconds": 4
+      }
+    ],
+    "humanStatusMaterial": "GREEN_HUMAN_SIGNAL",
+    "visualOnly": true,
+    "key": "gather07",
+    "siteId": "ossuary-yard-cell-store",
+    "siteNumber": 110,
+    "siteRole": "cells",
+    "siteTier": 7,
+    "siteName": "Terrace Cell Store",
+    "siteFaction": "reclaimed",
+    "assetSource": {
+      "sourceSHA256": "07bfc7d71b486f7ac2b035a0b1f0ce16c0ed2a856416234198e312094eb57211",
+      "packedSHA256": "894ddc5eb899bab2182170143ad0ece5737fd88610d9757cec38e2e9d890791a",
+      "sourceBytes": 2311392,
+      "packedBytes": 100398,
+      "imageCount": 16,
+      "geometryAndAnimationBufferViewsByteIdentical": true
+    },
+    "previewOnly": true
+  },
+  {
+    "visualId": "human.chapter.07.relay",
+    "assetKey": "relay07",
+    "displayName": "Ossuary Service Relay",
+    "chapterProposal": 7,
+    "roleProposal": "relay",
+    "compatibleRoleExamples": [
+      "beacon",
+      "relay",
+      "station",
+      "tower"
+    ],
+    "mechanicId": null,
+    "assignedSiteId": null,
+    "assetUri": "relay07.glb.gz",
+    "encoding": "gzip-lossless-glb",
+    "sha256UncompressedGLB": "ab28499ecd5000f22e9d11aa578d70201738c41d253c8a2e42f2001463d56f4a",
+    "nativeScale": 1,
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "boundsAnimatedYUp": [
+      [
+        -3.6675000190734863,
+        -0.24499999731779099,
+        -2.8887999057769775
+      ],
+      [
+        3.6675000190734863,
+        4.590000227093697,
+        3.3912001252174377
+      ]
+    ],
+    "nativeFootprintMetres": [
+      7.335000038146973,
+      6.280000030994415
+    ],
+    "heightMetres": 4.835000224411488,
+    "minimumPadRecommendedMetres": [
+      7.835,
+      6.78
+    ],
+    "buriedFoundationDepthMetres": 0.245,
+    "visualInteractionAnchor": [
+      0,
+      0.15,
+      3.741
+    ],
+    "visualApproachAnchor": [
+      0,
+      2.3,
+      4.641
+    ],
+    "landingAnchor": null,
+    "landingAnchorNote": "No authored landing pad in these small utilities; host may retain existing surveyed landing location, not infer a new landing mechanic.",
+    "buildClip": null,
+    "idleClips": [
+      {
+        "name": "IDLE_relay07Action",
+        "seconds": 4
+      }
+    ],
+    "humanStatusMaterial": "BLUE_HUMAN_SIGNAL",
+    "visualOnly": true,
+    "key": "relay07",
+    "siteId": "ossuary-yard-relay",
+    "siteNumber": 109,
+    "siteRole": "relay",
+    "siteTier": 7,
+    "siteName": "Ossuary Service Relay",
+    "siteFaction": "reclaimed",
+    "assetSource": {
+      "sourceSHA256": "ab28499ecd5000f22e9d11aa578d70201738c41d253c8a2e42f2001463d56f4a",
+      "packedSHA256": "2b3dbe6e66d8abd3e21a7c87f856e593e623b5d088215610deba095dd1ec6d59",
+      "sourceBytes": 2246764,
+      "packedBytes": 81473,
+      "imageCount": 18,
+      "geometryAndAnimationBufferViewsByteIdentical": true
+    },
+    "previewOnly": true
+  },
+  {
+    "visualId": "human.chapter.08.gather",
+    "assetKey": "gather08",
+    "displayName": "Black Flint Alloy Works",
+    "chapterProposal": 8,
+    "roleProposal": "parts",
+    "compatibleRoleExamples": [
+      "parts"
+    ],
+    "mechanicId": null,
+    "assignedSiteId": null,
+    "assetUri": "gather08.glb.gz",
+    "encoding": "gzip-lossless-glb",
+    "sha256UncompressedGLB": "e4e9b9d6c3828e4e8deadc5cfbcb0ba0aa8d74d00032ef0a1fba5321698211dd",
+    "nativeScale": 1,
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "boundsAnimatedYUp": [
+      [
+        -3.7799999713897705,
+        -0.24499999731779099,
+        -2.8427999019622803
+      ],
+      [
+        3.7799999713897705,
+        3.4049999490380287,
+        3.337199866771698
+      ]
+    ],
+    "nativeFootprintMetres": [
+      7.559999942779541,
+      6.179999768733978
+    ],
+    "heightMetres": 3.6499999463558197,
+    "minimumPadRecommendedMetres": [
+      8.06,
+      6.68
+    ],
+    "buriedFoundationDepthMetres": 0.245,
+    "visualInteractionAnchor": [
+      0,
+      0.15,
+      3.687
+    ],
+    "visualApproachAnchor": [
+      0,
+      2.3,
+      4.587
+    ],
+    "landingAnchor": null,
+    "landingAnchorNote": "No authored landing pad in these small utilities; host may retain existing surveyed landing location, not infer a new landing mechanic.",
+    "buildClip": null,
+    "idleClips": [
+      {
+        "name": "IDLE_gather08Action",
+        "seconds": 4
+      }
+    ],
+    "humanStatusMaterial": "GREEN_HUMAN_SIGNAL",
+    "visualOnly": true,
+    "key": "gather08",
+    "siteId": "northwest-vault-gather",
+    "siteNumber": 7,
+    "siteRole": "parts",
+    "siteTier": 8,
+    "siteName": "Black Flint Archive Works",
+    "siteFaction": "ordinary",
+    "assetSource": {
+      "sourceSHA256": "e4e9b9d6c3828e4e8deadc5cfbcb0ba0aa8d74d00032ef0a1fba5321698211dd",
+      "packedSHA256": "78ada60e85361ab8a726b2d2a77f93c9faf71e6f511c9bc1adc1fe30e5195205",
+      "sourceBytes": 2414340,
+      "packedBytes": 105926,
+      "imageCount": 18,
+      "geometryAndAnimationBufferViewsByteIdentical": true
+    },
+    "previewOnly": true
+  },
+  {
+    "visualId": "human.chapter.08.relay",
+    "assetKey": "relay08",
+    "displayName": "Black Flint Archive Relay",
+    "chapterProposal": 8,
+    "roleProposal": "station",
+    "compatibleRoleExamples": [
+      "beacon",
+      "relay",
+      "station",
+      "tower"
+    ],
+    "mechanicId": null,
+    "assignedSiteId": null,
+    "assetUri": "relay08.glb.gz",
+    "encoding": "gzip-lossless-glb",
+    "sha256UncompressedGLB": "fa0cc1e5e611c0005271006a05f4338e4ff70660ef046c5f15cab7e20c6dfaa5",
+    "nativeScale": 1,
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "boundsAnimatedYUp": [
+      [
+        -3.6675000190734863,
+        -0.24499999731779099,
+        -2.8887999057769775
+      ],
+      [
+        3.6675000190734863,
+        4.340000227093697,
+        3.3912001252174377
+      ]
+    ],
+    "nativeFootprintMetres": [
+      7.335000038146973,
+      6.280000030994415
+    ],
+    "heightMetres": 4.585000224411488,
+    "minimumPadRecommendedMetres": [
+      7.835,
+      6.78
+    ],
+    "buriedFoundationDepthMetres": 0.245,
+    "visualInteractionAnchor": [
+      0,
+      0.15,
+      3.741
+    ],
+    "visualApproachAnchor": [
+      0,
+      2.3,
+      4.641
+    ],
+    "landingAnchor": null,
+    "landingAnchorNote": "No authored landing pad in these small utilities; host may retain existing surveyed landing location, not infer a new landing mechanic.",
+    "buildClip": null,
+    "idleClips": [
+      {
+        "name": "IDLE_relay08Action",
+        "seconds": 4
+      },
+      {
+        "name": "IDLE_relay08secondaryAction",
+        "seconds": 4
+      }
+    ],
+    "humanStatusMaterial": "BLUE_HUMAN_SIGNAL",
+    "visualOnly": true,
+    "key": "relay08",
+    "siteId": "northwest-vault-survey",
+    "siteNumber": 6,
+    "siteRole": "station",
+    "siteTier": 8,
+    "siteName": "Black Flint Archive Relay",
+    "siteFaction": "ordinary",
+    "assetSource": {
+      "sourceSHA256": "fa0cc1e5e611c0005271006a05f4338e4ff70660ef046c5f15cab7e20c6dfaa5",
+      "packedSHA256": "e845eaf9a2e1b4dd2c51c884f4de80cede3a86c91b31429284477fc8dcba570f",
+      "sourceBytes": 2105308,
+      "packedBytes": 99622,
+      "imageCount": 16,
+      "geometryAndAnimationBufferViewsByteIdentical": true
+    },
+    "previewOnly": true
+  },
+  {
+    "visualId": "human.chapter.09.gather",
+    "assetKey": "gather09",
+    "displayName": "Refuge Archive Stores",
+    "chapterProposal": 9,
+    "roleProposal": "salvage",
+    "compatibleRoleExamples": [
+      "salvage"
+    ],
+    "mechanicId": null,
+    "assignedSiteId": null,
+    "assetUri": "gather09.glb.gz",
+    "encoding": "gzip-lossless-glb",
+    "sha256UncompressedGLB": "cd46620e4443e9101eb8dcacf0b8edfd220cbd2c8abab4cab073ebe309da2fb5",
+    "nativeScale": 1,
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "boundsAnimatedYUp": [
+      [
+        -3.7799999713897705,
+        -0.24499999731779099,
+        -2.8427999019622803
+      ],
+      [
+        3.7799999713897705,
+        2.814999982714653,
+        3.337199866771698
+      ]
+    ],
+    "nativeFootprintMetres": [
+      7.559999942779541,
+      6.179999768733978
+    ],
+    "heightMetres": 3.059999980032444,
+    "minimumPadRecommendedMetres": [
+      8.06,
+      6.68
+    ],
+    "buriedFoundationDepthMetres": 0.245,
+    "visualInteractionAnchor": [
+      0,
+      0.15,
+      3.687
+    ],
+    "visualApproachAnchor": [
+      0,
+      2.3,
+      4.587
+    ],
+    "landingAnchor": null,
+    "landingAnchorNote": "No authored landing pad in these small utilities; host may retain existing surveyed landing location, not infer a new landing mechanic.",
+    "buildClip": null,
+    "idleClips": [
+      {
+        "name": "IDLE_gather09Action",
+        "seconds": 4
+      }
+    ],
+    "humanStatusMaterial": "GREEN_HUMAN_SIGNAL",
+    "visualOnly": true,
+    "key": "gather09",
+    "siteId": "brass-verge-archive",
+    "siteNumber": 9,
+    "siteRole": "salvage",
+    "siteTier": 9,
+    "siteName": "Refuge Archive Stores",
+    "siteFaction": "reclaimed",
+    "assetSource": {
+      "sourceSHA256": "cd46620e4443e9101eb8dcacf0b8edfd220cbd2c8abab4cab073ebe309da2fb5",
+      "packedSHA256": "321b3f7fcbd5bfc107f9fd7517a38c8e0b8861991824bb8e1b9c60452e75292f",
+      "sourceBytes": 2700304,
+      "packedBytes": 95574,
+      "imageCount": 20,
+      "geometryAndAnimationBufferViewsByteIdentical": true
+    },
+    "previewOnly": true
+  },
+  {
+    "visualId": "human.chapter.09.relay",
+    "assetKey": "relay09",
+    "displayName": "Morrow Runoff Relay",
+    "chapterProposal": 9,
+    "roleProposal": "station",
+    "compatibleRoleExamples": [
+      "beacon",
+      "relay",
+      "station",
+      "tower"
+    ],
+    "mechanicId": null,
+    "assignedSiteId": null,
+    "assetUri": "relay09.glb.gz",
+    "encoding": "gzip-lossless-glb",
+    "sha256UncompressedGLB": "7247edbfe12f266f9ad6fc9ff86631f624614c29edbe2f67317aad6646dbe930",
+    "nativeScale": 1,
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "boundsAnimatedYUp": [
+      [
+        -3.6675000190734863,
+        -0.24499999731779099,
+        -2.8887999057769775
+      ],
+      [
+        3.6675000190734863,
+        3.570000007748604,
+        3.3912001252174377
+      ]
+    ],
+    "nativeFootprintMetres": [
+      7.335000038146973,
+      6.280000030994415
+    ],
+    "heightMetres": 3.815000005066395,
+    "minimumPadRecommendedMetres": [
+      7.835,
+      6.78
+    ],
+    "buriedFoundationDepthMetres": 0.245,
+    "visualInteractionAnchor": [
+      0,
+      0.15,
+      3.741
+    ],
+    "visualApproachAnchor": [
+      0,
+      2.3,
+      4.641
+    ],
+    "landingAnchor": null,
+    "landingAnchorNote": "No authored landing pad in these small utilities; host may retain existing surveyed landing location, not infer a new landing mechanic.",
+    "buildClip": null,
+    "idleClips": [
+      {
+        "name": "IDLE_relay09-2.54Action",
+        "seconds": 4
+      },
+      {
+        "name": "IDLE_relay092.5Action",
+        "seconds": 4
+      },
+      {
+        "name": "IDLE_relay09coolingAction",
+        "seconds": 4
+      }
+    ],
+    "humanStatusMaterial": "BLUE_HUMAN_SIGNAL",
+    "visualOnly": true,
+    "key": "relay09",
+    "siteId": "southwest-run-survey",
+    "siteNumber": 83,
+    "siteRole": "station",
+    "siteTier": 3,
+    "siteName": "Morrow Runoff Relay",
+    "siteFaction": "ordinary",
+    "assetSource": {
+      "sourceSHA256": "7247edbfe12f266f9ad6fc9ff86631f624614c29edbe2f67317aad6646dbe930",
+      "packedSHA256": "9bb801564bfaed773423ff25722f3b9128b00752e157f4d02321d5d4e82132e6",
+      "sourceBytes": 2312116,
+      "packedBytes": 93776,
+      "imageCount": 18,
+      "geometryAndAnimationBufferViewsByteIdentical": true
+    },
+    "previewOnly": true
+  },
+  {
+    "visualId": "human.chapter.10.gather",
+    "assetKey": "gather10",
+    "displayName": "Deep Keel Crane Yard",
+    "chapterProposal": 10,
+    "roleProposal": "parts",
+    "compatibleRoleExamples": [
+      "parts"
+    ],
+    "mechanicId": null,
+    "assignedSiteId": null,
+    "assetUri": "gather10.glb.gz",
+    "encoding": "gzip-lossless-glb",
+    "sha256UncompressedGLB": "9514e28a2a6eb23fd1e0127c7f1021390cf2b21d3439fd9b95cf00898360dcfd",
+    "nativeScale": 1,
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "boundsAnimatedYUp": [
+      [
+        -3.7799999713897705,
+        -0.24499999731779099,
+        -2.8427999019622803
+      ],
+      [
+        3.7799999713897705,
+        3.974999949336052,
+        3.337199866771698
+      ]
+    ],
+    "nativeFootprintMetres": [
+      7.559999942779541,
+      6.179999768733978
+    ],
+    "heightMetres": 4.219999946653843,
+    "minimumPadRecommendedMetres": [
+      8.06,
+      6.68
+    ],
+    "buriedFoundationDepthMetres": 0.245,
+    "visualInteractionAnchor": [
+      0,
+      0.15,
+      3.687
+    ],
+    "visualApproachAnchor": [
+      0,
+      2.3,
+      4.587
+    ],
+    "landingAnchor": null,
+    "landingAnchorNote": "No authored landing pad in these small utilities; host may retain existing surveyed landing location, not infer a new landing mechanic.",
+    "buildClip": null,
+    "idleClips": [
+      {
+        "name": "IDLE_gather10Action",
+        "seconds": 4
+      }
+    ],
+    "humanStatusMaterial": "GREEN_HUMAN_SIGNAL",
+    "visualOnly": true,
+    "key": "gather10",
+    "siteId": "south-keel-yard",
+    "siteNumber": 105,
+    "siteRole": "parts",
+    "siteTier": 10,
+    "siteName": "Deep Keel Crane Yard",
+    "siteFaction": "ordinary",
+    "assetSource": {
+      "sourceSHA256": "9514e28a2a6eb23fd1e0127c7f1021390cf2b21d3439fd9b95cf00898360dcfd",
+      "packedSHA256": "602c347cdeb6bb5fa1f44305fd68896e7d12fb7b5171b3ba6fb7a9ae52a485f3",
+      "sourceBytes": 2411540,
+      "packedBytes": 87551,
+      "imageCount": 18,
+      "geometryAndAnimationBufferViewsByteIdentical": true
+    },
+    "previewOnly": true
+  },
+  {
+    "visualId": "human.chapter.10.relay",
+    "assetKey": "relay10",
+    "displayName": "Reliquary Pillars Relay",
+    "chapterProposal": 10,
+    "roleProposal": "relay",
+    "compatibleRoleExamples": [
+      "beacon",
+      "relay",
+      "station",
+      "tower"
+    ],
+    "mechanicId": null,
+    "assignedSiteId": null,
+    "assetUri": "relay10.glb.gz",
+    "encoding": "gzip-lossless-glb",
+    "sha256UncompressedGLB": "7cac40a5343da588fb173c4e40b8d1a78386b0ea8bcd03caaaafc553c94a9c77",
+    "nativeScale": 1,
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "boundsAnimatedYUp": [
+      [
+        -3.6675000190734863,
+        -0.24499999731779099,
+        -2.8887999057769775
+      ],
+      [
+        3.6675000190734863,
+        4.719999864697456,
+        3.3912001252174377
+      ]
+    ],
+    "nativeFootprintMetres": [
+      7.335000038146973,
+      6.280000030994415
+    ],
+    "heightMetres": 4.964999862015247,
+    "minimumPadRecommendedMetres": [
+      7.835,
+      6.78
+    ],
+    "buriedFoundationDepthMetres": 0.245,
+    "visualInteractionAnchor": [
+      0,
+      0.15,
+      3.741
+    ],
+    "visualApproachAnchor": [
+      0,
+      2.3,
+      4.641
+    ],
+    "landingAnchor": null,
+    "landingAnchorNote": "No authored landing pad in these small utilities; host may retain existing surveyed landing location, not infer a new landing mechanic.",
+    "buildClip": null,
+    "idleClips": [
+      {
+        "name": "IDLE_relay10-2.6Action",
+        "seconds": 4
+      },
+      {
+        "name": "IDLE_relay102.6Action",
+        "seconds": 4
+      },
+      {
+        "name": "IDLE_relay10centralAction",
+        "seconds": 4
+      }
+    ],
+    "humanStatusMaterial": "BLUE_HUMAN_SIGNAL",
+    "visualOnly": true,
+    "key": "relay10",
+    "siteId": "pale-signal-shelf-survey",
+    "siteNumber": 53,
+    "siteRole": "station",
+    "siteTier": 10,
+    "siteName": "Pale Signal Recorder",
+    "siteFaction": "ordinary",
+    "assetSource": {
+      "sourceSHA256": "7cac40a5343da588fb173c4e40b8d1a78386b0ea8bcd03caaaafc553c94a9c77",
+      "packedSHA256": "6927c0caa2d4acf45461b9feb70d263c4e3fae6c2a67f48dc6babc6bee92aeab",
+      "sourceBytes": 2237392,
+      "packedBytes": 117646,
+      "imageCount": 16,
+      "geometryAndAnimationBufferViewsByteIdentical": true
+    },
+    "previewOnly": true
+  },
+  {
+    "key": "original-salvage",
+    "visualId": "human.infrastructure.salvage",
+    "displayName": "Harbour Salvage Yard",
+    "chapterProposal": null,
+    "roleProposal": "salvage",
+    "siteId": "southeast-cache-gather",
+    "siteNumber": 91,
+    "siteRole": "salvage",
+    "siteTier": 3,
+    "siteName": "Porcelain Narrows Works",
+    "siteFaction": "ordinary",
+    "assetUri": "original-salvage.glb.gz",
+    "assetSource": {
+      "sourceSHA256": "f9cd85faca25fc06ba6dca8c8174c0538cf2b0226202790e7119c15074db2234",
+      "packedSHA256": "db0bb8997a2cd0e76218394d76c7b2eded3ec5fdca7d1a16781f09df987967b5",
+      "sourceBytes": 2906756,
+      "packedBytes": 153251,
+      "imageCount": 16,
+      "geometryAndAnimationBufferViewsByteIdentical": true
+    },
+    "nativeFootprintMetres": [
+      7.350711601515725,
+      5.733322291737329
+    ],
+    "heightMetres": 3.595823032097803,
+    "minimumPadRecommendedMetres": [
+      7.850711601515725,
+      6.233322291737329
+    ],
+    "idleClips": [
+      {
+        "name": "IDLE_salvage_rotary_sorterAction",
+        "seconds": 4
+      }
+    ],
+    "previewOnly": true,
+    "visualOnly": true
+  },
+  {
+    "key": "original-relay",
+    "visualId": "human.infrastructure.relay",
+    "displayName": "Wayfarer Signal Mast",
+    "chapterProposal": null,
+    "roleProposal": "relay",
+    "siteId": "slate-fringe-survey",
+    "siteNumber": 54,
+    "siteRole": "relay",
+    "siteTier": 3,
+    "siteName": "Slate Fringe Survey Mast",
+    "siteFaction": "ordinary",
+    "assetUri": "original-relay.glb.gz",
+    "assetSource": {
+      "sourceSHA256": "d1b7f551c1b1743905074c83a8ae5b80aa76675bd9ce770d45571ab811713d00",
+      "packedSHA256": "fc254ddeb436b594b2355ff60ed834bf4f6181f14939867d7b3a646d5e5e6e40",
+      "sourceBytes": 2526972,
+      "packedBytes": 154247,
+      "imageCount": 16,
+      "geometryAndAnimationBufferViewsByteIdentical": true
+    },
+    "nativeFootprintMetres": [
+      6.8047115977010275,
+      5.561846404438745
+    ],
+    "heightMetres": 6.000000111758709,
+    "minimumPadRecommendedMetres": [
+      7.3047115977010275,
+      6.061846404438745
+    ],
+    "idleClips": [
+      {
+        "name": "IDLE_relay_signal_crownAction",
+        "seconds": 4
+      }
+    ],
+    "previewOnly": true,
+    "visualOnly": true
+  },
+  {
+    "key": "original-recovery",
+    "visualId": "human.infrastructure.recovery",
+    "displayName": "Haven Recovery Vault",
+    "chapterProposal": null,
+    "roleProposal": "station",
+    "siteId": "south-recovery-survey",
+    "siteNumber": 84,
+    "siteRole": "station",
+    "siteTier": 2,
+    "siteName": "Low Ember Recovery Relay",
+    "siteFaction": "ordinary",
+    "assetUri": "original-recovery.glb.gz",
+    "assetSource": {
+      "sourceSHA256": "f32c4ea88c244ab94efe1ba8b06b3bb00e9425a5fee8ed89df5f70166c4ae15e",
+      "packedSHA256": "0951359a6a7d6e3358321aa208530ecbf7d01cb6f540ed041090b131f5d5a663",
+      "sourceBytes": 2686136,
+      "packedBytes": 164558,
+      "imageCount": 16,
+      "geometryAndAnimationBufferViewsByteIdentical": true
+    },
+    "nativeFootprintMetres": [
+      7.506711738844826,
+      5.904798477059137
+    ],
+    "heightMetres": 3.464999958872795,
+    "minimumPadRecommendedMetres": [
+      8.006711738844826,
+      6.404798477059137
+    ],
+    "idleClips": [
+      {
+        "name": "IDLE_recovery_ventAction",
+        "seconds": 4
+      },
+      {
+        "name": "IDLE_recovery_cable_wheelAction",
+        "seconds": 4
+      }
+    ],
+    "previewOnly": true,
+    "visualOnly": true
+  },
+  {
+    "key": "original-research",
+    "visualId": "human.infrastructure.research",
+    "displayName": "Morrow Field Laboratory",
+    "chapterProposal": null,
+    "roleProposal": "station",
+    "siteId": "southwest-pillar-survey",
+    "siteNumber": 77,
+    "siteRole": "station",
+    "siteTier": 6,
+    "siteName": "Reliquary Pillars Relay",
+    "siteFaction": "reclaimed",
+    "assetUri": "original-research.glb.gz",
+    "assetSource": {
+      "sourceSHA256": "cdc112008b6b7ba35df74e0f20d0055a0a01fb9d021593500f7f2f0cd3980e2c",
+      "packedSHA256": "fe23726eee28a278dd6c4dd91c4f670308d6dd7015a789889aff13d0d0159391",
+      "sourceBytes": 2854292,
+      "packedBytes": 158715,
+      "imageCount": 18,
+      "geometryAndAnimationBufferViewsByteIdentical": true
+    },
+    "nativeFootprintMetres": [
+      7.662711876173928,
+      6.076274423962365
+    ],
+    "heightMetres": 3.9662277590680284,
+    "minimumPadRecommendedMetres": [
+      8.162711876173928,
+      6.576274423962365
+    ],
+    "idleClips": [
+      {
+        "name": "IDLE_research_observation_headAction",
+        "seconds": 4
+      },
+      {
+        "name": "IDLE_research_ventAction",
+        "seconds": 4
+      }
+    ],
+    "previewOnly": true,
+    "visualOnly": true
+  }
+]

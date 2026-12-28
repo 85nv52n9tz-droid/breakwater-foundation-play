@@ -33,3 +33,17 @@
 
 .vbh--cinematic .vbh-film__back:focus{outline:none;box-shadow:none}
 .vbh--cinematic .vbh-film__back:focus-visible img{filter:drop-shadow(0 0 4px #f6d994);transform:scale(1.045)}
+/* Keep a fully opaque transition under the native canvas, even before the
+   selected hull and room have loaded; do not expose the world iframe. */
+[data-screen="hangar"] #hangar{position:fixed;inset:0;z-index:75;background:#101614;isolation:isolate}
+[data-screen="hangar"] #world{visibility:hidden}
+
+/* Actual campaign bay only: a real native room cover (not the retired video
+   and four inspection controls) stays full-viewport until its first GL frame. */
+.vbh--campaign{background:#172229;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.vbh-bay-entry{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none}
+.vbh-bay-native{position:absolute;inset:0;width:100%;height:100%;z-index:5;visibility:hidden;background:#172229;object-fit:contain}
+.vbh-bay-native.vbh-bay-ready{visibility:visible}
+.vbh-bay-name{position:absolute;z-index:8;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));font:800 clamp(15px,4.4vw,25px) system-ui;color:#f3d9a7;text-transform:uppercase;text-shadow:0 2px 5px #000}
+.vbh--campaign .vbh-film__bottom{z-index:10}
+[data-screen="hangar"] #world{visibility:hidden;opacity:0;pointer-events:none}

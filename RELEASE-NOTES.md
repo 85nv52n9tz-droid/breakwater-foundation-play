@@ -1,0 +1,7 @@
+# Consolidated Release 1
+- The default World view uses the approved Solo Two V43 native terrain, ten Citadels, scout cinematics, 17 selectable district designs, ambient traffic, characters, settlement features and simulated field events.
+- The eight existing navigation buttons open the approved current-game V23 refit. Existing research, virus training, HQ stations, ship workshop, VIP, Pilot, Mail, events, alliance and real economy keep their existing game state.
+- Select a site in World and choose **Live order** to open its corresponding canonical field-action card. Field orders are authoritative; the card retains HQ, EMP, inventory, eligibility and dispatch checks. The Field orders view also contains all original operations, including unsupported new visual-study sites.
+- First Contact is a story trial; it does not award real resources or overwrite the save. The AI Salvage Cache is a free simulated event. The visual scout and visual district chooser are likewise not real orders or unlocks. Full single-renderer gameplay migration is a separate next step.
+- The public GitHub origin and canonical save keys are retained; a best-effort local pre-upgrade save snapshot is created once. No existing save is included in the public source.
+- Prior public version: archive/pre-consolidation-v103 at 8d287a3fd54368a3e81399a983b7d123466fe526. V7 module and V3 cockpit studies are not promoted.

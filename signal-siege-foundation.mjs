@@ -19,7 +19,7 @@ export function connectSiege({storage=localStorage,now=Date.now,hq=()=>1,schedul
    try{storage.setItem(storeKey,JSON.stringify(save));return true;}catch{fault=true;return false;}
  }
  function reload(){const next=read(storage);if(next)save=next; pending=[];}
- const event=globalThis.ViceSignalSiege.create({player:()=>save,now,hq,random,scheduleEpoch,fixedEdition:'ember',haulGoal:level=>level>=6?32:20,
+ const event=globalThis.ViceSignalSiege.create({player:()=>save,now,hq,random,scheduleEpoch,haulGoal:level=>level>=6?32:20,
    rewardTransform:foundationReward,grant:r=>{if(Object.values(r).some(Boolean))pending.push(r);},persist:write,
    deliverMilestoneMail:({id,start,reward})=>{
      const key=start+':'+id;

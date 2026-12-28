@@ -1,0 +1,35 @@
+{
+  "id": "hq01",
+  "source": "batch-3-realism.blend / hq01 | T1 \u00b7 Cauter Grid Heart",
+  "sourceSHA256": "68884c46e20ce693d739cfc5e1ed2c18c7396a06f99bcdf12df717635e407d95",
+  "sourceTexturePigments": {},
+  "originalTriangles": 72734,
+  "width": 1.0,
+  "depth": 0.8771672248840332,
+  "height": 0.8852325081825256,
+  "variants": {
+    "full": {
+      "file": "hq01-full.qmesh.gz",
+      "vertices": 218202,
+      "triangles": 72734,
+      "clusterStep": 0,
+      "sha256": "d353629828d7bf21eda20766ddc8adc7b0b9bbad564b29d89e3eb88f8889d9d3"
+    },
+    "close": {
+      "file": "hq01-close.qmesh.gz",
+      "vertices": 37188,
+      "triangles": 12396,
+      "clusterStep": 0.01,
+      "sha256": "264ed6f555216193e47728dc084729f38dfcb4bb5640f62931ab2c0db40f8a44"
+    },
+    "wide": {
+      "file": "hq01-wide.qmesh.gz",
+      "vertices": 2322,
+      "triangles": 774,
+      "clusterStep": 0.13,
+      "sha256": "7cb3d80d0f506049a8bc97391ed862eb2ec418bfa6891825b682055fffc818ea"
+    }
+  },
+  "fitWidth": 1.0399487018585205,
+  "fitDepth": 0.8799707293510437
+}

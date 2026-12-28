@@ -1,41 +1,50 @@
+import {confirmCore} from '../core-confirm.mjs?v=1';
 import {proposal} from './fleet-catalog-proposal.mjs?rev=foundation-catalog-1';
+import {openFleetInspection} from './fleet-inspection.mjs?rev=orbit-v21&daytime-batch-v20&fleet-realism-v1';
 const percent=v=>v===10000?100:Math.min(99,Math.max(0,Math.floor(v/100)));
 const categories=[['common','Standard'],['hq','Pilots'],['vip','VIP'],['event','Event']];
 const missions={attack:'Attack',recover:'Recover',gather:'Gather',scout:'Scout'};
-export function createFleetDrawer({snapshot,select,changeSkin,follow,canOpen}){
+export function createFleetDrawer({snapshot,select,changeSkin,follow,canOpen,rushRepair,speedMission}){
  const get=id=>document.querySelector('#'+id),handle=get('fleet-handle'),indicator=get('fleet-indicator'),panel=get('fleet-drawer'),content=get('fleet-content'),outside=get('fleet-outside');
  const tabs=['skins','healing','flight'].map(id=>[id,get('fleet-'+id)]);
  const make=(tag,value,cls)=>{const e=document.createElement(tag);if(value!=null)e.textContent=value;if(cls)e.className=cls;return e;};
  let view='healing',category='common',open=false,signature='';const lastGauge=new Map();
  const title=(shops,id)=>shops.get(id)?.name?.split(' · ')[0]||id||'Unassigned';
- const thumb=(shops,id)=>{const n=make('span',null,'fleet-ship-thumbnail'),asset=shops.get(id)?.url;n.setAttribute('aria-hidden','true');if(asset)n.style.backgroundImage=`url("assets/fleet/${asset}")`;return n;};
+ const thumb=(shops,id)=>{const n=make('span',null,'fleet-ship-thumbnail'),asset=shops.get(id)?.url;n.setAttribute('aria-hidden','true');if(asset)n.style.backgroundImage=`url("assets/fleet/${asset}?fleet-ai-material-review-1&fleet-geometry-detail-1&satin-codex-v2&fleet-realism-v1")`;return n;};
  const portrait=(id,eager,shops)=>{
   const img=make('img',null,'fleet-card-portrait');
   img.alt='';img.setAttribute('aria-hidden','true');img.draggable=false;
   img.decoding='async';img.loading=eager?'eager':'lazy';img.width=368;img.height=241;
   if(id){
-   const source='assets/fleet/collection-native/'+encodeURIComponent(id==='redwing-script'?'redwing-codex-v1':id)+'.webp';
+   const source='assets/fleet/collection-native/'+encodeURIComponent(id==='redwing-script'?'redwing-codex-v1':id)+'.webp?fleet-ai-material-review-1&fleet-geometry-detail-1&satin-codex-v2&fleet-realism-v1';
    let retry=false;
    img.addEventListener('error',()=>{
-    if(!retry){retry=true;img.src=source+'?retry=1';}
+    if(!retry){retry=true;img.src=source+'&retry=1';}
     else img.style.visibility='hidden'; // names/controls remain; no broken-image glyph
    });
    img.src=source;
   }
   return img;
  };
+ function inspectCard(card,portraitElement,id,name,source,state){
+  const trigger=make('button',null,'fleet-inspect-trigger');trigger.type='button';trigger.setAttribute('aria-label','Inspect '+name+' in 3D');trigger.append(portraitElement);
+  const inspect=()=>openFleetInspection({id,name,source,state,portrait:portraitElement,opener:trigger});
+  trigger.addEventListener('click',e=>{e.stopPropagation();inspect();});
+  card.addEventListener('click',e=>{if(!e.target.closest('button'))inspect();});
+  return trigger;
+ }
  function setOpen(next){
   open=next;panel.hidden=!open;outside.hidden=!open;get('fleet-console').dataset.open=String(open);
   handle.setAttribute('aria-expanded',String(open));handle.setAttribute('aria-label',open?'Close fleet menu':'Open fleet menu');
   if(open)update();else{lastGauge.clear();signature='';}return true;
  }
  function update(){
-  const {ready,launchPending,skins,reserved=skins,plans,selected,shops,rows,locked,canLaunch,canEquip}=snapshot();
+  const {ready,launchPending,skins,reserved=skins,plans,selected,shops,rows,locked,canLaunch,canEquip,entitlement=id=>({unlocked:shops.has(id),reason:null}),cores=0,missionRush}=snapshot();
   handle.disabled=!ready;
   const active=String(rows.some(row=>!row.paused&&row.cost>0));
   if(indicator.dataset.active!==active)indicator.dataset.active=active;
   if(!open)return;
-  const sig=JSON.stringify([view,category,launchPending,skins.map((_,n)=>[...shops.keys()].filter(id=>canEquip(n,id))),[...shops.keys()],skins,selected,plans.map(p=>p?[p.target.name,p.uiPhase,p.task,p.ship]:null),rows.map(({repairAt,...r})=>r),skins.map((_,n)=>locked(n))]);
+  const sig=JSON.stringify([view,category,launchPending,skins.map((_,n)=>[...shops.keys()].filter(id=>canEquip(n,id))),[...shops.keys()],skins,selected,plans.map((p,n)=>p?[p.target.name,p.uiPhase,p.task,p.ship,Math.ceil((missionRush?.(n)?.ms??0)/1000)]:null),cores,rows.map(({repairAt,...r})=>r),skins.map((_,n)=>locked(n))]);
   if(sig===signature)return;
   signature=sig;const focused=content.contains?.(document.activeElement)?document.activeElement?.id:null,cards=[];
   if(view==='skins'){
@@ -61,11 +70,11 @@ export function createFleetDrawer({snapshot,select,changeSkin,follow,canOpen}){
    }
    {
     const currentRows=proposal.concat([...shops].filter(([id])=>!proposal.some(row=>row[0]===id)).map(([id])=>[id,title(shops,id),'common','Current Foundation skin']));
-    const stateFor=id=>showSkins.includes(id)?'Equipped':(reserved.includes(id)||plans.some(p=>p?.ship===id))?'Assigned':shops.has(id)?'Available':'Locked';
+    const stateFor=id=>showSkins.includes(id)?'Equipped':(reserved.includes(id)||plans.some(p=>p?.ship===id))?'Assigned':shops.has(id)&&entitlement(id).unlocked?'Available':'Locked';
     const equipButton=(id,name)=>{
-     if(stateFor(id)!=='Available')return null;
-     const button=make('button','Equip','fleet-catalog-equip');button.id='fleet-option-'+id;button.type='button';
-     button.disabled=!canEquip(selected,id);button.setAttribute('aria-label','Equip '+name+' to march '+(selected+1));
+     const swap=showSkins.includes(id)&&showSkins[selected]!==id;if(stateFor(id)!=='Available'&&!swap)return null;
+     const button=make('button',swap?'Swap':'Equip','fleet-catalog-equip');button.id='fleet-option-'+id;button.type='button';
+     button.disabled=!canEquip(selected,id);button.setAttribute('aria-label',(swap?'Swap ':'Equip ')+name+' to march '+(selected+1));
      button.addEventListener('click',()=>{if(button.disabled)return;changeSkin(selected,id);update();get('fleet-slot-'+selected)?.focus({preventScroll:true});});
      return button;
     };
@@ -80,9 +89,9 @@ export function createFleetDrawer({snapshot,select,changeSkin,follow,canOpen}){
      for(const [id,name,,source,,planned,shipClass] of proposal.filter(row=>row[2]==='vip')){
       const catalog=make('article',null,'fleet-vip-card'), header=make('div',null,'fleet-vip-header'), copy=make('div',null,'fleet-vip-title');
       catalog.dataset.skin=id;const state=stateFor(id);catalog.dataset.catalogState=state;
-      copy.append(make('strong',name),make('small',shipClass?source:'VIP','fleet-proposal-source'));
+      copy.append(make('strong',name),make('small',entitlement(id).unlocked?entitlement(id).reason??source:shipClass?source:'VIP','fleet-proposal-source'));
       copy.append(make('small',state,'fleet-vip-status'));
-      header.append(portrait(id,false,shops),copy);catalog.append(header);
+      header.append(inspectCard(catalog,portrait(id,false,shops),id,name,source,state),copy);catalog.append(header);
       const equip=equipButton(id,name);
       if(shipClass){
        catalog.append(make('small','Pilot: '+shipClass,'fleet-proposal-class-bonus'));
@@ -96,8 +105,8 @@ export function createFleetDrawer({snapshot,select,changeSkin,follow,canOpen}){
      const [id,name,,source,,,shipClass]=row,state=stateFor(id);
      const card=make('article',null,'fleet-proposal-card');card.dataset.skin=id;card.dataset.catalogState=state;card.dataset.locked=String(state==='Locked');
      card.setAttribute('role','listitem');card.setAttribute('aria-label',name+' · '+source+(shipClass?' · Pilot: '+shipClass:'')+' · '+state);
-     const top=make('div',null,'fleet-proposal-art');top.append(portrait(id,false,shops),make('span',state,'fleet-proposal-badge'));
-     card.append(top,make('strong',name),make('small',source,'fleet-proposal-source'));
+     const top=make('div',null,'fleet-proposal-art');top.append(inspectCard(card,portrait(id,false,shops),id,name,source,state),make('span',state,'fleet-proposal-badge'));
+     card.append(top,make('strong',name),make('small',entitlement(id).unlocked?entitlement(id).reason??source:source,'fleet-proposal-source'));
      if(shipClass)card.append(make('small','Pilot: '+shipClass,'fleet-proposal-class-bonus'));
      const equip=equipButton(id,name);if(equip)card.append(equip);
      choices.append(card);
@@ -120,9 +129,10 @@ export function createFleetDrawer({snapshot,select,changeSkin,follow,canOpen}){
      bar.dataset.part=label.toLowerCase();fill.dataset.rising=String(v>before);lens.append(fill);bar.append(lens);
      meter.append(make('span',label),make('b',percent(v)+'%'),bar);status.append(meter);
     }
-    const costs=make('div',null,'fleet-repair-cost'),cost=make('span',r.cost+' Signal Data'),eta=make('span',r.paused?'Paused':r.seconds>=60?`${Math.floor(r.seconds/60)}m ${r.seconds%60}s`:`${r.seconds}s`);
-    cost.title='Remaining repair cost';eta.title=r.paused?'Waiting for Signal Data':'Remaining repair time';costs.append(cost,eta);body.append(status,costs);
-    if(r.paused||!canLaunch(n))body.append(make('small',r.paused?'Waiting for Signal Data':'Attack requires 10% shield'));
+    const costs=make('div',null,'fleet-repair-cost'),cost=make('span',r.costs?Object.entries(r.costs).map(([k,n])=>n+' '+k.replace('Signal data','SD').replace('AI salvage','AS').replace('Titanium Alloy','Alloy')).join(' · '):r.cost+' Signal Data'),eta=make('span',r.paused?'Paused':r.seconds>=60?`${Math.floor(r.seconds/60)}m ${r.seconds%60}s`:`${r.seconds}s`);
+    cost.title='Remaining repair cost';eta.title=r.paused?'Waiting for repair supplies':'Remaining repair time';costs.append(cost,eta);body.append(status,costs);
+    if(r.paused||!canLaunch(n))body.append(make('small',r.paused?'Waiting for repair supplies':'Attack requires 10% shield'));
+    if(rushRepair&&r.seconds>0){const rush=make('button','Finish repair · 1 Core','fleet-follow');rush.disabled=cores<1||r.paused;rush.type='button';rush.addEventListener('click',async()=>{if(await confirmCore(1,'Finish ship repair',{note:'All repair resources are still required.'})){const out=rushRepair(r.id);if(!out?.ok){const notice=make('p',out?.reason??'Repair cannot be rushed.','fleet-caption');body.append(notice);}update();}});body.append(rush);}
     cards.push(body);
    }
   }else{
@@ -132,7 +142,9 @@ export function createFleetDrawer({snapshot,select,changeSkin,follow,canOpen}){
     row.append(thumb(shops,p.ship));line.append(make('strong',title(shops,p.ship)),make('small','M'+(n+1)));row.append(line,make('b',(missions[p.task]??'Flight')+' · '+p.target.name));
     const detail=make('div',null,'fleet-row-title'),btn=make('button',null,'fleet-follow');btn.type='button';btn.id='fleet-follow-'+n;
     const target=make('span',null,'fleet-follow-reticle');target.setAttribute('aria-hidden','true');btn.append(target,make('span','Follow','fleet-raised'));
-    btn.addEventListener('click',()=>{follow(n);setOpen(false);handle.focus({preventScroll:true});});detail.append(make('small',p.uiPhase??'Preparing'),btn);row.append(detail);cards.push(row);
+    btn.addEventListener('click',()=>{follow(n);setOpen(false);handle.focus({preventScroll:true});});detail.append(make('small',p.uiPhase??'Preparing'),btn);row.append(detail);
+    const q=missionRush?.(n);if(q&&speedMission){const speed=make('button','−'+Math.ceil(q.ms/1000)+'s work · 1 Core','fleet-follow');speed.type='button';speed.disabled=cores<1;speed.addEventListener('click',async()=>{await speedMission(n);update();});row.append(speed);}
+    cards.push(row);
    });
   }
   content.replaceChildren(...cards);if(focused)get(focused)?.focus({preventScroll:true});

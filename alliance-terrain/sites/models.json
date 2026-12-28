@@ -1,0 +1,65 @@
+{
+  "hq": {
+    "height": 0.5988865567009435,
+    "depth": 1.0,
+    "width": 0.9985328845282623,
+    "vertices": 232875,
+    "source": "source/sites/assets/Breakwater-Earth-HQ-realism-study.blend",
+    "format": "int16 xyz / snorm8 normals / unorm8 rgb (12 bytes)",
+    "packed": true
+  },
+  "heart": {
+    "height": 0.43944959399691613,
+    "depth": 0.8780487761289202,
+    "width": 1.0,
+    "vertices": 77067,
+    "source": "source/sites/assets/HQ02 Rivet Ward.glb",
+    "format": "int16 xyz / snorm8 normals / unorm8 rgb (12 bytes)",
+    "packed": true
+  },
+  "power": {
+    "height": 0.6688000202178955,
+    "depth": 0.7911999940872192,
+    "width": 1.0,
+    "vertices": 54927,
+    "source": "source/sites/assets/power.glb",
+    "format": "int16 xyz / snorm8 normals / unorm8 rgb (12 bytes)",
+    "packed": true
+  },
+  "relay": {
+    "height": 0.8604617571647264,
+    "depth": 0.9166666501098215,
+    "width": 1.0,
+    "vertices": 8772,
+    "source": "source/sites/assets/relay.glb",
+    "format": "int16 xyz / snorm8 normals / unorm8 rgb (12 bytes)",
+    "packed": true
+  },
+  "cells": {
+    "height": 0.46222046370461933,
+    "depth": 0.7954545282135329,
+    "width": 1.0,
+    "vertices": 11961,
+    "source": "source/sites/assets/cells.glb",
+    "format": "int16 xyz / snorm8 normals / unorm8 rgb (12 bytes)",
+    "packed": true
+  },
+  "coolant": {
+    "height": 0.5638461479773889,
+    "depth": 0.749846128317026,
+    "width": 1.0,
+    "vertices": 54531,
+    "source": "source/sites/assets/coolant.glb",
+    "format": "int16 xyz / snorm8 normals / unorm8 rgb (12 bytes)",
+    "packed": true
+  },
+  "salvage": {
+    "height": 0.4283989056868019,
+    "depth": 0.7573529339579151,
+    "width": 1.0,
+    "vertices": 30471,
+    "source": "source/sites/assets/salvage.glb",
+    "format": "int16 xyz / snorm8 normals / unorm8 rgb (12 bytes)",
+    "packed": true
+  }
+}

@@ -1,0 +1,15 @@
+.virus-deploy-dialog,.ai-adaptation-notice{color:#e3ebed;background:linear-gradient(135deg,#19252a,#090f13);border:1px solid #aa9775;border-radius:9px;box-shadow:0 8px 30px #000c;box-sizing:border-box;font:14px system-ui,sans-serif;padding:16px;max-width:min(400px,calc(100vw - 24px));width:94%;max-height:80vh;overflow:auto;z-index:10000}
+.virus-deploy-dialog::backdrop{background:#020607b9}
+.virus-deploy-dialog h2,.ai-adaptation-notice h2{font-size:19px;margin:0 0 10px;color:#efdbb4}
+.virus-deploy-dialog p,.ai-adaptation-notice p{line-height:1.45}
+.virus-deploy-grid{display:grid;gap:8px}
+.virus-deploy-row{display:grid;grid-template-columns:minmax(0,1fr) 68px;gap:8px;align-items:center;padding:7px;background:#29383d;border-radius:4px}
+.virus-deploy-row input{width:100%;box-sizing:border-box;color:#eef5f6;background:#121d21;border:1px solid #7e9197;border-radius:4px;font:16px system-ui;padding:8px}
+.virus-deploy-actions{display:flex;flex-wrap:wrap;gap:7px}
+.virus-deploy-dialog button,.ai-adaptation-notice button{background:#22343b;color:#ebf1f0;border:1px solid #7c969e;border-radius:4px;padding:9px 12px;font:600 13px system-ui;min-height:38px}
+.virus-deploy-dialog button[type=submit],.ai-adaptation-notice button:first-of-type{border-color:#dcbd76;color:#f6d99a}
+.virus-deploy-dialog button:disabled{opacity:.45}
+.ai-adaptation-notice{position:fixed;top:18%;left:50%;transform:translateX(-50%);border-color:#bd544d}
+.ai-adaptation-notice h2{color:#ff9c8d}
+.ai-adaptation-notice button{margin-right:8px}
+.virus-deploy-ships{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 12px}.virus-deploy-dialog .virus-deploy-ship{min-width:0;padding:5px 3px;background:linear-gradient(155deg,#25343a,#10191d);border:1px solid #586366;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;overflow:hidden}.virus-deploy-ship img{display:block;width:100%;height:40px;object-fit:contain}.virus-deploy-ship strong{font-size:11px;overflow-wrap:anywhere}.virus-deploy-ship small{font-size:10px;color:#b8c2c2;line-height:1.2}.virus-deploy-dialog .virus-deploy-ship[aria-pressed=true]{border-color:#e0b768;box-shadow:inset 0 0 0 1px #9b7336;background:linear-gradient(155deg,#3d3a2b,#172128)}@media(max-width:350px){.virus-deploy-dialog .virus-deploy-ship{padding:4px 2px}.virus-deploy-ship strong{font-size:10px}.virus-deploy-ship img{height:34px}}

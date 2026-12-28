@@ -186,3 +186,17 @@
  .lab-choice-legend[data-engraving-ready] .lab-choice-engraving{visibility:hidden}
  .lab-choice-legend[data-engraving-ready] :is(.lab-choice-name,.lab-choice-hq){opacity:1}
 }
+
+.lab-balances{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important}.lab-balances span{font-size:9px!important}.lab-balances b{font-size:12px!important}.lab-job button[hidden]{display:none!important}
+/* One shared Command ready badge, independent ready marker on Viruses. */
+[data-key=hq][data-virus-ready=true]::after,[data-command=viruses][data-virus-ready=true]::after {
+ content:'1';position:absolute;z-index:2;pointer-events:none;min-width:16px;height:16px;padding:0 2px;box-sizing:border-box;border-radius:8px;
+ background:linear-gradient(#ffdc98,#d79445);color:#241a14;border:1px solid #452b19;
+ box-shadow:0 2px 5px #0a100ed0;font:700 10px/14px system-ui;letter-spacing:0;text-align:center;
+}
+[data-key=hq][data-virus-ready=true]::after{top:1px;right:4px}
+[data-key=hq][data-virus-ready=true][data-research-ready=true]::after{content:'2'}
+[data-command=viruses][data-virus-ready=true]::after{top:50%;right:6px;transform:translateY(-50%)}
+
+/* Compact batch presets: no secondary horizontal overflow on narrow phones. */
+.lab-controls{min-width:0;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.lab-step{min-width:0;max-width:100%;flex-wrap:nowrap}.lab-step button{flex:1 1 0;min-width:0;padding:0 2px;font-size:.9rem}.lab-promotion{margin-bottom:5px}

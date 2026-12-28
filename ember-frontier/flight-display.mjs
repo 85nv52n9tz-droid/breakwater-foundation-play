@@ -15,3 +15,10 @@ export function flightVisualScale(zoom,plan,pose){
  const middle=smooth((zoom-2.15)/1.45)*(1-smooth((zoom-5.35)/.9));
  return base*(1+.055*middle*open);
 }
+
+// Keep dock/door scale exact; slightly larger player silhouettes only above clear airspace.
+export function playerAirframeScale(plan,pose){
+ if(!pose?.visible||pose.inside||!pose.path||!Number.isFinite(pose.rampDistance)||!plan.anchors?.dock)return 1;
+ const d=Math.min(pose.rampDistance,Math.hypot(pose.p[0]-plan.anchors.dock[0],pose.p[1]-plan.anchors.dock[1]));
+ return 1+.12*smooth((d-Math.max(36,(plan.cabin??0)+31))/22);
+}

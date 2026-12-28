@@ -1,4 +1,4 @@
-import {createBoundedDistrictFrames} from './bounded-frame-loader.mjs?rev=district-native-detail-2';
+import {createBoundedDistrictFrames} from './bounded-frame-loader.mjs?rev=district-native-detail-2&cosmetic-realism-v1';
 const earthRoot='assets/earth/', hangarRoot='assets/ashglass/', stillRoot='assets/cosmetics-native/';
 const earthMeta=earthRoot+'earth-sharp-v6.json';
 // Use the exact native map assembly phase length, then its authored idle frames.
@@ -15,7 +15,7 @@ export function doorFrame(ms,count){
  return Math.round(door*(count-1));
 }
 const loadImage=url=>new Promise((resolve,reject)=>{
- const img=new Image();img.decoding='async';img.onload=()=>resolve(img);img.onerror=()=>reject(Error('Preview artwork could not load'));img.src=url;
+ const img=new Image();img.decoding='async';img.onload=()=>resolve(img);img.onerror=()=>reject(Error('Preview artwork could not load'));img.src=/(?:-(?:hq|doors)-sharp|closed|aligned|open|earth-poster-v6)-finish-v2\.webp$/.test(url)?url+'?rev=codex-hangar-v1&cosmetic-realism-v1':url;
 });
 const safe=s=>encodeURIComponent(s);
 const src=(root,name)=>root+safe(name);
@@ -36,7 +36,7 @@ export function makeNativePreview({type,id,name,meta,thumb,motion}){
   const m=type==='hangar'?(id==='breakwater'?await (starter??=json(earthMeta)):meta):null;
   if(!live)throw Error('Preview closed');
   if(type==='hangar'&&!m?.poster)throw Error('Missing native poster');
-  const img=await loadImage(type==='district'?(src(stillRoot,id+'.webp')+'?rev=district-native-detail-2'):src(id==='breakwater'?earthRoot:hangarRoot,m.poster));
+  const img=await loadImage(type==='district'?(src(stillRoot,id+'.webp')+'?rev=district-native-detail-2&cosmetic-realism-v1'):src(id==='breakwater'?earthRoot:hangarRoot,m.poster));
   setStill(img);return img;
  }
  const nativePoster=()=>posterJob??=poster().catch(error=>{posterJob=null;fallback();throw error;});

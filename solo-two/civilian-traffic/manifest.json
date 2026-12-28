@@ -1,0 +1,485 @@
+{
+  "visualOnly": true,
+  "models": [
+    {
+      "id": "van",
+      "name": "Alder Utility Van",
+      "purpose": "enclosed supply and repair van",
+      "rootName": "CIVILIAN_VAN",
+      "asset": "van.glb.gz",
+      "nominalArtScaleMetres": [
+        4.32,
+        1.68,
+        2.03
+      ],
+      "wheelNames": [
+        "WHEEL_VAN_L_FRONT",
+        "WHEEL_VAN_L_REAR",
+        "WHEEL_VAN_R_FRONT",
+        "WHEEL_VAN_R_REAR"
+      ],
+      "wheelRadiusArtMetres": 0.33,
+      "axis": "glTF Y-up +Z front, center ground pivot",
+      "parkedIdle": "Wheels stationary, optional service marker visual only",
+      "rollVisual": "Four native wheel clips; decorative motion only",
+      "draws": 25,
+      "tris": 17354
+    },
+    {
+      "id": "pickup",
+      "name": "Rook Pickup",
+      "purpose": "civilian open-bed utility pickup",
+      "rootName": "CIVILIAN_PICKUP",
+      "asset": "pickup.glb.gz",
+      "nominalArtScaleMetres": [
+        4.5,
+        1.74,
+        1.83
+      ],
+      "wheelNames": [
+        "WHEEL_PICKUP_L_FRONT",
+        "WHEEL_PICKUP_L_REAR",
+        "WHEEL_PICKUP_R_FRONT",
+        "WHEEL_PICKUP_R_REAR"
+      ],
+      "wheelRadiusArtMetres": 0.36,
+      "axis": "glTF Y-up +Z front, center ground pivot",
+      "parkedIdle": "Wheels stationary, optional service marker visual only",
+      "rollVisual": "Four native wheel clips; decorative motion only",
+      "draws": 26,
+      "tris": 16918
+    },
+    {
+      "id": "service",
+      "name": "Pipit Service Rover",
+      "purpose": "compact maintenance vehicle",
+      "rootName": "CIVILIAN_SERVICE",
+      "asset": "service.glb.gz",
+      "nominalArtScaleMetres": [
+        3.19,
+        1.4,
+        1.61
+      ],
+      "wheelNames": [
+        "WHEEL_SERVICE_L_FRONT",
+        "WHEEL_SERVICE_L_REAR",
+        "WHEEL_SERVICE_R_FRONT",
+        "WHEEL_SERVICE_R_REAR"
+      ],
+      "wheelRadiusArtMetres": 0.31,
+      "axis": "glTF Y-up +Z front, center ground pivot",
+      "parkedIdle": "Wheels stationary, optional service marker visual only",
+      "rollVisual": "Four native wheel clips; decorative motion only",
+      "draws": 25,
+      "tris": 16714
+    },
+    {
+      "id": "wagon",
+      "name": "Willow Minibus",
+      "purpose": "shared passenger wagon",
+      "rootName": "CIVILIAN_WAGON",
+      "asset": "wagon.glb.gz",
+      "nominalArtScaleMetres": [
+        5.07,
+        1.82,
+        2.2
+      ],
+      "wheelNames": [
+        "WHEEL_WAGON_L_FRONT",
+        "WHEEL_WAGON_L_REAR",
+        "WHEEL_WAGON_R_FRONT",
+        "WHEEL_WAGON_R_REAR"
+      ],
+      "wheelRadiusArtMetres": 0.36,
+      "axis": "glTF Y-up +Z front, center ground pivot",
+      "parkedIdle": "Wheels stationary, optional service marker visual only",
+      "rollVisual": "Four native wheel clips; decorative motion only",
+      "draws": 26,
+      "tris": 17942
+    },
+    {
+      "id": "recovery",
+      "name": "Marten Recovery Hauler",
+      "purpose": "civilian recovery and workshop hauler",
+      "rootName": "CIVILIAN_RECOVERY",
+      "asset": "recovery.glb.gz",
+      "nominalArtScaleMetres": [
+        4.7,
+        1.79,
+        2.04
+      ],
+      "wheelNames": [
+        "WHEEL_RECOVERY_L_FRONT",
+        "WHEEL_RECOVERY_L_REAR",
+        "WHEEL_RECOVERY_R_FRONT",
+        "WHEEL_RECOVERY_R_REAR"
+      ],
+      "wheelRadiusArtMetres": 0.37,
+      "axis": "glTF Y-up +Z front, center ground pivot",
+      "parkedIdle": "Wheels stationary, optional service marker visual only",
+      "rollVisual": "Four native wheel clips; decorative motion only",
+      "draws": 26,
+      "tris": 17298
+    },
+    {
+      "id": "cairn",
+      "name": "Cairn Compact",
+      "purpose": "compact courier car",
+      "rootName": "CIVILIAN_CAIRN",
+      "asset": "cairn.glb.gz",
+      "nominalArtScaleMetres": [
+        3.65,
+        1.55,
+        1.48
+      ],
+      "wheelNames": [
+        "WHEEL_CAIRN_L_FRONT",
+        "WHEEL_CAIRN_L_REAR",
+        "WHEEL_CAIRN_R_FRONT",
+        "WHEEL_CAIRN_R_REAR"
+      ],
+      "wheelRadiusArtMetres": 0.3,
+      "axis": "glTF Y-up +Z front, center ground pivot",
+      "parkedIdle": "Wheels stationary, optional service marker visual only",
+      "rollVisual": "Four native wheel clips; decorative motion only",
+      "draws": 25,
+      "tris": 16822
+    },
+    {
+      "id": "bracken",
+      "name": "Bracken Farm Utility",
+      "purpose": "farm utility with tool rack",
+      "rootName": "CIVILIAN_BRACKEN",
+      "asset": "bracken.glb.gz",
+      "nominalArtScaleMetres": [
+        4.1,
+        1.65,
+        1.85
+      ],
+      "wheelNames": [
+        "WHEEL_BRACKEN_L_FRONT",
+        "WHEEL_BRACKEN_L_REAR",
+        "WHEEL_BRACKEN_R_FRONT",
+        "WHEEL_BRACKEN_R_REAR"
+      ],
+      "wheelRadiusArtMetres": 0.37,
+      "axis": "glTF Y-up +Z front, center ground pivot",
+      "parkedIdle": "Wheels stationary, optional service marker visual only",
+      "rollVisual": "Four native wheel clips; decorative motion only",
+      "draws": 26,
+      "tris": 17082
+    },
+    {
+      "id": "sable",
+      "name": "Sable Courier",
+      "purpose": "postal courier cargo pod",
+      "rootName": "CIVILIAN_SABLE",
+      "asset": "sable.glb.gz",
+      "nominalArtScaleMetres": [
+        4.2,
+        1.72,
+        1.92
+      ],
+      "wheelNames": [
+        "WHEEL_SABLE_L_FRONT",
+        "WHEEL_SABLE_L_REAR",
+        "WHEEL_SABLE_R_FRONT",
+        "WHEEL_SABLE_R_REAR"
+      ],
+      "wheelRadiusArtMetres": 0.32,
+      "axis": "glTF Y-up +Z front, center ground pivot",
+      "parkedIdle": "Wheels stationary, optional service marker visual only",
+      "rollVisual": "Four native wheel clips; decorative motion only",
+      "draws": 25,
+      "tris": 17462
+    },
+    {
+      "id": "briar",
+      "name": "Briar Field Clinic",
+      "purpose": "medical assistance van",
+      "rootName": "CIVILIAN_BRIAR",
+      "asset": "briar.glb.gz",
+      "nominalArtScaleMetres": [
+        5.5,
+        1.9,
+        2.45
+      ],
+      "wheelNames": [
+        "WHEEL_BRIAR_L_FRONT",
+        "WHEEL_BRIAR_L_REAR",
+        "WHEEL_BRIAR_R_FRONT",
+        "WHEEL_BRIAR_R_REAR"
+      ],
+      "wheelRadiusArtMetres": 0.36,
+      "axis": "glTF Y-up +Z front, center ground pivot",
+      "parkedIdle": "Wheels stationary, optional service marker visual only",
+      "rollVisual": "Four native wheel clips; decorative motion only",
+      "draws": 25,
+      "tris": 17678
+    },
+    {
+      "id": "thorn",
+      "name": "Thorn Tow Truck",
+      "purpose": "recovery tow rig",
+      "rootName": "CIVILIAN_THORN",
+      "asset": "thorn.glb.gz",
+      "nominalArtScaleMetres": [
+        5.25,
+        1.92,
+        2.1
+      ],
+      "wheelNames": [
+        "WHEEL_THORN_L_FRONT",
+        "WHEEL_THORN_L_REAR",
+        "WHEEL_THORN_R_FRONT",
+        "WHEEL_THORN_R_REAR"
+      ],
+      "wheelRadiusArtMetres": 0.39,
+      "axis": "glTF Y-up +Z front, center ground pivot",
+      "parkedIdle": "Wheels stationary, optional service marker visual only",
+      "rollVisual": "Four native wheel clips; decorative motion only",
+      "draws": 26,
+      "tris": 17442
+    },
+    {
+      "id": "alderflat",
+      "name": "Alder Flatbed",
+      "purpose": "flatbed with material racks",
+      "rootName": "CIVILIAN_ALDERFLAT",
+      "asset": "alderflat.glb.gz",
+      "nominalArtScaleMetres": [
+        5.75,
+        2.0,
+        2.08
+      ],
+      "wheelNames": [
+        "WHEEL_ALDERFLAT_L_FRONT",
+        "WHEEL_ALDERFLAT_L_REAR",
+        "WHEEL_ALDERFLAT_R_FRONT",
+        "WHEEL_ALDERFLAT_R_REAR"
+      ],
+      "wheelRadiusArtMetres": 0.39,
+      "axis": "glTF Y-up +Z front, center ground pivot",
+      "parkedIdle": "Wheels stationary, optional service marker visual only",
+      "rollVisual": "Four native wheel clips; decorative motion only",
+      "draws": 26,
+      "tris": 17854
+    },
+    {
+      "id": "moss",
+      "name": "Moss Tanker",
+      "purpose": "water tanker",
+      "rootName": "CIVILIAN_MOSS",
+      "asset": "moss.glb.gz",
+      "nominalArtScaleMetres": [
+        5.5,
+        1.94,
+        2.1
+      ],
+      "wheelNames": [
+        "WHEEL_MOSS_L_FRONT",
+        "WHEEL_MOSS_L_REAR",
+        "WHEEL_MOSS_R_FRONT",
+        "WHEEL_MOSS_R_REAR"
+      ],
+      "wheelRadiusArtMetres": 0.39,
+      "axis": "glTF Y-up +Z front, center ground pivot",
+      "parkedIdle": "Wheels stationary, optional service marker visual only",
+      "rollVisual": "Four native wheel clips; decorative motion only",
+      "draws": 26,
+      "tris": 17286
+    },
+    {
+      "id": "reed",
+      "name": "Reed Minicoach",
+      "purpose": "settlement bus",
+      "rootName": "CIVILIAN_REED",
+      "asset": "reed.glb.gz",
+      "nominalArtScaleMetres": [
+        6.05,
+        1.92,
+        2.27
+      ],
+      "wheelNames": [
+        "WHEEL_REED_L_FRONT",
+        "WHEEL_REED_L_REAR",
+        "WHEEL_REED_R_FRONT",
+        "WHEEL_REED_R_REAR"
+      ],
+      "wheelRadiusArtMetres": 0.37,
+      "axis": "glTF Y-up +Z front, center ground pivot",
+      "parkedIdle": "Wheels stationary, optional service marker visual only",
+      "rollVisual": "Four native wheel clips; decorative motion only",
+      "draws": 26,
+      "tris": 18278
+    },
+    {
+      "id": "silt",
+      "name": "Silt Tipper",
+      "purpose": "scrap tipper truck",
+      "rootName": "CIVILIAN_SILT",
+      "asset": "silt.glb.gz",
+      "nominalArtScaleMetres": [
+        5.2,
+        1.98,
+        2.04
+      ],
+      "wheelNames": [
+        "WHEEL_SILT_L_FRONT",
+        "WHEEL_SILT_L_REAR",
+        "WHEEL_SILT_R_FRONT",
+        "WHEEL_SILT_R_REAR"
+      ],
+      "wheelRadiusArtMetres": 0.4,
+      "axis": "glTF Y-up +Z front, center ground pivot",
+      "parkedIdle": "Wheels stationary, optional service marker visual only",
+      "rollVisual": "Four native wheel clips; decorative motion only",
+      "draws": 26,
+      "tris": 17258
+    },
+    {
+      "id": "heath",
+      "name": "Heath Scout Buggy",
+      "purpose": "light open survey truck",
+      "rootName": "CIVILIAN_HEATH",
+      "asset": "heath.glb.gz",
+      "nominalArtScaleMetres": [
+        3.7,
+        1.58,
+        1.69
+      ],
+      "wheelNames": [
+        "WHEEL_HEATH_L_FRONT",
+        "WHEEL_HEATH_L_REAR",
+        "WHEEL_HEATH_R_FRONT",
+        "WHEEL_HEATH_R_REAR"
+      ],
+      "wheelRadiusArtMetres": 0.38,
+      "axis": "glTF Y-up +Z front, center ground pivot",
+      "parkedIdle": "Wheels stationary, optional service marker visual only",
+      "rollVisual": "Four native wheel clips; decorative motion only",
+      "draws": 25,
+      "tris": 16798
+    },
+    {
+      "id": "granite",
+      "name": "Granite Workshop",
+      "purpose": "mobile repair workshop",
+      "rootName": "CIVILIAN_GRANITE",
+      "asset": "granite.glb.gz",
+      "nominalArtScaleMetres": [
+        5.56,
+        2.0,
+        2.57
+      ],
+      "wheelNames": [
+        "WHEEL_GRANITE_L_FRONT",
+        "WHEEL_GRANITE_L_REAR",
+        "WHEEL_GRANITE_R_FRONT",
+        "WHEEL_GRANITE_R_REAR"
+      ],
+      "wheelRadiusArtMetres": 0.39,
+      "axis": "glTF Y-up +Z front, center ground pivot",
+      "parkedIdle": "Wheels stationary, optional service marker visual only",
+      "rollVisual": "Four native wheel clips; decorative motion only",
+      "draws": 25,
+      "tris": 18002
+    },
+    {
+      "id": "lark",
+      "name": "Lark Camper",
+      "purpose": "civilian family camper",
+      "rootName": "CIVILIAN_LARK",
+      "asset": "lark.glb.gz",
+      "nominalArtScaleMetres": [
+        5.1,
+        1.88,
+        2.31
+      ],
+      "wheelNames": [
+        "WHEEL_LARK_L_FRONT",
+        "WHEEL_LARK_L_REAR",
+        "WHEEL_LARK_R_FRONT",
+        "WHEEL_LARK_R_REAR"
+      ],
+      "wheelRadiusArtMetres": 0.35,
+      "axis": "glTF Y-up +Z front, center ground pivot",
+      "parkedIdle": "Wheels stationary, optional service marker visual only",
+      "rollVisual": "Four native wheel clips; decorative motion only",
+      "draws": 26,
+      "tris": 18158
+    },
+    {
+      "id": "gorse",
+      "name": "Gorse Crane Carrier",
+      "purpose": "civil engineering crane truck",
+      "rootName": "CIVILIAN_GORSE",
+      "asset": "gorse.glb.gz",
+      "nominalArtScaleMetres": [
+        5.75,
+        2.1,
+        2.3
+      ],
+      "wheelNames": [
+        "WHEEL_GORSE_L_FRONT",
+        "WHEEL_GORSE_L_REAR",
+        "WHEEL_GORSE_R_FRONT",
+        "WHEEL_GORSE_R_REAR"
+      ],
+      "wheelRadiusArtMetres": 0.4,
+      "axis": "glTF Y-up +Z front, center ground pivot",
+      "parkedIdle": "Wheels stationary, optional service marker visual only",
+      "rollVisual": "Four native wheel clips; decorative motion only",
+      "draws": 26,
+      "tris": 17078
+    },
+    {
+      "id": "flax",
+      "name": "Flax Harvest Truck",
+      "purpose": "covered harvest cargo bed",
+      "rootName": "CIVILIAN_FLAX",
+      "asset": "flax.glb.gz",
+      "nominalArtScaleMetres": [
+        5.35,
+        1.95,
+        2.1
+      ],
+      "wheelNames": [
+        "WHEEL_FLAX_L_FRONT",
+        "WHEEL_FLAX_L_REAR",
+        "WHEEL_FLAX_R_FRONT",
+        "WHEEL_FLAX_R_REAR"
+      ],
+      "wheelRadiusArtMetres": 0.38,
+      "axis": "glTF Y-up +Z front, center ground pivot",
+      "parkedIdle": "Wheels stationary, optional service marker visual only",
+      "rollVisual": "Four native wheel clips; decorative motion only",
+      "draws": 26,
+      "tris": 17126
+    },
+    {
+      "id": "pebble",
+      "name": "Pebble Parcel Wagon",
+      "purpose": "small civilian station wagon",
+      "rootName": "CIVILIAN_PEBBLE",
+      "asset": "pebble.glb.gz",
+      "nominalArtScaleMetres": [
+        4.25,
+        1.67,
+        1.86
+      ],
+      "wheelNames": [
+        "WHEEL_PEBBLE_L_FRONT",
+        "WHEEL_PEBBLE_L_REAR",
+        "WHEEL_PEBBLE_R_FRONT",
+        "WHEEL_PEBBLE_R_REAR"
+      ],
+      "wheelRadiusArtMetres": 0.33,
+      "axis": "glTF Y-up +Z front, center ground pivot",
+      "parkedIdle": "Wheels stationary, optional service marker visual only",
+      "rollVisual": "Four native wheel clips; decorative motion only",
+      "draws": 26,
+      "tris": 17806
+    }
+  ]
+}

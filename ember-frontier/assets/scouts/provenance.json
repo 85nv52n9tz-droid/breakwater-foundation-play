@@ -1,0 +1,59 @@
+{
+  "sourceCommit": "277ced7",
+  "models": [
+    {
+      "variant": 1,
+      "sourceModel": "Siltstep Protection Relay",
+      "sourceGitBlob": "ecac159ed928f15308d521a6de67bb064ed4c152",
+      "sourceSHA256": "f8fd6b2d244b1868452019b5e6d4d7cfde7cdda151f9a0e086f99b33e91137c6",
+      "vertices": 15749,
+      "triangles": 15784,
+      "meshBytes": 134003
+    },
+    {
+      "variant": 2,
+      "sourceModel": "Quartz Relay",
+      "sourceGitBlob": "9d5c9c58f0cdb2d307009060f6c2cee2158537d7",
+      "sourceSHA256": "305196650f8171f51d40293e9efa9e13d22e3b76e8394370634f8d4b6e25e6d7",
+      "vertices": 19089,
+      "triangles": 18552,
+      "meshBytes": 159909
+    },
+    {
+      "variant": 3,
+      "sourceModel": "West Static Relay",
+      "sourceGitBlob": "2a842ad0c28c3271cd4d82ee15127604a1f517c9",
+      "sourceSHA256": "e11a58d0e319111abaf89a1b18bc736e125fc16d4a9e5d8a982be80b628fce56",
+      "vertices": 22517,
+      "triangles": 22920,
+      "meshBytes": 191629
+    },
+    {
+      "variant": 4,
+      "sourceModel": "Ossuary Service Relay",
+      "sourceGitBlob": "585bfea546be1d3304fd07d82d9bed43a33c1fad",
+      "sourceSHA256": "5e3fff2a2970994de0ead5f67d54bd9b434803a4f01d7489f1f597bffb265f26",
+      "vertices": 25749,
+      "triangles": 25536,
+      "meshBytes": 213789
+    },
+    {
+      "variant": 5,
+      "sourceModel": "Morrow Runoff Relay",
+      "sourceGitBlob": "764ed91298cdde4e160708f597db1c4a8a755293",
+      "sourceSHA256": "44926809c54be141f1e91a8fe05a606e3443ed78e2b1078e17072580ccbd675e",
+      "vertices": 32931,
+      "triangles": 31568,
+      "meshBytes": 262233
+    },
+    {
+      "variant": 6,
+      "sourceModel": "Reliquary Pillars Relay",
+      "sourceGitBlob": "b5c3f586f440c422e5e5625cdaf0cd300e5d86b9",
+      "sourceSHA256": "e7d506db8b44fc2b218ab1f7b7425726ded1d29672e4968071931003397e611f",
+      "vertices": 48789,
+      "triangles": 45980,
+      "meshBytes": 375941
+    }
+  ]
+}

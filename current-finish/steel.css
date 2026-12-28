@@ -1,0 +1,65 @@
+/* Shared material library. All imagery is relative to this file. */
+@font-face {
+ font-family: Yard;
+ src: url(../ember-frontier/assets/fleet-ui/bebas-neue-latin.woff) format("woff");
+ font-display: swap;
+}
+:root {
+ --bw-paper:#f3e8cc;
+ --bw-ink:#10191d;
+ --bw-line:#566569;
+ --bw-brass:#dfb578;
+ --bw-signal:#92d4c6;
+ --bw-rule:url(rule.svg) center bottom / 120px 6px repeat-x;
+ --bw-casing:linear-gradient(125deg,#39464b 0%,#202c31 19%,#142025 66%,#222d31);
+ --bw-inset:linear-gradient(110deg,#0f191e,#18262b);
+ --bw-edge:inset 0 1px #b7c2bf55,inset 0 -2px #070d10,0 3px 7px #03080980;
+ --bw-face:linear-gradient(#3c494d,#263339 52%,#202c31);
+ --bw-title:400 21px/1.1 Yard,sans-serif;
+}
+body :is(button,a,summary) {touch-action:manipulation}
+body :is(button,a):active:not(:disabled) {filter:brightness(1.17)}
+body :is(progress,input[type=range]) {accent-color:var(--bw-signal)}
+body :is(.dock-screen,.lab-well,.res-board,.res-detail,.res-job,
+ .profile-panel,.vbh-film__detail,#cosmetics-cabinet,#fleet-drawer,
+ #salvage-panel,#gate,#complete,#ashglass-panel) {
+ background:var(--bw-casing);
+ border:1px solid #798486;
+ border-radius:6px;
+ color:var(--bw-paper);
+ box-shadow:var(--bw-edge),0 0 0 2px #0c1316;
+}
+body :is(.dock-screen-head,.vip-head,.cosmetics-head,.fleet-heading) {
+ background:var(--bw-rule),linear-gradient(108deg,#35454a,#202e33 62%,#26373b);
+ border:0;
+ border-radius:2px;
+ box-shadow:inset 0 1px #8b9a9955;
+ padding-bottom:10px;
+}
+body :is(.dock-screen-tray,.vip-well,.hub-info,.cosmetic-card,.hub-identity,
+ .fleet-row,.fleet-flight-row,.fleet-vip-section,.siege-telemetry>*,.siege-tracks>*) {
+ background:linear-gradient(115deg,#26353a,#19262b 75%);
+ border:0;
+ border-top:1px solid var(--bw-line);
+ border-radius:2px;
+ box-shadow:0 1px #0a1114;
+ color:var(--bw-paper);
+}
+body :is(.lab-back,.res-back,.hub-small,.hub-plate,.vip-fleet-link,.vbh-film__close,
+ .cosmetics-nav button,.fleet-tabs button,.fleet-collection-group,#salvage-close,#replay) {
+ background:var(--bw-face);
+ border:1px solid #637174;
+ border-radius:3px;
+ box-shadow:var(--bw-edge);
+ color:var(--bw-paper);
+ min-height:44px;
+}
+body :is(.fleet-tabs,.fleet-collection-groups,.cosmetics-nav,.vip-rank-select,.profile-tabs,.hub-section-keys) button[aria-pressed=true] {
+ border-color:var(--bw-brass);
+ box-shadow:inset 0 -3px var(--bw-brass),inset 0 2px 6px #080f12;
+}
+body :is(.profile-panel,.dock-screen,#fleet-content,.cosmetics-body,#research,#viruses) {
+ scrollbar-color:#64777a #121e22;
+ scrollbar-width:thin;
+ overscroll-behavior:contain;
+}

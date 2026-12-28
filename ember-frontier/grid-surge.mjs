@@ -1,5 +1,5 @@
 import {drawSurgeImpact,surgeTexture} from './surge-impact.mjs?rev=6';
-// Visual-only fictional grid retaliation. No combat, inventory or ship mutations.
+// Fictional grid retaliation presentation. Campaign owns all combat, inventory and ship mutations.
 export function formatSurgeEta(seconds){
  const s=Math.max(0,Math.ceil(seconds));
  return s>=60?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:`${s}s`;
@@ -40,6 +40,14 @@ export function createGridSurges({storage,home,now=()=>Date.now()}){
   const surge={id,name,source,tier,rebootAt,start,arrival:start+surgeFlightMs(source,home)};
   data.surges.push(surge);save();return surge;
  }
+ function ensureWave(w,{id,name,u,v,height}){
+  if(!w||!Number.isFinite(w.impactAt)||w.impactAt+IMPACT_MS<=now())return null;
+  const existing=data.surges.find(s=>s.id===id&&s.arrival===w.impactAt);
+  if(existing)return existing;
+  const source={u,v,height},arrival=w.impactAt,start=arrival-surgeFlightMs(source,home);
+  const surge={id,name,source,tier:w.cycle,rebootAt:start-RETALIATION_CHARGE_MS,start,arrival,waveId:w.id};
+  data.repeat[id]=Math.max(data.repeat[id]??0,w.cycle);data.surges.push(surge);save();return surge;
+ }
  function frames(){
   const t=now(),keep=data.surges.filter(s=>s.arrival+IMPACT_MS>t);
   if(keep.length!==data.surges.length){data.surges=keep;paths.clear();save();}
@@ -56,7 +64,7 @@ export function createGridSurges({storage,home,now=()=>Date.now()}){
   const t=now();
   return data.surges.some(s=>s.id===id&&t>=(s.rebootAt??s.start)&&t<s.arrival);
  }
- return {strike,frames,nextTier,locksSupport};
+ return {strike,ensureWave,frames,nextTier,locksSupport};
 }
 
 // Lift vertically. Match the climb slope at the point where the flight starts

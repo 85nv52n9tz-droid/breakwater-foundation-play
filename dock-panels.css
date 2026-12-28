@@ -46,7 +46,7 @@
 .dock-screen-link{display:flex;align-items:center;gap:7px;min-height:48px;color:#f0dfba;text-decoration:none;min-width:0}
 .dock-screen-link img{width:40px;height:40px;object-fit:contain}
 .dock-screen-muted{color:#c6cdbb;font:13px/1.35 system-ui,sans-serif}
-.station .dock{grid-template-columns:repeat(9,minmax(0,1fr))}
+.station .dock{grid-template-columns:repeat(8,minmax(0,1fr))}
 @media(max-width:360px){.dock-screen h1{font-size:26px}.dock-screen-tray{padding:8px}.dock-screen-list li,.dock-data-row{font-size:13px}}
 /* Operations: etched flight list with replaceable seven-segment digits, not replaceable controls. */
 .dock-ops-flights li{gap:6px;min-width:0;min-height:37px;padding:3px 4px 3px 6px}
@@ -72,3 +72,34 @@
 .dock-nano-cradled{width:31px;height:29px;flex:none;position:relative;display:block}
 .dock-nano-reserve-list .dock-nano-cradled img{position:absolute;left:5px;top:0;width:21px;height:22px}
 .dock-nano-reserve-list .dock-nano-cradled .dock-nano-cradle{left:0;top:auto;bottom:0;width:31px;height:20px}
+.packet-tabs{display:flex;gap:6px;margin-bottom:7px}
+.packet-tabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;min-height:35px;background:linear-gradient(#303e35,#15251f);border:1px solid #81917d;color:#d7e1c9;font:700 12px/1.2 system-ui,sans-serif;border-radius:4px}
+.packet-tabs button[aria-pressed=true]{background:linear-gradient(#826c43,#493d29);color:#fff0c8;border-color:#d0ad72}
+.packet-tabs button b{font-size:10px;color:#f6d9a1}
+.locker-grid{list-style:none;display:grid;gap:5px;margin:0;padding:0}
+.locker-item{display:grid;grid-template-columns:48px minmax(0,1fr) 25px;gap:7px;align-items:center;background:#12241e;border:1px solid #788c7166;padding:5px;border-radius:3px;color:#e6dcca}
+.locker-item img{width:48px;height:48px;object-fit:contain}
+.locker-item div{display:grid;gap:3px;overflow-wrap:anywhere}.locker-item small{font-size:11px;line-height:1.2;color:#a6bcac}
+.locker-owned{justify-self:center;color:#f1d69a;font:700 12px system-ui,sans-serif}
+
+/* Compact real route shortcuts; no duplicate pages. */
+#ops .ops-shortcuts{display:grid;gap:4px}
+#ops .ops-shortcuts .dock-screen-link{border:1px solid #7e8a8d;background:linear-gradient(140deg,#36454b,#1c2a30);padding:4px 8px;box-shadow:inset 0 1px #c2b68b35}
+#ops .ops-shortcuts .dock-screen-link:focus-visible{outline:2px solid #e8c786;outline-offset:1px}
+#nano{overflow-x:hidden;overflow-y:auto;touch-action:pan-y}
+#nano .dock-screen-stack,#nano .sector2-wrap,#nano .dock-screen-tray{min-width:0;grid-template-columns:minmax(0,1fr);max-width:100%;box-sizing:border-box}
+#nano .dock-screen-list li{min-width:0;flex-wrap:wrap}
+#nano .dock-screen-list strong{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0;text-align:right}
+#nano .sector2-wrap select{width:100%;min-width:0}
+#events .weekly-entry{border:1px solid #9b825f;background:#192925a0;padding:8px;display:grid;gap:5px}
+#events .weekly-entry button{width:100%}
+
+#events .dock-screen-stack:has([data-weekly-view])>.siege-feature,
+#events .siege-panel-body:has([data-weekly-view])>:not([data-sector3]){display:none}
+#events [data-weekly-view]{display:grid;gap:6px}
+
+/* Side operations: phone-sized actionable details instead of a disabled status control. */
+#events .side-operation-ledger li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px;min-width:0}
+#events .side-operation-ledger li>div{min-width:0;grid-row:span 2}
+#events .side-operation-ledger button{min-height:38px;white-space:normal}
+#events [data-weekly-view="side-detail"] .dock-screen-link{display:block;margin:.4rem 0;padding:.6rem 1rem;text-align:center}

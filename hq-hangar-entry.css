@@ -13,3 +13,12 @@
 #foundation-hq-hangar .hq-hangar-movie{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent;display:block}
 #foundation-hq-hangar .hq-hangar-loop[hidden]{display:none}
 @media (max-width:650px) and (orientation:portrait){#foundation-hq-hangar .hq-hangar-movie{object-fit:cover}}
+/* The overlay is scaled and cropped exactly like the approved static/idle room. */
+.hq-station-hotspots{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:visible}
+.hq-station-hit{position:absolute;border:1px solid transparent;background:transparent;pointer-events:auto;cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;border-radius:5px;-webkit-tap-highlight-color:transparent}
+.hq-station-hit:is(:hover,:focus-visible,:active){border-color:#a7c1ab99;background:#a7c1ab0d}
+.hq-station-label,.hq-station-level{color:#f5e5bd;background:#10201eea;border:1px solid #91a39188;max-width:100%;text-align:center;line-height:1.13;padding:3px 4px;border-radius:3px;font:700 clamp(10px,2.8vw,13px)/1.2 system-ui,sans-serif;box-shadow:0 2px 3px #0008}
+.hq-station-level{font-size:10px;background:#172b23;border-color:#638478}
+.hq-station-hit[data-active=true] .hq-station-level{border-color:#dfc173;color:#ffe4a1;background:#534321}
+
+#foundation-hq-hangar .hq-hangar-native{pointer-events:none}

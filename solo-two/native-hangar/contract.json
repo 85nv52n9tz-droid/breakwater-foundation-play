@@ -1,0 +1,705 @@
+{
+  "asset": "ridgegate-v3-operations-runtime.glb.gz",
+  "sourceSHA256": "21b6d0b91492083ea9b06b31b29461e55d7755cab3d75ed03c61d8d4bb38d279",
+  "sourceGzipSHA256": "10960129bb9e9b3fe1d10f1f3cfd59563b26b2647510a39cae7faf1c75c08026",
+  "nativeTriangles": 114220,
+  "nativeBatches": 26,
+  "sourceObjects": 1455,
+  "sourceTextureCount": 40,
+  "room": {
+    "width": 11.18,
+    "depth": 13.12,
+    "stationNames": [
+      "CELL CHARGER | energy production",
+      "PAYLOAD WORKSHOP | virus station",
+      "SIGNAL RELAY | data production",
+      "SALVAGE FABRICATOR | resource production",
+      "COMMAND DESK | central control island"
+    ],
+    "outerGateCenter": [
+      2.236,
+      1.88,
+      -15.58
+    ],
+    "outerGateWidth": 6.36,
+    "opsDoorCenter": [
+      2.236,
+      1.88,
+      -6.56
+    ],
+    "opsDoorWidth": 3.01,
+    "allDoorsOpen": true
+  },
+  "sourceRouteClearance": 0.15349960327148438,
+  "sourceRouteSamples": 465,
+  "sourceRouteIntersectionCount": 0,
+  "waypoints": [
+    {
+      "t": 0.0,
+      "position": [
+        2.2,
+        4.7,
+        -20.0
+      ],
+      "target": [
+        2.236,
+        2.3,
+        -9.1
+      ],
+      "horizontalFov": 81.20258929000894,
+      "sourceTime": 0.58
+    },
+    {
+      "t": 0.11633663366336636,
+      "position": [
+        -0.45,
+        1.96,
+        -16.72
+      ],
+      "target": [
+        -0.62,
+        1.8,
+        -10.4
+      ],
+      "horizontalFov": 90.0,
+      "sourceTime": 1.05
+    },
+    {
+      "t": 0.22772277227722773,
+      "position": [
+        -0.68,
+        1.8,
+        -14.98
+      ],
+      "target": [
+        -0.7,
+        1.86,
+        -9.0
+      ],
+      "horizontalFov": 93.27315408323344,
+      "sourceTime": 1.5
+    },
+    {
+      "t": 0.38613861386138615,
+      "position": [
+        -0.72,
+        1.81,
+        -8.3
+      ],
+      "target": [
+        -0.72,
+        1.8,
+        -6.99
+      ],
+      "horizontalFov": 94.63412477174265,
+      "sourceTime": 2.14
+    },
+    {
+      "t": 0.4554455445544554,
+      "position": [
+        -0.72,
+        1.81,
+        -6.98
+      ],
+      "target": [
+        1.75,
+        1.8,
+        -6.98
+      ],
+      "horizontalFov": 94.63412477174265,
+      "sourceTime": 2.42
+    },
+    {
+      "t": 0.5445544554455445,
+      "position": [
+        1.72,
+        1.81,
+        -6.98
+      ],
+      "target": [
+        1.85,
+        1.81,
+        -3.18
+      ],
+      "horizontalFov": 94.291048709794,
+      "sourceTime": 2.78
+    },
+    {
+      "t": 0.6237623762376238,
+      "position": [
+        1.86,
+        1.81,
+        -5.43
+      ],
+      "target": [
+        1.92,
+        1.81,
+        2.0
+      ],
+      "horizontalFov": 94.63412477174265,
+      "sourceTime": 3.1
+    },
+    {
+      "t": 0.7623762376237624,
+      "position": [
+        1.92,
+        1.81,
+        2.6
+      ],
+      "target": [
+        1.2,
+        1.82,
+        5.9
+      ],
+      "horizontalFov": 96.73292132685961,
+      "sourceTime": 3.66
+    },
+    {
+      "t": 0.8465346534653465,
+      "position": [
+        0.56,
+        1.81,
+        5.84
+      ],
+      "target": [
+        -3.4,
+        1.81,
+        5.6
+      ],
+      "horizontalFov": 98.90234800577313,
+      "sourceTime": 4.0
+    },
+    {
+      "t": 0.9504950495049505,
+      "position": [
+        0,
+        1.81,
+        6.32
+      ],
+      "target": [
+        0.18,
+        1.85,
+        -3.6
+      ],
+      "horizontalFov": 98.90234800577313,
+      "sourceTime": 4.42
+    },
+    {
+      "t": 1.0,
+      "position": [
+        0,
+        1.81,
+        6.32
+      ],
+      "target": [
+        0.18,
+        1.85,
+        -3.6
+      ],
+      "horizontalFov": 98.90234800577313,
+      "sourceTime": 4.62
+    }
+  ],
+  "ship": {
+    "position": [
+      2.235999822616577,
+      0.7527002692222595,
+      -10.180000305175781
+    ],
+    "scale": 0.43,
+    "yaw": 0,
+    "sourceSHA256": "867b6ffb21a899209f85c69655aaa91947485c9f5a5165f6cab8c5c027b26fe2"
+  },
+  "lights": [
+    {
+      "type": "hemi",
+      "color": [
+        0.84,
+        0.9,
+        1.0
+      ],
+      "ground": "#30251c",
+      "intensity": 0.35
+    },
+    {
+      "type": "ambient",
+      "color": [
+        0.85,
+        0.88,
+        0.92
+      ],
+      "intensity": 0.16
+    },
+    {
+      "type": "spot",
+      "position": [
+        -2.7090001106262207,
+        4.230000019073486,
+        2.869999885559082
+      ],
+      "target": [
+        -1.3950328826904297,
+        0.45197248458862305,
+        2.8699992299079895
+      ],
+      "color": [
+        1.0,
+        0.8700000047683716,
+        0.6600000262260437
+      ],
+      "intensity": 89.23200317382813,
+      "distance": 14,
+      "angle": 1.02,
+      "penumbra": 0.72,
+      "decay": 2,
+      "shadow": false,
+      "sourceEnergyWatts": 171.60000610351562,
+      "sourceName": "Actual warm overhead work light"
+    },
+    {
+      "type": "spot",
+      "position": [
+        2.7090001106262207,
+        4.230000019073486,
+        2.869999885559082
+      ],
+      "target": [
+        1.3950328826904297,
+        0.45197248458862305,
+        2.8699992299079895
+      ],
+      "color": [
+        1.0,
+        0.8700000047683716,
+        0.6600000262260437
+      ],
+      "intensity": 89.23200317382813,
+      "distance": 14,
+      "angle": 1.02,
+      "penumbra": 0.72,
+      "decay": 2,
+      "shadow": false,
+      "sourceEnergyWatts": 171.60000610351562,
+      "sourceName": "Actual warm overhead work light.001"
+    },
+    {
+      "type": "spot",
+      "position": [
+        -2.7090001106262207,
+        4.230000019073486,
+        -0.0
+      ],
+      "target": [
+        -1.3950328826904297,
+        0.45197248458862305,
+        -6.556510925292969e-07
+      ],
+      "color": [
+        1.0,
+        0.8700000047683716,
+        0.6600000262260437
+      ],
+      "intensity": 89.23200317382813,
+      "distance": 14,
+      "angle": 1.02,
+      "penumbra": 0.72,
+      "decay": 2,
+      "shadow": false,
+      "sourceEnergyWatts": 171.60000610351562,
+      "sourceName": "Actual warm overhead work light.002"
+    },
+    {
+      "type": "spot",
+      "position": [
+        2.7090001106262207,
+        4.230000019073486,
+        -0.0
+      ],
+      "target": [
+        1.3950328826904297,
+        0.45197248458862305,
+        -6.556510925292969e-07
+      ],
+      "color": [
+        1.0,
+        0.8700000047683716,
+        0.6600000262260437
+      ],
+      "intensity": 89.23200317382813,
+      "distance": 14,
+      "angle": 1.02,
+      "penumbra": 0.72,
+      "decay": 2,
+      "shadow": true,
+      "sourceEnergyWatts": 171.60000610351562,
+      "sourceName": "Actual warm overhead work light.003"
+    },
+    {
+      "type": "spot",
+      "position": [
+        -2.7090001106262207,
+        4.230000019073486,
+        -2.869999885559082
+      ],
+      "target": [
+        -1.3950328826904297,
+        0.45197248458862305,
+        -2.8700005412101746
+      ],
+      "color": [
+        1.0,
+        0.8700000047683716,
+        0.6600000262260437
+      ],
+      "intensity": 89.23200317382813,
+      "distance": 14,
+      "angle": 1.02,
+      "penumbra": 0.72,
+      "decay": 2,
+      "shadow": false,
+      "sourceEnergyWatts": 171.60000610351562,
+      "sourceName": "Actual warm overhead work light.004"
+    },
+    {
+      "type": "spot",
+      "position": [
+        2.7090001106262207,
+        4.230000019073486,
+        -2.869999885559082
+      ],
+      "target": [
+        1.3950328826904297,
+        0.45197248458862305,
+        -2.8700005412101746
+      ],
+      "color": [
+        1.0,
+        0.8700000047683716,
+        0.6600000262260437
+      ],
+      "intensity": 89.23200317382813,
+      "distance": 14,
+      "angle": 1.02,
+      "penumbra": 0.72,
+      "decay": 2,
+      "shadow": false,
+      "sourceEnergyWatts": 171.60000610351562,
+      "sourceName": "Actual warm overhead work light.005"
+    },
+    {
+      "type": "spot",
+      "position": [
+        -2.7090001106262207,
+        4.230000019073486,
+        -5.576000213623047
+      ],
+      "target": [
+        -1.3950328826904297,
+        0.45197248458862305,
+        -5.576000869274139
+      ],
+      "color": [
+        1.0,
+        0.8700000047683716,
+        0.6600000262260437
+      ],
+      "intensity": 89.23200317382813,
+      "distance": 14,
+      "angle": 1.02,
+      "penumbra": 0.72,
+      "decay": 2,
+      "shadow": false,
+      "sourceEnergyWatts": 171.60000610351562,
+      "sourceName": "Actual warm overhead work light.006"
+    },
+    {
+      "type": "spot",
+      "position": [
+        2.7090001106262207,
+        4.230000019073486,
+        -5.576000213623047
+      ],
+      "target": [
+        1.3950328826904297,
+        0.45197248458862305,
+        -5.576000869274139
+      ],
+      "color": [
+        1.0,
+        0.8700000047683716,
+        0.6600000262260437
+      ],
+      "intensity": 89.23200317382813,
+      "distance": 14,
+      "angle": 1.02,
+      "penumbra": 0.72,
+      "decay": 2,
+      "shadow": false,
+      "sourceEnergyWatts": 171.60000610351562,
+      "sourceName": "Actual warm overhead work light.007"
+    },
+    {
+      "type": "spot",
+      "position": [
+        -4.041999816894531,
+        3.549999952316284,
+        1.968000054359436
+      ],
+      "target": [
+        -2.688206911087036,
+        -0.21053695678710938,
+        2.1280232667922974
+      ],
+      "color": [
+        1.0,
+        0.9100000262260437,
+        0.7900000214576721
+      ],
+      "intensity": 98.33200317382813,
+      "distance": 14,
+      "angle": 1.02,
+      "penumbra": 0.72,
+      "decay": 2,
+      "shadow": false,
+      "sourceEnergyWatts": 189.10000610351562,
+      "sourceName": "Localized station inspection light"
+    },
+    {
+      "type": "spot",
+      "position": [
+        4.041999816894531,
+        3.549999952316284,
+        1.968000054359436
+      ],
+      "target": [
+        2.688206911087036,
+        -0.21053695678710938,
+        2.1280232667922974
+      ],
+      "color": [
+        1.0,
+        0.9100000262260437,
+        0.7900000214576721
+      ],
+      "intensity": 98.33200317382813,
+      "distance": 14,
+      "angle": 1.02,
+      "penumbra": 0.72,
+      "decay": 2,
+      "shadow": false,
+      "sourceEnergyWatts": 189.10000610351562,
+      "sourceName": "Localized station inspection light.001"
+    },
+    {
+      "type": "spot",
+      "position": [
+        -3.7840001583099365,
+        3.549999952316284,
+        -2.7880001068115234
+      ],
+      "target": [
+        -2.507551670074463,
+        -0.2374403476715088,
+        -2.62683242559433
+      ],
+      "color": [
+        1.0,
+        0.9100000262260437,
+        0.7900000214576721
+      ],
+      "intensity": 98.33200317382813,
+      "distance": 14,
+      "angle": 1.02,
+      "penumbra": 0.72,
+      "decay": 2,
+      "shadow": false,
+      "sourceEnergyWatts": 189.10000610351562,
+      "sourceName": "Localized station inspection light.002"
+    },
+    {
+      "type": "spot",
+      "position": [
+        3.7840001583099365,
+        3.549999952316284,
+        -2.7880001068115234
+      ],
+      "target": [
+        2.507551670074463,
+        -0.2374403476715088,
+        -2.62683242559433
+      ],
+      "color": [
+        1.0,
+        0.9100000262260437,
+        0.7900000214576721
+      ],
+      "intensity": 98.33200317382813,
+      "distance": 14,
+      "angle": 1.02,
+      "penumbra": 0.72,
+      "decay": 2,
+      "shadow": false,
+      "sourceEnergyWatts": 189.10000610351562,
+      "sourceName": "Localized station inspection light.003"
+    },
+    {
+      "type": "spot",
+      "position": [
+        0.0,
+        3.25,
+        5.9039998054504395
+      ],
+      "target": [
+        0.0,
+        2.4614371061325073,
+        1.982499122619629
+      ],
+      "color": [
+        0.8299999833106995,
+        0.9200000166893005,
+        1.0
+      ],
+      "intensity": 105.45600158691407,
+      "distance": 14,
+      "angle": 1.02,
+      "penumbra": 0.72,
+      "decay": 2,
+      "shadow": false,
+      "sourceEnergyWatts": 202.8000030517578,
+      "sourceName": "Entrance reflected fill"
+    },
+    {
+      "type": "spot",
+      "position": [
+        -0.3869999945163727,
+        3.880000114440918,
+        -1.434999942779541
+      ],
+      "target": [
+        -0.4559268057346344,
+        -0.0901954174041748,
+        -0.9525116086006165
+      ],
+      "color": [
+        1.0,
+        0.9200000166893005,
+        0.7699999809265137
+      ],
+      "intensity": 93.60000000000001,
+      "distance": 14,
+      "angle": 1.02,
+      "penumbra": 0.72,
+      "decay": 2,
+      "shadow": false,
+      "sourceEnergyWatts": 180.0,
+      "sourceName": "Command desk practical light"
+    },
+    {
+      "type": "spot",
+      "position": [
+        2.235999822616577,
+        4.239999771118164,
+        -7.789999961853027
+      ],
+      "target": [
+        2.235999822616577,
+        0.23999977111816406,
+        -7.789999961853027
+      ],
+      "color": [
+        0.8199999928474426,
+        0.9200000166893005,
+        1.0
+      ],
+      "intensity": 187.20000000000002,
+      "distance": 14,
+      "angle": 1.02,
+      "penumbra": 0.72,
+      "decay": 2,
+      "shadow": false,
+      "sourceEnergyWatts": 360.0,
+      "sourceName": "Docking bay pale maintenance light"
+    },
+    {
+      "type": "spot",
+      "position": [
+        2.235999822616577,
+        4.239999771118164,
+        -10.003999710083008
+      ],
+      "target": [
+        2.235999822616577,
+        0.23999977111816406,
+        -10.003999710083008
+      ],
+      "color": [
+        0.8199999928474426,
+        0.9200000166893005,
+        1.0
+      ],
+      "intensity": 187.20000000000002,
+      "distance": 14,
+      "angle": 1.02,
+      "penumbra": 0.72,
+      "decay": 2,
+      "shadow": true,
+      "sourceEnergyWatts": 360.0,
+      "sourceName": "Docking bay pale maintenance light.001"
+    },
+    {
+      "type": "spot",
+      "position": [
+        2.235999822616577,
+        4.239999771118164,
+        -12.627999305725098
+      ],
+      "target": [
+        2.235999822616577,
+        0.23999977111816406,
+        -12.627999305725098
+      ],
+      "color": [
+        0.8199999928474426,
+        0.9200000166893005,
+        1.0
+      ],
+      "intensity": 187.20000000000002,
+      "distance": 14,
+      "angle": 1.02,
+      "penumbra": 0.72,
+      "decay": 2,
+      "shadow": false,
+      "sourceEnergyWatts": 360.0,
+      "sourceName": "Docking bay pale maintenance light.002"
+    },
+    {
+      "type": "spot",
+      "position": [
+        2.235999822616577,
+        4.239999771118164,
+        -14.92400074005127
+      ],
+      "target": [
+        2.235999822616577,
+        0.23999977111816406,
+        -14.92400074005127
+      ],
+      "color": [
+        0.8199999928474426,
+        0.9200000166893005,
+        1.0
+      ],
+      "intensity": 187.20000000000002,
+      "distance": 14,
+      "angle": 1.02,
+      "penumbra": 0.72,
+      "decay": 2,
+      "shadow": false,
+      "sourceEnergyWatts": 360.0,
+      "sourceName": "Docking bay pale maintenance light.003"
+    }
+  ],
+  "background": 1054236,
+  "exposure": 1.1,
+  "lightingMethod": "Source area-light positions, direction, color and relative energy mapped to mobile-compatible broad spotlights plus restrained ambient fill; native material maps intact."
+}

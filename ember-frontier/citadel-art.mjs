@@ -1,4 +1,4 @@
-import {CITADELS} from './citadel-art-data.mjs?rev=2';
+import {CITADELS} from './citadel-art-data.mjs?rev=3-native-realism-24';
 export function citadelBox(id,x,y,scale){
  const a=CITADELS[id];if(!a||!(scale>0))return null;
  const d=a.worldWidth*scale;

@@ -78,7 +78,7 @@ button{font:inherit;color:inherit}
 .command-row .copy b,.strain .copy b{line-height:1.12;font-size:max(12px,3.7cqw)}
 .command-row .copy small,.strain .copy small{color:#35453b;text-shadow:0 .65px #d0cfaa}
 
-.dock{grid-template-columns:repeat(9,minmax(0,1fr))}
+.dock{grid-template-columns:repeat(8,minmax(0,1fr))}
 .station[data-screen=hangar] .dock,.station[data-screen=hangar] .world{visibility:hidden}
 .station #hangar .vbh__header{
  position:absolute;z-index:3;top:max(.55rem,env(safe-area-inset-top));left:max(.55rem,env(safe-area-inset-left));display:block;padding:0;border:0;background:none;box-shadow:none

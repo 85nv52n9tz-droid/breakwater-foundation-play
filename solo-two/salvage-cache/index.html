@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#141918"><title>AI Salvage Cache • Breakwater</title><link rel="stylesheet" href="vault.css"></head>
+<body data-phase="choose"><main>
+<header><div><small>BREAKWATER / FIELD OPERATIONS</small><h1>AI SALVAGE CACHE</h1></div><button id="helpbtn" aria-label="How to play">?</button></header>
+<section id="hero" data-depth="1" aria-label="Animated AI vault">
+<div class="vaultscene"></div><div class="halo"></div><div class="vaultdoor"><i></i><b></b><span></span></div><div class="scanline"></div><div class="sparks"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="vlabel"><span>UNAUTHORISED AI TERMINAL</span><strong id="mission">Perimeter breach</strong></div>
+<div class="vread"><i></i><span id="stage">Depth 1 / 4</span></div>
+<div class="doorstatus" id="status" role="status">Choose a priority shipment</div>
+</section>
+<div class="bar"><div><small>STAGE</small><b id="cycle">01</b></div><div class="meterbox"><small id="seals">15 / 15 sealed</small><div class="meter"><i id="meter"></i></div></div><div class="virtual"><i></i> FREE TEST</div></div>
+<section id="choose"><div class="sectionheading"><h2>Select a priority shipment</h2><small>1 of 4</small></div><p class="intro">Intercept the AI storage network. Every cycle hides one selected target in a freshly shuffled bank of fifteen caches.</p><div id="choices"></div><div class="foreshadow"><span>01 / OVERRIDE</span><span>02 / SCAN</span><span>03 / TRANSFER</span></div></section>
+<section id="active" hidden><div class="targetline"><div id="locked"></div><div id="boost"></div></div><div class="sectionheading"><h2>Core bank</h2><small id="remaining">15 sealed</small></div><div id="grid" aria-label="Fifteen sealed AI caches"></div><div class="lower"><small>Every sealed core has the same chance. All scans are free.</small><button id="skip" hidden>Skip effect</button></div></section>
+<div class="footer"><button id="ledgerbtn">Manifest <span id="total">0 supply types</span></button><button id="motion" aria-pressed="false">Motion: full</button><button id="reset">Restart</button></div>
+<p class="note">VISUAL TEST ONLY · Rewards are simulated. No live inventory, purchases or game saves.</p>
+</main>
+<dialog id="reward"><div class="dialoghead"><span>NETWORK INTERCEPT / LIVE</span><i></i></div><div class="rewardvisual"><div class="targetrings"></div><div id="rewardArt"></div><div class="rays"></div></div><div class="rewardbody"><small id="rewardTitle"></small><h2 id="rewardLabel"></h2><h3 id="rewardName"></h3><p id="rewardInfo"></p><button class="primary" id="collect">Transfer salvage</button></div></dialog>
+<dialog id="summary"><div class="dialoghead"><span>RECOVERY REPORT / VERIFIED</span><i></i></div><div class="body"><h2 id="summaryTitle"></h2><p id="summaryText"></p><div id="summaryRows" class="rows"></div><button class="primary" id="next">Descend to next vault</button></div></dialog>
+<dialog id="help"><form method="dialog" class="body"><h2>Intercept protocol</h2><p>Choose one of four priority rewards. One of the fifteen caches contains it. Scan any unopened cache to reveal its contents.</p><p>×2 and ×5 amplifiers affect the next non-amplifier reward; if two amplifiers occur together, the larger applies. On finding the target, secure your recovered rewards and descend to another independently shuffled vault.</p><p>There are no purchases, paid credits, live rewards or actual resources. Reduce motion in the footer, or skip any running effect.</p><button class="primary">Close</button></form></dialog>
+<dialog id="ledger"><form method="dialog" class="body"><h2>Recovery manifest</h2><div class="rows" id="ledgerRows"></div><button class="primary">Close</button></form></dialog>
+<dialog id="restart"><form method="dialog" class="body"><h2>Restart this visual test?</h2><p>Clear all simulated supplies and stages. No saved game data is involved.</p><button type="button" class="primary" id="confirmReset">Restart demo</button><button class="secondary">Cancel</button></form></dialog>
+<script src="game.js"></script></body></html>

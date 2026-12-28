@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 210">
+<defs><linearGradient id="steel" x1="0" x2=".8" y1="0" y2="1"><stop stop-color="#7d8580"/><stop offset=".32" stop-color="#303b39"/><stop offset=".6" stop-color="#18201e"/><stop offset=".8" stop-color="#4b5550"/><stop offset="1" stop-color="#141917"/></linearGradient><linearGradient id="dark" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#3b4841"/><stop offset=".5" stop-color="#121b18"/><stop offset="1" stop-color="#353e38"/></linearGradient><radialGradient id="glow"><stop stop-color="#be4c33" stop-opacity=".4"/><stop offset="1" stop-color="#151b19" stop-opacity="0"/></radialGradient><pattern id="corr" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#252b29"/><rect width="3" height="12" fill="#48534b"/><path d="M6 0v12" stroke="#151a18"/></pattern><pattern id="bolts" width="42" height="36" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.4" fill="#56605a" stroke="#131b17"/><circle cx="37" cy="31" r="1.9" fill="#6c7165" stroke="#171c19"/><path d="M18 7l4 2m4 21l9-2" stroke="#5d675d" opacity=".7"/></pattern></defs>
+<rect width="480" height="210" fill="#121815"/><path d="M0 0L136 22v148L0 210M480 0L344 22v148l136 40" fill="url(#dark)" stroke="#697066" stroke-width="3"/>
+<path d="M10 15l85 27v128L10 195zm460 0l-85 27v128l85 25z" fill="url(#corr)" stroke="#78827a" stroke-width="4"/>
+<path d="M32 6l14 13v170l-14 13M448 6l-14 13v170l14 13M108 22l15 5v145l-15 6M372 22l-15 5v145l15 6" fill="url(#steel)" stroke="#68766b" stroke-width="2"/>
+<path d="M0 210l143-45h195l142 45" fill="#303934" stroke="#1c251f" stroke-width="3"/>
+<path d="M53 210l129-46m245 46l-129-46 M124 210l90-46m142 46l-90-46M205 210l27-46m43 46l-27-46" stroke="#667062" stroke-width="3"/>
+<path d="M93 193h294M131 180h218" stroke="#0e1411" stroke-width="4"/>
+<path d="M0 0l152 33h176L480 0" fill="#292f2a" stroke="#5b665a" stroke-width="3"/>
+<path d="M12 8l128 31m328-31L340 39" stroke="#b86045" stroke-width="3"/><path d="M7 71l85 12M473 71l-85 12" stroke="#75392f" stroke-width="5"/>
+<path d="M12 85l81 12M468 85l-81 12" fill="none" stroke="#ac4338" stroke-width="1.7"/>
+<path d="M130 40h220v128H130z" fill="url(#steel)" stroke="#a5a195" stroke-width="3"/>
+<path d="M141 51h198v105H141z" fill="#111b17" stroke="#111715" stroke-width="5"/>
+<path d="M151 63l43-15h92l43 15v85l-43 13h-92l-43-13z" fill="url(#steel)" stroke="#718078" stroke-width="2.5"/>
+<path d="M129 0h18v37h-18zm204 0h18v37h-18z" fill="#343c37" stroke="#6e766c" stroke-width="2"/><rect x="159" y="8" width="162" height="13" fill="#141817" stroke="#68726b"/>
+<path d="M166 13h148" stroke="#c45339" stroke-width="2" opacity=".8"/><rect x="154" y="23" width="172" height="12" fill="url(#bolts)"/>
+<path d="M0 0h480v210H0z" fill="url(#bolts)" opacity=".33"/>
+<ellipse cx="240" cy="114" rx="150" ry="110" fill="url(#glow)"/>
+<g fill="#b54a38" stroke="#ef9374" stroke-width=".6"><rect x="22" y="102" width="4" height="11"/><rect x="454" y="102" width="4" height="11"/><rect x="98" y="57" width="4" height="12"/><rect x="378" y="57" width="4" height="12"/><circle cx="137" cy="82" r="2"/><circle cx="343" cy="82" r="2"/></g>
+</svg>

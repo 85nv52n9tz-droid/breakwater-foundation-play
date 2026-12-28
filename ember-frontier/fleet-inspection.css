@@ -1,0 +1,17 @@
+.fleet-inspection-dialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;max-width:min(430px,calc(100vw - 20px));width:94%;max-height:85vh;max-height:85dvh;overflow:auto;background:linear-gradient(148deg,#293831,#121b18);color:#f1e0bf;border:1px solid #99896e;border-radius:5px;box-shadow:inset 0 1px #b2a38665,0 8px 25px #000b;padding:13px;font:14px system-ui;z-index:10001}
+.fleet-inspection-dialog::backdrop{background:#070b0be6}
+.fleet-inspection-dialog h2{font:700 20px/1.15 system-ui;margin:0 42px 4px 0;color:#f1e0bf}
+.fleet-inspection-close{position:absolute;right:9px;top:9px;width:38px;font-size:22px!important}
+.fleet-inspection-info{margin:0 0 6px;color:#c7cdbd;font:12px system-ui}
+.fleet-inspection-stage{width:100%;aspect-ratio:1;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 46%,#4e5b52,#222d2a 55%,#111916 85%);border:1px solid #607264;box-sizing:border-box}
+.fleet-inspection-stage canvas,.fleet-inspection-still{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.fleet-inspection-stage [hidden]{display:none!important}
+.fleet-inspection-status{font:12px system-ui;color:#d0d8c9;margin:10px 0}
+.fleet-inspection-stage canvas:focus-visible{outline:2px solid #eacd93;outline-offset:-3px}
+.fleet-inspection-stage canvas{cursor:grab}
+.fleet-inspection-stage canvas:active{cursor:grabbing}
+.fleet-inspection-dialog button{min-height:40px;padding:5px;border:1px solid #a08e70;color:#eeddb9;background:linear-gradient(#455749,#26382e);font:700 13px system-ui}
+.fleet-inspection-dialog button:disabled{opacity:.5}
+#fleet-drawer .fleet-inspect-trigger{width:100%;padding:0;border:0;background:none;color:inherit;cursor:pointer;text-align:inherit;display:grid;justify-items:center;min-width:0}
+#fleet-drawer .fleet-inspect-trigger:focus-visible img{outline:2px solid #f4d193;outline-offset:-2px}
+#fleet-drawer .fleet-proposal-card,#fleet-drawer .fleet-vip-card{cursor:pointer}

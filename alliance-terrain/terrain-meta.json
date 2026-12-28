@@ -1,0 +1,22 @@
+{
+  "width": 9108,
+  "depth": 6388,
+  "columns": 384,
+  "rows": 272,
+  "chunksX": 12,
+  "chunksZ": 8,
+  "oldFootprintUnits2": 5817600,
+  "newFootprintUnits2": 58181904,
+  "footprintMultiple": 10.001014851485149,
+  "vertices": 105105,
+  "triangles": 208896,
+  "landFraction": 0.538946767518196,
+  "gentleOpenLandFraction": 0.16453070738785025,
+  "elevationMin": -202.96597290039062,
+  "elevationMax": 697.4334716796875,
+  "terrainSHA256": "1f959c97180ad61a62eeca179af80a7f4a7b5adc5a69c4e8247dfb6cc46645bd",
+  "seaLevel": 0,
+  "chunkSamplesX": 32,
+  "chunkSamplesZ": 34,
+  "pitchDefault": 64
+}

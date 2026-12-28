@@ -22,13 +22,20 @@ function flightRows(flights){return '<ul class="dock-screen-list dock-ops-flight
  return `<li><span class="dock-ops-flight-label" title="${label}">${label}</span><span class="dock-ops-clock" role="img" aria-label="${etaLabel(f.time)}" data-eta="${escapeText(f.time)}">${etaSvg(f.time)}</span></li>`;
  }).join('')+'</ul>';}
 function live(part,html){return `<div data-ops-live="${part}">${html}</div>`;}
+function dailyPreview(d){
+ const selected=d?.tasks?.find(t=>t.ready&&!t.done)??d?.tasks?.find(t=>!t.done);
+ const points=Math.max(0,Math.min(325,d?.points||0));
+ return '<div class="daily-deck"><div><strong>'+points+' / 325</strong><p>'+escapeText(selected?selected.title+' · '+selected.progress+' / '+selected.goal:'Daily activity assignments')+'</p><div class="ops-daily-meter"><span style="width:'+100*points/325+'%"></span></div></div><a href="#daily" class="ops-daily-link" data-daily-claims="'+(d?.claimCount||'')+'">Open Daily<br>Missions</a></div>';
+}
 export default function render(data){
- return panel('ops',tray('Campaign objective',live('objective',note(data.objective||(data.online?'Open Ember Frontier to pick up the next objective.':'Connecting to Ember Frontier…')))+link('map','Open Map','map'))+
+ return panel('ops',tray('Campaign objective',live('objective',note(data.objective||(data.online?'Open Ember Frontier to pick up the next objective.':'Connecting to Ember Frontier…')))+link('map','Open Map','map')).replace('class="dock-screen-tray"','class="dock-screen-tray ops-campaign"')+
+ '<section class="dock-screen-tray ops-daily"><div class="ops-daily-head"><span><img src="assets/daily/daily-map-emblem.webp" alt=""><h2>Daily Missions</h2></span></div>'+live('daily',dailyPreview(data.daily))+'</section>'+
+   tray('Reports & inventory','<nav class="ops-shortcuts"><a class="dock-screen-link" href="#mail"><img src="assets/mail-off.webp" alt=""><span>System Mail & reports</span></a><a class="dock-screen-link" href="#packets" data-field-locker><img src="assets/packets-off.webp" alt=""><span>Data Units & Field Locker</span></a><a class="dock-screen-link" href="#events"><img src="assets/events-off.webp" alt=""><span>Weekly Circuit</span></a><a class="dock-screen-link" href="#vip"><img src="assets/hq-off.webp" alt=""><span>Prism & VIP</span></a><a class="dock-screen-link" href="#alliance"><img src="assets/alliance-off.webp" alt=""><span>Alliance command</span></a></nav>')+
    tray('In flight',live('flights',data.flights.length?flightRows(data.flights):note(data.online?'All marches are docked.':'Flight status will appear when the map loads.')))+
-   tray('Frontier record',live('record',data.online?rows([['Districts charted',data.charted],['Operations completed',data.clears]]):note('Frontier record unavailable.'))));
+   tray('Career & standings',link('champ','Open City Rankings','champ')));
 }
 export function refreshOps(current,next){
- for(const name of ['objective','flights','record']){
+ for(const name of ['objective','daily','flights','record']){
   const selector=`[data-ops-live="${name}"]`;
   const before=current.querySelector(selector),after=next.querySelector(selector);
   if(!before||!after||before.innerHTML===after.innerHTML)continue;

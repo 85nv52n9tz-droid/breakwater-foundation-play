@@ -10,7 +10,11 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let canvas=$('scene'),engine,state,hm,active=false,starting=false,started=false,unavailable=false,isReplay=false,needsPaint=true;
 const inv=$('inventory'),inspect=$('inspect'),panel=$('salvage-panel'),take=$('salvage-take'),panelClose=$('salvage-close'),hud=$('salvage-hud'),markers=$('salvage-markers'),departure=$('departure');
 let authorized=false;
-let held=readInventory(localStorage),target=null,inspectItem=null,leaving=0;
+function sceneMarkers(){
+ const local=readInventory(localStorage);
+ try{const view=window.parent.document.getElementById('world')?.contentWindow?.FoundationEconomy?.shipWorkshopView?.();return [...new Set([...local,...Object.keys(view?.cauterReceipts??{}).filter(id=>items.some(i=>i.id===id))])]}catch{return local}
+}
+let held=sceneMarkers(),target=null,inspectItem=null,leaving=0;
 const tags=[...items,ship].map(item=>{const el=document.createElement('span');el.className='salvage-marker';el.textContent=item.name;el.hidden=true;markers.append(el);return [item,el];});
 function candidates(){return [...items.filter(i=>!held.includes(i.id)),ship];}
 function refreshHud(cam){
@@ -25,8 +29,8 @@ function refreshHud(cam){
 function openPanel(item){
  if(!active)return;
  inspectItem=item;active=false;clean();panel.hidden=false;markers.hidden=true;
- $('salvage-title').textContent=item?.name??'Salvage inventory';
- $('salvage-copy').textContent=item?.hint??(held.length?items.filter(i=>held.includes(i.id)).map(i=>'• '+i.name).join('\n'):'Nothing collected yet.');
+ $('salvage-title').textContent=item?.name??'Recovered site markers';
+ $('salvage-copy').textContent=item?.hint??(held.length+' / '+items.length+' recovered at this site. Spendable components are in the shared Field Locker.');
  take.hidden=!item;take.textContent=item===ship?'Depart for map':'Collect';
  (item?take:panelClose).focus();
 }
@@ -38,7 +42,11 @@ function leave(){
 take.addEventListener('click',()=>{
  if(!inspectItem||!within(state,inspectItem))return;
  if(inspectItem===ship){leave();return;}
- if(collect(localStorage,inspectItem.id)){held=readInventory(localStorage);const p=pose(state,false);engine.paint(hideCollected(walkCamera(p.eye,p.aim,canvas.width/canvas.height)));$('salvage-copy').textContent=inspectItem.name+' stored in your salvage inventory.';take.hidden=true;panelClose.focus();}
+ if(collect(localStorage,inspectItem.id)){held=sceneMarkers();const p=pose(state,false);engine.paint(hideCollected(walkCamera(p.eye,p.aim,canvas.width/canvas.height)));$('salvage-copy').textContent=inspectItem.name+' secured. It is sent to the shared Field Locker.';take.hidden=true;panelClose.focus();
+ try{const bridge=window.parent.document.getElementById('world')?.contentWindow?.FoundationEconomy;
+  Promise.resolve(bridge?.shipWorkshopAction?.({action:'import-cauter'})).then(r=>{if(r?.pending?.length)$('salvage-copy').textContent='Find secured; workshop capacity is full. Clear a slot to transfer it.';}).catch(()=>{});
+ }catch{}
+ }
  else $('salvage-copy').textContent='Inventory could not be saved. Try again before departing.';
 });
 inv.addEventListener('click',()=>openPanel(null));
@@ -80,7 +88,7 @@ function wireLost(){
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();reject(Error('Graphics context lost'))},{once:true});
 }
 async function unpack(){
- const response=await fetch(new URL('./world.f32.gz?rev=cauter-environment-1',import.meta.url));
+ const response=await fetch(new URL('./world.f32.gz?rev=cauter-environment-1&ai-building-finish-1',import.meta.url));
  if(!response.ok)throw Error('Site geometry did not load');
  const received=await response.arrayBuffer();
  // These bytes may already be transparently unwrapped by a host's content-encoding rule.
@@ -102,7 +110,7 @@ async function start(){
   const [b,r]=await Promise.all([unpack(),fetch(new URL('./deck.json',import.meta.url))]);
   if(!r.ok)throw Error('Deck height map did not load');
   hm=await r.json();if(!Array.isArray(hm?.data)||hm.data.length!==hm.w*hm.h)throw Error('Deck height data incomplete');
-  const response=await fetch(new URL('./redwing.f32.gz?rev=codex-1',import.meta.url));
+  const response=await fetch(new URL('./redwing.f32.gz?rev=approved-ai-satin-1',import.meta.url));
   if(!response.ok)throw Error('Redwing geometry did not load');
   const raw=new Uint8Array(await response.arrayBuffer());
   const wing=new Uint8Array(raw[0]===31&&raw[1]===139?await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():raw);

@@ -1,0 +1,78 @@
+/* Field instruments. Site-specific warning colors remain on the existing theme. */
+body #empPanel,body #fleet-console #fleet-drawer,body #cosmetics-cabinet {
+ background:var(--bw-casing);border:1px solid #798486;
+ border-radius:6px;box-shadow:var(--bw-edge),0 0 0 2px #0b1216;
+}
+body #empPanel #emp-objective {color:var(--bw-paper);font:600 13px/1.22 system-ui,sans-serif}
+body #empPanel .map-objective-heading {color:var(--bw-brass);font:400 14px/1 Yard,sans-serif;letter-spacing:.09em}
+body #empPanel #emp-settings[open] {color:var(--bw-paper)}
+body #map-dock #details {
+ border-radius:5px;border-top:2px solid var(--site-accent);
+ box-shadow:var(--bw-edge),0 5px 16px #070c10aa;
+}
+body #map-dock #details #desc {line-height:1.4;color:#d4dedb}
+body #fleet-drawer .fleet-heading,body #cosmetics-cabinet .cosmetics-head {
+ background:var(--bw-rule),var(--bw-face);padding-bottom:10px;
+}
+body #cosmetics-cabinet :is(h2,h3,strong,.cosmetics-nav button) {
+ font-family:Yard,sans-serif;font-weight:400;letter-spacing:.055em;color:var(--bw-paper);
+}
+body #cosmetics-cabinet .cosmetics-nav button,
+body #fleet-drawer :is(.fleet-tabs button,.fleet-collection-group) {
+ background:var(--bw-face);border-color:var(--bw-line);
+ min-height:44px;font:400 clamp(14px,4.3vw,17px)/1.12 Yard,sans-serif;
+}
+body #cosmetics-cabinet .cosmetics-nav button[aria-pressed=true],
+body #fleet-drawer :is(.fleet-tabs button,.fleet-collection-group)[aria-pressed=true] {
+ background:var(--bw-inset);color:var(--bw-brass);
+ box-shadow:inset 0 -2px var(--bw-brass);
+}
+body #cosmetics-cabinet .cosmetics-grid button,
+body #fleet-drawer :is(.fleet-skin-option,.fleet-proposal-card,.fleet-vip-card) {
+ background:radial-gradient(ellipse at 50% 38%,#35474c,#162328 78%);
+ border:1px solid #485b61;border-radius:3px;box-shadow:inset 0 1px #74848742;
+}
+body #cosmetics-cabinet .cosmetics-grid strong {font-size:16px}
+body #fleet-drawer .fleet-empty {font:14px/1.4 system-ui,sans-serif;color:var(--bw-paper)}
+body #fleet-content {background:var(--bw-inset)}
+body #fleet-content :is(.fleet-repair-status,.fleet-repair-cost,.fleet-vip-status) {font-size:12px}
+body .flight-review .profile-panel {
+ background:var(--bw-casing);border-color:var(--bw-line);
+}
+body .profile-panel :is(.hub-info,.hub-identity,.cosmetic-card) {
+ background:var(--bw-inset);border-color:var(--bw-line);
+}
+body .profile-panel h2 {font:var(--bw-title);color:var(--bw-brass);letter-spacing:.04em}
+body .profile-panel p {color:#dbe3df;font:14px/1.4 system-ui,sans-serif}
+body .profile-panel #hub-alias-input {background:var(--bw-inset);border-color:var(--bw-signal)}
+body .pilot-live-lettering span {color:var(--bw-paper)}
+body .experience .metal,body #cockpit :is(#skip,#play,#replay),body #hq-play-motion {
+ color:var(--bw-paper);background:var(--bw-face);border-color:var(--bw-line);
+ box-shadow:var(--bw-edge);border-radius:4px;
+}
+body #salvage-panel h2,body #gateTitle,body #card-title {font:var(--bw-title);letter-spacing:.05em;color:var(--bw-brass)}
+body #map-dock #details.prism-card {
+ background:linear-gradient(125deg,rgba(var(--site-rgb),.09),transparent 55%),var(--bw-inset);
+ border-top:2px solid var(--site-accent);
+}
+body #map-dock #details .site-name {color:var(--bw-paper)}
+body #map-dock #details #close {min-width:44px;min-height:44px}
+body .legend {
+ color:var(--bw-paper);background:#0c171cda;padding:4px 6px;
+ border-bottom:1px solid #425359;border-radius:2px;
+}
+body .rivet-briefing .rivet-briefing__inner,
+body #cosmetics-cabinet .cosmetics-body[data-view=detail],
+body .experience #salvage-panel,body #complete .return-card {
+ background:var(--bw-casing);color:var(--bw-paper);border-color:var(--bw-line);
+}
+body .rivet-briefing header,body #cosmetics-cabinet .cosmetics-body[data-view=detail] h3 {
+ background:var(--bw-rule);padding-bottom:12px;color:var(--bw-brass);
+}
+body .rivet-briefing button,body #cosmetics-cabinet .cosmetics-confirm button {
+ min-height:44px;background:var(--bw-face);border-color:var(--bw-line);
+}
+body #cosmetics-cabinet .cosmetics-confirm button:disabled {color:#adb8b9}
+body #map-alert-stack #emp-module-notice {background:var(--bw-inset);border-color:var(--bw-brass)}
+body #map-alert-stack #grid-surge-alert {border-left:3px solid #cd6753}
+body #emp-settings[open] select {background:var(--bw-inset);color:var(--bw-paper);max-width:100%}

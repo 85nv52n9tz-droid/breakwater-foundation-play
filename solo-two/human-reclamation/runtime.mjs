@@ -1,0 +1,23 @@
+import * as T from '../three.module.js';
+import {designs,evaluate} from './model.mjs';
+export const storageKey='breakwater.solo2.reclamation.v1';
+export const MS_HOUR=3600000;
+export function createClock(storage,now=()=>Date.now()){
+ let timestamps={}; const ids=new Set(designs.map(d=>d.id));
+ try {const data=JSON.parse(storage?.getItem(storageKey)||'{}');if(data&&typeof data==='object')for(const [id,t] of Object.entries(data))if(ids.has(id)&&Number.isFinite(t)&&t>0)timestamps[id]=t;}catch{}
+ return {start(id){if(!ids.has(id)||timestamps[id])return false; timestamps[id]=now();try{storage?.setItem(storageKey,JSON.stringify(timestamps))}catch{};return true},started:id=>!!timestamps[id],state(id){const design=designs.find(d=>d.id===id);if(!design)throw Error('Unknown project');return evaluate(design,timestamps[id]?Math.max(0,(now()-timestamps[id])/MS_HOUR):0)},timestamps:()=>({...timestamps})};
+}
+export async function loadReclamation(){
+ const read=async f=>{let r=await fetch(new URL(f,import.meta.url));if(!r.ok)throw Error('Missing reclamation '+f);return r.json()};
+ const [rows,geometry]=await Promise.all([read('placements.json'),read('geometry.json')]);let assets={};
+ await Promise.all(rows.map(async row=>{assets[row.id]=await Promise.all(geometry[row.id].map(async g=>{const r=await fetch(new URL(g.asset,import.meta.url));if(!r.ok)throw Error('Missing '+g.asset);const a=new Float32Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());if(a.length!==g.vertices*11)throw Error('Invalid reclamation geometry');let p=new Float32Array(g.vertices*3),n=new Float32Array(p.length),c=new Float32Array(p.length),uv=new Float32Array(g.vertices*2);for(let i=0;i<g.vertices;i++){let j=i*11;p.set(a.subarray(j,j+3),i*3);n.set(a.subarray(j+3,j+6),i*3);c.set(a.subarray(j+6,j+9),i*3);uv.set(a.subarray(j+9,j+11),i*2)}const mesh=new T.BufferGeometry();for(let [k,v] of [['position',p],['normal',n],['color',c],['uv',uv]])mesh.setAttribute(k,new T.BufferAttribute(v,k==='uv'?2:3));mesh.computeBoundingSphere();return mesh}))}));
+ return {rows,assets};
+}
+export function flagReclamation(layout,loaded){for(let r of loaded.rows){const c=layout.clusters.find(c=>c.siteId===r.siteId);const h=c?.houses[r.houseIndex];if(!h||h.x!==r.x||h.z!==r.z)throw Error('Reclamation parcel mismatch: '+r.siteId);h.reclamation=r.id}}
+export function createReclamationRig(scene,loaded,clock,material,visibleAt){
+ const groups=loaded.rows.map(row=>{const root=new T.Group();root.name='Reclamation parcel · '+row.id;root.position.set(row.x,row.baseHeight-.04,row.z);root.rotation.y=row.angle;root.scale.setScalar(row.scale);const meshes=loaded.assets[row.id].map((g,i)=>{const m=new T.Mesh(g,material);m.castShadow=true;m.receiveShadow=true;m.visible=i===0;root.add(m);return m});root.visible=false;scene.add(root);return {row,root,meshes}});
+ let last=-Infinity;return {update(now,view){if(now-last<250)return false;last=now;let changed=false;for(let {row,root,meshes} of groups){const visible=view.span<500&&Math.hypot(row.x-view.x,row.z-view.z)<Math.max(120,view.span*1.2)&&visibleAt(row.x,row.z);changed||=root.visible!==visible;root.visible=visible;const stage=clock.state(row.id).stage;meshes.forEach((m,i)=>{changed||=m.visible!==(stage===i);m.visible=stage===i})}return changed}};
+}
+export function discoverReclamation(loaded,clock,states){if(!loaded)return;for(let row of loaded.rows)if(Object.values(states).some(s=>s.target.id===row.siteId&&s.phase==='revealed'&&s.flightPhase==='returned'))clock.start(row.id)}
+export function drawReclamation(ctx,loaded,clock,view){if(!loaded)return;for(let r of loaded.rows){if(Math.hypot(r.x-view.x,r.z-view.z)>view.span*1.5)continue;let stage=clock.state(r.id).stage;ctx.save();ctx.translate(r.x-view.x,r.z-view.z);ctx.rotate(-r.angle);ctx.fillStyle=['#827264','#b6a376','#758d72'][stage];ctx.fillRect(-r.footprint[0]*.4,-r.footprint[1]*.4,r.footprint[0]*.8,r.footprint[1]*.8);ctx.restore()}}
+export function mountReclamationSurvey(panel,select,loaded,clock){const el=document.createElement('section');el.hidden=true;el.style.cssText='margin-top:9px;padding-top:8px;border-top:1px solid #84968066;font-size:11px';el.setAttribute('aria-label','Settlement reclamation');panel.append(el);let old='';return ()=>{let row=loaded?.rows.find(r=>r.siteId===select.value);el.hidden=panel.hidden||!row;if(el.hidden)return;const d=designs.find(d=>d.id===row.id),v=clock.state(row.id),left=Math.ceil((d.hours-v.h)*60),remaining=left===0?'Restored':Math.floor(left/60)+'h '+left%60+'m remaining',label=clock.started(row.id)?v.label+' · '+remaining:'Complete scout return to start';let txt=d.name+' · '+label+' · '+d.hours+'h';if(txt!==old){el.textContent=txt;old=txt}}}

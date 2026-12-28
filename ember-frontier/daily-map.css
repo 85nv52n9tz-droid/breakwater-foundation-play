@@ -1,0 +1,14 @@
+/* One small rendered Daily entry sits directly ABOVE the existing HQ Hangar
+   button (second fixed 44px slot), not in the nav or the map pan path. */
+#map-dock #tools #daily-shortcut{
+ position:absolute;left:48px;bottom:calc(100% + 5px);width:44px;height:46px;padding:0;border:0;background:none;box-shadow:none;display:grid;place-items:center;z-index:4;
+}
+#map-dock #tools #daily-shortcut[hidden]{display:none!important}
+#daily-shortcut img{width:46px;height:46px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 3px 2px #000b)}
+/* Same numbered gold badge as the Events key, with no layout participation. */
+#daily-shortcut[data-daily-claims]:not([data-daily-claims=""])::after{
+ content:attr(data-daily-claims);position:absolute;z-index:2;pointer-events:none;top:0;right:-1px;min-width:16px;height:16px;padding:0 2px;box-sizing:border-box;border-radius:8px;background:linear-gradient(#ffdc98,#d79445);color:#241a14;border:1px solid #452b19;box-shadow:0 2px 5px #0a100ed0;font:700 10px/14px system-ui;letter-spacing:0;text-align:center;
+}
+/* The optional cockpit action already occupies the row directly above Hangar.
+   Keep it above the daily shortcut instead of covering either action. */
+#map-dock #tools:has(#daily-shortcut:not([hidden])) #cauter-cockpit-button:not([hidden]){bottom:calc(100% + 55px)}

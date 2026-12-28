@@ -1,0 +1,118 @@
+@font-face{font-family:DailyStamp;src:url(ember-frontier/assets/fleet-ui/bebas-neue-latin.woff) format("woff");font-display:swap}
+#game[data-screen=daily] .dock,#game[data-screen=daily] .world{visibility:hidden}
+#daily{position:absolute;z-index:3;inset:0;display:flex;flex-direction:column;gap:7px;padding:8px;color:#f0e4c8;background:url(ember-frontier/assets/fleet-ui/brushed-metal.svg),linear-gradient(150deg,#3b4546,#192626 34%,#1b2827 78%,#36382d);box-shadow:inset 0 0 0 2px #1a2523,inset 0 0 0 3px #766a4d;font:14px/1.35 Jost,system-ui,sans-serif;overflow:hidden;}
+#daily[hidden]{display:none!important}
+#daily button{font:700 13px Jost,system-ui,sans-serif;color:#f0e4c8;cursor:pointer;touch-action:manipulation;border-radius:5px}#daily button:disabled{cursor:default;opacity:.5}
+#daily .machine{background-image:url(ember-frontier/assets/fleet-ui/brushed-metal.svg),linear-gradient(145deg,#455354,#263334 38%,#202b2c 72%,#384041);border:1px solid #7e8a82;box-shadow:inset 0 1px #a9b3a466,inset 0 0 0 2px #162322,0 3px 8px #0a0f12b8;border-radius:6px}
+#daily .header{height:66px;flex:none;display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;position:relative;overflow:hidden}
+#daily .header:after,#daily .op-panel:after,#daily .progress-panel:after{content:"";position:absolute;top:5px;right:5px;width:11px;height:11px;background:url(ember-frontier/assets/fleet-ui/star-bolt.svg) center/contain no-repeat;opacity:.5;pointer-events:none}
+#daily .header small,#daily .progress-head small{font:10px DM,monospace;letter-spacing:.08em;color:#c6c9bd}
+#daily .header h1{font:36px/1 DailyStamp,sans-serif;letter-spacing:.045em;margin:1px 0 0;color:#f2d7a2;text-shadow:0 -1px #0a1719,0 2px 1px #101818}
+#daily .back{width:44px;height:44px;object-fit:contain;cursor:pointer}
+#daily .emblem{width:61px;height:61px;object-fit:contain;margin-left:auto;filter:drop-shadow(0 3px 3px #101a16)}
+#daily .reset{display:flex;justify-content:space-between;padding:2px 4px;color:#aebcba;font:9.7px DM,monospace;letter-spacing:.015em;gap:4px;white-space:nowrap}
+#daily .reset b{color:#f1d49e;font-weight:400}
+#daily .progress-panel{position:relative;padding:10px 9px 8px;flex:none;background-image:url(ember-frontier/assets/fleet-ui/brushed-metal.svg),radial-gradient(ellipse at 50% 42%,#495445 0,#1c2a28 75%);border-color:#9f8355}
+#daily .progress-head{display:flex;align-items:center;gap:9px}
+#daily .metal-star{display:grid;place-items:center;color:#f5d584;font:29px Georgia,sans-serif;filter:drop-shadow(0 2px 1px #18180c);width:37px;height:36px;background:radial-gradient(#a78238,#2d3527 58%);border-radius:6px;border:1px solid #a18343;box-shadow:inset 0 0 0 2px #374332,inset 0 -3px 5px #141b17}
+#daily .progress-head h2{font:35px/1 DailyStamp;margin:0;letter-spacing:.04em;color:#fcdfa0;text-shadow:0 2px #111c17}
+#daily .progress-head h2 small{font:19px DailyStamp;color:#a6b5ac}
+#daily .rankbtn{margin-left:auto;background:linear-gradient(#49574f,#27332e);border:1px solid #87927d;box-shadow:inset 0 1px 1px #aab8a344;align-self:start;min-height:33px;padding:4px 10px;color:#e9d7a7;font:13px DM}
+#daily .chestline{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;gap:2px;margin:8px 0 4px}
+#daily .chest{display:flex;flex-direction:column;align-items:center;background:none;border:0;position:relative;padding:0;gap:1px;min-width:0;min-height:79px}
+#daily .chest img{width:100%;height:58px;object-fit:contain;filter:drop-shadow(0 3px 2px #101b17)}
+#daily .chest.locked img{opacity:.76;filter:brightness(.79) drop-shadow(0 2px 2px #101b17)}
+#daily .chest.ready img{filter:drop-shadow(0 0 6px #f4c66a86)}
+#daily .chest .threshold{font:14px DM;color:#c1bba1;line-height:1.1}
+#daily .chest.ready .threshold{color:#ffd38a}
+#daily .chest.collected .threshold{color:#9acc98}
+#daily .chest .state{font:8px DM;color:#a4a9a2;letter-spacing:.01em;white-space:nowrap}
+#daily .chest.ready .state{color:#ffd38a}
+#daily .chest.collected .state{color:#b4d7a9}
+#daily .chest.final .threshold{color:#dec380}
+#daily .track{height:12px;padding:2px;border:1px solid #887948;border-radius:3px;box-shadow:inset 0 1px 3px #071416;background:#0c1919}
+#daily .trackfill{height:100%;border-radius:1px;background:linear-gradient(#eed096,#9c773b);box-shadow:inset 0 1px 0 #fff0b0;transition:width .22s}
+#daily .next{display:flex;justify-content:space-between;margin-top:5px;gap:5px;font:9px DM;color:#a7b7aa}
+#daily .next span:first-child{color:#f4dba9}
+#daily .list-head{display:flex;justify-content:space-between;align-items:center;font:11px DM;color:#c7bda2;padding:1px 5px}
+#daily .list-head strong{font-weight:400;letter-spacing:.06em}
+#daily .list-head span{color:#eac48b}
+#daily .missions{overflow:auto;overscroll-behavior:contain;flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:0 2px 5px;scrollbar-width:thin;scrollbar-color:#9b835c #202b25}
+#daily .mission{position:relative;display:grid;min-height:112px;grid-template-columns:56px minmax(0,1fr) 79px;grid-template-rows:auto auto auto;align-items:center;gap:4px 7px;padding:9px 8px;background:url(ember-frontier/assets/fleet-ui/brushed-metal.svg),linear-gradient(145deg,#424f4e,#283534 40%,#24322d);border:1px solid #83918a;box-shadow:inset 0 1px #b7c1aa55,inset 0 0 0 2px #1b2825,0 3px 5px #0b1510b0;border-radius:5px}
+#daily .mission.ready{border-color:#aa9059;background:url(ember-frontier/assets/fleet-ui/brushed-metal.svg),linear-gradient(145deg,#494c3e,#2d3b32 40%,#24332b);box-shadow:inset 0 1px #d0bc8d44,inset 0 0 0 2px #333c2b,0 3px 6px #14170e}
+#daily .mission-icon{grid-column:1;grid-row:1/4;width:56px;height:62px;object-fit:contain;filter:drop-shadow(0 3px 2px #121e16);background:radial-gradient(ellipse,#4c5950,#202e28 75%);border:1px solid #748375;border-radius:4px;padding:4px}
+#daily .mission h3{grid-column:2/4;grid-row:1;font:700 15px/1.2 Jost;margin:0;color:#f0e3c5;white-space:normal;overflow-wrap:anywhere}
+#daily .tier{grid-column:2;grid-row:2;display:flex;align-items:center;gap:5px;font:10px DM;color:#b8c4b8;min-width:0;flex-flow:row wrap}
+#daily .ticks{display:flex;gap:3px}
+#daily .tick{width:12px;height:4px;background:#13211d;border:1px solid #7a887766;border-radius:1px}
+#daily .tick.done{background:#a6c58a;border-color:#cadca4}
+#daily .tick.current{background:#d1ad68;border-color:#e9c587}
+#daily .task-btn{grid-column:3;grid-row:2/4;min-height:40px;font-size:13px;white-space:nowrap;padding:4px 4px}
+#daily .gold{background:url(ember-frontier/assets/fleet-ui/brushed-metal.svg),linear-gradient(160deg,#c1a06b,#79613d 60%,#594427);border:1px solid #f3d7a1;box-shadow:inset 0 0 0 2px #705737,inset 0 1px 0 #ffdfa8,0 2px 2px #111a16;color:#fff0ba;text-shadow:0 1px 1px #332511}
+#daily .secondary{background:url(ember-frontier/assets/fleet-ui/brushed-metal.svg),linear-gradient(160deg,#546970,#273a3d);border:1px solid #9aabb0;box-shadow:inset 0 1px 0 #b6c9c233,inset 0 -3px #15252b,0 1px 3px #12201d;color:#d9e9e6;min-height:38px}
+#daily .donebutton{border:1px solid #788c73;color:#bad3ac;background:#304437;min-height:40px}
+#daily .task-progress{grid-column:2;grid-row:3;min-width:0}
+#daily .task-progress div{display:flex;justify-content:space-between;font:12px DM;color:#dfd5b8;gap:5px}
+#daily .task-progress .taskcount{white-space:nowrap}
+#daily .starval{font:700 13px Jost;color:#efcd83;white-space:nowrap}
+#daily .task-bar{width:100%;height:5px;background:#0e211c;border-radius:2px;margin-top:4px;overflow:hidden;border:1px solid #75867988}
+#daily .task-bar span{display:block;height:100%;background:#b6b985}
+#daily .mission.ready .task-bar span{background:#e2c575}
+#daily .completed{opacity:.74;order:2}
+#daily .footer{flex:none;padding:7px 9px 4px;position:relative;border-color:#85734f}
+#daily .wide{display:block;min-height:45px;width:100%;font:700 17px Jost;letter-spacing:.045em}
+#daily .footer p{text-align:center;margin:3px 0 0;color:#adbbad;font:9px DM}
+#daily .footer .wide span{font:12px DM;opacity:.94}
+#daily .scrim{position:absolute;inset:0;z-index:10;display:grid;place-items:center;padding:16px;background:#030809bb;backdrop-filter:blur(3px)}
+#daily .scrim[hidden]{display:none}
+#daily .modal{max-width:355px;width:100%;padding:17px;position:relative;border-color:#c4a574;box-shadow:inset 0 0 0 2px #1e2821,inset 0 0 0 4px #77603e,0 15px 30px #0009;background-image:url(ember-frontier/assets/fleet-ui/brushed-metal.svg),linear-gradient(160deg,#4c5448,#21312b 45%,#1a2923)}
+#daily .modalclose{position:absolute;right:6px;top:6px;width:32px;height:32px;border:1px solid #927f60;background:#2e3a32;color:#ead5a8;font-size:22px;margin:0;padding:0}
+#daily .modal h2{font:32px/1.05 DailyStamp;letter-spacing:.04em;margin:5px 28px 10px 0;color:#f4d49a}
+#daily .modal p{color:#d0dbcd;font:13px/1.45 system-ui;margin:3px 0 10px}
+#daily .modal .hero{display:block;margin:auto;width:160px;height:130px;object-fit:contain;filter:drop-shadow(0 4px 3px #122219)}
+#daily .reward-row{display:flex;align-items:center;justify-content:space-between;padding:7px 6px;background:#14271f99;border:1px solid #687c67;margin:5px 0;border-radius:3px}
+#daily .reward-row img{width:43px;height:43px;object-fit:contain;margin-right:8px}
+#daily .reward-row span{display:flex;align-items:center;font:14px Jost}
+#daily .reward-row strong{font:20px DailyStamp;color:#f5d491}
+#daily .modal footer{margin-top:12px}
+#daily .modal .hqchoose{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+#daily .hqchoose button{min-height:40px;flex:1;padding:3px 7px;min-width:66px}
+#daily .ladder{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;text-align:center;margin:12px 0}
+#daily .ladder div{background:#192a23;border:1px solid #677663;padding:4px 2px;font:11px DM}
+#daily .ladder img{width:40px;height:35px;object-fit:contain}
+#daily .ladder b{display:block;color:#e9cb89}
+#daily .receipt{font:11px DM!important;color:#b0c4ad!important}
+
+#daily .back{background:none;border:0;padding:0;flex:none;display:grid;place-items:center}
+#daily .back img{width:44px;height:44px;object-fit:contain}
+#daily .metal-star{font-size:29px}#daily .rankbtn{font:13px DM,monospace}
+#daily .chest{font:10px DM,monospace}
+#daily .chest img{padding:2px 4px;height:60px}
+#daily .chest.collected:before{content:"✓";position:absolute;z-index:1;top:4px;right:5px;color:#d4edb1;background:#243d2d;border:1px solid #91ba82;border-radius:50%;font:700 12px Jost;width:16px;height:16px;display:grid;place-items:center;box-shadow:0 1px 3px #17291b}
+#daily .dm-empty{padding:14px;font:13px system-ui;color:#c6ceba}
+#daily .dm-star{font:27px Georgia;color:#dec17e;margin-right:12px}
+#daily .dm-notice{font:11px system-ui!important;color:#ffdda6!important;margin:5px 0 0!important}
+#daily .modalclose{font-size:22px}
+#daily .wide{font:700 17px Jost;letter-spacing:.045em}
+#daily .ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;text-align:center;margin:12px 0}
+#daily .ladder div{background:#192a23;border:1px solid #677663;padding:4px 2px;font:11px DM}
+#daily .ladder img{width:100%;height:35px;object-fit:contain}#daily .ladder b{display:block;color:#e9cb89}
+#daily .modal .receipt{font:11px DM!important;color:#b0c4ad!important}
+#daily .modal p{font:13px/1.45 system-ui}
+@media(max-width:350px){#daily{padding:6px;gap:6px}#daily .header h1{font-size:29px}#daily .header{height:58px}#daily .reset{font-size:8px}#daily .mission{grid-template-columns:48px minmax(0,1fr) 69px;padding:8px 7px;min-height:108px;gap:4px 6px}#daily .mission-icon{width:48px;height:53px}#daily .mission h3{font-size:14px}#daily .task-progress div{font-size:10px}#daily .chest img{height:49px}#daily .chest .state{font-size:7px}#daily .next{font-size:8px}#daily .progress-panel{padding:8px 6px}#daily .footer p{font-size:8px}}
+#ops .ops-campaign{border-color:#b69b66;padding:12px 10px 9px;background-image:var(--grain),linear-gradient(150deg,#4b5145,#293b36)}
+#ops .ops-campaign h2{font-size:25px;color:#f5db9d}
+#ops .ops-campaign .dock-screen-muted{font-size:15px;line-height:1.4;color:#efe4cd;font-weight:700;min-height:35px}
+#ops .ops-campaign .dock-screen-link{min-height:46px}
+#ops .ops-daily{padding:7px 8px;gap:3px;border-color:var(--dock-shadow-trim)}
+#ops .ops-daily h2{font-size:19px;margin:0;color:#dbd7bf}
+#ops .ops-daily-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#ops .ops-daily-head img{width:28px;height:28px;object-fit:contain;flex:none}
+#ops .ops-daily-head span{display:flex;align-items:center;gap:5px}
+#ops .ops-daily .daily-deck{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:center}
+#ops .ops-daily .daily-deck p{font:11px/1.25 DM;color:#becbc1;margin:2px 0}
+#ops .ops-daily .daily-deck strong{font:15px DailyStamp;color:#dfd3aa;letter-spacing:.04em}
+#ops .ops-daily-meter{height:6px;border:1px solid #84917d;background:#15221c;box-shadow:inset 0 1px 2px #07140d;border-radius:2px;overflow:hidden;margin-top:3px}
+#ops .ops-daily-meter span{display:block;height:100%;background:linear-gradient(#c4c9a2,#819276)}
+#ops .ops-daily-link{position:relative;padding:6px 8px;min-height:44px;display:grid;align-items:center;text-align:center;font:700 11px/1.15 system-ui;color:#dce8df;border:1px solid #7b908b;background:var(--grain),linear-gradient(135deg,#40544f,#263934);border-radius:4px;box-shadow:inset 0 1px #adc1a144,0 2px 4px #15241e}
+#ops .ops-daily-link[data-daily-claims]:not([data-daily-claims=""])::after{content:attr(data-daily-claims);position:absolute;z-index:2;pointer-events:none;top:-5px;right:-3px;min-width:16px;height:16px;padding:0 2px;box-sizing:border-box;border-radius:8px;background:linear-gradient(#ffdc98,#d79445);color:#241a14;border:1px solid #452b19;box-shadow:0 2px 5px #0a100ed0;font:700 10px/14px system-ui;letter-spacing:0;text-align:center;}

@@ -1,0 +1,92 @@
+{
+  "stone": {
+    "source_sha256": "fcfdb48d3fda9ae81096616d566890fd9f7b3c427899f3903ef91e30aba17932",
+    "source_mean_srgb": [
+      70.54,
+      64.05,
+      51.02
+    ],
+    "v10_mean_srgb": [
+      95.92,
+      91.03,
+      82.0
+    ],
+    "v10_sha256": "8b4c23f547b3427aa688c89004bb3601767c5be97af141747d7243fd2c44bd73",
+    "size": [
+      256,
+      256
+    ]
+  },
+  "rock": {
+    "source_sha256": "af2455a7b5dcd8d416403fb333b65b2861b0549d5d880fe280affa21f13b091a",
+    "source_mean_srgb": [
+      74.4,
+      69.91,
+      58.91
+    ],
+    "v10_mean_srgb": [
+      99.05,
+      95.97,
+      87.01
+    ],
+    "v10_sha256": "8cced8adfc03324db3d07f02c5ce99d82f149847f53a0c912f34a10b526fada6",
+    "size": [
+      256,
+      256
+    ]
+  },
+  "rubber": {
+    "source_sha256": "5ac2242459e1ac8b165ec9f1378e267c0d916693c1c8eadf426bbd277decd7df",
+    "source_mean_srgb": [
+      19.58,
+      22.58,
+      20.65
+    ],
+    "v10_mean_srgb": [
+      41.95,
+      43.95,
+      44.02
+    ],
+    "v10_sha256": "1e1cc63e9c6bf2f1a16ad8b7c6a57b64ee639afe98b1879ec8d9a20d0e185509",
+    "size": [
+      256,
+      256
+    ]
+  },
+  "obsidian": {
+    "source_sha256": "05466b8507da708fd774acb33a489db510a25aa21628756d693cffe908c11ab6",
+    "source_mean_srgb": [
+      40.42,
+      42.05,
+      40.15
+    ],
+    "v10_mean_srgb": [
+      81.99,
+      83.0,
+      81.01
+    ],
+    "v10_sha256": "a69c79eaf13ae54d2061b3cb63ae8880dc8d02b6ddcaad3199e39471d954c411",
+    "size": [
+      256,
+      256
+    ]
+  },
+  "iron": {
+    "source_sha256": "0a085264fbc44a082c2c3cfda4675596cb1c16434b2b8e06107490622595c0bc",
+    "source_mean_srgb": [
+      62.52,
+      62.2,
+      54.61
+    ],
+    "v10_mean_srgb": [
+      112.01,
+      108.99,
+      101.0
+    ],
+    "v10_sha256": "7649dc741b9bd113448f5ca4918753fa9563eeceb59401dbb9af7e56659fc20f",
+    "size": [
+      256,
+      256
+    ]
+  }
+}

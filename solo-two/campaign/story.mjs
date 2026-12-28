@@ -1,0 +1,61 @@
+export const scenes={
+ intro:{where:'HQ · Operations room',art:'commander.jpg',speaker:'Commander Mara Vale',line:'Sit down, pilot. When the network went dark, Breakwater lost contact with every coastal settlement. Last night, someone switched a condenser back on. That is our first lead.',choices:[['ask','What do we know about the survivors?'],['tech','What are we looking for?'],['accept','I’m ready. Show me the route.']]},
+ ask:{where:'HQ · Operations room',art:'commander.jpg',speaker:'Commander Mara Vale',line:'A mechanic named Sable sent us a broken transmission. People are alive out there, but their equipment is failing. Check their yard before returning. Bring back whatever they can spare.',choices:[['accept','I’ll make contact.']],flag:'people'},
+ tech:{where:'HQ · Operations room',art:'commander.jpg',speaker:'Commander Mara Vale',line:'We need an intact phase receiver. Without one, our old signal processor cannot read the machine network. Sable may know where to find it. Don’t leave the yard without speaking to her.',choices:[['accept','I’ll look for the receiver.']],flag:'tech'},
+ accept:{where:'HQ · Mission order',art:'commander.jpg',speaker:'Commander Mara Vale',line:'Before you send Redwing beyond visual range, make contact with the people beside our district. Their truck has been making runs through these old streets. Ask whether they can help us discover a safe route.',choices:[['map','Accept mission · Leave HQ']]},
+ map:{where:'Chapter 01 · Home perimeter',art:'starter-terrain.webp',map:true,speaker:'Field journal',line:'Nothing beyond the HQ perimeter is mapped. A truck is parked at the nearby ruins. Someone is waving. Establish contact before sending your ship into the fog.',choices:[['contact','Greet the survivor at the ruins']],objective:'Make first contact'},
+ contact:{where:'Home perimeter · Ruins',art:'starter-terrain.webp',map:true,speaker:'Sable · Civilian mechanic',line:'Hello! We keep an old truck running out here. There’s a safe road up to a recovery yard, but the radio has gone quiet. I can send the driver to check it. Will you help us reconnect the settlements?',choices:[['dispatch','Yes. Send the truck to investigate.']],objective:'Ask the survivor to share a route'},
+ dispatch:{where:'Home perimeter · Ground survey',art:'starter-terrain.webp',map:true,speaker:'Sable · Radio',line:'The truck is on the old road. Stay on this frequency. We’ll report back once we know what is there.',choices:[['truckReport','Receive the driver’s report']],objective:'Wait for the ground survey'},
+ truckReport:{where:'South Recovery · First contact',art:'starter-terrain.webp',map:true,speaker:'Kit · Truck driver',line:'We made it. The recovery yard is intact. Two families are salvaging supplies here, and they know the crew at the Condenser Yard. I’m sharing their signal with you. The rest of this sector is still unknown.',choices:[['yardMap','Log the report · Prepare Redwing']],objective:'Confirm first discovery'},
+ yardMap:{where:'Chapter 01 · Next lead',art:'starter-terrain.webp',map:true,speaker:'Commander Mara Vale · Radio',line:'Good work. The ground crew has opened our first connection. Use their lead to scout the Condenser Yard by air, then find the beacon. These people can become our suppliers if we keep helping them.',choices:[['yard','Launch Redwing · Scout Condenser Yard']],objective:'Scout Breakwater Condenser Yard'},
+ yard:{where:'Breakwater Condenser Yard',art:'condenser.jpg',speaker:'Sable · Condenser mechanic',line:'Kit told me you helped establish contact. This camp repairs condensers and makes conductive materials. Our old beacon has a phase receiver in its maintenance store. Could you also bring coolant to the clinic? We can help you with supplies in return.',choices:[['beaconCare','I’ll bring the coolant, too.'],['beaconFast','I’ll recover the receiver first.']],objective:'Find Siltstep Recovery Beacon'},
+ beaconCare:{where:'Siltstep · Human recovery beacon',art:'relay.jpg',speaker:'Sable · Radio',line:'You found it. The receiver and coolant are in the service locker. Please leave the beacon running; it is the last link between us and the coast.',choices:[['recoverCare','Recover receiver and coolant']],flag:'care',objective:'Recover phase receiver'},
+ beaconFast:{where:'Siltstep · Human recovery beacon',art:'relay.jpg',speaker:'Field journal',line:'The maintenance locker contains an intact phase receiver. Mark the coolant for later retrieval. The beacon remains active.',choices:[['recoverFast','Recover the receiver']],flag:'fast',objective:'Recover phase receiver'},
+ recoverCare:{where:'Recovery · Return to HQ',art:'relay.jpg',speaker:'Redwing · Flight record',line:'Phase receiver secured. Coolant delivered to the clinic. Sable has offered to share a settlement contact list.',choices:[['debrief','Return to Commander Vale']],loot:['Phase receiver','Clinic favour'],objective:'Return recovered technology'},
+ recoverFast:{where:'Recovery · Return to HQ',art:'relay.jpg',speaker:'Redwing · Flight record',line:'Phase receiver secured. Coolant retrieval remains an optional side task. Sable’s supply request is in your journal.',choices:[['debrief','Return to Commander Vale']],loot:['Phase receiver','Supply side task'],objective:'Return recovered technology'},
+ debrief:{where:'HQ · Debriefing',art:'commander.jpg',speaker:'Commander Mara Vale',line:'That receiver is exactly what we need. Bring it to research. The engineers need compatible material before it can be adapted to Redwing. Then the network’s hidden signatures will make sense. We did more than discover a building today. We found people to fight for.',choices:[['hub','Open HQ · Inventory / Workshops']],objective:'Check recovered inventory'},
+ fit:{where:'HQ · Redwing service bay',art:'module.jpg',speaker:'Hangar technician',line:'Install the recovered signal receiver in its matching module bay. This preview records the new capability without changing your current game inventory.',choices:[['finish','Fit phase receiver']],objective:'Install recovered module'},
+ finish:{where:'HQ · Chapter completed',art:'commander.jpg',speaker:'Commander Mara Vale',line:'Receiver online. Now we can see the signature of Cauter Arc Reactor. In our next chapter we will investigate it, recover what the network has taken, and bring more of the coast back into contact.',choices:[['next','Begin Chapter 02 · Cauter Arc']],objective:'Chapter 01 complete'},
+ next:{where:'Chapter 02 · A machine’s shadow',art:'cauter.webp',speaker:'Field journal',line:'Cauter Arc Reactor has a distinct signal. Your fitted receiver reveals a recoverable archive. Scout the signal and return the archive to HQ. The encounter is a simulated story interaction.',choices:[['encounter','Scout Cauter Arc']],objective:'Scout Cauter Arc'},
+ hub:{where:'HQ · Operations and workshop',art:'module.jpg',speaker:'Quartermaster',line:'The receiver needs conductive weave and a compatible alloy. You can trade surplus salvage or commission the human workshop. Choose your own route through the prerequisites.',choices:[],objective:'Research and fit Signal Processor I'},
+ encounter:{where:'Cauter Arc · Field encounter',art:'cauter.webp',speaker:'Redwing · Flight record',line:'Receiver authentication successful. The archive responded to your recovered signal. Collect its data and return to HQ for the next research stage.',choices:[['return2','Recover archive & return']],objective:'Recover Cauter archive'},
+ return2:{where:'HQ · Chapter 02 debrief',art:'commander.jpg',speaker:'Commander Mara Vale',line:'The archive is secure. Now the engineers can investigate the next upgrades, but the settlement workshops still matter. You have begun to rebuild the coast one recovered capability at a time.',choices:[['hub2','Return to workshops']],objective:'Chapter 02 archive recovered'},
+ hub2:{where:'HQ · Next research stage',art:'module.jpg',speaker:'Quartermaster',line:'New drive, armour and field technologies can use recovered Cauter Archive data. For this prototype their next components are documented but not obtainable.',choices:[],objective:'Plan the next module upgrades'}
+};
+export function initial(){return {scene:'intro',history:[],flags:[],loot:[],fitted:false,inventory:{},credits:0,integrity:100,research:false,pending:0,commissions:0,archive:false,groundContact:false,truckArrived:false,discovered:[]}}
+export function advance(state,target){const s=scenes[state.scene];if(!s.choices.some(([id])=>id===target))throw Error('Invalid transition');if(target==='truckReport'&&!state.truckArrived)throw Error('Truck still en route');const t=scenes[target];const n={...state,scene:target,history:[...state.history,state.scene],flags:t.flag?[...new Set([...state.flags,t.flag])]:state.flags,loot:t.loot?[...new Set([...state.loot,...t.loot])]:state.loot,fitted:state.fitted||target==='finish'}; if(target==='contact')n.groundContact=true;if(target==='truckReport')n.discovered=['South Recovery gathering yard'];if(target==='yard')n.discovered=[...state.discovered,'Condenser Yard'];if(target==='beaconCare'||target==='beaconFast')n.discovered=[...state.discovered,'Siltstep Recovery Beacon'];if(target==='recoverCare'||target==='recoverFast'){n.inventory={'Phase receiver':1,'Salvage copper':3,'Worn relay':2,'Conductive weave':target==='recoverCare'?1:0};n.credits=4;n.integrity=72;}if(target==='return2'){n.inventory={...n.inventory,'Cauter Archive':1};n.archive=true;n.integrity=52;}return n}
+
+export const upgrades=[
+ {name:'Signal Processor I',gate:'Phase receiver + 1 Conductive weave + 1 Refined alloy',desc:'Decode hidden network signatures. Opens Chapter 02.',status:'research'},
+ {name:'Drive Regulator I',gate:'Cauter Archive + Phase rotor + Ceramic bearings',desc:'Improves fictional expedition endurance.',status:'future'},
+ {name:'Armor Lattice I',gate:'Cauter Archive + Reinforced plating + Seal compound',desc:'Improves expedition integrity capacity.',status:'future'},
+ {name:'Field Coupler I',gate:'Cauter Archive + Field resonator + Insulated conductor',desc:'Adds a compatible recovery frequency.',status:'future'}
+];
+export function available(s){
+ if(!['hub','hub2'].includes(s.scene))return [];
+ const q=k=>s.inventory[k]||0,help=s.flags.includes('care');
+ return [
+ {id:'sell',label:'Sell worn relay · +3 credits',enabled:q('Worn relay')>0},
+ {id:'buyWeave',label:'Trade for conductive weave · 3 credits',enabled:s.credits>=3&&!s.research&&q('Conductive weave')===0},
+ {id:'buyAlloy',label:'Trade for refined alloy · 4 credits',enabled:s.credits>=4&&!s.research&&q('Refined alloy')===0},
+ {id:'commission',label:'Commission Sable · '+(help?'1':'2')+' copper + 1 credit',enabled:q('Salvage copper')>=(help?1:2)&&s.credits>=1&&s.pending===0&&!s.research},
+ {id:'collect',label:'Collect commissioned weave + alloy',enabled:s.pending>0},
+ {id:'repair',label:'Repair Redwing · 2 credits',enabled:s.credits>=2&&s.integrity<100},
+ {id:'research',label:'Research Signal Processor I',enabled:!s.research&&q('Phase receiver')>=1&&q('Conductive weave')>=1&&q('Refined alloy')>=1},
+ {id:'install',label:'Install Signal Processor I',enabled:s.research&&!s.fitted},
+ {id:'launch',label:'Report to Commander · Begin Chapter 02',enabled:s.fitted&&!s.archive&&s.integrity>=60},
+ ];
+}
+export function act(state,id){if(!available(state).some(x=>x.id===id&&x.enabled))throw Error('Action blocked');let s={...state,inventory:{...state.inventory}};let q=(k,n)=>s.inventory[k]=(s.inventory[k]||0)+n;switch(id){
+ case 'sell':q('Worn relay',-1);s.credits+=3;break;
+ case 'buyWeave':s.credits-=3;q('Conductive weave',1);break;
+ case 'buyAlloy':s.credits-=4;q('Refined alloy',1);break;
+ case 'commission':q('Salvage copper',s.flags.includes('care')?-1:-2);s.credits--;s.pending=1;s.commissions++;break;
+ case 'collect':s.pending=0;q('Conductive weave',1);q('Refined alloy',1);break;
+ case 'repair':s.credits-=2;s.integrity=100;break;
+ case 'research':q('Phase receiver',-1);q('Conductive weave',-1);q('Refined alloy',-1);s.research=true;break;
+ case 'install':s.fitted=true;break;
+ case 'launch':s.scene='finish';break;
+ }return s}
+
+export function completeTruck(s){if(s.scene!=='dispatch'||s.truckArrived)throw Error('No pending survey');return {...s,truckArrived:true};}

@@ -1,0 +1,90 @@
+/* Keep the existing key order, artwork swaps and active route marker. */
+.station .dock {
+ left:0;width:100%;bottom:0;height:clamp(54px,16.5cqw,82px);
+ padding:4px 1cqw 0;gap:0;
+ background:linear-gradient(#9c9986,#444e50 3px,#10191c 5px,#253236 90%,#121c20);
+ box-shadow:0 -2px 8px #02080a99;
+}
+.dock .key {height:100%;min-width:0}
+.dock .key img {width:100%;height:100%;max-height:12cqw;transform:none}
+.dock .key[aria-current] img {transform:translateY(-2px)}
+.dock .key[aria-current]::after {bottom:4px;width:48%;background:var(--bw-brass)}
+.station .world {height:calc(100% - clamp(54px,16.5cqw,82px))}
+.station[data-screen=command] .world {filter:brightness(.66) saturate(.72)}
+.command .command-tray {filter:drop-shadow(0 6px 9px #050b0edd)}
+.command .command-tray-sub {color:var(--bw-paper);font-size:clamp(11px,3cqw,14px)}
+#game .dock-screen {
+ --accent:var(--bw-signal);
+ inset:9px 3% auto;
+ max-height:calc(100% - 19cqw - 14px);
+ padding:5px;
+ background:var(--bw-casing);
+ box-shadow:var(--bw-edge),0 0 0 2px #091214,0 0 0 100vmax #071013ad;
+}
+.station .dock-screen :is(.dock-screen-head,.vip-head) {
+ background:var(--bw-rule),linear-gradient(105deg,#36464b,#202e33);
+ border:0;box-shadow:none;min-height:68px;
+}
+.station .dock-screen h1 {color:var(--bw-paper);letter-spacing:.045em}
+.station .dock-screen h2 {color:var(--bw-brass);letter-spacing:.055em}
+.station .dock-screen :is(.dock-screen-head,.vip-head) small {color:var(--bw-signal)}
+.station :is(.dock-screen-stack,.vip-stack) {gap:9px;margin-top:9px}
+.station .dock-screen-tray {padding:13px 11px;gap:9px}
+.station .dock-screen-tray::after {inset:7px;opacity:.6}
+.station .dock-screen-muted {color:#dae2df;font:14px/1.42 system-ui,sans-serif}
+.station .dock-screen-list {gap:1px;background:#101b1e}
+.station .dock-screen-list li {
+ background:var(--bw-inset);min-height:36px;padding:6px 9px;
+ font:500 14px/1.3 system-ui,sans-serif;border-color:#37464a;
+}
+.station .dock-screen-list strong {color:var(--bw-signal);font-size:14px}
+.station .dock-screen-link {
+ padding:2px 10px 2px 4px;background:var(--bw-face);
+ border:1px solid #526265;border-radius:3px;box-shadow:var(--bw-edge);
+ font:600 14px system-ui,sans-serif;
+}
+.station .dock-screen-link::after {content:"";margin-left:auto;width:7px;height:7px;border:solid var(--bw-brass);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.station #vip .vip-well {background:var(--bw-inset);border:1px solid #465456;box-shadow:none}
+.station #vip .vip-rank-select button {background:var(--bw-face);border-color:var(--bw-line)}
+.station #vip .vip-rank-select button[aria-pressed=true] {border-color:var(--bw-brass);background:#493e2d}
+.station #events :is(.siege-feature,.siege-ledger,.siege-run) {background:var(--bw-inset);border-color:var(--bw-line);box-shadow:var(--bw-edge)}
+.station #events .siege-feature button {background:var(--bw-face);color:var(--bw-paper);border-color:#a98a57}
+.station :is(#viruses,#research) {
+ background:linear-gradient(155deg,#1f3035ef,#111a20db 58%,#121c20f5);
+ padding:8px 3.5cqw 16px;
+}
+.station :is(.lab-top,.res-top) {background:var(--bw-rule);padding-bottom:11px;gap:4px}
+.station :is(.lab-balances,.res-stock) {gap:3px}
+.station :is(.lab-balances,.res-stock) span {
+ background:var(--bw-inset);color:#cad9d6;padding:5px clamp(4px,1.5cqw,9px);
+ border:1px solid #45585a;border-radius:2px;font-size:11px;
+}
+.station :is(.lab-balances,.res-stock) b {color:var(--bw-signal);font-size:15px}
+.station :is(.res-tree-top h2,#lab-strain-title,.res-detail h3) {font:var(--bw-title);letter-spacing:.05em;color:var(--bw-paper)}
+.station .res-board {background:var(--bw-inset)}
+.station .res-board path {stroke:#719d97}
+.station .res-node[aria-pressed=true] {outline:2px solid var(--bw-brass);outline-offset:1px}
+.station .lab-well {background:var(--bw-casing);border-color:#727f80}
+.station .lab-well::before {opacity:.24}
+.station :is(.lab-perk,.res-gate,.res-quote,.lab-quote) {color:#d5ded9;font-size:12px;line-height:1.4}
+.station .lab-stats {padding:8px;background:var(--bw-inset);justify-content:space-around}
+.station .vbh-film__detail {background:var(--bw-casing);max-height:85dvh;overflow:auto}
+.vbh-film__detail form h2 {font:var(--bw-title);color:var(--bw-brass);letter-spacing:.06em}
+@media(max-width:360px) {
+ .station .dock-screen {inset-inline:7px}
+ .station .dock-screen-tray {padding:10px 8px}
+ .station :is(.res-back,.lab-back) {padding-inline:7px;font-size:13px}
+}
+#map #map-march-timers .map-march-focus {
+ background:var(--bw-inset);border-block-color:var(--bw-line);
+ box-shadow:var(--bw-edge);min-height:40px;
+}
+#game .dock-screen :is(.dock-screen-head,.vip-head) {padding-bottom:10px}
+#game .dock-screen .dock-screen-head .back-key {min-width:44px;min-height:44px}
+#game .dock-screen [role=status]:not(:empty) {line-height:1.35}
+#game .dock-screen .dock-screen-tray {border-left:2px solid #506f72}
+#game .dock-screen .dock-screen-tray::after {opacity:.45}
+#game .dock-screen .dock-screen-list li {min-width:0}
+#game .dock-screen .dock-screen-list li strong {font-variant-numeric:tabular-nums}
+#pilot-shell .pilot-landing {background:var(--bw-casing);color:var(--bw-paper)}
+#pilot-shell .pilot-landing button {background:var(--bw-face);box-shadow:var(--bw-edge)}

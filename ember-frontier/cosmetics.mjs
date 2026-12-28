@@ -1,4 +1,5 @@
-import {makeNativePreview} from './cosmetics-native.mjs?rev=3-district-assembly-detail-2';
+import {cosmeticBonusCopy} from '../cosmetic-bonuses.mjs?rev=sidegrades-1';
+import {makeNativePreview} from './cosmetics-native.mjs?rev=3-district-assembly-detail-2&codex-hangar-v1&cosmetic-realism-v1';
 export function mountCosmetics({manifest,current,availability,equip,onOpen=()=>{},onClose=()=>{},onBack=()=>{},previewFactory=makeNativePreview}) {
  const dlg=document.createElement('dialog');
  dlg.id='cosmetics-cabinet'; dlg.setAttribute('aria-label','Cosmetics');
@@ -6,7 +7,7 @@ export function mountCosmetics({manifest,current,availability,equip,onOpen=()=>{
  document.body.append(dlg);
  const [types,tabs]=dlg.querySelectorAll('.cosmetics-nav'),body=dlg.querySelector('.cosmetics-body');
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
- const media=(type,id,ext)=>'assets/cosmetics-motion/'+type+'-'+encodeURIComponent(id)+'.'+ext+(type==='district'?'?rev=district-native-detail-2':'');
+ const media=(type,id,ext)=>'assets/cosmetics-motion/'+type+'-'+encodeURIComponent(id)+'.'+ext+(type==='district'?'?rev=district-native-detail-2&cosmetic-realism-v1':'?rev=codex-hangar-v1&cosmetic-realism-v1');
  const names={standard:'Standard',seasonal:'Seasonal',vip:'VIP',special:'Special'};
  let type='hangar',group='standard',selected=null,opener,nativePreview,listOffset=0,returnCard=null;
  const discardPreview=()=>{nativePreview?.dispose();nativePreview=null;};
@@ -34,6 +35,8 @@ export function mountCosmetics({manifest,current,availability,equip,onOpen=()=>{
    const h=make('h3',name), label=make('p',status||
      (type==='district'?'Equip this district and its matching Hangar?':'Equip this Hangar?'));
    label.setAttribute('aria-live','polite');
+   const effects=make('small','When equipped: '+cosmeticBonusCopy(type,id));
+   effects.className='cosmetics-bonus';
    const controls=make('div',''); controls.className='cosmetics-confirm';
    const back=button('Back',()=>{selected=null;render(true);});
    const confirm=button('Equip',async()=>{
@@ -52,7 +55,7 @@ export function mountCosmetics({manifest,current,availability,equip,onOpen=()=>{
    confirm.disabled=!!status;
    controls.append(back,confirm);
    controls.append(nativePreview.toggle);
-   body.append(h,nativePreview.art,label,controls);body.scrollTop=0;
+   body.append(h,nativePreview.art,label,controls,effects);body.scrollTop=0;
    if(focus)back.focus({preventScroll:true});return;
   }
   const where=make('p',type==='hangar'?'Current district: '+(data[current().district]?.title??current().district):'Explore district appearances');
@@ -61,7 +64,7 @@ export function mountCosmetics({manifest,current,availability,equip,onOpen=()=>{
    const d=data[id],name=title(id,d),img=make('img','');img.alt='';img.src=media(type,id,'png');img.loading='lazy';img.decoding='async';
    const card=button('',()=>{listOffset=grid.scrollTop||0;returnCard=id;selected=id;render(true);});card.dataset.skin=id;
    const label=make('small',id===current()[type]?'Equipped':id==='Aegis'&&availability(type,id)==='Requires VIP 10'?'VIP 10':'');
-   card.append(img,make('strong',name),label);grid.append(card);
+   card.append(img,make('strong',name),label,make('small',cosmeticBonusCopy(type,id)));grid.append(card);
   }
   body.append(where,grid);body.scrollTop=0;grid.scrollTop=listOffset;if(focus){
    const previouslySelected=Array.from(grid.children).find(card=>card.dataset.skin===returnCard);

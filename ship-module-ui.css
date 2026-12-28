@@ -1,0 +1,40 @@
+.ship-service-open{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));right:10px;z-index:7;max-width:220px;color:#efd6a1;border:1px solid #98794b;border-radius:6px;background:linear-gradient(135deg,#393c38,#161e20);padding:10px 14px;font-weight:750;box-shadow:inset 0 1px #c2b99b55,0 3px 8px #000a;min-height:44px}
+.ship-service{position:absolute;inset:auto 10px max(70px,calc(env(safe-area-inset-bottom) + 60px));max-height:72dvh;max-width:520px;margin:auto;z-index:9;background:linear-gradient(145deg,#292e2f,#0e171b);color:#ede4d3;border:1px solid #a18b62;border-radius:7px;overflow:auto;box-shadow:0 6px 30px #0009;padding:10px;font:13px/1.35 system-ui}
+.ship-service[hidden]{display:none!important}.ship-service-header{display:flex;justify-content:space-between;align-items:center;color:#d5b87d;letter-spacing:.12em;position:sticky;top:-10px;padding:7px 0;background:#252b2e;z-index:1}.ship-service button,.ship-service select{color:#f3e6ce;background:linear-gradient(#37413f,#1c2729);border:1px solid #9d8a61;border-radius:4px;min-height:38px;padding:4px 8px;font:inherit}.ship-service button:disabled{opacity:.45}.ship-service-select{display:flex;gap:6px;align-items:center;margin:6px 0}.ship-service-select select{flex:1;min-width:0}.ship-service-default{width:100%}.ship-service-vitals,.ship-service-parts,.ship-service-caption{margin:6px 0}.ship-service-parts{color:#b8d7d5}.ship-service-caption{color:#b5b6ac;font-size:11px}.ship-service-cards{display:grid;grid-template-columns:1fr 1fr;gap:6px}.ship-service-module{background:#1a2325;border:1px solid #526364;padding:7px;display:grid;gap:5px;border-radius:4px}.ship-service-module small{font-size:10px;color:#d1c9b9}.ship-service-queue{display:flex;align-items:center;justify-content:space-between;margin:5px 0;color:#d6b882}.ship-service-status{margin:5px 0;color:#e8c789}.ship-hangar-live{position:absolute;inset:0;width:100%;height:100%;z-index:5;background:#131c21;object-fit:contain}.ship-hangar-live-status{position:absolute;left:10px;top:max(10px,env(safe-area-inset-top));z-index:6;background:#151d22dd;color:#e8d2a2;padding:8px;border:1px solid #856c43;font:700 12px system-ui;border-radius:4px}
+@media(max-width:340px){.ship-service{inset-inline:5px;padding:7px}.ship-service-cards{grid-template-columns:1fr}.ship-service-select{display:block}.ship-service-select select{width:100%}}
+.vbh--cinematic .vbh-film__bottom{z-index:8}
+.ship-service-assign{display:flex;gap:5px;margin:5px 0}.ship-service-assign select{min-width:0;flex:1}.ship-service-assign button{flex:0 0 auto;max-width:50%}
+.ship-hangar-fallback{object-fit:contain;background:radial-gradient(ellipse at center,#35454b,#182328 50%,#11191d);image-rendering:auto}
+.ship-hangar-still{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px 14px 100px;gap:12px;background:radial-gradient(ellipse at 50% 44%,#37464c,#141d22 65%,#10171b)}
+.ship-hangar-still-title{font:800 clamp(20px,5vw,32px)/1 system-ui;text-transform:uppercase;letter-spacing:.18em;color:#e3c78f;text-shadow:0 2px 2px #0f171a;margin:0}
+.ship-hangar-still-image{display:block;max-width:95%;width:368px;height:auto;object-fit:contain;border:1px solid #586768;box-shadow:0 12px 30px #0006;border-radius:8px}
+.ship-hangar-still-note{max-width:26ch;font-size:12px;text-align:center;color:#c7cfca}
+/* Selected native hull fallback, separate and labeled v13 room reference. */
+.ship-hangar-bench-reference{width:min(92%,340px);margin:0;text-align:center;font:11px/1.3 system-ui;color:#cbbf9d}
+.ship-hangar-bench-image{width:100%;display:block;max-height:180px;object-fit:contain;border:1px solid #657577}
+.ship-hangar-still:has(.ship-hangar-bench-reference){gap:6px}.ship-hangar-still:has(.ship-hangar-bench-reference) .ship-hangar-still-image{max-height:27dvh;width:auto;max-width:92%}.ship-hangar-still:has(.ship-hangar-bench-reference) .ship-hangar-still-note{margin:0}
+@media(max-height:650px){.ship-hangar-bench-image{max-height:20dvh}.ship-hangar-still:has(.ship-hangar-bench-reference){padding-top:45px;padding-bottom:70px}}
+.ship-workshop-top{position:absolute;top:max(10px,env(safe-area-inset-top));left:10px;right:10px;z-index:9;display:flex;align-items:center;justify-content:space-between;gap:5px;pointer-events:none;color:#f3d9a7}
+.ship-workshop-name{font:800 clamp(15px,4.4vw,25px) system-ui;text-shadow:0 2px 4px #000;text-transform:uppercase;max-width:45%;overflow:hidden;text-overflow:ellipsis}
+.ship-workshop-top select,.ship-workshop-top button,.ship-workshop-popup button,.ship-workshop-tray button{pointer-events:auto;border:1px solid #9c875f;color:#f5e7cc;background:linear-gradient(#364247,#172126);padding:5px 8px;border-radius:4px;font:650 11px system-ui;min-height:40px;max-width:44%}
+.ship-workshop-top button:disabled,.ship-workshop-tray button:disabled,.ship-workshop-popup button:disabled{opacity:.5}
+.ship-workshop-pins{position:absolute;inset:0;pointer-events:none;z-index:8}
+.ship-workshop-pin{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;min-height:34px;max-width:100px;border:1px solid #c3ac7e;background:#1b292bdd;color:#f9e1b7;font:700 10px system-ui;padding:4px 6px;border-radius:6px;box-shadow:0 0 0 2px #17232575}
+.ship-workshop-pin[data-fitted]:not([data-fitted="0"]){border-color:#9ce3b1;color:#c7ffdb}
+.ship-workshop-pin[data-slot="hull"]{left:43%;top:40%}.ship-workshop-pin[data-slot="shield"]{left:28%;top:48%}.ship-workshop-pin[data-slot="drive"]{left:68%;top:50%}.ship-workshop-pin[data-slot="systems"]{left:54%;top:58%}
+.ship-workshop-pin.installed-pulse{animation:serviceFit .8s ease both}@keyframes serviceFit{0%{box-shadow:0 0 0 12px #99f4c9a0}100%{box-shadow:0 0 0 2px #17232575}}
+.ship-workshop-tray{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:60px;right:10px;z-index:9;border:1px solid #8c785b;background:#142125ee;border-radius:6px;padding:6px;color:#e9ddc8;font:600 11px/1.3 system-ui}
+.ship-workshop-tray strong{color:#c5b386;font-size:10px;letter-spacing:.1em}.ship-workshop-items{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:4px}.ship-workshop-tray button{max-width:none;touch-action:none}.ship-workshop-tray button[data-active=true]{border-color:#a5e1b7}
+.ship-workshop-popup{position:absolute;bottom:120px;left:16px;right:16px;max-width:420px;margin:auto;z-index:10;color:#eee1cd;background:#152125f5;border:1px solid #a68b61;border-radius:6px;padding:10px;font:12px/1.35 system-ui}
+.ship-workshop-popup[hidden]{display:none!important}.ship-workshop-popup p{margin:6px 0}.ship-workshop-popup button{max-width:none;margin:3px 5px 0 0}
+.ship-hangar-live-status{top:auto;bottom:110px;font-size:10px;padding:4px;opacity:.85}.vbh--cinematic .vbh-film__bottom{z-index:10}
+@media(prefers-reduced-motion:reduce){.ship-workshop-pin.installed-pulse{animation:none}}
+
+/* The existing service callouts follow each hull's real projected points.
+   Width is predictable on 320 and 390px touch viewports, and moved labels
+   retain a fine leader to the installation point instead of covering it. */
+.ship-workshop-pin{z-index:1;min-width:68px;max-width:106px;min-height:44px;white-space:nowrap;touch-action:manipulation}
+.ship-workshop-leaders{position:absolute;z-index:0;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.ship-workshop-leaders line{stroke:#d5b986;stroke-width:1;stroke-opacity:.85;stroke-dasharray:3 2}
+.ship-workshop-name{flex:1;min-width:0;max-width:45%;text-align:left}
+.ship-workshop-top select{min-width:0}

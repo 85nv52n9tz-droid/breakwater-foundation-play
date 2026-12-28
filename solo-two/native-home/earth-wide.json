@@ -1,0 +1,8 @@
+{
+  "file": "earth-wide.qmesh.gz",
+  "vertices": 4914,
+  "triangles": 1638,
+  "clusterStep": 0.08,
+  "sha256": "6f205b55635b9f177f66dbf240838d70762b233b4a3393898ebf5dbd7f585dd6",
+  "source": "Exact ramp-free settled Alliance V5 Earth and district grouped native geometry, reduced only at world overview"
+}

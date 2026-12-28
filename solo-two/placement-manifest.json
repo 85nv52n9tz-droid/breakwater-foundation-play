@@ -1,0 +1,2946 @@
+{
+  "districts": [
+    {
+      "id": "scree-waystation",
+      "name": "Scree Waystation",
+      "tier": 4,
+      "faction": "ordinary",
+      "anchor": "scree-waystation-intake",
+      "role": "beige",
+      "x": 130,
+      "z": 945,
+      "elevation": 18,
+      "footprint": [
+        9,
+        7
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "frostteeth-vault",
+      "name": "Frostteeth Vault",
+      "tier": 7,
+      "faction": "occupied",
+      "anchor": "frostteeth-vault-core",
+      "role": "ai",
+      "x": 139,
+      "z": 525,
+      "elevation": 22,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "northwest-vault",
+      "name": "Black Flint Archive",
+      "tier": 8,
+      "faction": "ordinary",
+      "anchor": "northwest-vault-survey",
+      "role": "beige",
+      "x": 85,
+      "z": 329,
+      "elevation": 18,
+      "footprint": [
+        11,
+        8
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "brass-verge",
+      "name": "Brass Verge Refuge",
+      "tier": 9,
+      "faction": "reclaimed",
+      "anchor": "brass-verge-relay",
+      "role": "white",
+      "x": 211,
+      "z": 184,
+      "elevation": 29,
+      "footprint": [
+        11,
+        10
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "fallow-array",
+      "name": "Fallow Array",
+      "tier": 8,
+      "faction": "occupied",
+      "anchor": "fallow-array-core",
+      "role": "ai",
+      "x": 319,
+      "z": 355,
+      "elevation": 41,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "north-remote",
+      "name": "Pale Zenith",
+      "tier": 9,
+      "faction": "ordinary",
+      "anchor": "north-remote-survey",
+      "role": "beige",
+      "x": 454,
+      "z": 136,
+      "elevation": 18,
+      "footprint": [
+        11,
+        10
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "north-bastion",
+      "name": "Ash Signal Bastion",
+      "tier": 5,
+      "faction": "occupied",
+      "anchor": "north-bastion-survey",
+      "role": "ai",
+      "x": 326,
+      "z": 713,
+      "elevation": 22,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "basalt-shear",
+      "name": "Basalt Shear",
+      "tier": 5,
+      "faction": "occupied",
+      "anchor": "basalt-shear-core",
+      "role": "ai",
+      "x": 220,
+      "z": 823,
+      "elevation": 16,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "west-beacon",
+      "name": "Obsidian Deflector",
+      "tier": 8,
+      "faction": "ordinary",
+      "anchor": "open-obsidian-scrambler",
+      "role": "beige",
+      "x": 607,
+      "z": 307,
+      "elevation": 29,
+      "footprint": [
+        11,
+        9
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "northwest-shards",
+      "name": "Flint Shards",
+      "tier": 3,
+      "faction": "occupied",
+      "anchor": "northwest-shards-survey",
+      "role": "ai",
+      "x": 284,
+      "z": 988,
+      "elevation": 22,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "west-static",
+      "name": "Old Static Exchange",
+      "tier": 5,
+      "faction": "ordinary",
+      "anchor": "west-static-survey",
+      "role": "white",
+      "x": 77,
+      "z": 708,
+      "elevation": 9,
+      "footprint": [
+        11,
+        8
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "rivet-ward",
+      "name": "Rivet Ward",
+      "tier": 3,
+      "faction": "occupied",
+      "anchor": "rivet-ward-core",
+      "role": "ai",
+      "x": 487,
+      "z": 950,
+      "elevation": 9,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "static-runoff",
+      "name": "Static Runoff",
+      "tier": 8,
+      "faction": "ordinary",
+      "anchor": "static-runoff-yard",
+      "role": "beige",
+      "x": 791,
+      "z": 424,
+      "elevation": 19,
+      "footprint": [
+        11,
+        9
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "west-front",
+      "name": "Hollow Supply Fields",
+      "tier": 2,
+      "faction": "reclaimed",
+      "anchor": "west-front-atlas-relay",
+      "role": "white",
+      "x": 408,
+      "z": 1095,
+      "elevation": 36,
+      "footprint": [
+        15,
+        14
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "quartz-switch",
+      "name": "Quartz Switchyards",
+      "tier": 4,
+      "faction": "reclaimed",
+      "anchor": "quartz-switch-atlas-coolant",
+      "role": "white",
+      "x": 170,
+      "z": 872,
+      "elevation": 21,
+      "footprint": [
+        17,
+        12
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "driftgate",
+      "name": "Driftgate Works",
+      "tier": 1,
+      "faction": "occupied",
+      "anchor": "driftgate-core",
+      "role": "ai",
+      "x": 369,
+      "z": 1202,
+      "elevation": 9,
+      "footprint": [
+        24,
+        22
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "morrow",
+      "name": "Morrow Wash",
+      "tier": 1,
+      "faction": "reclaimed",
+      "anchor": "wash-condensers",
+      "role": "white",
+      "x": 286,
+      "z": 1314,
+      "elevation": 15,
+      "footprint": [
+        18,
+        13
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "hq",
+      "name": "Breakwater HQ",
+      "tier": 0,
+      "faction": "home",
+      "anchor": "hq",
+      "role": "hq",
+      "x": 460,
+      "z": 1362,
+      "elevation": 12,
+      "footprint": [
+        28,
+        36
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "siltstep",
+      "name": "Siltstep Yards",
+      "tier": 3,
+      "faction": "reclaimed",
+      "anchor": "siltstep-atlas-relay",
+      "role": "white",
+      "x": 641,
+      "z": 1299,
+      "elevation": 23,
+      "footprint": [
+        15,
+        14
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "north-watch",
+      "name": "Charred Watch",
+      "tier": 2,
+      "faction": "occupied",
+      "anchor": "north-watch-survey",
+      "role": "ai",
+      "x": 543,
+      "z": 1063,
+      "elevation": 13,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "kiln-verge",
+      "name": "Kiln Verge",
+      "tier": 5,
+      "faction": "ordinary",
+      "anchor": "kiln-verge-intake",
+      "role": "beige",
+      "x": 691,
+      "z": 739,
+      "elevation": 26,
+      "footprint": [
+        10,
+        8
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "zenith-shelf",
+      "name": "Zenith Shelf",
+      "tier": 10,
+      "faction": "occupied",
+      "anchor": "zenith-shelf-survey",
+      "role": "ai",
+      "x": 102,
+      "z": 114,
+      "elevation": 33,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "pale-signal-shelf",
+      "name": "Pale Signal Shelf",
+      "tier": 10,
+      "faction": "ordinary",
+      "anchor": "pale-signal-shelf-intake",
+      "role": "beige",
+      "x": 309,
+      "z": 107,
+      "elevation": 24,
+      "footprint": [
+        10,
+        8
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "slate-fringe",
+      "name": "Slate Fringe",
+      "tier": 1,
+      "faction": "ordinary",
+      "anchor": "slate-fringe-survey",
+      "role": "beige",
+      "x": 144,
+      "z": 1157,
+      "elevation": 18,
+      "footprint": [
+        11,
+        10
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "northeast-crown",
+      "name": "Ion Crown",
+      "tier": 7,
+      "faction": "occupied",
+      "anchor": "northeast-crown-survey",
+      "role": "ai",
+      "x": 687,
+      "z": 527,
+      "elevation": 21,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "iron-veil",
+      "name": "Iron Veil Basin",
+      "tier": 9,
+      "faction": "occupied",
+      "anchor": "iron-veil-survey",
+      "role": "ai",
+      "x": 561,
+      "z": 172,
+      "elevation": 23,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "black-crown",
+      "name": "Black Crown Hollow",
+      "tier": 10,
+      "faction": "occupied",
+      "anchor": "black-crown-survey",
+      "role": "ai",
+      "x": 734,
+      "z": 116,
+      "elevation": 36,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "blind",
+      "name": "Blind Array",
+      "tier": 6,
+      "faction": "occupied",
+      "anchor": "blind-dish",
+      "role": "ai",
+      "x": 574,
+      "z": 904,
+      "elevation": 14,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "cauter",
+      "name": "Cauter District",
+      "tier": 1,
+      "faction": "occupied",
+      "anchor": "cauter-grid-heart",
+      "role": "ai",
+      "x": 578,
+      "z": 1207,
+      "elevation": 18,
+      "footprint": [
+        24,
+        22
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "spindle",
+      "name": "Spindle Crossing",
+      "tier": 4,
+      "faction": "occupied",
+      "anchor": "spindle-post",
+      "role": "ai",
+      "x": 472,
+      "z": 799,
+      "elevation": 25,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "southwest-guard",
+      "name": "Gloam Engine",
+      "tier": 9,
+      "faction": "occupied",
+      "anchor": "southwest-guard-survey",
+      "role": "ai",
+      "x": 769,
+      "z": 270,
+      "elevation": 31,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "southwest-pillar",
+      "name": "Reliquary Pillars",
+      "tier": 6,
+      "faction": "reclaimed",
+      "anchor": "southwest-pillar-survey",
+      "role": "white",
+      "x": 203,
+      "z": 638,
+      "elevation": 30,
+      "footprint": [
+        11,
+        8
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "runoff-lock",
+      "name": "Runoff Lock",
+      "tier": 4,
+      "faction": "occupied",
+      "anchor": "runoff-lock-core",
+      "role": "ai",
+      "x": 773,
+      "z": 944,
+      "elevation": 25,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "southwest-run",
+      "name": "Morrow Runoff",
+      "tier": 3,
+      "faction": "ordinary",
+      "anchor": "razor-hound-runoff",
+      "role": "beige",
+      "x": 769,
+      "z": 1061,
+      "elevation": 14,
+      "footprint": [
+        11,
+        9
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "south-recovery",
+      "name": "Low Ember Recovery",
+      "tier": 2,
+      "faction": "ordinary",
+      "anchor": "south-recovery-survey",
+      "role": "beige",
+      "x": 448,
+      "z": 1212,
+      "elevation": 12,
+      "footprint": [
+        11,
+        8
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "reedlock",
+      "name": "Reedlock Pump Ward",
+      "tier": 2,
+      "faction": "occupied",
+      "anchor": "reedlock-core",
+      "role": "ai",
+      "x": 194,
+      "z": 1095,
+      "elevation": 30,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "red-sluice",
+      "name": "Red Sluice",
+      "tier": 5,
+      "faction": "occupied",
+      "anchor": "red-sluice-core",
+      "role": "ai",
+      "x": 514,
+      "z": 676,
+      "elevation": 9,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "southeast-cache",
+      "name": "Porcelain Narrows",
+      "tier": 3,
+      "faction": "ordinary",
+      "anchor": "southeast-cache-survey",
+      "role": "beige",
+      "x": 717,
+      "z": 1169,
+      "elevation": 9,
+      "footprint": [
+        11,
+        10
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "heliograph",
+      "name": "Heliograph Reach",
+      "tier": 9,
+      "faction": "occupied",
+      "anchor": "helio-antenna",
+      "role": "ai",
+      "x": 381,
+      "z": 203,
+      "elevation": 9,
+      "footprint": [
+        24,
+        22
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "cinder",
+      "name": "Cinder Basin",
+      "tier": 7,
+      "faction": "reclaimed",
+      "anchor": "basin-separator",
+      "role": "white",
+      "x": 484,
+      "z": 516,
+      "elevation": 22,
+      "footprint": [
+        11,
+        8
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "gantry-annex",
+      "name": "Gantry Annex",
+      "tier": 6,
+      "faction": "occupied",
+      "anchor": "gantry-annex-core",
+      "role": "ai",
+      "x": 331,
+      "z": 564,
+      "elevation": 15,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "south-glass",
+      "name": "Bloodglass Bed",
+      "tier": 5,
+      "faction": "ordinary",
+      "anchor": "south-glass-survey",
+      "role": "beige",
+      "x": 776,
+      "z": 656,
+      "elevation": 36,
+      "footprint": [
+        11,
+        10
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "south-atlas",
+      "name": "Atlas Sink",
+      "tier": 10,
+      "faction": "occupied",
+      "anchor": "south-atlas-survey",
+      "role": "ai",
+      "x": 651,
+      "z": 1426,
+      "elevation": 14,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "south-keel",
+      "name": "Deep Keel Reserve",
+      "tier": 10,
+      "faction": "ordinary",
+      "anchor": "south-keel-yard",
+      "role": "beige",
+      "x": 780,
+      "z": 1394,
+      "elevation": 15,
+      "footprint": [
+        11,
+        9
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "low-sundial",
+      "name": "Low Sundial",
+      "tier": 6,
+      "faction": "ordinary",
+      "anchor": "low-sundial-yard",
+      "role": "beige",
+      "x": 313,
+      "z": 1474,
+      "elevation": 13,
+      "footprint": [
+        11,
+        9
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "ossuary-yard",
+      "name": "Ossuary Freight Terraces",
+      "tier": 7,
+      "faction": "reclaimed",
+      "anchor": "ossuary-yard-relay",
+      "role": "white",
+      "x": 290,
+      "z": 422,
+      "elevation": 37,
+      "footprint": [
+        11,
+        10
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "southeast-array",
+      "name": "Sunken Freight Array",
+      "tier": 6,
+      "faction": "reclaimed",
+      "anchor": "southeast-array-gather",
+      "role": "white",
+      "x": 568,
+      "z": 629,
+      "elevation": 22,
+      "footprint": [
+        10,
+        8
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "southeast-core",
+      "name": "Copper Silence",
+      "tier": 8,
+      "faction": "ordinary",
+      "anchor": "open-copper-coolant",
+      "role": "beige",
+      "x": 485,
+      "z": 319,
+      "elevation": 21,
+      "footprint": [
+        11,
+        8
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "coalglass",
+      "name": "Coalglass Chain",
+      "tier": 8,
+      "faction": "occupied",
+      "anchor": "coalglass-core",
+      "role": "ai",
+      "x": 170,
+      "z": 369,
+      "elevation": 18,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "landing": 5
+    },
+    {
+      "id": "emberbreak",
+      "name": "Emberbreak Ironworks",
+      "tier": 10,
+      "faction": "occupied",
+      "anchor": "emberbreak-core",
+      "role": "ai",
+      "x": 612,
+      "z": 50,
+      "elevation": 41,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "landing": 5
+    }
+  ],
+  "sites": [
+    {
+      "id": "scree-waystation-intake",
+      "name": "Scree Condenser Yard",
+      "zone": "scree-waystation",
+      "role": "coolant",
+      "tier": 4,
+      "x": 130,
+      "z": 945,
+      "elevation": 18,
+      "footprint": [
+        9,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "scree-waystation-survey",
+      "name": "Scree Waystation Relay",
+      "zone": "scree-waystation",
+      "role": "beacon",
+      "tier": 4,
+      "x": 139,
+      "z": 990,
+      "elevation": 17,
+      "footprint": [
+        6,
+        5
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "frostteeth-vault-core",
+      "name": "Frostteeth High Vault",
+      "zone": "frostteeth-vault",
+      "role": "heart",
+      "tier": 7,
+      "x": 139,
+      "z": 525,
+      "elevation": 22,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "frostteeth-vault-core-node-3",
+      "name": "Frost Shield Projector",
+      "zone": "frostteeth-vault",
+      "role": "shield",
+      "tier": 6,
+      "x": 122,
+      "z": 473,
+      "elevation": 12,
+      "footprint": [
+        9,
+        6
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "frostteeth-vault-atlas-uplink",
+      "name": "Frostteeth Vault Signal Uplink",
+      "zone": "frostteeth-vault",
+      "role": "uplink",
+      "tier": 7,
+      "x": 176,
+      "z": 484,
+      "elevation": 24,
+      "footprint": [
+        8,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "northwest-vault-survey",
+      "name": "Black Flint Archive Relay",
+      "zone": "northwest-vault",
+      "role": "station",
+      "tier": 8,
+      "x": 85,
+      "z": 329,
+      "elevation": 18,
+      "footprint": [
+        11,
+        8
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "northwest-vault-gather",
+      "name": "Black Flint Archive Works",
+      "zone": "northwest-vault",
+      "role": "parts",
+      "tier": 8,
+      "x": 115,
+      "z": 296,
+      "elevation": 18,
+      "footprint": [
+        9,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "brass-verge-relay",
+      "name": "Brass Verge Relay",
+      "zone": "brass-verge",
+      "role": "relay",
+      "tier": 9,
+      "x": 211,
+      "z": 184,
+      "elevation": 29,
+      "footprint": [
+        11,
+        10
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "brass-verge-archive",
+      "name": "Refuge Archive Stores",
+      "zone": "brass-verge",
+      "role": "salvage",
+      "tier": 9,
+      "x": 252,
+      "z": 202,
+      "elevation": 30,
+      "footprint": [
+        9,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "fallow-array-core",
+      "name": "Fallow Array Control Deck",
+      "zone": "fallow-array",
+      "role": "heart",
+      "tier": 8,
+      "x": 319,
+      "z": 355,
+      "elevation": 41,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "fallow-array-core-node-1",
+      "name": "Fallow Array Power Node",
+      "zone": "fallow-array",
+      "role": "power",
+      "tier": 7,
+      "x": 365,
+      "z": 323,
+      "elevation": 26,
+      "footprint": [
+        9,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "fallow-array-core-node-3",
+      "name": "Fallow Array Shield Projector",
+      "zone": "fallow-array",
+      "role": "uplink",
+      "tier": 7,
+      "x": 369,
+      "z": 378,
+      "elevation": 32,
+      "footprint": [
+        8,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "north-remote-survey",
+      "name": "Pale Zenith Relay",
+      "zone": "north-remote",
+      "role": "relay",
+      "tier": 9,
+      "x": 454,
+      "z": 136,
+      "elevation": 18,
+      "footprint": [
+        11,
+        10
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "north-remote-gather",
+      "name": "Pale Zenith Works",
+      "zone": "north-remote",
+      "role": "salvage",
+      "tier": 9,
+      "x": 410,
+      "z": 125,
+      "elevation": 15,
+      "footprint": [
+        9,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "north-bastion-survey",
+      "name": "Ash Signal Bastion",
+      "zone": "north-bastion",
+      "role": "heart",
+      "tier": 5,
+      "x": 326,
+      "z": 713,
+      "elevation": 22,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "north-bastion-survey-node-3",
+      "name": "Ash Bastion Shield Projector",
+      "zone": "north-bastion",
+      "role": "shield",
+      "tier": 4,
+      "x": 378,
+      "z": 695,
+      "elevation": 20,
+      "footprint": [
+        10,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "north-bastion-atlas-uplink",
+      "name": "Ash Signal Bastion Signal Uplink",
+      "zone": "north-bastion",
+      "role": "uplink",
+      "tier": 5,
+      "x": 368,
+      "z": 749,
+      "elevation": 29,
+      "footprint": [
+        8,
+        8
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "basalt-shear-core",
+      "name": "Basalt Shear Foundry",
+      "zone": "basalt-shear",
+      "role": "heart",
+      "tier": 5,
+      "x": 220,
+      "z": 823,
+      "elevation": 16,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "basalt-shear-core-node-1",
+      "name": "Basalt Shear Power Node",
+      "zone": "basalt-shear",
+      "role": "power",
+      "tier": 4,
+      "x": 222,
+      "z": 768,
+      "elevation": 14,
+      "footprint": [
+        9,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "basalt-shear-core-node-2",
+      "name": "Basalt Shear Signal Uplink",
+      "zone": "basalt-shear",
+      "role": "uplink",
+      "tier": 3,
+      "x": 269,
+      "z": 797,
+      "elevation": 19,
+      "footprint": [
+        8,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "open-obsidian-scrambler",
+      "name": "Obsidian Fringe Scrambler",
+      "zone": "west-beacon",
+      "role": "bunker",
+      "tier": 8,
+      "x": 607,
+      "z": 307,
+      "elevation": 29,
+      "footprint": [
+        11,
+        9
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "west-beacon-survey",
+      "name": "Obsidian Deflector Relay",
+      "zone": "west-beacon",
+      "role": "station",
+      "tier": 8,
+      "x": 626,
+      "z": 348,
+      "elevation": 30,
+      "footprint": [
+        9,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "northwest-shards-survey",
+      "name": "Flint Shard Foundry",
+      "zone": "northwest-shards",
+      "role": "heart",
+      "tier": 3,
+      "x": 284,
+      "z": 988,
+      "elevation": 22,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "northwest-shards-survey-node-1",
+      "name": "Flint Power Node",
+      "zone": "northwest-shards",
+      "role": "power",
+      "tier": 2,
+      "x": 261,
+      "z": 938,
+      "elevation": 34,
+      "footprint": [
+        9,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "northwest-shards-survey-node-2",
+      "name": "Flint Signal Uplink",
+      "zone": "northwest-shards",
+      "role": "uplink",
+      "tier": 2,
+      "x": 316,
+      "z": 942,
+      "elevation": 32,
+      "footprint": [
+        8,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "west-static-survey",
+      "name": "Old Static Exchange Relay",
+      "zone": "west-static",
+      "role": "station",
+      "tier": 5,
+      "x": 77,
+      "z": 708,
+      "elevation": 9,
+      "footprint": [
+        11,
+        8
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "west-static-gather",
+      "name": "Old Static Exchange Works",
+      "zone": "west-static",
+      "role": "salvage",
+      "tier": 5,
+      "x": 89,
+      "z": 665,
+      "elevation": 12,
+      "footprint": [
+        9,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "rivet-ward-core",
+      "name": "Rivet Ward Control Deck",
+      "zone": "rivet-ward",
+      "role": "heart",
+      "tier": 3,
+      "x": 487,
+      "z": 950,
+      "elevation": 9,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "rivet-ward-core-node-1",
+      "name": "Rivet Ward Power Node",
+      "zone": "rivet-ward",
+      "role": "power",
+      "tier": 2,
+      "x": 474,
+      "z": 1004,
+      "elevation": 12,
+      "footprint": [
+        9,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "rivet-ward-core-node-2",
+      "name": "Rivet Ward Signal Uplink",
+      "zone": "rivet-ward",
+      "role": "uplink",
+      "tier": 2,
+      "x": 434,
+      "z": 965,
+      "elevation": 9,
+      "footprint": [
+        8,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "static-runoff-yard",
+      "name": "Static Runoff Alloy Works",
+      "zone": "static-runoff",
+      "role": "parts",
+      "tier": 8,
+      "x": 791,
+      "z": 424,
+      "elevation": 19,
+      "footprint": [
+        11,
+        9
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "static-runoff-intake",
+      "name": "Static Runoff Cell Banks",
+      "zone": "static-runoff",
+      "role": "cells",
+      "tier": 8,
+      "x": 773,
+      "z": 465,
+      "elevation": 23,
+      "footprint": [
+        9,
+        8
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "west-front-atlas-relay",
+      "name": "Hollow Supply Yard",
+      "zone": "west-front",
+      "role": "relay",
+      "tier": 2,
+      "x": 408,
+      "z": 1095,
+      "elevation": 36,
+      "footprint": [
+        15,
+        14
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "hollow-reclaimed-switch",
+      "name": "Hollow Reclaimed Switchyard",
+      "zone": "west-front",
+      "role": "parts",
+      "tier": 2,
+      "x": 449,
+      "z": 1076,
+      "elevation": 22,
+      "footprint": [
+        15,
+        11
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "quartz-switch-atlas-coolant",
+      "name": "Quartz Switchyards Coolant Plant",
+      "zone": "quartz-switch",
+      "role": "coolant",
+      "tier": 4,
+      "x": 170,
+      "z": 872,
+      "elevation": 21,
+      "footprint": [
+        17,
+        12
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "quartz-switch-survey",
+      "name": "Quartz Rectifier Block",
+      "zone": "quartz-switch",
+      "role": "relay",
+      "tier": 4,
+      "x": 168,
+      "z": 827,
+      "elevation": 27,
+      "footprint": [
+        16,
+        14
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "driftgate-core",
+      "name": "Driftgate Works Control Deck",
+      "zone": "driftgate",
+      "role": "heart",
+      "tier": 1,
+      "x": 369,
+      "z": 1202,
+      "elevation": 9,
+      "footprint": [
+        24,
+        22
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "driftgate-core-node-1",
+      "name": "Driftgate Works Power Node",
+      "zone": "driftgate",
+      "role": "power",
+      "tier": 2,
+      "x": 318,
+      "z": 1223,
+      "elevation": 9,
+      "footprint": [
+        10,
+        8
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "driftgate-atlas-uplink",
+      "name": "Driftgate Works Signal Uplink",
+      "zone": "driftgate",
+      "role": "uplink",
+      "tier": 1,
+      "x": 325,
+      "z": 1168,
+      "elevation": 13,
+      "footprint": [
+        8,
+        8
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "wash-condensers",
+      "name": "Morrow Condensers",
+      "zone": "morrow",
+      "role": "coolant",
+      "tier": 1,
+      "x": 286,
+      "z": 1314,
+      "elevation": 15,
+      "footprint": [
+        18,
+        13
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "wash-beacon",
+      "name": "Silt Beacon",
+      "zone": "morrow",
+      "role": "beacon",
+      "tier": 3,
+      "x": 313,
+      "z": 1350,
+      "elevation": 19,
+      "footprint": [
+        9,
+        8
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "hq",
+      "name": "Breakwater HQ",
+      "zone": "hq",
+      "role": "hq",
+      "tier": 0,
+      "x": 460,
+      "z": 1362,
+      "elevation": 12,
+      "footprint": [
+        28,
+        36
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "siltstep-atlas-relay",
+      "name": "Siltstep Yards Protection Relay",
+      "zone": "siltstep",
+      "role": "relay",
+      "tier": 3,
+      "x": 641,
+      "z": 1299,
+      "elevation": 23,
+      "footprint": [
+        15,
+        14
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "siltstep-atlas-parts",
+      "name": "Siltstep Yards Parts Works",
+      "zone": "siltstep",
+      "role": "parts",
+      "tier": 3,
+      "x": 616,
+      "z": 1336,
+      "elevation": 16,
+      "footprint": [
+        15,
+        11
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "north-watch-survey",
+      "name": "Charred Watch Citadel",
+      "zone": "north-watch",
+      "role": "heart",
+      "tier": 2,
+      "x": 543,
+      "z": 1063,
+      "elevation": 13,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "north-watch-survey-node-1",
+      "name": "Charred Watch Power Node",
+      "zone": "north-watch",
+      "role": "power",
+      "tier": 2,
+      "x": 576,
+      "z": 1018,
+      "elevation": 21,
+      "footprint": [
+        9,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "north-watch-survey-node-2",
+      "name": "Charred Watch Signal Uplink",
+      "zone": "north-watch",
+      "role": "uplink",
+      "tier": 2,
+      "x": 598,
+      "z": 1069,
+      "elevation": 17,
+      "footprint": [
+        8,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "kiln-verge-intake",
+      "name": "Kiln Verge Cell Banks",
+      "zone": "kiln-verge",
+      "role": "cells",
+      "tier": 5,
+      "x": 691,
+      "z": 739,
+      "elevation": 26,
+      "footprint": [
+        10,
+        8
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "kiln-verge-survey",
+      "name": "Kiln Verge Survey Mast",
+      "zone": "kiln-verge",
+      "role": "tower",
+      "tier": 5,
+      "x": 714,
+      "z": 778,
+      "elevation": 28,
+      "footprint": [
+        6,
+        6
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "zenith-shelf-survey",
+      "name": "Zenith Shelf Command",
+      "zone": "zenith-shelf",
+      "role": "heart",
+      "tier": 10,
+      "x": 102,
+      "z": 114,
+      "elevation": 33,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "zenith-shelf-survey-node-1",
+      "name": "Zenith Power Node",
+      "zone": "zenith-shelf",
+      "role": "power",
+      "tier": 9,
+      "x": 135,
+      "z": 145,
+      "elevation": 31,
+      "footprint": [
+        9,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "pale-signal-shelf-intake",
+      "name": "Pale Shelf Deep Cells",
+      "zone": "pale-signal-shelf",
+      "role": "cells",
+      "tier": 10,
+      "x": 309,
+      "z": 107,
+      "elevation": 24,
+      "footprint": [
+        10,
+        8
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "pale-signal-shelf-survey",
+      "name": "Pale Signal Recorder",
+      "zone": "pale-signal-shelf",
+      "role": "station",
+      "tier": 10,
+      "x": 319,
+      "z": 63,
+      "elevation": 34,
+      "footprint": [
+        9,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "slate-fringe-survey",
+      "name": "Slate Fringe Survey Mast",
+      "zone": "slate-fringe",
+      "role": "relay",
+      "tier": 3,
+      "x": 144,
+      "z": 1157,
+      "elevation": 18,
+      "footprint": [
+        11,
+        10
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "slate-fringe-intake",
+      "name": "Slate Fringe Condensers",
+      "zone": "slate-fringe",
+      "role": "coolant",
+      "tier": 2,
+      "x": 128,
+      "z": 1200,
+      "elevation": 16,
+      "footprint": [
+        9,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "northeast-crown-survey",
+      "name": "Ion Crown Machine Court",
+      "zone": "northeast-crown",
+      "role": "heart",
+      "tier": 7,
+      "x": 687,
+      "z": 527,
+      "elevation": 21,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "northeast-crown-survey-node-3",
+      "name": "Ion Court Shield Projector",
+      "zone": "northeast-crown",
+      "role": "shield",
+      "tier": 6,
+      "x": 700,
+      "z": 581,
+      "elevation": 29,
+      "footprint": [
+        10,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "northeast-crown-atlas-uplink",
+      "name": "Ion Crown Signal Uplink",
+      "zone": "northeast-crown",
+      "role": "uplink",
+      "tier": 7,
+      "x": 647,
+      "z": 566,
+      "elevation": 33,
+      "footprint": [
+        8,
+        8
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "iron-veil-survey",
+      "name": "Iron Veil Crucible",
+      "zone": "iron-veil",
+      "role": "heart",
+      "tier": 9,
+      "x": 561,
+      "z": 172,
+      "elevation": 23,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "iron-veil-survey-node-3",
+      "name": "Iron Veil Shield Projector",
+      "zone": "iron-veil",
+      "role": "shield",
+      "tier": 8,
+      "x": 578,
+      "z": 225,
+      "elevation": 23,
+      "footprint": [
+        9,
+        6
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "iron-veil-atlas-uplink",
+      "name": "Iron Veil Basin Signal Uplink",
+      "zone": "iron-veil",
+      "role": "uplink",
+      "tier": 9,
+      "x": 524,
+      "z": 213,
+      "elevation": 22,
+      "footprint": [
+        8,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "black-crown-survey",
+      "name": "Black Crown Citadel",
+      "zone": "black-crown",
+      "role": "heart",
+      "tier": 10,
+      "x": 734,
+      "z": 116,
+      "elevation": 36,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "black-crown-survey-node-3",
+      "name": "Black Crown Shield Projector",
+      "zone": "black-crown",
+      "role": "shield",
+      "tier": 9,
+      "x": 701,
+      "z": 161,
+      "elevation": 29,
+      "footprint": [
+        10,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "black-crown-atlas-uplink",
+      "name": "Black Crown Hollow Signal Uplink",
+      "zone": "black-crown",
+      "role": "uplink",
+      "tier": 10,
+      "x": 679,
+      "z": 110,
+      "elevation": 36,
+      "footprint": [
+        8,
+        8
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "blind-dish",
+      "name": "Blind Array Custodian",
+      "zone": "blind",
+      "role": "heart",
+      "tier": 7,
+      "x": 574,
+      "z": 904,
+      "elevation": 14,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "blind-dish-node-1",
+      "name": "Blind Array Power Node",
+      "zone": "blind",
+      "role": "power",
+      "tier": 6,
+      "x": 597,
+      "z": 854,
+      "elevation": 17,
+      "footprint": [
+        9,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "blind-atlas-uplink",
+      "name": "Blind Array Signal Uplink",
+      "zone": "blind",
+      "role": "uplink",
+      "tier": 6,
+      "x": 629,
+      "z": 900,
+      "elevation": 11,
+      "footprint": [
+        8,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "cauter-grid-heart",
+      "name": "Cauter Grid Heart",
+      "zone": "cauter",
+      "role": "heart",
+      "tier": 3,
+      "x": 578,
+      "z": 1207,
+      "elevation": 18,
+      "footprint": [
+        24,
+        22
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "cauter-grid-heart-node-1",
+      "name": "Cauter Power Node",
+      "zone": "cauter",
+      "role": "power",
+      "tier": 2,
+      "x": 544,
+      "z": 1163,
+      "elevation": 9,
+      "footprint": [
+        10,
+        8
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "cauter-grid-heart-node-2",
+      "name": "Cauter Signal Uplink",
+      "zone": "cauter",
+      "role": "uplink",
+      "tier": 2,
+      "x": 599,
+      "z": 1156,
+      "elevation": 9,
+      "footprint": [
+        8,
+        8
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "spindle-post",
+      "name": "Spindle Engine Keep",
+      "zone": "spindle",
+      "role": "heart",
+      "tier": 5,
+      "x": 472,
+      "z": 799,
+      "elevation": 25,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "spindle-post-node-1",
+      "name": "Spindle Power Node",
+      "zone": "spindle",
+      "role": "power",
+      "tier": 4,
+      "x": 525,
+      "z": 784,
+      "elevation": 16,
+      "footprint": [
+        10,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "spindle-atlas-uplink",
+      "name": "Spindle Crossing Signal Uplink",
+      "zone": "spindle",
+      "role": "uplink",
+      "tier": 4,
+      "x": 512,
+      "z": 838,
+      "elevation": 25,
+      "footprint": [
+        8,
+        8
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "southwest-guard-survey",
+      "name": "Gloam Engine Citadel",
+      "zone": "southwest-guard",
+      "role": "heart",
+      "tier": 9,
+      "x": 769,
+      "z": 270,
+      "elevation": 31,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "southwest-guard-survey-node-3",
+      "name": "Gloam Shield Projector",
+      "zone": "southwest-guard",
+      "role": "shield",
+      "tier": 8,
+      "x": 800,
+      "z": 223,
+      "elevation": 26,
+      "footprint": [
+        9,
+        6
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "southwest-guard-atlas-uplink",
+      "name": "Gloam Engine Signal Uplink",
+      "zone": "southwest-guard",
+      "role": "uplink",
+      "tier": 9,
+      "x": 825,
+      "z": 272,
+      "elevation": 24,
+      "footprint": [
+        8,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "southwest-pillar-survey",
+      "name": "Reliquary Pillars Relay",
+      "zone": "southwest-pillar",
+      "role": "station",
+      "tier": 6,
+      "x": 203,
+      "z": 638,
+      "elevation": 30,
+      "footprint": [
+        11,
+        8
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "southwest-pillar-gather",
+      "name": "Reliquary Pillars Works",
+      "zone": "southwest-pillar",
+      "role": "coolant",
+      "tier": 6,
+      "x": 228,
+      "z": 600,
+      "elevation": 28,
+      "footprint": [
+        9,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "runoff-lock-core",
+      "name": "Runoff Lock Yard",
+      "zone": "runoff-lock",
+      "role": "heart",
+      "tier": 4,
+      "x": 773,
+      "z": 944,
+      "elevation": 25,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "runoff-lock-core-node-1",
+      "name": "Runoff Power Node",
+      "zone": "runoff-lock",
+      "role": "power",
+      "tier": 3,
+      "x": 738,
+      "z": 900,
+      "elevation": 29,
+      "footprint": [
+        9,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "runoff-lock-atlas-uplink",
+      "name": "Runoff Lock Signal Uplink",
+      "zone": "runoff-lock",
+      "role": "uplink",
+      "tier": 4,
+      "x": 793,
+      "z": 892,
+      "elevation": 23,
+      "footprint": [
+        8,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "razor-hound-runoff",
+      "name": "Runoff Blacksite",
+      "zone": "southwest-run",
+      "role": "bunker",
+      "tier": 5,
+      "x": 769,
+      "z": 1061,
+      "elevation": 14,
+      "footprint": [
+        11,
+        9
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "southwest-run-survey",
+      "name": "Morrow Runoff Relay",
+      "zone": "southwest-run",
+      "role": "station",
+      "tier": 3,
+      "x": 742,
+      "z": 1097,
+      "elevation": 9,
+      "footprint": [
+        9,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "south-recovery-survey",
+      "name": "Low Ember Recovery Relay",
+      "zone": "south-recovery",
+      "role": "station",
+      "tier": 2,
+      "x": 448,
+      "z": 1212,
+      "elevation": 12,
+      "footprint": [
+        11,
+        8
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "south-recovery-gather",
+      "name": "Low Ember Recovery Works",
+      "zone": "south-recovery",
+      "role": "cells",
+      "tier": 2,
+      "x": 491,
+      "z": 1223,
+      "elevation": 17,
+      "footprint": [
+        9,
+        8
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "reedlock-core",
+      "name": "Reedlock Pump Ward Engine House",
+      "zone": "reedlock",
+      "role": "heart",
+      "tier": 2,
+      "x": 194,
+      "z": 1095,
+      "elevation": 30,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "reedlock-core-node-1",
+      "name": "Reedlock Pump Ward Power Node",
+      "zone": "reedlock",
+      "role": "power",
+      "tier": 2,
+      "x": 181,
+      "z": 1052,
+      "elevation": 14,
+      "footprint": [
+        9,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "red-sluice-core",
+      "name": "Red Sluice Exchange",
+      "zone": "red-sluice",
+      "role": "heart",
+      "tier": 5,
+      "x": 514,
+      "z": 676,
+      "elevation": 9,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "red-sluice-core-node-1",
+      "name": "Sluice Power Node",
+      "zone": "red-sluice",
+      "role": "power",
+      "tier": 4,
+      "x": 471,
+      "z": 661,
+      "elevation": 9,
+      "footprint": [
+        9,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "southeast-cache-survey",
+      "name": "Porcelain Narrows Relay",
+      "zone": "southeast-cache",
+      "role": "relay",
+      "tier": 3,
+      "x": 717,
+      "z": 1169,
+      "elevation": 9,
+      "footprint": [
+        11,
+        10
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "southeast-cache-gather",
+      "name": "Porcelain Narrows Works",
+      "zone": "southeast-cache",
+      "role": "salvage",
+      "tier": 3,
+      "x": 689,
+      "z": 1205,
+      "elevation": 20,
+      "footprint": [
+        9,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "helio-antenna",
+      "name": "Heliograph Crown Citadel",
+      "zone": "heliograph",
+      "role": "heart",
+      "tier": 9,
+      "x": 381,
+      "z": 203,
+      "elevation": 9,
+      "footprint": [
+        24,
+        22
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "helio-antenna-node-3",
+      "name": "Heliograph Shield Projector",
+      "zone": "heliograph",
+      "role": "shield",
+      "tier": 8,
+      "x": 407,
+      "z": 252,
+      "elevation": 12,
+      "footprint": [
+        10,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "helio-antenna-node-4",
+      "name": "Heliograph Backup Controller",
+      "zone": "heliograph",
+      "role": "backup",
+      "tier": 7,
+      "x": 352,
+      "z": 250,
+      "elevation": 21,
+      "footprint": [
+        10,
+        9
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "basin-separator",
+      "name": "Cinder Separator",
+      "zone": "cinder",
+      "role": "coolant",
+      "tier": 6,
+      "x": 484,
+      "z": 516,
+      "elevation": 22,
+      "footprint": [
+        11,
+        8
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "cinder-salvage",
+      "name": "Cinder Furnace Grave",
+      "zone": "cinder",
+      "role": "salvage",
+      "tier": 8,
+      "x": 480,
+      "z": 471,
+      "elevation": 23,
+      "footprint": [
+        9,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "gantry-annex-core",
+      "name": "Gantry Annex Engine House",
+      "zone": "gantry-annex",
+      "role": "heart",
+      "tier": 6,
+      "x": 331,
+      "z": 564,
+      "elevation": 15,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "gantry-annex-core-node-3",
+      "name": "Gantry Annex Shield Projector",
+      "zone": "gantry-annex",
+      "role": "shield",
+      "tier": 5,
+      "x": 378,
+      "z": 533,
+      "elevation": 24,
+      "footprint": [
+        9,
+        6
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "gantry-annex-atlas-uplink",
+      "name": "Gantry Annex Signal Uplink",
+      "zone": "gantry-annex",
+      "role": "uplink",
+      "tier": 6,
+      "x": 380,
+      "z": 589,
+      "elevation": 10,
+      "footprint": [
+        8,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "south-glass-survey",
+      "name": "Bloodglass Bed Relay",
+      "zone": "south-glass",
+      "role": "relay",
+      "tier": 5,
+      "x": 776,
+      "z": 656,
+      "elevation": 36,
+      "footprint": [
+        11,
+        10
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "south-glass-gather",
+      "name": "Bloodglass Bed Works",
+      "zone": "south-glass",
+      "role": "parts",
+      "tier": 5,
+      "x": 817,
+      "z": 675,
+      "elevation": 24,
+      "footprint": [
+        9,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "south-atlas-survey",
+      "name": "Atlas Sink Command",
+      "zone": "south-atlas",
+      "role": "heart",
+      "tier": 10,
+      "x": 651,
+      "z": 1426,
+      "elevation": 14,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "south-atlas-survey-node-3",
+      "name": "Atlas Sink Shield Projector",
+      "zone": "south-atlas",
+      "role": "shield",
+      "tier": 9,
+      "x": 619,
+      "z": 1472,
+      "elevation": 18,
+      "footprint": [
+        9,
+        6
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "south-atlas-atlas-uplink",
+      "name": "Atlas Sink Signal Uplink",
+      "zone": "south-atlas",
+      "role": "uplink",
+      "tier": 10,
+      "x": 596,
+      "z": 1422,
+      "elevation": 14,
+      "footprint": [
+        8,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "south-keel-yard",
+      "name": "Deep Keel Crane Yard",
+      "zone": "south-keel",
+      "role": "parts",
+      "tier": 10,
+      "x": 780,
+      "z": 1394,
+      "elevation": 15,
+      "footprint": [
+        11,
+        9
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "south-keel-intake",
+      "name": "Deep Keel Cell Depot",
+      "zone": "south-keel",
+      "role": "cells",
+      "tier": 10,
+      "x": 736,
+      "z": 1386,
+      "elevation": 9,
+      "footprint": [
+        9,
+        8
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "low-sundial-yard",
+      "name": "Low Sundial Wreck Yard",
+      "zone": "low-sundial",
+      "role": "salvage",
+      "tier": 6,
+      "x": 313,
+      "z": 1474,
+      "elevation": 13,
+      "footprint": [
+        11,
+        9
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "low-sundial-intake",
+      "name": "Low Sundial Condensers",
+      "zone": "low-sundial",
+      "role": "coolant",
+      "tier": 6,
+      "x": 278,
+      "z": 1445,
+      "elevation": 14,
+      "footprint": [
+        9,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "ossuary-yard-relay",
+      "name": "Ossuary Service Relay",
+      "zone": "ossuary-yard",
+      "role": "relay",
+      "tier": 7,
+      "x": 290,
+      "z": 422,
+      "elevation": 37,
+      "footprint": [
+        11,
+        10
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "ossuary-yard-cell-store",
+      "name": "Terrace Cell Store",
+      "zone": "ossuary-yard",
+      "role": "cells",
+      "tier": 7,
+      "x": 282,
+      "z": 466,
+      "elevation": 28,
+      "footprint": [
+        9,
+        8
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "southeast-array-gather",
+      "name": "Sunken Freight Array Works",
+      "zone": "southeast-array",
+      "role": "cells",
+      "tier": 6,
+      "x": 568,
+      "z": 629,
+      "elevation": 22,
+      "footprint": [
+        10,
+        8
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "southeast-array-survey",
+      "name": "Sunken Freight Array Relay",
+      "zone": "southeast-array",
+      "role": "station",
+      "tier": 6,
+      "x": 544,
+      "z": 591,
+      "elevation": 26,
+      "footprint": [
+        9,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "open-copper-coolant",
+      "name": "Copper Silence Coolant Cache",
+      "zone": "southeast-core",
+      "role": "coolant",
+      "tier": 8,
+      "x": 485,
+      "z": 319,
+      "elevation": 21,
+      "footprint": [
+        11,
+        8
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "southeast-core-gather",
+      "name": "Copper Silence Works",
+      "zone": "southeast-core",
+      "role": "parts",
+      "tier": 8,
+      "x": 457,
+      "z": 355,
+      "elevation": 26,
+      "footprint": [
+        9,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "coalglass-core",
+      "name": "Coalglass Chain Engine House",
+      "zone": "coalglass",
+      "role": "heart",
+      "tier": 8,
+      "x": 170,
+      "z": 369,
+      "elevation": 18,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "coalglass-core-node-1",
+      "name": "Coalglass Chain Power Node",
+      "zone": "coalglass",
+      "role": "power",
+      "tier": 7,
+      "x": 193,
+      "z": 408,
+      "elevation": 22,
+      "footprint": [
+        9,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "emberbreak-core",
+      "name": "Emberbreak Ironworks",
+      "zone": "emberbreak",
+      "role": "heart",
+      "tier": 10,
+      "x": 612,
+      "z": 50,
+      "elevation": 41,
+      "footprint": [
+        25,
+        22
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "emberbreak-core-node-3",
+      "name": "Emberbreak Shield Projector",
+      "zone": "emberbreak",
+      "role": "shield",
+      "tier": 9,
+      "x": 640,
+      "z": 98,
+      "elevation": 40,
+      "footprint": [
+        9,
+        6
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    },
+    {
+      "id": "emberbreak-atlas-uplink",
+      "name": "Emberbreak Ironworks Signal Uplink",
+      "zone": "emberbreak",
+      "role": "uplink",
+      "tier": 10,
+      "x": 584,
+      "z": 98,
+      "elevation": 28,
+      "footprint": [
+        8,
+        7
+      ],
+      "clearance": 6,
+      "entrance": "south",
+      "landing": 5
+    }
+  ],
+  "crossings": [
+    [
+      "cauter",
+      "spindle",
+      false
+    ],
+    [
+      "spindle",
+      "blind",
+      true
+    ],
+    [
+      "north-watch",
+      "north-bastion",
+      false
+    ],
+    [
+      "cinder",
+      "gantry-annex",
+      true
+    ],
+    [
+      "southwest-run",
+      "runoff-lock",
+      true
+    ],
+    [
+      "runoff-lock",
+      "southwest-pillar",
+      false
+    ],
+    [
+      "frostteeth-vault",
+      "northwest-vault",
+      false
+    ],
+    [
+      "morrow",
+      "southwest-run",
+      true
+    ],
+    [
+      "southeast-cache",
+      "reedlock",
+      false
+    ],
+    [
+      "south-glass",
+      "southeast-array",
+      false
+    ],
+    [
+      "northeast-crown",
+      "slate-fringe",
+      true
+    ],
+    [
+      "scree-waystation",
+      "west-beacon",
+      true
+    ],
+    [
+      "west-front",
+      "rivet-ward",
+      false
+    ]
+  ]
+}

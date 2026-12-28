@@ -1,12 +1,15 @@
+import {mountDaily} from './daily-menu.mjs?v=1';
+import {mountMail} from './mail-menu.mjs?roadmap-v19&system-entry-1&research-facility-1&virus-gameplay-1&v=save-safety-1-1&recon=terminal-briefings-1&fleet-ai-material-review-1&fleet-geometry-detail-1&satin-codex-v2&fleet-realism-v1';
 import {bindCommandTray} from './command-tray.mjs?v=direct-dock-1';
-import {dockKey,mountDockPanels,order} from './dock-panels.mjs?v=virus-native-idle-v2-siege-ring-1-practice-1-deck-2-pulse-2-practice-topup-1-top-art-1-calm-pulse-3-smoke-seat-1-claim-stays-1-supply-emblems-4-premium-claim-badges-1';
-import {mountResearch} from "./research-menu.mjs?v=siege-record-1-cast-research-1-centered-4-hangar-match-1";
-import {mountVirusLab} from "./virus-menu.mjs?v=siege-payout-native-idle-clock-clean-2-center-1-native-cast-1";
+import {dockKey,mountDockPanels,order} from './dock-panels.mjs?daily-1&v=virus-gameplay-1-field-locker-1-virus-native-idle-v2-siege-ring-1-practice-1-deck-2-pulse-2-practice-topup-1-top-art-1-calm-pulse-3-smoke-seat-1-claim-stays-1-supply-emblems-4-premium-claim-badges-1&roadmap-v19&codex-hangar-v1&alliance-world-v2&alliance-native-v3&cosmetic-realism-v1&daytime-batch-v20&gameplay-review-v23';
+import {mountResearch} from "./research-menu.mjs?core-confirm-1&virus-ready-1&research-facility-1&daily-1&v=active-buffs-1-tree-clear-1";
+import {mountVirusLab} from "./virus-menu.mjs?core-confirm-1&v=virus-ready-1-virus-gameplay-1-active-training-1-siege-payout-native-idle-clock-clean-2-center-1-native-cast-1&offline-hq-1&daytime-batch-v20&gameplay-review-v23";
 const game = document.querySelector('#game');
-const pages = new Map(['map','command','viruses','research','hangar','vip',...order].map(id=>[id,document.getElementById(id)]));
+const pages = new Map(['map','command','viruses','research','hangar','vip','mail','daily',...order].map(id=>[id,document.getElementById(id)]));
 const world=document.querySelector('#world');
 bindCommandTray(pages.get('command'),location);
 const keys = [...document.querySelectorAll('[data-key]')];
+let dailyFrom='ops';
 let current='map',hangarFrom='map',mountCleanup;
 const mapKey=keys.find(k=>k.dataset.key==='map');
 let mapPointerFromCommand=false;
@@ -23,20 +26,25 @@ mapKey.addEventListener('blur',clearMapPointer);
 document.addEventListener('keydown',()=>{mapPointerFromCommand=false;clearMapPointer();},true);
 const research=mountResearch(pages.get('research'));
 const lab=mountVirusLab(pages.get('viruses'));
+const mail=mountMail(pages.get('mail'),world);
 const showDock=mountDockPanels(world,pages);
+const daily=mountDaily(pages.get('daily'),world,{onBack:()=>location.hash=dailyFrom,go(route){if(route==='hq-hangar'){location.hash='map';show(false);window.FoundationHQHangar?.open?.();}else location.hash=route;}});
+window.FoundationShipHangar=Object.freeze({open(){if(current!=='hangar'){location.hash='hangar';show(false,true);}return true;}});
+window.FoundationDailyMissions=Object.freeze({open(from='map'){dailyFrom=from==='ops'?'ops':'map';location.hash='daily';}});
 function show(focusHeading,startedByTap=false) {
   const id=location.hash.slice(1);
   const name=pages.has(id)?id:'map';
   const last=current;
   if(last==='hangar'&&name!=='hangar'&&mountCleanup){mountCleanup();mountCleanup=null;}
+  if(name==='daily'&&last!=='daily'&&['ops','map'].includes(last))dailyFrom=last;
   current=name;
-  showDock(name);
   game.dataset.screen=name;
+  showDock(name);mail.show(name==='mail');daily.show(name==='daily');
   world.inert=name!=='map';
   if(name==='map')world.removeAttribute('aria-hidden');else world.setAttribute('aria-hidden','true');
   for (const [id,page] of pages) page.hidden=id!==name;
   for(const k of keys) {
-    const active=k.dataset.key===(name==='vip'?'map':dockKey(name));
+    const active=k.dataset.key===(name==='mail'?'mail':name==='vip'?'map':dockKey(name));
     const icon=k.querySelector('img');
     if(icon)icon.src='assets/'+k.dataset.key+(active?'-on':'-off')+'.webp';
     if(active)k.setAttribute('aria-current','page');else k.removeAttribute('aria-current');
@@ -64,7 +72,7 @@ window.addEventListener('hashchange',()=>{
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&game.dataset.screen!=='map'){
-    location.hash=game.dataset.screen==='hangar'?hangarFrom:['viruses','research'].includes(game.dataset.screen)?'command':'map';
+    location.hash=game.dataset.screen==='daily'?dailyFrom:game.dataset.screen==='hangar'?hangarFrom:['viruses','research'].includes(game.dataset.screen)?'command':'map';
   }
 });
 show(false);

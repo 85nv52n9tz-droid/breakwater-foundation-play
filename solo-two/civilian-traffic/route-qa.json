@@ -1,0 +1,92 @@
+{
+  "safeRoutes": 64,
+  "routeSamples": 17362,
+  "violations": 0,
+  "minCentrelineHeight": 3.63082218170166,
+  "maxCentrelineSlope": 1.195863962173462,
+  "stops": 67,
+  "unconnected": [
+    {
+      "id": "abandoned-wash-condensers",
+      "reason": "No second settlement in its safe dry component",
+      "localTraffic": true
+    },
+    {
+      "id": "abandoned-south-recovery-gather",
+      "reason": "No safe inter-settlement link; actual existing local street verified for compact rover only, reverse return.",
+      "localTraffic": true
+    },
+    {
+      "id": "abandoned-northwest-vault-survey",
+      "reason": "No second settlement in its safe dry component",
+      "localTraffic": true
+    }
+  ],
+  "newLaneLengthMetres": 7553.9202337692,
+  "compactRouteProof": {
+    "route": "local-south-recovery",
+    "minimumObstacleRadialMargin": 2.051776271726277,
+    "sampleCount": 56,
+    "flatPlateauElevation": 17,
+    "vehicleMaxRadius": 1.480568493012059,
+    "noAIOrProtectedPadCrossing": true
+  },
+  "hqNeutralRuins": [
+    {
+      "id": "hq-neutral-ruin-00",
+      "siteId": null,
+      "x": 423,
+      "z": 1347,
+      "cell": 134392,
+      "component": 440,
+      "ruinSeed": 703590,
+      "distanceToRuin": 7.15689876971863,
+      "streetDistance": null
+    },
+    {
+      "id": "hq-neutral-ruin-01",
+      "siteId": null,
+      "x": 465,
+      "z": 1407,
+      "cell": 140386,
+      "component": 440,
+      "ruinSeed": 823468,
+      "distanceToRuin": 6.671881293908001,
+      "streetDistance": null
+    },
+    {
+      "id": "hq-neutral-ruin-02",
+      "siteId": null,
+      "x": 486,
+      "z": 1395,
+      "cell": 139197,
+      "component": 440,
+      "ruinSeed": 118570,
+      "distanceToRuin": 7.043869675114696,
+      "streetDistance": null
+    },
+    {
+      "id": "hq-neutral-ruin-03",
+      "siteId": null,
+      "x": 459,
+      "z": 1308,
+      "cell": 130517,
+      "component": 440,
+      "ruinSeed": 572864,
+      "distanceToRuin": 8.196175937594235,
+      "streetDistance": null
+    },
+    {
+      "id": "hq-neutral-ruin-04",
+      "siteId": null,
+      "x": 450,
+      "z": 1266,
+      "cell": 126328,
+      "component": 440,
+      "ruinSeed": 762834,
+      "distanceToRuin": 7.580323212106492,
+      "streetDistance": null
+    }
+  ],
+  "hqNeutralMissing": []
+}

@@ -1,0 +1,55 @@
+{
+  "tileSize": 256,
+  "bleed": 1,
+  "levels": [
+    {
+      "nx": 4,
+      "nz": 3,
+      "baked": true
+    },
+    {
+      "nx": 8,
+      "nz": 6,
+      "baked": true
+    },
+    {
+      "nx": 16,
+      "nz": 12,
+      "baked": true
+    },
+    {
+      "nx": 32,
+      "nz": 24,
+      "baked": false
+    },
+    {
+      "nx": 64,
+      "nz": 48,
+      "baked": false
+    },
+    {
+      "nx": 128,
+      "nz": 96,
+      "baked": false
+    },
+    {
+      "nx": 256,
+      "nz": 192,
+      "baked": false
+    },
+    {
+      "nx": 512,
+      "nz": 384,
+      "baked": false
+    },
+    {
+      "nx": 1024,
+      "nz": 768,
+      "baked": false
+    }
+  ],
+  "format": "webp",
+  "dynamicMax": 8,
+  "detail": "absolute heightfield-derived imagery, generated deep tiles at native resolution",
+  "packedMeshes": true
+}

@@ -1,5 +1,5 @@
 import {connectSiege,storeKey} from './signal-siege-foundation.mjs';
-const previewHost='owner-feature-unavailable.invalid';
+const previewHost='breakwater-foundation-01.publicturtle16.chatgpt.site';
 const practiceKey='breakwater-foundation:signal-siege-private-rehearsal-20-v1';
 const fixedTime=Date.UTC(2026,11,20,12);
 export function privatePracticeAllowance(location){

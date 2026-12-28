@@ -1,0 +1,26 @@
+/* Approved V23 current-game materials, adapted to native V40 controls only.
+   The existing rendered bottom dock, hit regions, camera, and map logic stay intact. */
+:root { --bw-paper:#e8e4d3;--bw-brass:#daba82;--bw-signal:#99c9b8;--bw-line:#56645e;--bw-casing:linear-gradient(135deg,#303a35,#202b29 42%,#15211f 73%,#273431);--bw-inset:linear-gradient(110deg,#192623,#202d29);--bw-face:linear-gradient(#3d4941,#2a3731 48%,#1c2825);--bw-edge:inset 0 1px #b1b39b35,inset 0 -1px #0b1713,0 2px 4px #09140f66; }
+body {color:var(--bw-paper)}
+body>header {background:var(--bw-casing);border:0;border-left:1px solid #798879;border-bottom:1px solid #6c8272;border-radius:2px;box-shadow:var(--bw-edge);padding:7px 10px;}
+body>header b {color:var(--bw-brass);font-size:13px;letter-spacing:1.15px;font-weight:750;}
+body>header span {color:#cbd8ce;}
+body>nav {background:var(--bw-casing);border:0;border-top:1px solid #6e8172;border-radius:3px;padding:4px;gap:3px;box-shadow:var(--bw-edge);}
+body :is(#homecontrols,nav,#zoom,#survey-panel) :is(button,select),body :is(#guide-launch,#survey-launch,#backmap){background:var(--bw-face);border:1px solid #67776a;border-radius:2px;box-shadow:var(--bw-edge);color:var(--bw-paper);font-weight:700;}
+body :is(#homecontrols,nav,#zoom,#survey-panel) :is(button,select):focus-visible, body :is(#guide-launch,#survey-launch,#backmap):focus-visible{outline:2px solid var(--bw-brass);outline-offset:1px;}
+body :is(#homecontrols,nav,#zoom,#survey-panel) button[aria-pressed=true],body #survey-launch[aria-pressed=true]{border-color:var(--bw-brass);color:var(--bw-brass);box-shadow:inset 0 -2px var(--bw-brass);}
+body :is(#homecontrols button,#homecontrols select,#survey-launch,#guide-launch):disabled {opacity:.62;}
+body :is(#hangar,#backmap,#guide-launch){color:var(--bw-brass);border-color:#9d8f67}
+body #survey-panel {background:var(--bw-casing);border:0;border-top:1px solid #819386;border-left:1px solid #63766b;border-radius:2px;box-shadow:0 9px 28px #0008;max-height:50vh;overflow:auto;}
+body #survey-panel h2{padding-bottom:6px;border-bottom:1px solid #758779;color:var(--bw-brass);}
+body #survey-panel select{color:var(--bw-paper)}
+body #survey-panel p {color:#cbd8ce}
+body #scout-radio {background:var(--bw-casing);border:0;border-left:2px solid var(--bw-signal);border-bottom:1px solid #657768;border-radius:2px;box-shadow:0 4px 14px #0008;color:#d4e4d6;}
+body #scout-radio::before {color:var(--bw-signal)}
+body #caption{background:var(--bw-inset);border-left:1px solid #758779;border-radius:0;}
+body #load{background:var(--bw-casing);border:1px solid #819386;border-radius:2px;box-shadow:var(--bw-edge);}
+body #homecontrols{gap:3px}
+body #homecontrols select{color-scheme:dark}
+body :is(#homecontrols,nav,#zoom,#survey-panel) button:active:not(:disabled){filter:brightness(1.15)}
+@media(max-width:360px){body>header {padding:6px 8px}body #homecontrols {gap:3px}body>nav{padding:3px;gap:2px}body>nav button{font-size:10px}body>nav select{font-size:10px}}
+@media(prefers-reduced-motion:reduce){ body :is(#homecontrols,nav,#zoom,#survey-panel) button {transition:none} }

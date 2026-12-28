@@ -56,8 +56,15 @@ out highp vec3 objPos;
 out vec3 n,col,em;out vec2 surface;
 ${proj}
 void main(){gl_Position=project(transform(p/16000.));objPos=p/16000.;n=transform(norm);col=ink;em=emission;surface=rawSurface;}`;
+// Broad satin workshop-strip reflections, restrained object-space wear. AI uses
+// unchanged original shader; this treatment follows the player fleet only.
+const satinLight=light.replace('  vec3 val=paint + metalSpec + dielectric + alloyTint*contour + em;',`  vec3 R=reflect(-V,N);
+  float strip=pow(max(0.,dot(R,normalize(vec3(-.28,.86,.31)))),mix(24.,7.,rough));
+  float wide=pow(max(0.,dot(R,normalize(vec3(.74,.52,-.11)))),mix(31.,9.,rough));
+  vec3 reflected=alloyTint*(strip*.19+wide*.085)*metal*(1.-powered);
+  vec3 val=paint + metalSpec + dielectric + alloyTint*contour + em + reflected;`);
 const sableVert=vert.replace('out highp vec3 objPos;', 'layout(location=5) in float rawRole; out highp vec3 objPos; out mediump float roleTint;').replace('surface=rawSurface;', 'surface=rawSurface; roleTint=rawRole;');
-const sableLight=light.replace('pow(1.-z,3.4)','pow(max(0.,1.-z),3.4)').replace('in highp vec3 objPos;', 'in highp vec3 objPos; in mediump float roleTint; uniform float sableThrottle;').replace('  rgba=', "  // A reflected warm strip under the lit, smoked cockpit cover.\n  // Only this ship's designated material vertices can opt in.\n  float glass = smoothstep(.73,.81,roleTint);\n  float canopyAmber = smoothstep(.85,.94,roleTint);\n  highp float s = Q.x + .48*Q.z - (.017 + .083*viewing.y + .019*dot(N,cool));\n  float hover = (1.-smoothstep(.018,.075,abs(s)))*.52 +\n                (1.-smoothstep(.003,.016,abs(s+.015)))*.25;\n  float edgeFall = smoothstep(-.25,-.125,Q.z)*(1.-smoothstep(.225,.352,Q.z));\n  float viewShift = .58 + .42*pow(max(0.,dot(N,normalize(warm+V))),2.3);\n  vec3 tint = mix(vec3(.142,.096,.137),vec3(.238,.137,.050),canopyAmber);\n  val += glass*tint*(hover*edgeFall*viewShift + .22*fillCoat + rim*.098);\n  // Small operating glow on portions of existing fairing fillets.\n  // Port amber / starboard violet remain distinct and fall off outside the seam.\n  float wingBand = smoothstep(.08,.18,roleTint)*(1.-smoothstep(.51,.69,roleTint));\n  float edge = Q.x < 0. ? -.38 : .216;\n  float seamZone = .29 + .71*(1.-smoothstep(.014,.098,abs(Q.z-edge)));\n  vec3 runTint = Q.x < 0. ? vec3(.153,.073,.021) : vec3(.102,.053,.157);\n  float rimDirection = .51+.49*max(dot(N,warm),dot(N,cool));\n  val += wingBand*runTint*seamZone*rimDirection;\n  // Nacelle casing: heat bands and amber bounce stop at the real exhaust mouth.\n  highp float rail = length(vec2(abs(Q.x)-.17161,Q.y+.04449));\n  highp float trimRail = 1.6*length(vec2(Q.x,Q.y+.05508));\n  highp float radius = min(rail,trimRail);\n  float envelope = smoothstep(.742,.793,-Q.z)*(1.-smoothstep(.889,.905,-Q.z));\n  float nozzle = envelope*smoothstep(.046,.053,radius)*(1.-smoothstep(.083,.103,radius));\n  float lip = smoothstep(.045,.059,radius)*(1.-smoothstep(.079,.096,radius));\n  float groove = .56+.44*sin(Q.z*291.+radius*153.);\n  float direction=.45+.55*max(dot(N,warm),.48*dot(N,cool));\n  float finish = nozzle*lip*direction;\n  float hotEdge=(1.-smoothstep(.009,.030,abs(radius-.067)))*finish;\n  val+=vec3(.050,.036,.023)*finish*groove + vec3(.142,.073,.028)*hotEdge*(.29+.71*sableThrottle);\n  val-=vec3(.013,.011,.009)*nozzle*(1.-groove);\n  rgba=");
+const sableLight=satinLight.replace('pow(1.-z,3.4)','pow(max(0.,1.-z),3.4)').replace('in highp vec3 objPos;', 'in highp vec3 objPos; in mediump float roleTint; uniform float sableThrottle;').replace('  rgba=', "  // A reflected warm strip under the lit, smoked cockpit cover.\n  // Only this ship's designated material vertices can opt in.\n  float glass = smoothstep(.73,.81,roleTint);\n  float canopyAmber = smoothstep(.85,.94,roleTint);\n  highp float s = Q.x + .48*Q.z - (.017 + .083*viewing.y + .019*dot(N,cool));\n  float hover = (1.-smoothstep(.018,.075,abs(s)))*.52 +\n                (1.-smoothstep(.003,.016,abs(s+.015)))*.25;\n  float edgeFall = smoothstep(-.25,-.125,Q.z)*(1.-smoothstep(.225,.352,Q.z));\n  float viewShift = .58 + .42*pow(max(0.,dot(N,normalize(warm+V))),2.3);\n  vec3 tint = mix(vec3(.142,.096,.137),vec3(.238,.137,.050),canopyAmber);\n  val += glass*tint*(hover*edgeFall*viewShift + .22*fillCoat + rim*.098);\n  // Small operating glow on portions of existing fairing fillets.\n  // Port amber / starboard violet remain distinct and fall off outside the seam.\n  float wingBand = smoothstep(.08,.18,roleTint)*(1.-smoothstep(.51,.69,roleTint));\n  float edge = Q.x < 0. ? -.38 : .216;\n  float seamZone = .29 + .71*(1.-smoothstep(.014,.098,abs(Q.z-edge)));\n  vec3 runTint = Q.x < 0. ? vec3(.153,.073,.021) : vec3(.102,.053,.157);\n  float rimDirection = .51+.49*max(dot(N,warm),dot(N,cool));\n  val += wingBand*runTint*seamZone*rimDirection;\n  // Nacelle casing: heat bands and amber bounce stop at the real exhaust mouth.\n  highp float rail = length(vec2(abs(Q.x)-.17161,Q.y+.04449));\n  highp float trimRail = 1.6*length(vec2(Q.x,Q.y+.05508));\n  highp float radius = min(rail,trimRail);\n  float envelope = smoothstep(.742,.793,-Q.z)*(1.-smoothstep(.889,.905,-Q.z));\n  float nozzle = envelope*smoothstep(.046,.053,radius)*(1.-smoothstep(.083,.103,radius));\n  float lip = smoothstep(.045,.059,radius)*(1.-smoothstep(.079,.096,radius));\n  float groove = .56+.44*sin(Q.z*291.+radius*153.);\n  float direction=.45+.55*max(dot(N,warm),.48*dot(N,cool));\n  float finish = nozzle*lip*direction;\n  float hotEdge=(1.-smoothstep(.009,.030,abs(radius-.067)))*finish;\n  val+=vec3(.050,.036,.023)*finish*groove + vec3(.142,.073,.028)*hotEdge*(.29+.71*sableThrottle);\n  val-=vec3(.013,.011,.009)*nozzle*(1.-groove);\n  rgba=");
 const trailsV=`#version 300 es
 precision highp float;
 layout(location=0) in vec4 p;uniform float power;
@@ -81,13 +88,15 @@ const unpackMesh=async response=>{
  if(decoded.byteLength!==size)throw Error('Fleet mesh decoded size differs');
  return decoded;
 };
-export function createFleetLive(canvas,{redwingFinish=false}={}){
+export function createFleetLive(canvas,{redwingFinish=false,steadyLighting=false,inspection=false}={}){
  const g=canvas.getContext('webgl2',{alpha:true,antialias:true,depth:true,preserveDrawingBuffer:true,premultipliedAlpha:true,powerPreference:'low-power'});
  if(!g){document.body.dataset.glError="no-webgl2";return null;}
  const compile=(type,src)=>{const s=g.createShader(type);g.shaderSource(s,src);g.compileShader(s);if(!g.getShaderParameter(s,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(s));return s;};
  function program(v,f){const p=g.createProgram(),a=compile(g.VERTEX_SHADER,v),b=compile(g.FRAGMENT_SHADER,f);g.attachShader(p,a);g.attachShader(p,b);g.linkProgram(p);g.deleteShader(a);g.deleteShader(b);if(!g.getProgramParameter(p,g.LINK_STATUS))throw Error(g.getProgramInfoLog(p));return {p,yaw:g.getUniformLocation(p,'yaw'),roll:g.getUniformLocation(p,'roll'),power:g.getUniformLocation(p,'power'),sableThrottle:g.getUniformLocation(p,'sableThrottle'),viewing:g.getUniformLocation(p,'viewing')};}
  let sable=null;
- const hull=program(vert,light),trail=program(trailsV,trailsF),assets=new Map(),jobs=new Map();
+ const scoutLight=light.replace('float micro=(1.-smoothstep(.0028,.016,span))*(1.-powered);','float micro=0.;').replace('vec3 val=paint + metalSpec + dielectric + alloyTint*contour + em;','vec3 val=paint + .33*metalSpec + .38*dielectric + alloyTint*contour*.5 + em;');
+ const inspectVert=s=>inspection?s.replace('vec4(u.x,0.88294759*u.z+viewing.y*u.y,','vec4(.78*u.x,.78*(viewing.x*u.z+viewing.y*u.y),'):s;
+ const hull=program(inspectVert(vert),steadyLighting?scoutLight:satinLight),trail=program(inspectVert(trailsV),trailsF),assets=new Map(),jobs=new Map();
  const trailVao=g.createVertexArray(),trailBuffer=g.createBuffer();
  g.bindVertexArray(trailVao);g.bindBuffer(g.ARRAY_BUFFER,trailBuffer);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,4,g.FLOAT,false,16,0);g.bindVertexArray(null);
  const evict=(k)=>{const v=assets.get(k);if(!v)return;g.deleteBuffer(v.v);g.deleteBuffer(v.i);g.deleteVertexArray(v.vao);assets.delete(k);};
@@ -100,7 +109,7 @@ export function createFleetLive(canvas,{redwingFinish=false}={}){
   const job=(async()=>{try{
    // Preserve save/store IDs. The richer Redwing remains an explicit art-only opt-in.
    const artwork=id==='redwing-script'?'redwing-codex-v1':id;
-   const getMesh=(name)=>fetch(new URL('./meshes/'+name+'.mesh?v='+(name==='ashglass-sablewing'?'ashglass-final-v3':'fleet-material-v2')+'-packed-gzip-v1',import.meta.url));
+   const getMesh=(name)=>fetch(new URL('./meshes/'+name+'.mesh?v='+(name==='ashglass-sablewing'?'ashglass-final-v3':'fleet-material-v2')+'-packed-gzip-v1&fleet-ai-material-review-1&fleet-geometry-detail-1&satin-codex-v2&fleet-realism-v1',import.meta.url));
    let response;
    try{response=await getMesh(artwork);}catch(e){if(artwork===id)throw e;}
    if(artwork!==id&&!response?.ok)response=await getMesh(id);if(!response.ok){document.body.dataset.glError='HTTP '+response.status+' '+id;return false;}
@@ -115,7 +124,7 @@ export function createFleetLive(canvas,{redwingFinish=false}={}){
    }
    if(id==='ashglass-sablewing'){
     g.enableVertexAttribArray(5);g.vertexAttribPointer(5,1,g.UNSIGNED_BYTE,true,18,17);
-    sable??=program(sableVert,sableLight);
+    sable??=program(inspectVert(sableVert),sableLight);
    }
    g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,i);g.bufferData(g.ELEMENT_ARRAY_BUFFER,new Uint8Array(bytes,start+n*18),g.STATIC_DRAW);g.bindVertexArray(null);
    assets.set(id,{vao:va,v,i,count,type:bits===16?g.UNSIGNED_SHORT:g.UNSIGNED_INT,trail:new Float32Array(trail)});
@@ -126,10 +135,10 @@ export function createFleetLive(canvas,{redwingFinish=false}={}){
  }
  function draw(id,heading,bank,exhaust=0,elevation=62){
   const model=assets.get(id);if(!model||lost||g.isContextLost())return false;
-  const size=192;if(canvas.width!==size||canvas.height!==size){canvas.width=canvas.height=size;}
+  const size=inspection?640:192;if(canvas.width!==size||canvas.height!==size){canvas.width=canvas.height=size;}
   const v=elevation*Math.PI/180,vx=Math.sin(v),vy=Math.cos(v);
   // Fixed map foreshortening prevents a vertical squeeze or dip as the view crosses the horizon.
-  const yaw=Math.atan2(Math.cos(heading),-Math.sin(heading)/0.88294759),r=bank*Math.PI/180;
+  const yaw=inspection?heading+Math.PI/2:Math.atan2(Math.cos(heading),-Math.sin(heading)/0.88294759),r=bank*Math.PI/180;
   const orient=(s)=>{g.useProgram(s.p);g.uniform2f(s.yaw,Math.cos(yaw),Math.sin(yaw));g.uniform2f(s.roll,Math.cos(r),Math.sin(r));g.uniform2f(s.viewing,vx,vy);};
   g.viewport(0,0,size,size);g.enable(g.DEPTH_TEST);g.depthMask(true);g.disable(g.BLEND);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);
   const localHull=id==='ashglass-sablewing'&&sable?sable:hull;orient(localHull);if(localHull===sable)g.uniform1f(sable.sableThrottle,Math.min(1,Math.max(0,exhaust)));g.bindVertexArray(model.vao);g.drawElements(g.TRIANGLES,model.count,model.type,0);
@@ -139,5 +148,5 @@ export function createFleetLive(canvas,{redwingFinish=false}={}){
   }
   g.bindVertexArray(null);return true;
  }
- return {prepare,draw};
+ return {prepare,draw,dispose(){lost=true;for(const k of assets.keys())evict(k);g.deleteBuffer(trailBuffer);g.deleteVertexArray(trailVao);g.deleteProgram(hull.p);g.deleteProgram(trail.p);if(sable)g.deleteProgram(sable.p);g.getExtension('WEBGL_lose_context')?.loseContext();}};
 }

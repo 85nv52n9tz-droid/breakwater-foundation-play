@@ -1,9 +1,22 @@
+import {PILOTS,PILOT_STORAGE_KEY,appointPilot,pilotGate,readAppointedPilot,readPilotAccount} from '../pilot-bonuses.mjs?v=1&offline-hq-1';
 const $=id=>document.getElementById(id),scene=$('scene'),stage=$('pilot-stage'),ctx=stage.getContext('2d',{alpha:false}),target=$('pilot-targets'),status=$('pilot-status'),summary=$('pilot-dossier');
 const firstArt=$('pilot-first-art');
 const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
 const bits=new Map(),buttons=[];let art,epoch=0,pending=0,selectedPilot=null;
 const appoint=$('pilot-appoint'),appointNote=$('appoint-note');
 const W=540,H=960;
+const appointment=p=>{const account=readPilotAccount(window),gate=pilotGate(p.art,account);return {gate,active:gate.ok&&readAppointedPilot()===p.art,account};};
+function refreshAppointment(note=false){
+ if(!selectedPilot||pane)return;
+ const {gate,active}=appointment(selectedPilot),name=selectedPilot.name;
+ scene.dataset.appointedPilot=readAppointedPilot()??'';
+ appoint.setAttribute('aria-pressed',String(active));
+ appoint.setAttribute('aria-disabled',String(!gate.ok));
+ appoint.setAttribute('aria-label',active?name+' appointed':gate.ok?'Appoint '+name:'Appoint '+name+' · '+gate.reason);
+ appoint.querySelector('span').textContent=active?'Appointed':gate.ok?'Click to Appoint':'Locked';
+ if(note){appointNote.textContent=active?name+' is your active pilot.':!gate.ok?gate.reason:'';appointNote.hidden=!appointNote.textContent;}
+}
+
 let latestPaint=null;
 function resizePilotCanvas(){
  const width=scene.clientWidth||W;
@@ -68,13 +81,14 @@ function paint(p,frames,t){
  const dx=(1-q.move)*17;
  ctx.globalAlpha=.7+.3*q.move;
  for(const [i,line] of p.perks.entries()){
-  const lines=benefitLines(line);
+  const future=PILOTS[p.art]?.future.includes(line);
+  const lines=benefitLines(future?'Future: '+line:line);
   const y=209+i*50+(lines.length===1?8:0);
-  for(const [r,text] of lines.entries())label(text,283,y+r*17,15,'#f6f8ef','face');
+  for(const [r,text] of lines.entries())label(text,283,y+r*17,15,future?'#aabbb7':'#f6f8ef','face');
  }
  label(p.ship.toUpperCase(),283+dx,487,24,'#eadcba','face');
  for(const [i,line] of p.pair.entries())label(line,283+dx,520+i*19,15,'#f6f8ef','face');
- label('Proposed · not active',283+dx,565,12,'#aabbb7');
+ label('Applies on paired ship only',283+dx,565,12,'#aabbb7');
  ctx.restore();
  label('01–10',497,682,11,'#aabbb7','mono','right');
  for(const [i,d] of art.pilots.entries()){
@@ -92,8 +106,8 @@ function describe(p){
  const name=Object.assign(document.createElement('h2'),{textContent:p.name+' · '+p.cls});
  const benefits=Object.assign(document.createElement('h3'),{textContent:'Class benefits'});
  const list=()=>document.createElement('ul');const add=(ul,items)=>ul.append(...items.map(value=>Object.assign(document.createElement('li'),{textContent:value})));
- const perks=list();add(perks,p.perks);
- const ship=Object.assign(document.createElement('h3'),{textContent:'Proposed '+p.ship+' ship bonus — text only, not active.'});
+ const perks=list();add(perks,p.perks.map(line=>PILOTS[p.art]?.future.includes(line)?line+' (future)':line));
+ const ship=Object.assign(document.createElement('h3'),{textContent:p.ship+' ship bonus — applies only when this pilot is appointed and this ship is dispatched.'});
  const pairs=list();add(pairs,p.pair);
  summary.replaceChildren(name,benefits,perks,ship,pairs);
 }
@@ -104,7 +118,7 @@ async function ready(p){
 function commitPilot(p,i){
  buttons[i].setAttribute('aria-pressed','true');buttons[i].dataset.pending='false';scene.dataset.pilot=p.art;
  selectedPilot=p;appoint.hidden=!!pane;
- appoint.setAttribute('aria-label','Click to appoint '+p.name+' (preview only)');
+ refreshAppointment(true);
  const insert={x:p.pane.x+61,y:p.pane.y+441,w:142,h:30};
  place(appoint,insert.x,insert.y,insert.w,64);
  // Preserve the earlier full-nameplate shortcut without moving the visible insert.
@@ -122,7 +136,7 @@ async function show(i){
   b.setAttribute('aria-pressed',String(n===i));
   b.dataset.pending=String(n===i);
  }
- describe(p);appointNote.hidden=true;
+ describe(p);appointNote.hidden=true;appoint.hidden=true;
 
  try{
   const artframes=await ready(p);if(run!==epoch)return;
@@ -176,7 +190,7 @@ function view(name,focus=false){
   button.setAttribute('aria-pressed',String(selected));
   button.querySelector('img').src='art/hub/'+button.dataset.profilePane+'-'+(selected?'active':'inactive')+'.webp';
  }
- target.inert=!!pane;appoint.hidden=!!pane||!selectedPilot;appointNote.hidden=true;
+ target.inert=!!pane;appoint.hidden=!!pane||!selectedPilot||scene.getAttribute('aria-busy')==='true';appointNote.hidden=true;if(!pane&&selectedPilot)refreshAppointment(true);
  if(focus) (pane?panes[pane].querySelector('button'):$('pilot-return'))?.focus({preventScroll:true});
 }
 for(const b of paneButtons)b.addEventListener('click',()=>view(b.dataset.profilePane, true));
@@ -212,10 +226,15 @@ for(const b of document.querySelectorAll('[data-workshop]'))b.addEventListener('
 
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&window.parent!==window){e.preventDefault();back();}});
 appoint.addEventListener('click',()=>{
- if(!selectedPilot||pane)return;
- appointNote.textContent='Pilot appointments aren’t connected in this preview.';
+ if(!selectedPilot||pane||scene.getAttribute('aria-busy')==='true')return;
+ const {active,account}=appointment(selectedPilot);
+ const result=active?{ok:true,name:selectedPilot.name}:appointPilot(selectedPilot.art,account);
+ refreshAppointment();
+ appointNote.textContent=result.ok?result.name+' is your active pilot.':result.reason;
  appointNote.hidden=false;
 });
+window.addEventListener('storage',e=>{if(e.key===PILOT_STORAGE_KEY||e.key===null)refreshAppointment(true);});
+window.addEventListener('focus',()=>refreshAppointment(true));
 async function init(){
  const r=await fetch('scene.json?rev=parity-1',{credentials:'same-origin'});if(!r.ok)throw Error('Pilot scene unavailable');
  art=await r.json();if(art.pilots.length!==10||!ctx)throw Error('Pilot scene incomplete');

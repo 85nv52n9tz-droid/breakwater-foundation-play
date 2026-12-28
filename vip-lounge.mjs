@@ -31,8 +31,9 @@ export function renderVip(){
     ${vipRanks.map(row=>`<button type="button" data-vip-select="${row.rank}" aria-label="VIP ${row.rank}: ${row.name}" aria-pressed="${row.rank===1}"><img src="${row.thumbnail}" width="48" height="48" alt="" decoding="async"></button>`).join('')}
    </div>
   </section>
-  <section class="vip-well vip-status"><h2>VIP status</h2><p>VIP progression is not available in Breakwater.</p></section>
-  <section class="vip-well vip-privileges"><h2>Rank privileges</h2><ul>${privileges.map(name=>'<li>'+name+'</li>').join('')}</ul><small>These privileges aren’t active in Breakwater.</small></section>
+  <section class="vip-well vip-status"><h2>VIP status</h2><p data-earned-vip>VIP progression is not available while the campaign ledger loads.</p>
+<p><small>Earn 10 points from a completed Daily Circuit, 40 from the Weekly Circuit and 25 from each new Heart shutdown reward. No paid advancement.</small></p></section>
+  <section class="vip-well vip-privileges"><h2>Rank privileges</h2><ul>${privileges.map(name=>'<li>'+name+'</li>').join('')}</ul><small data-vip-privilege-note>Earned rank does not increase combat damage. Progress is based on real activity receipts.</small></section>
   <section class="vip-well vip-fleet"><h2>VIP March Skins</h2>
     <a class="vip-fleet-link" href="#map" data-vip-fleet><img src="${vipMapCrest}" width="29" height="29" alt=""><span>Browse in Fleet Control</span><b aria-hidden="true">›</b></a>
     <p role="status" data-vip-message></p>
@@ -74,6 +75,11 @@ export function mountVip(doc=globalThis.document){
  // shortcut off the drawer rather than stealing its top-left touch area.
  const world=doc.getElementById('world'),entry=doc.getElementById('vip-entry');
  let observer;
+ const earnedRank=()=>{try{return world?.contentWindow?.FoundationEconomy?.weeklyView?.()?.vip?.rank??1;}catch{return 1;}};
+ const syncRank=()=>{try{const v=world?.contentWindow?.FoundationEconomy?.weeklyView?.()?.vip,p=root.querySelector('[data-earned-vip]');if(v&&p){p.textContent='Rank '+v.rank+' · '+v.points+' points'+(v.next===null?' · Maximum rank':' / '+v.next+' next rank');const n=Math.max(0,v.rank-1),cap=Math.min(5,n);const labels=['Repeat assault loot +'+cap+'%','Mining yield +'+n+'%','HQ production +'+n+'%','March speed +'+cap+'%'];for(const [i,el] of Array.from(root.querySelectorAll('.vip-privileges li')).entries())el.textContent=labels[i];}}catch{}};
+ world?.addEventListener('load',syncRank);
+ if(world&&typeof MutationObserver==='function'){const visible=new MutationObserver(()=>{if(!root.hidden)syncRank();});visible.observe(root,{attributes:true,attributeFilter:['hidden']});}
+ syncRank();
  const bindFleetVisibility=()=>{
   observer?.disconnect();
   try{
@@ -128,10 +134,10 @@ export function mountVip(doc=globalThis.document){
  // thumbnails are independent. No prefetch of other full-size assets.
  if(root.hidden&&typeof MutationObserver==='function'){
   const start=new MutationObserver(()=>{
-   if(!root.hidden){start.disconnect();if(!requested)setRank(1);}
+   if(!root.hidden){start.disconnect();if(!requested)setRank(earnedRank());}
   });
   start.observe(root,{attributes:true,attributeFilter:['hidden']});
- }else setRank(1);
+ }else setRank(earnedRank());
  root.addEventListener('click',event=>{
   const rank=event.target.closest('[data-vip-select]');
   if(rank){setRank(Number(rank.dataset.vipSelect));return;}

@@ -1,0 +1,895 @@
+{
+  "asset_sha256s": {
+    "backup-offline-hd.webp": "dd7e6221ad4ec6b5716df87d411706649361474268f7fad6d9f811f753d51750",
+    "relay-motion-72.webp": "38c275547ce60cd1b8ccece422693b0fb16f2f365c55d8aac10ea1fc9059e3d5",
+    "parts-offline-xl.webp": "61debcd9450c4aa16880c7e1b98d557cef83a7c833c6dd7170cea648096f64c9",
+    "stream-buildings-static.webp": "6746ab7c96cea214a4ebd907c246c00f4375fe2f79498a3394f6eaa5ca68f849",
+    "relay-motion-hd.webp": "ef6d41017a77f25297d8f6bee47ab527336e638860985a8b4f8e3c7072260370",
+    "cells-motion-hd.webp": "518e3bb144d3208cf5a480fcfb2bf787dc10419be448058800b8593ce93404a6",
+    "backup-motion-hd.webp": "08b4d47a580a63d536af2ec981c23967dbc17998176b57b7120c1522f21d5e13",
+    "beacon-motion-72.webp": "3d16ef68cf879fa75280ad28f9d8cfeecf1e3e1c32e7bbed935715002fcecbe2",
+    "relay-offline-xl.webp": "60de000e1dade7d29e6180db5446c93e55f39d0eb77f213afe1b6bdf819b1c9c",
+    "station-motion-72.webp": "42a13f4db8037ce4019657d248035d3820a34b041fd18ff52cc5e49f667f7e22",
+    "stream-buildings-offline.webp": "de8248a831e16fb5815178efc849da8123aa642255470ed065d860a59e1ef121",
+    "power-motion-72.webp": "b1ad95a9cef254caa79c70f5e5495b12e007a80c588260db3ffaf14f927180f7",
+    "relay-motion-xl.webp": "30431835b7c66bf7c5a9a109f6151ab726bdc57deac72fc78c38a218482759e4",
+    "beacon-offline-xl.webp": "a8782dcdd6711574bd58b202b4d36817c6d2a0908369f494ca68602a3e3a52c1",
+    "tower-motion-hd.webp": "c55f1c97da272327eee49d2def3326f3f099edf73fe4005e75947ec55ef26245",
+    "beacon-motion-hd.webp": "bf5a7015398ad76d7117379d1aa3087e688a4b49b1c8313ac12c2c156c3cc029",
+    "cells-motion-xl.webp": "6348db1c27f6c52ba3d26f39fe8040d5920f59e6a7c6e7a736f9f21e22c4c7e2",
+    "shield-motion-72.webp": "f1c41114c63095f7bdb30b4885aaff4cc274cdee55edbe30f0349dd70b79ba77",
+    "beacon-motion-xl.webp": "edce09e850ce488d12fa68b649bb56da8bd9affadfa5b44aa9cbe82fce0f7733",
+    "bunker-offline-xl.webp": "39c0c1e1a1248cf67600d1aae7aef6c74bbcbe08ef4fc15834a700d1278d7b5f",
+    "power-motion-hd.webp": "117d58393f8fc5de7c8c2da8b019bf1ddf06e7bdf5c7c93880c749bcf3b5618a",
+    "coolant-offline-hd.webp": "13e6deff4677780634a8c23dfe925b8096b78594ef35c8da2fc00a844206a8a2",
+    "coolant-offline-xl.webp": "439faf12ddcfe8493c70b0fe0ae835cc200a978312d8615d2fb303b0e32bfcf3",
+    "tower-offline-hd.webp": "629cc816222f04c931e174d7eb265856ab10c25e663e279380cf1f143e70c3a2",
+    "coolant-motion-hd.webp": "41939ce6b16e551088487ff55d12abce7467ba2e2241a5fe0892b4b1a885f8df",
+    "salvage-offline-xl.webp": "2277c9c9f1f87501c0d0fe228afb8d3edf4879f27cf15ed6e91f3ba7ae9d6e96",
+    "salvage-motion-72.webp": "12154db32b04970f9f13e602b5184d5920b350e6609593a01bad7b0aa53622ad",
+    "shield-motion-xl.webp": "a71cff099f9c78d33783a1c0139b813f8b623a12352805285261ba1a3b8a8c70",
+    "power-offline-xl.webp": "b07821745cb591b56c3df505d1894a2f19b0ae0547d4582356ebab841a163128",
+    "bunker-motion-72.webp": "5e6f550b50ef35e7744c231dfea38169630725106383d9d18144167f6b8ebf88",
+    "tower-motion-xl.webp": "3cd861543270b37e4297ae4dfbf0c73b738b935a7913f8ee75ee50a738528f2d",
+    "parts-offline-hd.webp": "a43c3f26debafa26d29b356ece802e345337b0938eef43130e1bb71b2664d0e0",
+    "stream-buildings.webp": "efbe909e43e8cf67254147f6d6b0d10a8ef38b728b9ca890cbed0a8b74d92cbd",
+    "parts-motion-72.webp": "48fbc7698b764e3d641e61ff20b2790cbd161a48ff2edafa2e3d93bb856ba40f",
+    "station-offline-xl.webp": "4b9c4f114996d3f8709503d86762a748565a9c06f12872a7587bbccd87d4272d",
+    "uplink-motion-hd.webp": "21f9f2c79e75ca2d3614f08251b77ccb6706bfcad6a2ca9810c95d1f2a04eda3",
+    "station-motion-xl.webp": "78a34457c10bfe6ee93b31218b69fc9b9878682babbe75a6c6c9757bcb9910a3",
+    "backup-motion-72.webp": "ada064f09db7746068c4a19b2e3b8f7a94a368bf6ac44f21c640491413f86346",
+    "power-motion-xl.webp": "7d5b160cbd09ccfec099dd872e7f990b70f93a8a91e3e7f0c31fc4d956478d79",
+    "salvage-motion-hd.webp": "eb8d85a2ec552ae34ed56c3e01d064f0248758e55506a516b72fac321350f5cd",
+    "bunker-motion-xl.webp": "e4175aff311a5ac46760c86208cc61a3bbef10869a3c26a762c7d695cec1cfae",
+    "uplink-offline-xl.webp": "609bc5e7f30ffb6a590818f008607fe0cd4207e32f16fd43264c201069542551",
+    "power-offline-hd.webp": "3ddef83de63a0e984ed428da88295ca6dd3762f477e85104016e8454a14b2a11",
+    "shield-offline-hd.webp": "f002e23515b232638d582e30c2a3b4d9db36973ee217e4c714f8886fcc6c78c3",
+    "coolant-motion-72.webp": "f0c1da87ed884b61a9412ae5918a775942aa43bbedf0d64eb2380384cef9936e",
+    "tower-motion-72.webp": "be7a9cc6f330ca6bee8c5da6fc121709ac577ac3eac8a790414010af30f2b4f3",
+    "uplink-motion-xl.webp": "a4f3af5c7ca0ad9be1f84be353efb2c90ccbccaee13879720e5f17a49f50d802",
+    "shield-motion-hd.webp": "56a4b38ab23da24feb2546ec1f6dab35f88e1c8e205c5a1ffa296fc4704b5c3c",
+    "uplink-offline-hd.webp": "13e7e1c4597da108d80f9d13bf003090456f914fb81d68e90d2c43bce7debebc",
+    "salvage-offline-hd.webp": "82abecec4ce0b14dd2ff07195095acb689448e3175e2368ec6a982c02b01cee0",
+    "cells-offline-xl.webp": "8f277ad56b011f4169a032361d2ccb89fc63930a513a8119374984d0e59b0ebd",
+    "manifest.json": "fdaba4ae0d462be178e7355ada128ce229325824e85c23a735968c21af60af56",
+    "parts-motion-xl.webp": "95544996b8528a6cb0c9843db956cf870091369da771bae3fed3d35269206f2f",
+    "station-offline-hd.webp": "2d40b434b81c966bfcfdf0f1d5b1e70cdfcca73ca1584be4d5402e400fef091d",
+    "backup-offline-xl.webp": "91c6c2a62de023ddb6cab5b6c18ff38089df238df021a805f8510b195cafa6d7",
+    "bunker-motion-hd.webp": "afae200d6f992d89bb95cd017145a1d5a46528c95f7130c49d045d85d1f798fe",
+    "beacon-offline-hd.webp": "453e951e9d96684756cb885014eecc24009ebfde8d41f6987c3e9644fa621a20",
+    "backup-motion-xl.webp": "cdc705ca842efae276e0f9274144957c8bf758f111d03f0136cc6c1d4db94351",
+    "shield-offline-xl.webp": "705e73110f2bdd914a96b52d87a74544c1981f0ac0ee6ce5c619037dbd678a24",
+    "salvage-motion-xl.webp": "c666561f8a72cbdd1c000eef4995676f571c9d64590314b3e78c87ebe9394d75",
+    "tower-offline-xl.webp": "3ed801838e1b33a37c5836ec02b8433d552766d6bdf9a841c5631eeaf58e8a5c",
+    "uplink-motion-72.webp": "1a0f540036c2b16b45f2ab4b03b37aeaac1872e39037077094d28f5adfb55f85",
+    "cells-motion-72.webp": "9c6ad877f79aa799cf557fbe49a75d2ce33244398578b5600e53cd1122cc3769",
+    "bunker-offline-hd.webp": "a8655e976d97b798347d47e4d09e7b4983187358caeec53652836db0d2870259",
+    "station-motion-hd.webp": "8dad418b2c327a029b903aa7315373e9ad3750330654a282401168c2722700b0",
+    "relay-offline-hd.webp": "fad9d1a27fd680789c36eebecc919c4988efd57c187633ff12d760c44904ffae",
+    "cells-offline-hd.webp": "6a77f2de5dd7f9135d7706cbcc85bdb7c2215c2819605368c800831d568414fc",
+    "coolant-motion-xl.webp": "cf58d6bfc25296c27ab480cd6aa91b49d4c1142da607e213bff982b40885cd78",
+    "parts-motion-hd.webp": "4c107a29c560c12b4d0c13576456a879fd47b369e1e00be6c2919b690968fdef",
+    "citadel-refit/hq07-blackout-v2.webp": "126200cc06c3655d7877e5ce5c6fcc60c301e6290337e049757ec6ad154aa7f5",
+    "citadel-refit/hq06-blackout-v2.webp": "2f113f1e2c6c4cb94c19d3e3e0c8f5e7458cb0cc822f7109a093cf69b259de5a",
+    "citadel-refit/hq05-blackout-v2.webp": "d5db0ca08bb1bbba5612ec5e75ee0ac26c5cccac113d8c81792bbf4d20b61e91",
+    "citadel-refit/hq10-blackout-v2.webp": "4499c9bdd38ff92cfc3517097e720a8463e452d22ee8cf738fdd1694aa323079",
+    "citadel-refit/hq02-animation-v2.webp": "a814725a8c36abf252d6144bf824045659219f2a3ed02a9ecb2a3e301dceaa12",
+    "citadel-refit/hq01-poster.webp": "33ad4a4693254015865522dfe5d9d36992a3a9abad9f6b1b7bbe5e4dd0f30486",
+    "citadel-refit/hq08-poster.webp": "5488b6e111d6e2645dcf6be6dfb22fe2a13bfc3040ee196d89aeabbf42654cc1",
+    "citadel-refit/hq07-poster.webp": "d19da5540ef0cbec6f17226ec8acbb77a6409a240718911b49425a7d663d6f94",
+    "citadel-refit/hq06-idle.webp": "cf71a48b7af5cc2f1b4aa17cd4c175dd5cafe80b5da2cc6a5d68fff1379dac01",
+    "citadel-refit/hq03-animation-v2.webp": "41a71025890e1b2c3585d9e2eb0629655b807e4556dd7150d4cf38f38ec6b226",
+    "citadel-refit/hq04-poster.webp": "fd0119fdcdbc1252c4c08db2bdf383a874e768e46ce2bc076aad5befd20f75cd",
+    "citadel-refit/hq05-poster.webp": "721f49d083b44e31f6a44be5b5bd15508c2e0b015baf45fa9017cf3b292dc9af",
+    "citadel-refit/hq07-idle.webp": "0152a620a77c2405d111d42a647a64f2b4b1e978fe6ca42edd00af10d9f971b8",
+    "citadel-refit/hq09-blackout-v2.webp": "07859eaa37ed603b642c608a77523e51bcfcd71818f9afde4def3106f9c4ea93",
+    "citadel-refit/hq01-animation-v2.webp": "5ea0c6f0767e353c4940df21f47577568758b40db37b429057d5f1dec288faac",
+    "citadel-refit/hq02-poster.webp": "00f15eb9d4faf82ea5953422894d8d39fd2b4ac52e9145b060320686a4b8864b",
+    "citadel-refit/hq04-blackout-v2.webp": "18114c68523e28d0dccae3cfbf55991f814aa28d21b82092d5610bf4172cacf0",
+    "citadel-refit/hq03-idle.webp": "0746ace0310e0d65a31d5fd2ec097194945167a78e8c894c71518248e706f98c",
+    "citadel-refit/hq06-animation-v2.webp": "898e825735168ddd9afdd57d4d16bde9ff287f0ee68d6d6b7ca5d637672a835e",
+    "citadel-refit/hq02-idle.webp": "de6d49019d8ad12b51920108135391cf662c67423d6f76221f37dc1b6251c975",
+    "citadel-refit/hq05-animation-v2.webp": "1831768841bb885c18f6f9fe1282a6b636ccdc5d5972963354e02be00820daea",
+    "citadel-refit/hq09-animation-v2.webp": "c0d98ecbe5567c2150fc78e122c692af87199773bb2c565ee9967492eca46df9",
+    "citadel-refit/hq06-poster.webp": "0775ed374bf303dfee42419183684d3920354abafb6354342570e8d806207d5a",
+    "citadel-refit/hq03-blackout-v2.webp": "bca3ea1df6d996c0d6eb95dbde331973d2b87ba8ba3d0b162cf5466a6747b87f",
+    "citadel-refit/hq04-animation-v2.webp": "3a7999391117a9619a34fa62655bcb19ce65da35ec59821d3c8f4d2f3c52328b",
+    "citadel-refit/hq10-idle.webp": "d03a19f4716d73df71db19ac58e5968fb48be96558d42ce91e6e952e36732bf4",
+    "citadel-refit/hq09-poster.webp": "657b6aa39a664f8d21c12db014a9ba58654cee4734167118661aa65670d9c856",
+    "citadel-refit/hq02-blackout-v2.webp": "80317868f6cf27ebe4c6112896a13b6f49f0ec8bbaadab0d0ae891a1c481e727",
+    "citadel-refit/hq08-animation-v2.webp": "4382e69e791464276bb654b5aa904a4215ef7a8ffedb9aad64d73a7bac336399",
+    "citadel-refit/hq01-blackout-v2.webp": "5360202f70a37377a3bfdbf94bd0aef67d992b7cfe7565c69718416cd121b462",
+    "citadel-refit/hq10-animation-v2.webp": "b0126989ec4605e53dd9aa0d04d33369ddea0e939a07d29fff0a6684f72a512a",
+    "citadel-refit/hq07-animation-v2.webp": "130930331b451184837b494f984fe1b50d63ce7549989a6a5538f3d08e9a11a5",
+    "citadel-refit/hq08-blackout-v2.webp": "e975e3d3c204770a6d8c63108ade8301d303c03182e87dfc60aab6e5e0aca547",
+    "citadel-refit/hq09-idle.webp": "076adf31067073c2ad25ff043c993ca17202daa528a97228e5d62ecae415c479",
+    "citadel-refit/hq04-idle.webp": "6b9c3d4251fc9742b5dadb5740ac49b3fb91dbedbae719207dc4c9c4846e0b2a",
+    "citadel-refit/hq03-poster.webp": "232c332da9dbb16160d29754f4cf1174f9b0b30e51ee7e35e573848c78efaef2",
+    "citadel-refit/hq10-poster.webp": "0039c948b8123fe14b584436a5eb98cf530bf571de356d896bc9a685ac06eb1c",
+    "citadel-refit/hq08-idle.webp": "5ea9bc24eb5b200623a7a048eada3fc6d1b324ab58e9b499fa0cd497825f8c9d",
+    "citadel-refit/hq05-idle.webp": "c469f8d7cc0f679021b47166db2e282e1c52c47e588b463cce4435568e4e1181",
+    "research-facility/occupied.webp": "093856ffa52817cec3773dfbc68144aba4b33ca40b92ce400064a1681ff10252",
+    "research-facility/reclaimed.webp": "a55667ad37ebe44948b4e0e356cdaf630b82bcde19ea35b4b0e144796bf05eb4"
+  },
+  "revision": "foundry-native-realism-24-v1",
+  "model_count": 24,
+  "affected_placements": 104,
+  "generic_heart_unchanged": [
+    "north-bastion-survey",
+    "zenith-shelf-survey",
+    "black-crown-survey",
+    "northeast-crown-survey",
+    "iron-veil-survey",
+    "driftgate-core",
+    "blind-dish",
+    "spindle-post",
+    "helio-antenna",
+    "reedlock-core",
+    "red-sluice-core",
+    "gantry-annex-core",
+    "south-atlas-survey",
+    "emberbreak-core"
+  ],
+  "site_coverage": {
+    "hq06": [
+      "frostteeth-vault-core"
+    ],
+    "uplink": [
+      "frostteeth-vault-atlas-uplink",
+      "fallow-array-core-node-3",
+      "north-bastion-atlas-uplink",
+      "northwest-shards-survey-node-2",
+      "basalt-shear-core-node-2",
+      "rivet-ward-core-node-2",
+      "north-watch-survey-node-2",
+      "black-crown-atlas-uplink",
+      "northeast-crown-atlas-uplink",
+      "iron-veil-atlas-uplink",
+      "driftgate-atlas-uplink",
+      "cauter-grid-heart-node-2",
+      "blind-atlas-uplink",
+      "spindle-atlas-uplink",
+      "runoff-lock-atlas-uplink",
+      "southwest-guard-atlas-uplink",
+      "gantry-annex-atlas-uplink",
+      "south-atlas-atlas-uplink",
+      "emberbreak-atlas-uplink"
+    ],
+    "beacon": [
+      "scree-waystation-survey"
+    ],
+    "coolant": [
+      "scree-waystation-intake",
+      "slate-fringe-intake",
+      "quartz-switch-atlas-coolant",
+      "wash-condensers",
+      "southwest-pillar-gather",
+      "basin-separator",
+      "low-sundial-intake",
+      "open-copper-coolant"
+    ],
+    "shield": [
+      "frostteeth-vault-core-node-3",
+      "north-bastion-survey-node-3",
+      "black-crown-survey-node-3",
+      "northeast-crown-survey-node-3",
+      "iron-veil-survey-node-3",
+      "helio-antenna-node-3",
+      "southwest-guard-survey-node-3",
+      "gantry-annex-core-node-3",
+      "south-atlas-survey-node-3",
+      "emberbreak-core-node-3"
+    ],
+    "relay": [
+      "brass-verge-relay",
+      "north-remote-survey",
+      "slate-fringe-survey",
+      "quartz-switch-survey",
+      "west-static-survey",
+      "siltstep-atlas-relay",
+      "southwest-run-survey",
+      "southeast-cache-survey",
+      "south-glass-survey",
+      "ossuary-yard-relay"
+    ],
+    "salvage": [
+      "brass-verge-archive",
+      "north-remote-gather",
+      "west-static-gather",
+      "southeast-cache-gather",
+      "cinder-salvage",
+      "low-sundial-yard"
+    ],
+    "station": [
+      "northwest-vault-survey",
+      "pale-signal-shelf-survey",
+      "west-beacon-survey",
+      "west-front-atlas-relay",
+      "southwest-pillar-survey",
+      "south-recovery-survey",
+      "southeast-array-survey"
+    ],
+    "parts": [
+      "northwest-vault-gather",
+      "hollow-reclaimed-switch",
+      "static-runoff-yard",
+      "siltstep-atlas-parts",
+      "south-glass-gather",
+      "south-keel-yard",
+      "southeast-core-gather"
+    ],
+    "hq07": [
+      "fallow-array-core"
+    ],
+    "power": [
+      "fallow-array-core-node-1",
+      "northwest-shards-survey-node-1",
+      "basalt-shear-core-node-1",
+      "zenith-shelf-survey-node-1",
+      "rivet-ward-core-node-1",
+      "north-watch-survey-node-1",
+      "driftgate-core-node-1",
+      "cauter-grid-heart-node-1",
+      "blind-dish-node-1",
+      "spindle-post-node-1",
+      "runoff-lock-core-node-1",
+      "reedlock-core-node-1",
+      "red-sluice-core-node-1",
+      "coalglass-core-node-1"
+    ],
+    "heart": [
+      "north-bastion-survey",
+      "zenith-shelf-survey",
+      "black-crown-survey",
+      "northeast-crown-survey",
+      "iron-veil-survey",
+      "driftgate-core",
+      "blind-dish",
+      "spindle-post",
+      "helio-antenna",
+      "reedlock-core",
+      "red-sluice-core",
+      "gantry-annex-core",
+      "south-atlas-survey",
+      "emberbreak-core"
+    ],
+    "hq03": [
+      "northwest-shards-survey"
+    ],
+    "hq05": [
+      "basalt-shear-core"
+    ],
+    "cells": [
+      "pale-signal-shelf-intake",
+      "kiln-verge-intake",
+      "static-runoff-intake",
+      "south-recovery-gather",
+      "southeast-array-gather",
+      "ossuary-yard-cell-store",
+      "south-keel-intake"
+    ],
+    "bunker": [
+      "open-obsidian-scrambler",
+      "razor-hound-runoff"
+    ],
+    "hq02": [
+      "rivet-ward-core"
+    ],
+    "tower": [
+      "kiln-verge-survey"
+    ],
+    "hq04": [
+      "north-watch-survey"
+    ],
+    "hq01": [
+      "cauter-grid-heart"
+    ],
+    "morrow": [
+      "wash-beacon"
+    ],
+    "hq09": [
+      "runoff-lock-core"
+    ],
+    "backup": [
+      "helio-antenna-node-4"
+    ],
+    "hq10": [
+      "southwest-guard-survey"
+    ],
+    "hq08": [
+      "coalglass-core"
+    ]
+  },
+  "models": [
+    {
+      "id": "backup",
+      "triangles": 8104,
+      "native_source": "v21-review/buildings/native/backup.glb",
+      "provenance": "V21 native review exact",
+      "physical_animation_objects": 1,
+      "approved_hardware_objects": [
+        "backup \u2022 precision hardware / AI realism \u2022 recessed gaskets",
+        "backup \u2022 precision hardware / AI realism \u2022 weathered graphi",
+        "backup \u2022 precision hardware / AI realism \u2022 machined edge fa",
+        "backup \u2022 precision hardware / AI realism \u2022 oxidized identit"
+      ],
+      "distinct_native_frames": 72,
+      "alpha_bounds": [
+        122,
+        225,
+        358,
+        411
+      ],
+      "projected_anchor": [
+        240,
+        336
+      ],
+      "projection_pixels_per_unit": 39.6
+    },
+    {
+      "id": "beacon",
+      "triangles": 8220,
+      "native_source": "v21-review/buildings/native/beacon.glb",
+      "provenance": "V21 native review exact",
+      "physical_animation_objects": 1,
+      "approved_hardware_objects": [
+        "beacon \u2022 precision hardware / AI realism \u2022 recessed gaskets",
+        "beacon \u2022 precision hardware / AI realism \u2022 weathered graphi",
+        "beacon \u2022 precision hardware / AI realism \u2022 machined edge fa",
+        "beacon \u2022 precision hardware / AI realism \u2022 oxidized identit"
+      ],
+      "distinct_native_frames": 72,
+      "alpha_bounds": [
+        175,
+        266,
+        305,
+        377
+      ],
+      "projected_anchor": [
+        240,
+        336
+      ],
+      "projection_pixels_per_unit": 39.6
+    },
+    {
+      "id": "bunker",
+      "triangles": 8568,
+      "native_source": "v21-review/buildings/native/bunker.glb",
+      "provenance": "V21 native review exact",
+      "physical_animation_objects": 1,
+      "approved_hardware_objects": [
+        "bunker \u2022 precision hardware / AI realism \u2022 recessed gaskets",
+        "bunker \u2022 precision hardware / AI realism \u2022 weathered graphi",
+        "bunker \u2022 precision hardware / AI realism \u2022 machined edge fa",
+        "bunker \u2022 precision hardware / AI realism \u2022 oxidized identit"
+      ],
+      "distinct_native_frames": 72,
+      "alpha_bounds": [
+        103,
+        206,
+        377,
+        418
+      ],
+      "projected_anchor": [
+        240,
+        336
+      ],
+      "projection_pixels_per_unit": 39.6
+    },
+    {
+      "id": "cells",
+      "triangles": 8168,
+      "native_source": "v21-review/buildings/native/cells.glb",
+      "provenance": "V21 native review exact",
+      "physical_animation_objects": 1,
+      "approved_hardware_objects": [
+        "cells \u2022 precision hardware / AI realism \u2022 recessed gaskets",
+        "cells \u2022 precision hardware / AI realism \u2022 weathered graphit",
+        "cells \u2022 precision hardware / AI realism \u2022 machined edge fas"
+      ],
+      "distinct_native_frames": 72,
+      "alpha_bounds": [
+        131,
+        244,
+        349,
+        403
+      ],
+      "projected_anchor": [
+        240,
+        336
+      ],
+      "projection_pixels_per_unit": 39.6
+    },
+    {
+      "id": "coolant",
+      "triangles": 20700,
+      "native_source": "v21-review/buildings/native/coolant.glb",
+      "provenance": "V21 native review exact",
+      "physical_animation_objects": 2,
+      "approved_hardware_objects": [
+        "coolant \u2022 precision hardware / AI realism \u2022 recessed gasket",
+        "coolant \u2022 precision hardware / AI realism \u2022 machined edge f"
+      ],
+      "distinct_native_frames": 72,
+      "alpha_bounds": [
+        83,
+        174,
+        397,
+        429
+      ],
+      "projected_anchor": [
+        240,
+        336
+      ],
+      "projection_pixels_per_unit": 39.6
+    },
+    {
+      "id": "hq01",
+      "triangles": 72748,
+      "native_source": "v13-source/dist/cauter-visit/world.f32.gz",
+      "provenance": "Exact native Cauter walkaround source; not original sprite",
+      "physical_animation_objects": 1,
+      "approved_hardware_objects": [
+        "hq01 \u2022 precision hardware / AI realism \u2022 recessed gaskets",
+        "hq01 \u2022 precision hardware / AI realism \u2022 weathered graphite",
+        "hq01 \u2022 precision hardware / AI realism \u2022 machined edge fast",
+        "hq01 \u2022 precision hardware / AI realism \u2022 oxidized identity "
+      ],
+      "distinct_native_frames": 12,
+      "alpha_bounds": [
+        54,
+        47,
+        426,
+        447
+      ],
+      "projected_anchor": [
+        240.0,
+        336.0
+      ],
+      "projection_pixels_per_unit": 12.725991986859336
+    },
+    {
+      "id": "hq02",
+      "triangles": 52576,
+      "native_source": "citadel-rebuild-hq02-04/HQ02 Rivet Ward.glb",
+      "provenance": "Earlier native reconstruction, not exact current map mesh",
+      "physical_animation_objects": 0,
+      "approved_hardware_objects": [
+        "hq02 \u2022 precision hardware / AI realism \u2022 recessed gaskets",
+        "hq02 \u2022 precision hardware / AI realism \u2022 weathered graphite",
+        "hq02 \u2022 precision hardware / AI realism \u2022 machined edge fast",
+        "hq02 \u2022 precision hardware / AI realism \u2022 oxidized identity "
+      ],
+      "distinct_native_frames": 12,
+      "alpha_bounds": [
+        38,
+        103,
+        442,
+        393
+      ],
+      "projected_anchor": [
+        240.0,
+        266.36547088623047
+      ],
+      "projection_pixels_per_unit": 14.827704328876486
+    },
+    {
+      "id": "hq03",
+      "triangles": 52572,
+      "native_source": "citadel-rebuild-hq02-04/HQ03 Flint Shards.glb",
+      "provenance": "Earlier native reconstruction, not exact current map mesh",
+      "physical_animation_objects": 0,
+      "approved_hardware_objects": [
+        "hq03 \u2022 precision hardware / AI realism \u2022 recessed gaskets",
+        "hq03 \u2022 precision hardware / AI realism \u2022 machined edge fast"
+      ],
+      "distinct_native_frames": 12,
+      "alpha_bounds": [
+        38,
+        156,
+        442,
+        418
+      ],
+      "projected_anchor": [
+        240.0,
+        291.1290979385376
+      ],
+      "projection_pixels_per_unit": 14.85521840930775
+    },
+    {
+      "id": "hq04",
+      "triangles": 85464,
+      "native_source": "citadel-rebuild-hq02-04/HQ04 Charred Watch.glb",
+      "provenance": "Earlier native reconstruction, not exact current map mesh",
+      "physical_animation_objects": 0,
+      "approved_hardware_objects": [
+        "hq04 \u2022 precision hardware / AI realism \u2022 recessed gaskets",
+        "hq04 \u2022 precision hardware / AI realism \u2022 weathered graphite",
+        "hq04 \u2022 precision hardware / AI realism \u2022 machined edge fast",
+        "hq04 \u2022 precision hardware / AI realism \u2022 oxidized identity "
+      ],
+      "distinct_native_frames": 12,
+      "alpha_bounds": [
+        38,
+        118,
+        442,
+        387
+      ],
+      "projected_anchor": [
+        239.99992847442627,
+        260.3491973876953
+      ],
+      "projection_pixels_per_unit": 14.800498297801486
+    },
+    {
+      "id": "hq05",
+      "triangles": 57788,
+      "native_source": "citadel-mid/HQ05/model.glb",
+      "provenance": "Earlier native reconstruction, not exact current map mesh",
+      "physical_animation_objects": 1,
+      "approved_hardware_objects": [
+        "hq05 \u2022 precision hardware / AI realism \u2022 recessed gaskets",
+        "hq05 \u2022 precision hardware / AI realism \u2022 machined edge fast"
+      ],
+      "distinct_native_frames": 10,
+      "alpha_bounds": [
+        40,
+        57,
+        440,
+        427
+      ],
+      "projected_anchor": [
+        240.0,
+        300.8648157119751
+      ],
+      "projection_pixels_per_unit": 31.274342396255737
+    },
+    {
+      "id": "hq06",
+      "triangles": 36812,
+      "native_source": "citadel-mid/HQ06/model.glb",
+      "provenance": "Earlier native reconstruction, not exact current map mesh",
+      "physical_animation_objects": 0,
+      "approved_hardware_objects": [
+        "hq06 \u2022 precision hardware / AI realism \u2022 recessed gaskets",
+        "hq06 \u2022 precision hardware / AI realism \u2022 weathered graphite",
+        "hq06 \u2022 precision hardware / AI realism \u2022 machined edge fast",
+        "hq06 \u2022 precision hardware / AI realism \u2022 oxidized identity "
+      ],
+      "distinct_native_frames": 10,
+      "alpha_bounds": [
+        38,
+        92,
+        442,
+        418
+      ],
+      "projected_anchor": [
+        240.00005722045898,
+        290.8801603317261
+      ],
+      "projection_pixels_per_unit": 31.62540803409132
+    },
+    {
+      "id": "hq07",
+      "triangles": 38004,
+      "native_source": "citadel-mid/HQ07/model.glb",
+      "provenance": "Earlier native reconstruction, not exact current map mesh",
+      "physical_animation_objects": 0,
+      "approved_hardware_objects": [
+        "hq07 \u2022 precision hardware / AI realism \u2022 recessed gaskets",
+        "hq07 \u2022 precision hardware / AI realism \u2022 weathered graphite",
+        "hq07 \u2022 precision hardware / AI realism \u2022 machined edge fast",
+        "hq07 \u2022 precision hardware / AI realism \u2022 oxidized identity "
+      ],
+      "distinct_native_frames": 12,
+      "alpha_bounds": [
+        40,
+        89,
+        440,
+        401
+      ],
+      "projected_anchor": [
+        240.0,
+        274.4904041290283
+      ],
+      "projection_pixels_per_unit": 31.350816987460686
+    },
+    {
+      "id": "hq08",
+      "triangles": 58292,
+      "native_source": "citadel-rebuild-c/HQ08-recreated.glb",
+      "provenance": "Earlier native reconstruction, not exact current map mesh",
+      "physical_animation_objects": 0,
+      "approved_hardware_objects": [
+        "hq08 \u2022 precision hardware / AI realism \u2022 recessed gaskets",
+        "hq08 \u2022 precision hardware / AI realism \u2022 weathered graphite",
+        "hq08 \u2022 precision hardware / AI realism \u2022 machined edge fast",
+        "hq08 \u2022 precision hardware / AI realism \u2022 oxidized identity "
+      ],
+      "distinct_native_frames": 12,
+      "alpha_bounds": [
+        38,
+        79,
+        442,
+        401
+      ],
+      "projected_anchor": [
+        239.99998569488525,
+        274.0259885787964
+      ],
+      "projection_pixels_per_unit": 29.771644641051367
+    },
+    {
+      "id": "hq09",
+      "triangles": 47412,
+      "native_source": "citadel-rebuild-c/HQ09-recreated.glb",
+      "provenance": "Earlier native reconstruction, not exact current map mesh",
+      "physical_animation_objects": 0,
+      "approved_hardware_objects": [
+        "hq09 \u2022 precision hardware / AI realism \u2022 recessed gaskets",
+        "hq09 \u2022 precision hardware / AI realism \u2022 weathered graphite",
+        "hq09 \u2022 precision hardware / AI realism \u2022 machined edge fast",
+        "hq09 \u2022 precision hardware / AI realism \u2022 oxidized identity "
+      ],
+      "distinct_native_frames": 12,
+      "alpha_bounds": [
+        35,
+        99,
+        445,
+        422
+      ],
+      "projected_anchor": [
+        239.99992847442627,
+        293.9723253250122
+      ],
+      "projection_pixels_per_unit": 15.422978319061489
+    },
+    {
+      "id": "hq10",
+      "triangles": 88664,
+      "native_source": "citadel-rebuild-c/HQ10-recreated.glb",
+      "provenance": "Earlier native reconstruction, not exact current map mesh",
+      "physical_animation_objects": 0,
+      "approved_hardware_objects": [
+        "hq10 \u2022 precision hardware / AI realism \u2022 recessed gaskets",
+        "hq10 \u2022 precision hardware / AI realism \u2022 weathered graphite",
+        "hq10 \u2022 precision hardware / AI realism \u2022 machined edge fast",
+        "hq10 \u2022 precision hardware / AI realism \u2022 oxidized identity "
+      ],
+      "distinct_native_frames": 12,
+      "alpha_bounds": [
+        52,
+        65,
+        428,
+        444
+      ],
+      "projected_anchor": [
+        239.9999713897705,
+        326.75132274627686
+      ],
+      "projection_pixels_per_unit": 14.114364732150023
+    },
+    {
+      "id": "morrow",
+      "triangles": 100084,
+      "native_source": "reclaimed-research-review/Morrow_Research_Facility.glb",
+      "provenance": "Exact Morrow native",
+      "physical_animation_objects": 0,
+      "approved_hardware_objects": [
+        "morrow \u2022 precision hardware / AI realism \u2022 recessed gaskets",
+        "morrow \u2022 precision hardware / AI realism \u2022 weathered graphi",
+        "morrow \u2022 precision hardware / AI realism \u2022 machined edge fa"
+      ],
+      "distinct_native_frames": 2,
+      "alpha_bounds": [
+        25,
+        98,
+        455,
+        436
+      ],
+      "projected_anchor": [
+        240.0,
+        300.48
+      ],
+      "projection_pixels_per_unit": 40.985319234669255
+    },
+    {
+      "id": "parts",
+      "triangles": 14592,
+      "native_source": "v21-review/buildings/native/parts.glb",
+      "provenance": "V21 native review exact",
+      "physical_animation_objects": 1,
+      "approved_hardware_objects": [
+        "parts \u2022 precision hardware / AI realism \u2022 recessed gaskets",
+        "parts \u2022 precision hardware / AI realism \u2022 weathered graphit",
+        "parts \u2022 precision hardware / AI realism \u2022 machined edge fas"
+      ],
+      "distinct_native_frames": 72,
+      "alpha_bounds": [
+        94,
+        179,
+        386,
+        423
+      ],
+      "projected_anchor": [
+        240,
+        336
+      ],
+      "projection_pixels_per_unit": 39.6
+    },
+    {
+      "id": "power",
+      "triangles": 20656,
+      "native_source": "v21-review/buildings/native/power.glb",
+      "provenance": "V21 native review exact",
+      "physical_animation_objects": 2,
+      "approved_hardware_objects": [
+        "power \u2022 precision hardware / AI realism \u2022 recessed gaskets",
+        "power \u2022 precision hardware / AI realism \u2022 machined edge fas"
+      ],
+      "distinct_native_frames": 72,
+      "alpha_bounds": [
+        118,
+        197,
+        362,
+        410
+      ],
+      "projected_anchor": [
+        240,
+        336
+      ],
+      "projection_pixels_per_unit": 39.6
+    },
+    {
+      "id": "relay",
+      "triangles": 7008,
+      "native_source": "v21-review/buildings/native/relay.glb",
+      "provenance": "V21 native review exact",
+      "physical_animation_objects": 1,
+      "approved_hardware_objects": [
+        "relay \u2022 precision hardware / AI realism \u2022 recessed gaskets",
+        "relay \u2022 precision hardware / AI realism \u2022 weathered graphit",
+        "relay \u2022 precision hardware / AI realism \u2022 machined edge fas",
+        "relay \u2022 precision hardware / AI realism \u2022 oxidized identity"
+      ],
+      "distinct_native_frames": 72,
+      "alpha_bounds": [
+        116,
+        190,
+        364,
+        416
+      ],
+      "projected_anchor": [
+        240,
+        336
+      ],
+      "projection_pixels_per_unit": 39.6
+    },
+    {
+      "id": "salvage",
+      "triangles": 14872,
+      "native_source": "v21-review/buildings/native/salvage.glb",
+      "provenance": "V21 native review exact",
+      "physical_animation_objects": 1,
+      "approved_hardware_objects": [
+        "salvage \u2022 precision hardware / AI realism \u2022 recessed gasket",
+        "salvage \u2022 precision hardware / AI realism \u2022 weathered graph",
+        "salvage \u2022 precision hardware / AI realism \u2022 machined edge f"
+      ],
+      "distinct_native_frames": 72,
+      "alpha_bounds": [
+        74,
+        211,
+        406,
+        436
+      ],
+      "projected_anchor": [
+        240,
+        336
+      ],
+      "projection_pixels_per_unit": 39.6
+    },
+    {
+      "id": "shield",
+      "triangles": 13172,
+      "native_source": "v21-review/buildings/native/shield.glb",
+      "provenance": "V21 native review exact",
+      "physical_animation_objects": 1,
+      "approved_hardware_objects": [
+        "shield \u2022 precision hardware / AI realism \u2022 recessed gaskets",
+        "shield \u2022 precision hardware / AI realism \u2022 weathered graphi",
+        "shield \u2022 precision hardware / AI realism \u2022 machined edge fa",
+        "shield \u2022 precision hardware / AI realism \u2022 oxidized identit"
+      ],
+      "distinct_native_frames": 72,
+      "alpha_bounds": [
+        98,
+        178,
+        382,
+        418
+      ],
+      "projected_anchor": [
+        240,
+        336
+      ],
+      "projection_pixels_per_unit": 39.6
+    },
+    {
+      "id": "station",
+      "triangles": 8976,
+      "native_source": "v21-review/buildings/native/station.glb",
+      "provenance": "V21 native review exact",
+      "physical_animation_objects": 1,
+      "approved_hardware_objects": [
+        "station \u2022 precision hardware / AI realism \u2022 recessed gasket",
+        "station \u2022 precision hardware / AI realism \u2022 weathered graph",
+        "station \u2022 precision hardware / AI realism \u2022 machined edge f",
+        "station \u2022 precision hardware / AI realism \u2022 oxidized identi"
+      ],
+      "distinct_native_frames": 72,
+      "alpha_bounds": [
+        127,
+        201,
+        353,
+        402
+      ],
+      "projected_anchor": [
+        240,
+        336
+      ],
+      "projection_pixels_per_unit": 39.6
+    },
+    {
+      "id": "tower",
+      "triangles": 8708,
+      "native_source": "v21-review/buildings/native/tower.glb",
+      "provenance": "V21 native review exact",
+      "physical_animation_objects": 1,
+      "approved_hardware_objects": [
+        "tower \u2022 precision hardware / AI realism \u2022 recessed gaskets",
+        "tower \u2022 precision hardware / AI realism \u2022 weathered graphit",
+        "tower \u2022 precision hardware / AI realism \u2022 machined edge fas",
+        "tower \u2022 precision hardware / AI realism \u2022 oxidized identity"
+      ],
+      "distinct_native_frames": 72,
+      "alpha_bounds": [
+        166,
+        117,
+        314,
+        385
+      ],
+      "projected_anchor": [
+        240,
+        336
+      ],
+      "projection_pixels_per_unit": 39.6
+    },
+    {
+      "id": "uplink",
+      "triangles": 10132,
+      "native_source": "v21-review/buildings/native/uplink.glb",
+      "provenance": "V21 native review exact",
+      "physical_animation_objects": 1,
+      "approved_hardware_objects": [
+        "uplink \u2022 precision hardware / AI realism \u2022 recessed gaskets",
+        "uplink \u2022 precision hardware / AI realism \u2022 weathered graphi",
+        "uplink \u2022 precision hardware / AI realism \u2022 machined edge fa",
+        "uplink \u2022 precision hardware / AI realism \u2022 oxidized identit"
+      ],
+      "distinct_native_frames": 72,
+      "alpha_bounds": [
+        156,
+        132,
+        324,
+        390
+      ],
+      "projected_anchor": [
+        240,
+        336
+      ],
+      "projection_pixels_per_unit": 39.6
+    }
+  ],
+  "actual_placement_data_sha256": "4ec3794f9f1422c6dc8fbba8b9704e6f202d5d9cb09a5b784bc60b047a32063c",
+  "scope": "All 24 approved native geometry design families active on original Solo campaign map only. No save/gameplay/Alliance or walkaround engine changes. Tier 2\u201310 replacements are approved reconstructions, not exact historical sprite meshes; old anchor, world size and footprint metadata maintained."
+}

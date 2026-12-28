@@ -1,3 +1,4 @@
+import {mountSector3} from './sector3-ui.mjs?rev=review-v21';
 import {note,panel,tray,link,escapeText as e} from './dock-panels-core.mjs';
 import {connectSiege,eventSupplies,tracked,storeKey} from './signal-siege-foundation.mjs?v=claim-badges-1';
 import {isPrivateSiegePractice,privatePracticeAllowance,connectPractice} from './siege-private-practice.mjs?v=topup-1';
@@ -59,8 +60,8 @@ const featureArt='<div class="siege-feature-art" aria-hidden="true"><img src="'+
 function board(v,open,status,includeHero=true){
  const deadline=v.phase==='active'?v.end:v.phase==='claim'?v.claimEnd:v.nextStart;
  const modeLabel=v.practice?'Practice · no rewards':phaseLabel[v.phase];
- const hero=includeHero?'<article class="siege-feature'+(open?' siege-feature-open':' siege-feature-board')+'"><div class="siege-feature-copy"><small>'+modeLabel+'</small><h2 id="siege-title">Signal Siege</h2><p>Fire a pulse through a ring of hostile relays.</p><time datetime="'+new Date(deadline).toISOString()+'">'+(v.phase==='active'?'Ends ':v.phase==='claim'?'Claim by ':'Opens ')+e(utc(deadline))+'</time></div>'+featureArt+'<button class="siege-press" type="button" data-siege="open" aria-expanded="'+open+'">'+(open?'Back to events':v.phase==='claim'?'View rewards':'Open Signal Siege')+'</button></article>':'';
- if(!open)return hero+tray('On the Frontier',note('Campaign objectives and sorties are always available.')+link('ops','Open Operations'));
+ const hero=includeHero?'<article class="siege-feature'+(open?' siege-feature-open':' siege-feature-board')+'"><div class="siege-feature-copy"><small>'+modeLabel+'</small><h2 id="siege-title">'+e(v.edition?.name??v.edition?.title??'Signal Siege')+'</h2><p>Fire a pulse through a ring of hostile relays.</p><time datetime="'+new Date(deadline).toISOString()+'">'+(v.phase==='active'?'Ends ':v.phase==='claim'?'Claim by ':'Opens ')+e(utc(deadline))+'</time></div>'+featureArt+'<button class="siege-press" type="button" data-siege="open" aria-expanded="'+open+'">'+(open?'Back to events':v.phase==='claim'?'View rewards':'Open '+e(v.edition?.name??'Signal Siege'))+'</button></article>':'';
+ if(!open)return hero+tray('On the Frontier',note('Campaign objectives and sorties are always available.')+link('ops','Open Operations'))+'<div data-sector3></div>'+tray('Competition & rankings',link('champ','City rankings and career','champ')+link('alliance','Alliance-only events','alliance').replace('href="#alliance"','href="#alliance" data-alliance-tab="events"'));
  const current=v.missions.filter(m=>tracked.has(m.id));
  const carry=v.carry.filter(m=>tracked.has(m.id));
  const taskList=carry.map(m=>taskMarkup(m,m.day)).join('')+current.map(m=>taskMarkup(m)).join('');
@@ -72,6 +73,7 @@ function board(v,open,status,includeHero=true){
 }
 export default function render(){return panel('events',tray('Signal Siege',note('Opening the event board…')));}
 export function mountSignalSiege(root,world,{connect=connectSiege}={}){
+ const updateWeekly=mountSector3(root,world);
  const normalGame=connect({hq:()=>{try{return world.contentWindow.FoundationDockStatus?.().hq||1;}catch{return 1;}}});
  const practice=isPrivateSiegePractice(window.location);
  let practiceStorage; if(practice)try{practiceStorage=window.sessionStorage;}catch{}
@@ -82,7 +84,7 @@ export function mountSignalSiege(root,world,{connect=connectSiege}={}){
   const actual=practice?view:(view??normalGame.readClaims?.());
   const count=practice?0:siegeClaims(actual).length;
   claimBadge(dock,'Events',count);
-  if(active)claimBadge(entry(),open?'Back to events':actual?.phase==='claim'?'View rewards':'Open Signal Siege',open?0:count);
+  if(active)claimBadge(entry(),open?'Back to events':actual?.phase==='claim'?'View rewards':'Open '+(actual?.edition?.name??'Signal Siege'),open?0:count);
  }
  window.FoundationSignalSiege=Object.freeze({record(...args){
   const result=normalGame.record(...args);if(result)badges();return result;
@@ -175,7 +177,7 @@ export function mountSignalSiege(root,world,{connect=connectSiege}={}){
   if(hero&&body&&hero.dataset.phase===phaseToken(view)){
    hero.classList.toggle('siege-feature-open',open);hero.classList.toggle('siege-feature-board',!open);
    const action=hero.querySelector('[data-siege="open"]');
-   action.setAttribute('aria-expanded',String(open));action.textContent=open?'Back to events':view.phase==='claim'?'View rewards':'Open Signal Siege';
+   action.setAttribute('aria-expanded',String(open));action.textContent=open?'Back to events':view.phase==='claim'?'View rewards':'Open '+(view.edition?.name??'Signal Siege');
    body.innerHTML=board(view,open,status,false);
   }else{
    const initial=board(view,open,status);
@@ -184,11 +186,13 @@ export function mountSignalSiege(root,world,{connect=connectSiege}={}){
    const feature=stack.querySelector('.siege-feature');if(feature)feature.dataset.phase=phaseToken(view);
   }
   installArenaArt(stack.querySelector('.siege-arena'));
+  if(!open&&!practice)updateWeekly();
   badges(view);
   if(preferClaim&&moveToFirstClaim(view))return;
   if(focus){const b=Array.from(stack.querySelectorAll('[data-siege]')).find(el=>el.dataset.siege===focus&&!el.disabled);(b||root).focus({preventScroll:true});}
  }
  root.addEventListener('click',ev=>{
+  if(ev.target.closest?.('[data-alliance-tab]')&&typeof window.FoundationAllianceOpen==='function'){ev.preventDefault();window.FoundationAllianceOpen('events');return;}
   const key=ev.target.closest('[data-siege]');
   if(!key||key.disabled||key.getAttribute('aria-disabled')==='true'||!active)return;
   const cmd=key.dataset.siege,focus=ev.detail===0?cmd:null;
@@ -287,7 +291,7 @@ export function mountSignalSiege(root,world,{connect=connectSiege}={}){
  return enabled=>{
   if(active===enabled)return;
   active=enabled;if(!enabled&&pendingSummary){status=pendingSummary;pendingSummary='';}clearShot();clearInterval(tick);
-  if(active){paint();tick=setInterval(()=>{if(anim)return;const v=game.view();if(phaseToken(v)!==phaseKey){if(!root.contains(document.activeElement))paint();}else if(open)patchRun(v);},60000);}
+  if(active){paint();tick=setInterval(()=>{if(anim)return;const v=game.view();if(phaseToken(v)!==phaseKey){if(!root.contains(document.activeElement))paint();}else if(open)patchRun(v);else if(!practice)updateWeekly();},15000);}
   else badges();
  };
 }

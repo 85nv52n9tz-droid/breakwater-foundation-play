@@ -1,0 +1,428 @@
+[
+  {
+    "key": "gather01",
+    "siteNumber": 40,
+    "center": [
+      286,
+      1314
+    ],
+    "baseHeight": 15.0,
+    "asset": "gather01-expansion.f32.gz",
+    "vertices": 148884,
+    "triangles": 49628,
+    "rawSha256": "bd3406a05d51df643e1813d5c0d6ddab387eae483fb09bd74ef58252027598ad",
+    "objects": [
+      {
+        "type": "Parked service truck",
+        "x": 322.813,
+        "z": 1321.2465,
+        "elevation": 13.0747,
+        "width": 2.5,
+        "depth": 5.7,
+        "radius": 3.3920732639190874,
+        "angle": 5.3207,
+        "protectedAndPropGap": 4.562,
+        "streetLinkGap": 2.908,
+        "terrainVariation": 1.332,
+        "triangles": 16714
+      },
+      {
+        "type": "Parked utility pickup",
+        "x": 312.6353,
+        "z": 1319.2057,
+        "elevation": 17.0972,
+        "width": 2.65,
+        "depth": 6.0,
+        "radius": 3.559576954425677,
+        "angle": 0.193,
+        "protectedAndPropGap": 0.702,
+        "streetLinkGap": 3.656,
+        "terrainVariation": 0.973,
+        "triangles": 16918
+      },
+      {
+        "type": "Collapsed long workshop",
+        "x": 296.0013,
+        "z": 1281.8087,
+        "elevation": 8.7531,
+        "width": 8.5,
+        "depth": 5.5,
+        "radius": 5.342114182829147,
+        "angle": 5.0136,
+        "protectedAndPropGap": 0.788,
+        "streetLinkGap": 6.122,
+        "terrainVariation": 1.856,
+        "triangles": 2288
+      },
+      {
+        "type": "Damaged terraces",
+        "x": 260.5904,
+        "z": 1336.584,
+        "elevation": 18.0244,
+        "width": 7.7,
+        "depth": 5.1,
+        "radius": 4.897899955607527,
+        "angle": 7.8819,
+        "protectedAndPropGap": 1.264,
+        "streetLinkGap": 5.402,
+        "terrainVariation": 2.221,
+        "triangles": 2640
+      },
+      {
+        "type": "Old market canopy",
+        "x": 245.0768,
+        "z": 1313.2971,
+        "elevation": 13.9365,
+        "width": 7.0,
+        "depth": 5.3,
+        "radius": 4.670045557850169,
+        "angle": 3.1588,
+        "protectedAndPropGap": 0.881,
+        "streetLinkGap": 9.568,
+        "terrainVariation": 0.909,
+        "triangles": 1716
+      },
+      {
+        "type": "Roofless storehouse",
+        "x": 253.2764,
+        "z": 1291.4047,
+        "elevation": 12.1279,
+        "width": 7.6,
+        "depth": 5.6,
+        "radius": 5.000169488482379,
+        "angle": 3.7459,
+        "protectedAndPropGap": 0.719,
+        "streetLinkGap": 9.565,
+        "terrainVariation": 1.478,
+        "triangles": 2376
+      },
+      {
+        "type": "Broken service garage",
+        "x": 303.5167,
+        "z": 1297.9824,
+        "elevation": 15.0002,
+        "width": 6,
+        "depth": 5.5,
+        "radius": 4.349705149024927,
+        "angle": 5.5425,
+        "protectedAndPropGap": 0.915,
+        "streetLinkGap": 11.888,
+        "terrainVariation": 0.468,
+        "triangles": 2156
+      },
+      {
+        "type": "Collapsed row housing",
+        "x": 265.7458,
+        "z": 1280.5008,
+        "elevation": 9.1242,
+        "width": 7.8,
+        "depth": 5,
+        "radius": 4.912493928760188,
+        "angle": 4.1686,
+        "protectedAndPropGap": 2.237,
+        "streetLinkGap": 13.616,
+        "terrainVariation": 1.562,
+        "triangles": 2684
+      },
+      {
+        "type": "Abandoned water shed",
+        "x": 305.6872,
+        "z": 1285.5272,
+        "elevation": 9.7913,
+        "width": 5.8,
+        "depth": 4.8,
+        "radius": 4.044306044943743,
+        "angle": 5.3173,
+        "protectedAndPropGap": 0.989,
+        "streetLinkGap": 13.933,
+        "terrainVariation": 1.781,
+        "triangles": 2136
+      }
+    ],
+    "worker": {
+      "from": [
+        324.6851,
+        1325.7662
+      ],
+      "to": [
+        323.0221,
+        1326.455
+      ],
+      "samples": [
+        [
+          324.6851,
+          15.1585,
+          1325.7662
+        ],
+        [
+          324.5339,
+          15.188,
+          1325.8288
+        ],
+        [
+          324.3828,
+          15.2183,
+          1325.8914
+        ],
+        [
+          324.2316,
+          15.2493,
+          1325.954
+        ],
+        [
+          324.0804,
+          15.2791,
+          1326.0167
+        ],
+        [
+          323.9292,
+          15.2906,
+          1326.0793
+        ],
+        [
+          323.778,
+          15.2924,
+          1326.1419
+        ],
+        [
+          323.6269,
+          15.2984,
+          1326.2045
+        ],
+        [
+          323.4757,
+          15.3088,
+          1326.2672
+        ],
+        [
+          323.3245,
+          15.3235,
+          1326.3298
+        ],
+        [
+          323.1733,
+          15.3425,
+          1326.3924
+        ],
+        [
+          323.0221,
+          15.3658,
+          1326.455
+        ]
+      ]
+    }
+  },
+  {
+    "key": "relay10",
+    "siteNumber": 53,
+    "center": [
+      319,
+      63
+    ],
+    "baseHeight": 34.0,
+    "asset": "relay10-expansion.f32.gz",
+    "vertices": 148884,
+    "triangles": 49628,
+    "rawSha256": "f35a06d1b4edb62a1aee425bb9f3a7ed2aa6abd03c328170e28b7114209cc864",
+    "objects": [
+      {
+        "type": "Parked service truck",
+        "x": 331.6649,
+        "z": 34.8641,
+        "elevation": 36.325,
+        "width": 2.5,
+        "depth": 5.7,
+        "radius": 3.3920732639190874,
+        "angle": 5.5601,
+        "protectedAndPropGap": 4.822,
+        "streetLinkGap": 1.679,
+        "terrainVariation": 1.1,
+        "triangles": 16714
+      },
+      {
+        "type": "Parked utility pickup",
+        "x": 352.8943,
+        "z": 60.9646,
+        "elevation": 29.5964,
+        "width": 2.65,
+        "depth": 6.0,
+        "radius": 3.559576954425677,
+        "angle": 6.3002,
+        "protectedAndPropGap": 1.254,
+        "streetLinkGap": 6.135,
+        "terrainVariation": 1.064,
+        "triangles": 16918
+      },
+      {
+        "type": "Collapsed long workshop",
+        "x": 356.0299,
+        "z": 51.3199,
+        "elevation": 31.8953,
+        "width": 8.5,
+        "depth": 5.5,
+        "radius": 5.342114182829147,
+        "angle": 5.9776,
+        "protectedAndPropGap": 0.74,
+        "streetLinkGap": 10.256,
+        "terrainVariation": 2.076,
+        "triangles": 2288
+      },
+      {
+        "type": "Damaged terraces",
+        "x": 361.2818,
+        "z": 68.5425,
+        "elevation": 32.7021,
+        "width": 7.7,
+        "depth": 5.1,
+        "radius": 4.897899955607527,
+        "angle": 0.1303,
+        "protectedAndPropGap": 1.28,
+        "streetLinkGap": 11.228,
+        "terrainVariation": 2.029,
+        "triangles": 2640
+      },
+      {
+        "type": "Old market canopy",
+        "x": 348.2861,
+        "z": 102.1138,
+        "elevation": 20.9896,
+        "width": 7.0,
+        "depth": 5.3,
+        "radius": 4.670045557850169,
+        "angle": 0.9281,
+        "protectedAndPropGap": 6.754,
+        "streetLinkGap": 11.739,
+        "terrainVariation": 2.144,
+        "triangles": 1716
+      },
+      {
+        "type": "Roofless storehouse",
+        "x": 290.3216,
+        "z": 61.6643,
+        "elevation": 30.9467,
+        "width": 7.6,
+        "depth": 5.6,
+        "radius": 5.000169488482379,
+        "angle": 3.1881,
+        "protectedAndPropGap": 1.242,
+        "streetLinkGap": 14.005,
+        "terrainVariation": 0.985,
+        "triangles": 2376
+      },
+      {
+        "type": "Broken service garage",
+        "x": 300.8796,
+        "z": 64.3334,
+        "elevation": 33.8699,
+        "width": 6,
+        "depth": 5.5,
+        "radius": 4.349705149024927,
+        "angle": 3.0681,
+        "protectedAndPropGap": 0.743,
+        "streetLinkGap": 11.97,
+        "terrainVariation": 1.654,
+        "triangles": 2156
+      },
+      {
+        "type": "Collapsed row housing",
+        "x": 294.5672,
+        "z": 78.1457,
+        "elevation": 31.1352,
+        "width": 7.8,
+        "depth": 5,
+        "radius": 4.912493928760188,
+        "angle": 2.5867,
+        "protectedAndPropGap": 1.939,
+        "streetLinkGap": 23.801,
+        "terrainVariation": 2.201,
+        "triangles": 2684
+      },
+      {
+        "type": "Abandoned water shed",
+        "x": 282.8878,
+        "z": 46.2637,
+        "elevation": 35.6968,
+        "width": 5.8,
+        "depth": 4.8,
+        "radius": 4.044306044943743,
+        "angle": 3.5756,
+        "protectedAndPropGap": 1.019,
+        "streetLinkGap": 14.401,
+        "terrainVariation": 1.424,
+        "triangles": 2136
+      }
+    ],
+    "worker": {
+      "from": [
+        333.537,
+        39.3838
+      ],
+      "to": [
+        331.874,
+        40.0726
+      ],
+      "samples": [
+        [
+          333.537,
+          33.6524,
+          39.3838
+        ],
+        [
+          333.3858,
+          33.6531,
+          39.4464
+        ],
+        [
+          333.2347,
+          33.6489,
+          39.509
+        ],
+        [
+          333.0835,
+          33.6399,
+          39.5716
+        ],
+        [
+          332.9323,
+          33.6324,
+          39.6343
+        ],
+        [
+          332.7811,
+          33.6386,
+          39.6969
+        ],
+        [
+          332.6299,
+          33.6546,
+          39.7595
+        ],
+        [
+          332.4788,
+          33.6805,
+          39.8221
+        ],
+        [
+          332.3276,
+          33.7161,
+          39.8848
+        ],
+        [
+          332.1764,
+          33.7615,
+          39.9474
+        ],
+        [
+          332.0252,
+          33.8147,
+          40.01
+        ],
+        [
+          331.874,
+          33.7907,
+          40.0726
+        ]
+      ]
+    }
+  }
+]

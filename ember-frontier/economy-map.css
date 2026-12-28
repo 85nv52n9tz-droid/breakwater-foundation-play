@@ -1,0 +1,12 @@
+#gather-preview .gather-pack{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#gather-preview .gather-pack strong{min-width:0;font-size:10px!important}
+.alloy-icon{font-size:17px;line-height:17px;color:#aac1cc;text-shadow:0 1px #151f25}
+#first-defeat .first-defeat-pack{display:flex!important;flex-wrap:wrap;gap:5px}
+#first-defeat .first-defeat-pack span:empty{display:none}
+#details.prism-card #citadel-progression{grid-column:1/-1;grid-row:6;display:grid;gap:3px;padding:4px 6px;background:#182a25;border-left:2px solid #ae965e;color:#d4e1d7;font:var(--site-info-font,400 12px/1.2 system-ui)}
+#details.prism-card #citadel-progression[hidden],#details.prism-card #citadel-progression [hidden]{display:none}
+#citadel-progression strong{color:#efcf90;font-weight:700}
+#citadel-progression .citadel-module{color:#b8dcc8;line-height:1.25}
+
+#details.prism-card:has(#citadel-progression:not([hidden])) #action{grid-row:7}
+#emp-stock{display:none}

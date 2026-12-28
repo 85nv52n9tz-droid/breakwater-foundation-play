@@ -212,7 +212,12 @@
   // v2 is carried with the order. Tickets that were already in flight keep
   // the previous reconstruction, including saved traffic windows and contact.
   const cruiseExtra=opts.cruisePacing===2?.2544:.12;
-  const extra=opts.campaign&&cruiseEnd-cruiseStart>duration*.15?duration*cruiseExtra:0;
+  const openCruise=cruiseEnd-cruiseStart;
+  const baseExtra=opts.campaign&&openCruise>duration*.15?duration*cruiseExtra:0;
+  const speed=Number.isFinite(opts.cruiseSpeedBonus)?clamp(opts.cruiseSpeedBonus,0,.5):0;
+  // Shorten only the existing open-cruise interval, keeping ramps, contact
+  // work, settlement and saved traffic anchors as independent timings.
+  const extra=baseExtra&&speed?Math.max(-openCruise*.40,(openCruise+baseExtra)/(1+speed)-openCruise):baseExtra;
   const legMs=duration+extra;
   function outboundDistance(elapsed){
    if(!extra||elapsed<=cruiseStart)return motion(elapsed/duration,flow)*distance;
@@ -241,6 +246,15 @@
   f.throat={...f.throat,in:f.throat.in-saved};
   f.total=f.ts.at(-1);
   return true;
+ }
+ // Accelerated non-combat work shortens the remaining wait while traversing the
+ // same route and orbit. Preserve outbound, return, hangar and all combat hits.
+ function speedMissionWork(f,elapsed,saved){
+  if(f.contactMs!=null||f.spedTail||!Number.isFinite(saved)||saved<=0)return false;
+  const contact=Math.max(0,elapsed-f.ts[3]),tail=f.ts[4]-f.ts[3]-contact,duration=tail-saved;
+  if(duration<1200||contact<0||tail<=0)return false;
+  f.spedTail={contact,duration,normal:tail};f.ts=f.ts.map((t,i)=>i>=4?t-saved:t);
+  f.throat={...f.throat,in:f.throat.in-saved};f.total=f.ts.at(-1);return true;
  }
  function sample(f,time){
   const {ts,anchors:a,route,axis,cabin,distance,lift}=f;
@@ -311,7 +325,7 @@
   }
   return null;
  }
- const api={plan,sample,speedHeartReturn,facing,displaySize,holdingOrbit,clamp,headings:H};
+ const api={plan,sample,speedHeartReturn,speedMissionWork,facing,displaySize,holdingOrbit,clamp,headings:H};
  if(typeof module!=='undefined')module.exports=api;
  else window.FlightCore=api;
 })();

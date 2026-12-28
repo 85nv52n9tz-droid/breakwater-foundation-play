@@ -1,18 +1,26 @@
-.rivet-briefing{box-sizing:border-box;position:fixed;margin:auto;inset:0;width:min(555px,calc(100% - 22px));max-height:calc(100% - 26px);overflow:auto;padding:0;border:1px solid #777062;border-radius:8px;background:#121a19;color:#e8e4ce;box-shadow:0 0 0 2px #2c302a,0 18px 70px #000b;font:500 14px/1.42 system-ui;z-index:1000}
-.rivet-briefing::backdrop{background:#080c0bd9}
-.rivet-briefing__inner{padding:clamp(11px,3vw,20px);background:linear-gradient(151deg,#2f3026 0%,#171f1b 33%,#101615 78%)}
-.rivet-briefing header small{letter-spacing:.14em;color:#d2bc83;font-size:9px}
-.rivet-briefing h2{font-size:clamp(16px,4vw,24px);line-height:1.12;letter-spacing:.018em;margin:.2em 0 .65em}
-.rivet-briefing__screen{position:relative;min-height:0;background:#0a100e;border:1px solid #5a5b4c}
-.rivet-briefing__screen:has(video[hidden]){display:none}
-.rivet-briefing video{display:block;width:100%;max-height:min(53dvh,395px);object-fit:contain;background:#090e0c}
-.rivet-briefing video[hidden]{display:none}
-.rivet-briefing__caption{pointer-events:none;position:absolute;inset:auto 0 0;margin:0;padding:7px 9px;background:#080c0be8;text-align:center;color:#fff;font-size:clamp(12px,3.5vw,15px);line-height:1.3;text-shadow:0 1px 2px #000}
-.rivet-briefing__caption:empty,.rivet-briefing__status:empty{display:none}
-.rivet-briefing__status{font-size:12px;color:#ddd0a7;margin:.35em 0}
-.rivet-briefing ol{font-size:clamp(12px,3.5vw,14px);padding-inline-start:20px;margin:9px 0 11px;color:#c8cec4}
-.rivet-briefing li+li{margin-top:3px}
-.rivet-briefing footer{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:6px}
-.rivet-briefing footer button,.rivet-briefing__review{appearance:none;min-height:36px;color:#f1e4bb;background:linear-gradient(#3a4037,#222d27);border:1px solid #706b52;border-radius:4px;padding:5px 8px;font:700 11px system-ui;cursor:pointer}
-.rivet-briefing footer [data-return]{border-color:#a79a68;background:linear-gradient(#555440,#30352b)}
-.rivet-briefing__review{position:fixed;z-index:90;top:max(105px,calc(env(safe-area-inset-top) + 70px));right:12px;max-width:112px;white-space:normal}
+/* Transparent incoming transmission on the live map. No modal or map movement. */
+.recon-incoming{position:fixed;inset:0;z-index:1001;pointer-events:none;box-sizing:border-box;background:rgba(6,15,11,.33);animation:recon-incoming 1.6s ease both;color:#84ed9b;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.recon-incoming__text{position:absolute;top:29%;left:7.7%;right:4%;padding:.08em 0 .12em .35em;border-left:1px solid #8bde9c;filter:drop-shadow(0 0 4px #08230b)}
+.recon-incoming strong{display:block;font-size:clamp(12px,5.4vw,30px);font-weight:700;white-space:nowrap;letter-spacing:-.025em}
+.recon-incoming small{display:block;margin-top:.55em;font-size:clamp(10px,3.3vw,18px);font-weight:500;color:#85d091;animation:recon-standby .2s .26s backwards}
+.recon-incoming small span{animation:recon-cursor .55s step-end infinite}
+@keyframes recon-incoming{0%{opacity:0}12%,82%{opacity:1}100%{opacity:0}}
+@keyframes recon-standby{from{opacity:0}to{opacity:1}}
+@keyframes recon-cursor{50%{opacity:0}}
+/* Approved portrait film: fully legible on a small screen, no crop or text over it. */
+.recon-briefing{box-sizing:border-box;position:fixed;margin:auto;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;overflow:hidden;background:#08100c;color:#dcecdc;z-index:1002;font:500 14px system-ui}
+.recon-briefing[open]{animation:recon-video-in .24s ease-out both}
+.recon-briefing::backdrop{background:#08100c}
+@keyframes recon-video-in{from{opacity:0}to{opacity:1}}
+.recon-briefing__inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:stretch;justify-content:center}
+.recon-briefing__title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.recon-briefing__screen{min-height:0;flex:1;display:flex;align-items:center;justify-content:center}
+.recon-briefing__screen[hidden],.recon-briefing video[hidden]{display:none}
+.recon-briefing video{display:block;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;background:#08100c}
+.recon-briefing__status{padding:0 12px;margin:8px;text-align:center;color:#dcecdc}
+.recon-briefing__status:empty{display:none}
+.recon-briefing footer{display:flex;justify-content:space-evenly;flex-wrap:wrap;gap:2px;flex:0 0 auto;background:#0a100e;padding:3px 5px max(3px,env(safe-area-inset-bottom));border-top:1px solid #354738}
+.recon-briefing footer button{appearance:none;min-height:36px;min-width:44px;color:#dcecdc;background:transparent;border:0;border-radius:4px;padding:4px 6px;font:600 11px system-ui;cursor:pointer}
+.recon-briefing footer button:focus-visible{outline:2px solid #84ed9b}
+.rivet-briefing__review{display:none!important}
+@media(prefers-reduced-motion:reduce){.recon-incoming,.recon-incoming small,.recon-incoming small span,.recon-briefing[open]{animation:none}}

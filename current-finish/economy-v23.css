@@ -1,0 +1,105 @@
+/* Current source V23 / approved V40 Wasteland reference. Preserve functional hit regions and runtime state. */
+:root{
+ --bw-paper:#e8e4d3;--bw-ink:#121c1b;--bw-line:#56645e;--bw-brass:#daba82;--bw-signal:#99c9b8;
+ --bw-casing:linear-gradient(135deg,#303a35,#202b29 42%,#15211f 73%,#273431);
+ --bw-inset:linear-gradient(110deg,#192623,#202d29);
+ --bw-face:linear-gradient(#3d4941,#2a3731 48%,#1c2825);
+ --bw-edge:inset 0 1px #b1b39b35,inset 0 -1px #0b1713,0 2px 4px #09140f66;
+ --review-trim:#7e8e73;--review-text:#dfdfcf;--review-blue:#9fbcc1;--review-dim:#adbdb5;
+}
+body{color:var(--bw-paper)}
+/* Actual existing eight anchors mapped onto the exact native V40 rendered bar. */
+.station .dock{top:auto;bottom:.7cqw;left:.5%;width:99%;height:auto;aspect-ratio:1520/256;padding:0 5.75%;gap:0;background:transparent url(nav/native-map.webp) center/100% 100% no-repeat;filter:drop-shadow(0 2px 5px #111b13b0);box-shadow:none}
+.station .dock .key{position:relative;width:100%;height:100%;min-height:0;display:block;outline-offset:-4px}
+.station .dock .key img{opacity:0;pointer-events:none}
+.station .dock .key[aria-current]::after{display:none}
+.station .dock .key:focus-visible{outline:2px solid #e6cb8b}
+.station .dock:has(.key[data-key=hq][aria-current]){background-image:url(nav/native-hq.webp)}
+.station .dock:has(.key[data-key=ops][aria-current]){background-image:url(nav/native-ops.webp)}
+.station .dock:has(.key[data-key=packets][aria-current]){background-image:url(nav/native-packets.webp)}
+.station .dock:has(.key[data-key=nano][aria-current]){background-image:url(nav/native-nano.webp)}
+.station .dock:has(.key[data-key=events][aria-current]){background-image:url(nav/native-events.webp)}
+.station .dock:has(.key[data-key=alliance][aria-current]){background-image:url(nav/native-alliance.webp)}
+.station .dock:has(.key[data-key=mail][aria-current]){background-image:url(nav/native-mail.webp)}
+.station .world{height:calc(100% - 18.4cqw)}
+/* Full-height original scroll bounds, not Codex's smaller old-version panel. */
+.station #game .dock-screen,#game .dock-screen{inset:7px 2.5% 18.5cqw;max-height:none;padding:5px 6px 10px;border:1px solid #657768;border-radius:5px;background:var(--bw-casing);box-shadow:var(--bw-edge),0 0 0 100vmax #06110db8}
+#game .dock-screen[data-panel=ops]{--accent:#abcad0;--review-trim:#7c9c99}
+#game .dock-screen[data-panel=packets]{--accent:#a5cab6;--review-trim:#729e8b}
+#game .dock-screen[data-panel=nano]{--accent:#c6ce99;--review-trim:#8c9869}
+#game .dock-screen[data-panel=events]{--accent:#dcb181;--review-trim:#ae865a}
+#game .dock-screen[data-panel=champ]{--accent:#c1adbf;--review-trim:#93839d}
+#game .dock-screen[data-panel=alliance]{--accent:#d1c3a4;--review-trim:#a39474}
+#game .dock-screen[data-panel=vip]{--accent:#e7c88f;--review-trim:#be9a62}
+#game .dock-screen :is(.dock-screen-head,.vip-head){min-height:54px;padding:3px 5px 7px;gap:6px;background:var(--bw-rule),linear-gradient(120deg,#344139,#26332e);border:0;border-bottom:1px solid var(--review-trim);box-shadow:none}
+#game .dock-screen h1{font-size:clamp(22px,7cqw,31px)}
+#game .dock-screen h2{font-size:19px;color:var(--accent)}
+#game .dock-screen :is(.dock-screen-stack,.vip-stack){margin-top:6px;gap:6px}
+#game .dock-screen .dock-screen-tray,#game #vip .vip-well{padding:8px 9px;gap:6px;border:0;border-top:1px solid var(--review-trim);border-left:1px solid #63766b;border-radius:0;background:var(--bw-inset);box-shadow:none}
+#game .dock-screen .dock-screen-tray::after{opacity:.18;inset:4px}
+#game .dock-screen .dock-screen-muted{font-size:13px;line-height:1.36;color:#cbd8ce}
+#game .dock-screen .dock-screen-list li{min-height:31px;padding:5px 6px;background:transparent;border-bottom:1px solid #61746643;font-size:13px}
+#game .dock-screen .dock-screen-list strong{font-size:13px;color:var(--accent)}
+#game .dock-screen .dock-screen-link{border:0;border-bottom:1px solid #687c6a;background:linear-gradient(90deg,#32453b80,#22302a);border-radius:0;min-height:44px;box-shadow:none}
+#game .dock-screen :is(.sector2-nav,.s4-tabs,.al-tabs){gap:4px}
+#game :is(.sector2-button,.s4 button,.al-button){background:var(--bw-face);border:1px solid #67776a;box-shadow:none;border-radius:2px;color:#eddfc0;min-height:38px}
+#game :is(.sector2-button,.s4 button,.al-button)[aria-pressed=true]{border-color:var(--bw-brass);box-shadow:inset 0 -2px var(--bw-brass)}
+#game :is(.s4-card,.sector2-entry,.al-member,.al-rank){background:transparent;border:0;border-bottom:1px solid #70867955;box-shadow:none;border-radius:0;padding:6px}
+#game .dock-screen .al-mapview{border-color:#63786d}
+#game .dock-screen :is(.siege-feature,.siege-ledger,.siege-run){border:0;border-top:1px solid #9b8b64;border-radius:0;background:var(--bw-inset);box-shadow:none}
+#game #vip .vip-hero{min-height:108px;background:radial-gradient(ellipse at 25% 45%,#4d5140,#22342d 52%,#192722);border-bottom:1px solid var(--review-trim)}
+#game .vip-rank-select{padding:3px;gap:3px}
+#game .vip-rank-select button{min-height:44px;background:var(--bw-face);border-radius:2px;box-shadow:none}
+#game .vip-rank-select button[aria-pressed=true]{border-color:var(--bw-brass);box-shadow:inset 0 -2px var(--bw-brass)}
+/* Current actual Mail: independent tab/filter/state controls retained. */
+#game #mail{padding:6px;gap:4px;background:var(--bw-casing);color:var(--bw-paper)}
+#game #mail .mail-header{min-height:50px;background:var(--bw-rule),linear-gradient(108deg,#354139,#22302b);border-bottom:1px solid #829381;padding:3px 5px 6px;text-shadow:none}
+#game #mail .mail-tabs{gap:2px;margin:3px 0 7px}
+#game #mail .mail-tabs button{background:var(--bw-inset);clip-path:none;border:0;border-bottom:1px solid #677a72;color:#c5d7ce;min-height:44px;font:700 11px Jost,sans-serif;border-radius:0}
+#game #mail .mail-tabs button[aria-pressed=true]{background:#38453a;border-bottom:2px solid var(--bw-brass);color:var(--bw-brass)}
+#game #mail .mail-banner{height:68px;margin:1px 0 6px;border:0;border-bottom:1px solid #758779;padding:7px 9px}
+#game #mail :is(.mail-inbox-row,.mail-module,.mail-virus){background:var(--bw-inset);border:0;border-bottom:1px solid #6e817261;box-shadow:none;margin:2px 0;padding:5px 6px;min-height:56px}
+#game #mail .mail-inbox-row.is-unread{border-left:2px solid var(--bw-brass)}
+#game #mail .mail-inbox-art{height:43px;width:43px}
+#game #mail :is(.mail-action,.mail-claim-mini,.mail-star){background:var(--bw-face);border:1px solid #708174;border-radius:2px;box-shadow:none;color:#e5d8b7}
+#game #mail .mail-report-title{background:var(--bw-rule);padding-bottom:6px;border-bottom:1px solid #6b8476}
+/* Actual daily mission panels: retain art, compact vertical spacing, restrained edges. */
+#daily{background:var(--bw-casing);box-shadow:none;padding:6px;gap:5px}
+#daily .machine{border:0;border-top:1px solid #819184;background:var(--bw-inset);border-radius:0;box-shadow:none}
+#daily .header{height:56px;background:var(--bw-rule),var(--bw-face)}
+#daily .header h1{font-size:29px}
+#daily .progress-panel{padding:7px}
+#daily .chestline{margin-block:4px}
+#daily .chest{min-height:68px}
+#daily .chest img{height:47px}
+/* Equipment/resource and module panels retain labels, prices, controls, unlocks. */
+.eq-dialog{background:var(--bw-casing);border:1px solid #839280;box-shadow:0 7px 25px #000a}
+.eq-dialog .eq-body{padding:9px}
+.eq-dialog :is(.eq-queue,.eq-station){padding:8px;border:0;border-top:1px solid #778b7c;border-radius:0;background:var(--bw-inset);box-shadow:none}
+.eq-dialog .eq-summary{background:var(--bw-rule);padding-bottom:7px}
+.eq-dialog .eq-close{min-height:44px;min-width:44px;background:var(--bw-face);border-radius:2px}
+.eq-dialog .eq-resource{border-radius:1px;border:0;border-bottom:1px solid #65776b;background:var(--bw-inset)}
+#game :is(#viruses,#research){background:linear-gradient(155deg,#273c33dd,#14241feb 66%,#1c2b25ee);padding:7px 3.5cqw 12px}
+#game .lab-well,#game .res-board,#game .res-detail{border:0;border-top:1px solid #728d78;background:var(--bw-inset);border-radius:0;box-shadow:none}
+#game .lab-choice{min-height:54px;filter:none}
+#game .res-branch{min-height:57px}
+#game .lab-back,#game .res-back{background:var(--bw-face);border:1px solid #748a79;box-shadow:none;border-radius:2px}
+#game .res-node[aria-pressed=true]{outline:2px solid var(--bw-brass)}
+/* Current profile, gallery and fleet pages use existing native assets, no replacement images. */
+body .profile-panel{background:var(--bw-casing);border-color:#819386;box-shadow:var(--bw-edge)}
+body .profile-panel :is(.hub-info,.hub-identity,.cosmetic-card){background:var(--bw-inset);border:0;border-top:1px solid #758779;border-radius:0;box-shadow:none}
+body #fleet-drawer :is(.fleet-row,.fleet-flight-row,.fleet-vip-section){background:var(--bw-inset);border:0;border-bottom:1px solid #6a827c;border-radius:0;box-shadow:none}
+body #cosmetics-cabinet .cosmetics-grid button,body #fleet-drawer :is(.fleet-skin-option,.fleet-proposal-card,.fleet-vip-card){background:radial-gradient(ellipse,#354b42,#182a23 80%);border-radius:2px}
+body #map-dock #details.prism-card{background:linear-gradient(125deg,rgba(var(--site-rgb),.09),transparent 55%),var(--bw-inset)}
+body #map-alert-stack #grid-surge-alert{border-left-color:#bf5d49}
+body #empPanel{border-color:#778b7a;background:var(--bw-casing)}
+/* Hide no information, wrap where native controls allow. */
+@media(max-width:360px){
+ #game .dock-screen{inset-inline:5px;padding:4px}
+ #game .dock-screen .dock-screen-tray{padding:7px 6px}
+ #game #mail{padding:5px}
+ #game #mail .mail-tabs button{font-size:10px}
+ #game .vip-rank-select button{min-height:44px}
+ #game .vip-rank-select img{height:39px}
+}
+@media(prefers-reduced-motion:reduce){.station .dock{filter:none}}

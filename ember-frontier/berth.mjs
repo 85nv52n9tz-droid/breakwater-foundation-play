@@ -39,6 +39,7 @@ export function resumeOrders({core,storage,campaign,shops,fleet,count,landmarks,
    let at=0;const p=core.plan(epoch,j.ship,j.dest,69,j.anchors,j.home,{...j.opts,isSeen:j.seen?()=>!!j.seen[at++]:undefined});
    if(!p)throw Error();
    if(j.resolved&&j.quickHeartApplied)core.speedHeartReturn(p);
+   if(j.quickWork)core.speedMissionWork(p,j.quickWork.elapsed,j.quickWork.saved);
    const orbit=j.lane==null?null:core.holdingOrbit(p,j.lane,j.holdEnd);
    Object.assign(p,{ticket:j,task:j.opts.action,slot:j.slot,missionId:j.missionId,resolved:j.resolved,contactMs:j.opts.attackContactMs,volleyMs:j.opts.heartVolleyMs,tailDamage:j.opts.heartTailDamage,combatOrigin:landmarks.get(p.target.zone),wallTotal:p.total+j.wait,hangar:{delay:j.wait,orbit,holdFrom:j.holdFrom,holdEnd:j.holdEnd,intervals:j.intervals.map(pair=>pair.map(t=>t+epoch))}});
    if(!fleet.start(j.slot,p))throw Error();

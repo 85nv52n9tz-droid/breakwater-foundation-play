@@ -1,15 +1,22 @@
-import {createCauterVisit} from './cauter-visit.mjs?rev=4-salvage-long-departure-1';
-import {currentHQHangarBridge, houseHit, openHQHangar, paintHQHangarKey, HQ_HANGAR_EVENT} from './hq-hangar-map.mjs?v=3d-emblems-2';
-import {paintCitadel,citadelEmitter} from './citadel-art.mjs?rev=animated-v2';
+import {planFleetAssignment,applyFleetAssignment} from './fleet-assignment.mjs?review-swap-1';
+import {confirmCore} from '../core-confirm.mjs?v=1';
+import {createScoutStoryQueue} from './scout-story-queue.mjs?rev=visible-15';
+import {createScoutPatrol,createScoutRenderer,scoutVariant} from './ai-scout-patrol.mjs?rev=visible-15';
+import {citadelClass} from '../action-bonuses.mjs?rev=1';
+import {cosmeticBonusCopy} from '../cosmetic-bonuses.mjs?rev=sidegrades-1';
+import {researchLaunch} from './research-logistics.mjs?rev=apply-1';
+import {CAUTER_HEART,createCauterVisit} from './cauter-visit.mjs?rev=map-controls-1&approved-ai-satin-1&ai-building-finish-1';
+import {currentHQHangarBridge, houseHit, openHQHangar, paintHQHangarKey, HQ_HANGAR_EVENT} from './hq-hangar-map.mjs?v=3d-emblems-2&daytime-batch-v20';
+import {paintCitadel,citadelEmitter} from './citadel-art.mjs?rev=animated-v2-native-realism-24';
 import {drawHeartFront,heartFrontURL,heartFrontState,makeHeartMotion,heartAllowsXL,HEART_IDLE_RATE} from './heart-health.mjs?rev=reboot-1-idle-fluid-2';
 const heartMotion=makeHeartMotion();
 import {fanPixel} from './heart-pulse-visual.mjs?rev=tail-red-1';
 import {arrival as ashglassArrival,seconds as ashglassArrivalSeconds} from './ashglass-arrival.mjs';
 import {padPose,berth,berthHQClearance,lightPad,persistOrders,resumeOrders} from './berth.mjs?rev=heart-tail-volley-5';
-import {createAshglassPreview} from './ashglass-preview.mjs?rev=foundation-cosmetics-4-native-cosmetics-2-district-play-1-detail-2';
+import {createAshglassPreview} from './ashglass-preview.mjs?rev=sidegrades-1-foundation-cosmetics-4-native-cosmetics-2-district-play-1-detail-2&roadmap-v19&codex-hangar-v1&cosmetic-realism-v1';
 import {drawCombatSurge,paintVolleyImpact} from './combat-surge.mjs?rev=tail-red-1-node-retaliation-1-heart-flanks-readability-2';
 import {drawCombatIndicator,combatIndicatorVisible} from './combat-indicator.mjs';
-import {createFleetDrawer} from './fleet-drawer.mjs?rev=redwing-codex-1';
+import {createFleetDrawer} from './fleet-drawer.mjs?rev=redwing-codex-1-core-confirm-1&fleet-ai-material-review-1&fleet-geometry-detail-1&satin-codex-v2&fleet-realism-v1&fleet-orbit-v21&overnight-fleet-entitlements-review-1&daytime-batch-v20&release-v20';
 import {drawWorkFinish} from './work-finish.mjs?rev=3';
 import {siteCardLayout,siteCardTheme,counterattackCopy,heartDuration,relayRecoveryCopy} from './site-card.mjs?v=counterattack-card-1-heart-timeline-1-middle-site-1-runoff-fragments-1';
 import {trackedCenter,trackDuration,trackSample} from './objective-track.mjs?v=1';
@@ -17,7 +24,7 @@ import {breakwaterSurgeEnvelope} from './grid-surge.mjs?rev=13';
 import {makeSurgeVisual} from './surge-visual.mjs?rev=gentle-wake-1';
 import {makeSurgeTimerList,showMapAlert} from './surge-timers.mjs?rev=launch-stack-1';
 const paintSurge=makeSurgeVisual();
-import {createCampaign} from './campaign-ui.mjs?rev=salvage-clear-1';
+import {createCampaign} from './campaign-ui.mjs?ship-picker-1&virus-ready-1&research-facility-1&daily-1&rev=virus-gameplay-1-citadel-cycles-2&recon=terminal-briefings-1&offline-hq-2&roadmap-v19&overnight-fleet-entitlements-review-1&alliance-world-v2&daytime-batch-v20&release-v20&gameplay-review-v23';
 import {createMarchSlots} from './march-slots.mjs';
 import {drawWorkEffect} from './work-effects.mjs?rev=player-pulse-1-contact-1';
 import {readyEquippedMarch} from './ready-march-selection.mjs?v=1';
@@ -26,7 +33,7 @@ import {mapMarchStatus} from './map-march-status.mjs?v=1';
 import {reserveHangar,marchPose} from './hangar-traffic.mjs?rev=heart-tail-1';
 import {paintPose} from './fleet-gl/fallback-pose.mjs';
 import {createDataColumn} from './fleet-gl/data-column.mjs?rev=9';
-import {flightVisualScale} from './flight-display.mjs?rev=3';
+import {flightVisualScale,playerAirframeScale} from './flight-display.mjs?rev=3&player-size-1';
 import {createFlightSpacing} from './flight-spacing.mjs';
 import {chooseBuildingDetail,cameraZoom,shipCameraCenter,pinchIntent,pinchCamera,stableMapRatio,reuseCameraScene} from './map-zoom.mjs?rev=36';
 import {createTerrainTileCache} from './terrain-tile-cache.mjs?v=1';
@@ -39,7 +46,7 @@ const colors={home:'#ffcb82',occupied:'#e88a6f',ordinary:'#e8dcc0',reclaimed:'#a
 const objectivePanel=$('#empPanel'),siteCard=$('#details');
 const siteCardOpen=()=>!siteCard.hidden&&siteCard.dataset.transition!=='dispatch';
 const cauterVisit=createCauterVisit({
- actions:$('#site-action-buttons'),visit:$('#cauter-visit-button'),cockpit:$('#cauter-cockpit-button'),selected:()=>target,visible:site=>campaign?.see(site)===true,
+ actions:$('#site-action-buttons'),visit:$('#cauter-visit-button'),cockpit:$('#cauter-cockpit-button'),selected:()=>target,cockpitSite:()=>placements.find(p=>p.id===CAUTER_HEART),visible:site=>campaign?.see(site)===true,
  cleared:site=>campaign?.cleared(site.zone)===true, cardOpen:siteCardOpen,fallbackFocus:canvas
 });
 let prismExitTimer,siteDispatchFailure,objectivePan,pendingTrack;
@@ -70,7 +77,9 @@ function siegeFlightCredits(outcome){
  if(type==='recovery'&&outcome.obtained)return [['campaign',1]];
  return [];
 }
+function persistCampaignOrders(){if(campaign?.campaignWritable()!==false)persistOrders(fleet.slots);}
 function recordSiegeDock(plan,frameAt){
+ if(campaign?.campaignWritable()===false)return;
  if(!plan.resolved||!plan.missionId||!Array.isArray(plan.ticket?.siegeCredits))return;
  try{
   if(window.parent===window)return;
@@ -85,6 +94,8 @@ function recordSiegeDock(plan,frameAt){
 const core=window.FlightCore,imgs=new Map(),shops=new Map(),skinMenu=$('#skin'),destMenu=$('#dest'),state=$('#stage'),small=new Image(),large=new Image();
 let w,h,scale,ratio,actorRatio,center,target=null,flight=null,ready=false,follow=true,lastFollower=0,activeLabel='',baseDirty=true;
 let buildings,ships,earth,campaign,darkRails={};
+const shipEntitlement=id=>campaign?.economy.shipEntitlement?.(id)??{id,unlocked:false,reason:'Loading fleet'};
+const ownedShip=id=>shipEntitlement(id).unlocked===true;
 const ASHGLASS_MARCH='ashglass-sablewing';
 let ashglassMarch=null,ashglassOption=null;
 const previousMarchSkin=new Map();
@@ -105,7 +116,7 @@ const SOLID=$('#flightModel');
 let flight3dLoad;
 async function prepare3d(id){
  if(!flight3dLoad){
-  flight3dLoad=import('./fleet-gl/fleet-live.mjs?rev=redwing-codex-1').then(m=>flight3d=m.createFleetLive(SOLID)).catch(()=>null);
+  flight3dLoad=import('./fleet-gl/fleet-live.mjs?rev=redwing-codex-1&fleet-ai-material-review-1&fleet-geometry-detail-1&satin-codex-v2&fleet-realism-v1&daytime-batch-v20').then(m=>flight3d=m.createFleetLive(SOLID)).catch(()=>null);
  }
  try{return !!(await (await flight3dLoad)?.prepare(id));}catch{return false;}
 }
@@ -170,6 +181,9 @@ function paintBase(settling){
  detailDirty=settling&&terrain.pendingAdmission();
 }
 function image(path){
+ if(path.startsWith('assets/earth/')&&!path.includes('?'))path+='?cosmetic-realism-v1';
+ if(path.startsWith('assets/buildings-foundry-04/')&&!path.includes('?'))path+='?foundry-native-realism-24-v1';
+ if(path.startsWith('assets/fleet/banked-finish-v2/')&&!path.includes('?'))path+='?fleet-ai-material-review-1&fleet-geometry-detail-1&satin-codex-v2&fleet-realism-v1';
  if(imgs.has(path))return imgs.get(path);
  const o=new Image();o.decoding='async';if(path.startsWith("assets/ashglass/"))o.onerror=()=>imgs.delete(path);o.src=path;imgs.set(path,o);return o;
 }
@@ -227,6 +241,7 @@ function zoom(f,x=w/2,y=h/2){
 function note(text){if(text===activeLabel)return;activeLabel=text;state.textContent=text;}
 const gatherOccupied=b=>campaign?.action(b)==='gather'&&campaign.destinationBusy(b);
 function phaseControls(){
+ cauterVisit.updateCockpit();
  const selected=skinMenu.value&&shops.get(skinMenu.value);const art=selected&&image(prefix.fleet+selected.url);
  const busy=fleet.slots[selectedMarch],skinLocked=campaign?.skinLocked('march-'+selectedMarch),all=fleet.count()===marchCount();
  const permitted=target&&campaign?.usable(target),action=campaign?.action(target);
@@ -241,7 +256,7 @@ function phaseControls(){
  const problem=occupied&&failure?.reason==='destination-busy'?failure.message:target&&permitted&&!permitted.ok?campaign.reason(permitted):failure?.message??campaign?.supportHint(target)??'';
  desc.hidden=!problem;if(problem)desc.textContent=problem;
  skinMenu.disabled=!!busy||launchPending||!!skinLocked||(ashglassIV()&&selectedMarch===3);
- if(ashglassOption)ashglassOption.disabled=ashglassIV()&&selectedMarch!==3;
+ for(const op of skinMenu.options)op.disabled=!ownedShip(op.value)||(ashglassIV()&&(selectedMarch===3?op.value!==ASHGLASS_MARCH:op.value===ASHGLASS_MARCH));
  skinMenu.title=skinLocked?'Repair shield and hull to 100% to change skin':'March skin';
  for(let n=0;n<fleet.size;n++){
   const button=marchButtons[n],plan=fleet.slots[n];
@@ -259,7 +274,7 @@ function readyMarchAlternative(action=campaign?.action?.(target)){
   slots:fleet.slots,skins:fleet.skins,count:marchCount(),selected:selectedMarch,
   canLaunch:n=>campaign.shipReady('march-'+n,action),
   skinLocked:(n,id)=>{const hull='march-'+n,held=campaign.shipState(hull).nameId;return campaign.skinLocked(hull)&&!!held&&held!==id;},
-  canUseSkin:(n,id)=>shops.has(id)&&(n!==3||ashglassIV())&&
+  canUseSkin:(n,id)=>shops.has(id)&&ownedShip(id)&&(n!==3||ashglassIV())&&
    (!ashglassIV()||(n===3?id===ASHGLASS_MARCH:id!==ASHGLASS_MARCH))&&
    Array.from(skinMenu.options).some(opt=>opt.value===id)
  });
@@ -281,7 +296,7 @@ function selectMarch(n,focus=false){
  if(n>=marchCount())return;selectedMarch=n;
  const plan=fleet.slots[n];
  const held=campaign?.skinLocked('march-'+n)&&campaign.shipState('march-'+n).nameId;
- const options=[...shops.keys()].filter(id=>!fleet.activeSkin(id,n));
+ const options=[...shops.keys()].filter(id=>ownedShip(id)&&!fleet.activeSkin(id,n));
  if(plan)skinMenu.value=plan.ship;
  else if(held&&shops.has(held))skinMenu.value=held;
  else if(options.length)skinMenu.value=fleet.preferred(n,options);
@@ -292,6 +307,7 @@ marchButtons.forEach((b,n)=>b.onclick=()=>selectMarch(n,true));
 const dockTop=()=>$('#map-dock')?.getBoundingClientRect().top??h;
 function cancelObjectivePan(){objectivePan=null;pendingTrack=null;}
 function finishObjectivePan(pan){
+ if(pan.story)return;
  if(target!==pan.target||pan.inspect)return;
  openInfo(pan.target,'tracked');
  const action=$('#action');
@@ -326,6 +342,62 @@ function chooseObjective(t,{tracked=false}={}){
  objectivePan={from,to,start,duration:trackDuration(from,to,scale,reduced.matches),target:t,fromTrackKeyboard};
  if(!objectivePan.duration)tickObjectivePan(start);
 }
+const scoutStories=createScoutStoryQueue((()=>{try{return localStorage}catch{return null;}})()),scoutPatrol=createScoutPatrol(),scoutVisual=createScoutRenderer({image,on,position,scale:()=>scale});
+const scoutAlert=$('#scout-visual-alert'),scoutReplay=$('#scout-replay');
+let scoutFocus=null;
+function mapExposed(){
+ if(document.hidden||!ready||document.querySelector('dialog[open]'))return false;
+ try{return window.parent===window||(window.parent.document.getElementById('game')?.dataset.screen==='map'&&window.parent.document.getElementById('game')?.dataset.mapView!=='solo'&&!window.parent.document.querySelector('dialog[open]')&&window.frameElement?.getBoundingClientRect().height>0);}catch{return false;}
+}
+function playRelayEscape(plan,outcome){
+ if(scoutStories.enqueue(plan,outcome)){scoutVisual.warm(scoutVariant(plan.target));draw();}
+}
+function storySite(){const next=scoutStories.peek();return next&&placements.find(x=>x.id===next.siteId);}
+function scoutSiteVisible(site){
+ const [x,y]=position(site.u,site.v);
+ const low=dockTop(),margin=Math.min(75,w*.19);
+ return x>margin&&x<w-margin&&y>50&&y<low-45;
+}
+function focusScoutSite(site,t,manual=false){
+ if(!site||!ready)return;
+ setFollow(false);clearTimeout(prismExitTimer);siteCard.hidden=true;delete siteCard.dataset.transition;
+ if(manual)fleetDrawer.close();
+ if(scale>3.05)scale=3.05;
+ const from=[...center],to=trackedCenter(site,scale,w,h,dockTop(),bounds),duration=trackDuration(from,to,scale,reduced.matches);
+ if(duration)objectivePan={from,to,start:t,duration,story:true};
+ else{center=to;draw();}
+}
+function scoutStoryFrame(t){
+ const next=scoutStories.peek();if(!next)return null;
+ const site=storySite();if(!site){scoutStories.discard();return null;}
+ scoutFocus=site;
+ const exposed=mapExposed()&&!siteCardOpen()&&$('#fleet-drawer').hidden&&!touches.size&&t>=cameraInputUntil;
+ if(!exposed){scoutStories.pause();return null;}
+ if(objectivePan){scoutStories.pause();return null;}
+ if(follow||!scoutSiteVisible(site)){
+  scoutStories.pause();focusScoutSite(site,t);return null;
+ }
+ // The full orbit is preserved even when a modal or a different page
+ // prevented the original mission completion from being visible.
+ return scoutStories.advance(t,{site,home:hq,bounds,fogged:(x,y)=>campaign?.fogged(x,y)===true,visible:true,reduced:reduced.matches});
+}
+if(scoutAlert)scoutAlert.onclick=()=>{if(scoutFocus)focusScoutSite(scoutFocus,performance.now(),true);};
+if(scoutReplay)scoutReplay.onclick=()=>{
+ const site=target;if(!site||!scoutReplayEligible(site))return;
+ scoutStories.replay(site);scoutVisual.warm(scoutVariant(site));scoutFocus=site;focusScoutSite(site,performance.now(),true);
+};
+function scoutReplayEligible(site){
+ if(site?.facility){const f=campaign?.economy.facilityView?.();return !!(f?.captured||f?.legacy);}
+ return !!campaign?.relayRecovery(site)?.owned;
+}
+function paintScoutAlert(frames,escape){
+ const queued=scoutStories.peek();
+ if(queued){scoutFocus=storySite()??scoutFocus;scoutAlert.hidden=false;scoutAlert.textContent=escape?'AI scout departure · View':'AI scout escape ready · View';}
+ else if(frames.length){scoutFocus=landmarks.get(frames[0].zone)??scoutFocus;scoutAlert.hidden=false;scoutAlert.textContent='AI scout defending · View';}
+ else{scoutFocus=null;scoutAlert.hidden=true;}
+ document.body.dataset.aiScoutCount=String(frames.length+(escape?1:0));
+ document.body.dataset.aiScoutQueued=String(!!queued);
+}
 function upperSiteHudBottom(){
  const alert=$('#map-alert-stack')?.getBoundingClientRect();
  let bottom=alert?.height?alert.bottom:0;
@@ -357,7 +429,7 @@ function paintGatherPreview(t){
  row.hidden=!quote;
  if(!quote)return;
  const write=(selector,value)=>{const el=row.querySelector(selector);if(el.textContent!==value)el.textContent=value;};
- const keys=['Signal data','AI salvage','Cells'];
+ const keys=['Signal data','AI salvage','Cells','Titanium Alloy'];
  for(const [i,kind] of keys.entries()){
   const quantity=quote.supplies[kind],base=quote.baseSupplies[kind];
   write('.gather-supply-'+i,`${quantity>base?base+' → ':''}${quantity} ${kind}`);
@@ -391,8 +463,17 @@ function paintFirstDefeat(t){
  row.dataset.status=bonus.status;
  const set=(selector,text)=>{const el=row.querySelector(selector);if(el.textContent!==text)el.textContent=text;};
  const available=bonus.status==='available';
- set('.first-defeat-state',available?'One-time reward':bonus.status==='paid'?'Already collected':'Already defeated');
- for(const [index,kind] of ['Signal data','AI salvage','Cells'].entries())set('.first-defeat-supply-'+index,available?`+${bonus.supplies[kind]} ${kind}`:'');
+ set('.first-defeat-state',available?'One-time reward':bonus.status==='paid'?'Already collected':bonus.status==='pending'?'Claim in Mail':'Already defeated');
+ for(const [index,kind] of ['Signal data','AI salvage','Cells','Titanium Alloy','Prism Cores'].entries())set('.first-defeat-supply-'+index,available&&bonus.supplies[kind]?`+${bonus.supplies[kind]} ${kind}`:'');
+}
+function paintCitadelProgress(t){
+ const row=$('#citadel-progression'),v=campaign?.citadelPreview(t);if(!row)return;row.hidden=!v;if(!v)return;
+ const cls=citadelClass(t.zone),level=cls?cls+v.clears:v.tier;row.querySelector('strong').textContent=(cls?'Class '+['','I','II','III','IV','V','VI','VII','VIII','IX','X'][cls]+' · ':'')+'Threat '+level+' · Cycle '+(v.clears+1);
+ const estimate=campaign.attackPlan(t)?.readiness;row.querySelector('.citadel-scale').textContent=v.garrison?(v.garrison.remaining+' / '+v.garrison.available+' AI viruses · Technology HQ '+v.garrison.tech+(v.garrison.stale?' · Rescout required':'')):v.defense+'% integrity · '+v.retaliation+'% defense output'+(estimate&&!estimate.ready?' · Insufficient combat power ('+estimate.score+'/'+estimate.required+'; research '+estimate.researchScore+'/'+estimate.researchRequired+')':'');
+ const loot=['Signal data','AI salvage','Cells','Titanium Alloy'].map((k,i)=>['Signal','Salvage','Cells','Alloy'][i]+' '+(v.materials[k]??0)).join(' · ');
+ row.querySelector('.citadel-loot').textContent='Clear reward: '+loot;
+ const hint=row.querySelector('.citadel-module');hint.hidden=!v.module;
+ if(v.module)hint.textContent=v.module.found?'Module recovered: '+v.module.name+' · Field Locker':'Module signal: keep defeating this Heart to discover '+v.module.name+' ('+v.module.clears+'/'+v.module.required+' clears).';
 }
 function openInfo(t,placement){
  if(!t){siteCard.hidden=true;return;}
@@ -403,11 +484,12 @@ function openInfo(t,placement){
  siteCard.dataset.theme=siteCardTheme(campaign?.action(t),t.role);
  const name=siteCard.querySelector('h2');
  name.textContent=t.name;name.title=t.name;
- $('#status').textContent=({heart:'AI HOSTILE',support:'AI HOSTILE',gather:'SALVAGE LINK',scout:'FIELD SCAN'})[siteCard.dataset.theme];
+ $('#status').textContent=t.facility?(campaign?.economy.facilityView?.()?.captured?'HUMAN RECLAIMED':'AI OCCUPIED') : ({heart:'AI HOSTILE',support:'AI HOSTILE',gather:'SALVAGE LINK',scout:'FIELD SCAN'})[siteCard.dataset.theme];
+ if(scoutReplay)scoutReplay.hidden=!scoutReplayEligible(t);
  paintGatherPreview(t);
  paintHeartCounterattack(t);
  paintRelayRecovery(t);
- paintFirstDefeat(t);
+ paintFirstDefeat(t);paintCitadelProgress(t);
  cauterVisit.update(t);
  placeSiteCard(t);
 }
@@ -446,6 +528,12 @@ function svgArc(cx,cy,rad,stroke,fill){
 }
 function model(p,t,engaging=false,wall=Date.now()){
  // Placement artwork may differ from gameplay role, which still owns actions and hitboxes.
+ if(p.facility){
+  const f=campaign?.economy.facilityView?.(),art=image('assets/research-facility/'+(f?.captured?'reclaimed':'occupied')+'.webp?rev=ai-building-finish-1-native-realism-24');
+  const [x,y]=position(p.u,p.v),pix=19.3*scale*PLANE;
+  if(on(art))act.drawImage(art,x-pix*.5,y-pix*.626,pix,pix);
+  return;
+ }
  const s=buildings?.sprites[p.artRole??p.role],img=s&&image(prefix.buildings+(buildings.image));
  const [x,y]=position(p.u,p.v);
  if(!s||!on(img))return;
@@ -622,7 +710,7 @@ function doorwayMask(f,s,x,y,dim,angle){
  }).join(',')+')';
 }
 function flightDisplaySize(plan,pose,zoom=scale){
- return core.displaySize(zoom,pose.body)*flightVisualScale(zoom,plan,pose);
+ return core.displaySize(zoom,pose.body)*flightVisualScale(zoom,plan,pose)*playerAirframeScale(plan,pose);
 }
 function flightVisualPlacement(f,s,dim,x,y){
  if(f.slot!==3&&ashglass.state.current.hangar!=='breakwater' && ashglass.manifest && s.rampDistance<36){
@@ -704,7 +792,7 @@ function paintDataLink(a,b,kind,age,remain){
 function workEffect(plan,s,t){
  if(s?.phase!=='At destination'||!['attack','gather','recover'].includes(plan.task))return;
  const [x,groundY]=q(s.p), [bx,by]=position(plan.target.u,plan.target.v-(plan.target.height??8)*.46);
- const y=groundY-(s.altitude??0)*scale+Math.max(1.3,scale*1.5)*flightVisualScale(scale,plan,s);
+ const y=groundY-(s.altitude??0)*scale+Math.max(1.3,scale*1.5)*flightVisualScale(scale,plan,s)*playerAirframeScale(plan,s);
  if(Math.max(x,bx)<-22||Math.min(x,bx)>w+22||Math.max(y,by)<-22||Math.min(y,by)>h+22)return;
  const remain=(plan.contactMs==null?plan.ts[4]:plan.ts[3]+plan.contactMs)-s.t;if(remain<=0)return;
  const spec={kind:plan.task,ship:[x,y],target:[bx,by],scale,time:t,age:s.t-plan.ts[3],remain,heart:plan.target.role==='heart',reduced:reduced.matches};
@@ -762,6 +850,11 @@ function showActors(t,s,poses){
  if(!hqPainted&&earth)drawHQ(t,doors,box,transition);
  campaign?.draw(act,{center,scale,w,h,apron});
  campaign?.drawBonuses(act,{center,scale,w,h},t);
+ const patrolFrames=scoutPatrol(t,fleet.slots,poses,zone=>landmarks.get(zone),bounds,{reduced:reduced.matches});
+ const escape=scoutStoryFrame(t);
+ let scoutDrawn=0;for(const frame of patrolFrames)if(scoutVisual.draw(act,frame))scoutDrawn++;
+ if(escape&&scoutVisual.draw(act,escape))scoutDrawn++;
+ paintScoutAlert(patrolFrames,escape);document.body.dataset.aiScoutRendered=String(scoutDrawn);
  for(const surge of surges)paintSurge(act,surge,{...fx,depthPass:'front',paintHQScan:(y,opacity)=>{if(!transition&&ashglass.state.current.hangar==='breakwater')paintHQScan(box,y,opacity);},paintHQFlash:(x,y,opacity)=>{if(!transition&&ashglass.state.current.hangar==='breakwater')paintHQFlash(box,x,y,opacity);}},reduced.matches);
  // Site-card education takes the place of speculative / offline notices.
  const surge=surges.find(s=>s.phase==='primed'||s.phase==='incoming'||s.phase==='impact');
@@ -777,17 +870,44 @@ function showActors(t,s,poses){
 
  if(target&&!target.scout&&campaign?.see(target)&&scale>1&&$('#details').hidden&&!flight)write({...target,v:target.v-10.1},target.name,colors[target.faction]);
 }
-function canChangeMarchSkin(n,id){
- if(ashglassIV()&&(n===3||id===ASHGLASS_MARCH))return false;
- return n<marchCount()&&ready&&!launchPending&&!fleet.slots[n]&&!campaign.skinLocked('march-'+n)&&shops.has(id)&&!fleet.skins.some((v,i)=>v===id&&i!==n)&&!fleet.activeSkin(id,n);
+function fleetAssignment(n,id){
+ return planFleetAssignment({skins:fleet.skins,slots:fleet.slots,count:marchCount(),slot:n,shipId:id,
+  ready:ready&&campaign?.campaignWritable()!==false,launchPending,canUse:x=>shops.has(x)&&ownedShip(x),
+  healthy:i=>!campaign.skinLocked('march-'+i),special:(i,x)=>ashglassIV()&&(i===3||x===ASHGLASS_MARCH)});
 }
+function canChangeMarchSkin(n,id){return fleetAssignment(n,id).ok;}
 function changeMarchSkin(n,id){
  if(ashglassIV()&&(n===3||id===ASHGLASS_MARCH))return n===3&&id===ASHGLASS_MARCH&&fleet.skins[3]===id;
- if(!canChangeMarchSkin(n,id))return false;
- if(fleet.skins[n]===id)return true;
- selectMarch(n);skinMenu.value=id;skinMenu.onchange();
- return fleet.skins[n]===id;
+ const plan=fleetAssignment(n,id),before=fleet.skins.slice();if(!plan.ok)return false;
+ if(!applyFleetAssignment(plan,fleet.skins,next=>{window.localStorage.setItem('vice-blackout-march-skins-v1',JSON.stringify(next));return true;}))return false;
+ for(const i of [n,plan.source])if(i>=0&&before[i]!==fleet.skins[i]){
+  if(fleet.skins[i]===ASHGLASS_MARCH)previousMarchSkin.set(i,before[i]);else if(before[i]===ASHGLASS_MARCH)previousMarchSkin.delete(i);
+ }
+ selectedMarch=n;skinMenu.value=fleet.skins[n];image(prefix.fleet+shops.get(skinMenu.value).url);
+ campaign?.refresh();phaseControls();draw();return true;
 }
+// Walk-around service terminals consume the canonical assignment planner and
+// map fleet. No new store or reserved slot is created for this UI.
+Object.defineProperty(window,'FoundationMarchWorkshop',{configurable:true,value:Object.freeze({
+ view(){
+  const count=Math.min(3,marchCount()),ids=fleet.skins.slice(0,count);
+  return {marches:ids.map((id,slot)=>{
+   const health=campaign?.shipState('march-'+slot),active=!!fleet.slots[slot];
+   return {slot,ship:id,name:shops.get(id)?.name?.split(' · ')[0]??id,
+    status:active?'In flight':campaign?.skinLocked('march-'+slot)?'Repairing':'Docked',
+    hull:health?Math.floor(health.hull/100):null,shield:health?Math.floor(health.shield/100):null,
+    candidates:[...shops.entries()].filter(([k])=>ownedShip(k)).map(([k,v])=>{
+     const plan=fleetAssignment(slot,k);return {id:k,name:v.name?.split(' · ')[0]??k,allowed:plan.ok,reason:plan.reason};
+    })};
+  })};
+ },
+ assign(slot,id){
+  if(!Number.isInteger(slot)||slot<0||slot>=Math.min(3,marchCount()))return {ok:false,reason:'Invalid march'};
+  const plan=fleetAssignment(slot,id);
+  if(!plan.ok)return plan;
+  return changeMarchSkin(slot,id)?{ok:true}:{ok:false,reason:'Fleet assignment could not be saved'};
+ }
+})});
 function ensureSablewingIV(){
  if(ashglassMarch?.id!==ASHGLASS_MARCH)return;
  if(!ashglassOption){
@@ -796,7 +916,7 @@ function ensureSablewingIV(){
  }
  const former=fleet.skins.slice(0,3).indexOf(ASHGLASS_MARCH);
  if(former>=0){
-  fleet.skins[former]=previousMarchSkin.get(former)??[...shops.keys()].find(id=>id!==ASHGLASS_MARCH&&!fleet.skins.slice(0,3).includes(id));
+  fleet.skins[former]=previousMarchSkin.get(former)??[...shops.keys()].find(id=>ownedShip(id)&&id!==ASHGLASS_MARCH&&!fleet.skins.slice(0,3).includes(id));
   if(selectedMarch===former)skinMenu.value=fleet.skins[former];
  }
  fleet.skins[3]=ASHGLASS_MARCH;
@@ -807,6 +927,7 @@ function setAshglassMarch(enabled){
  if(!enabled&&ashglassIV())return false;
  if(!ready||launchPending||!ashglassMarch||ashglassMarch.id!==ASHGLASS_MARCH||typeof ashglassMarch.url!=='string')return false;
  if(enabled){
+  if(!ownedShip(ASHGLASS_MARCH))return false;
   if(!ashglassOption){
    shops.set(ASHGLASS_MARCH,ashglassMarch);
    ashglassOption=new Option(ashglassMarch.name,ASHGLASS_MARCH);
@@ -819,7 +940,7 @@ function setAshglassMarch(enabled){
  if(fleet.slots.some(p=>p?.ship===ASHGLASS_MARCH)||(slot>=0&&campaign.skinLocked('march-'+slot)))return false;
  if(slot>=0){
   const original=previousMarchSkin.get(slot);
-  const options=[...shops.keys()].filter(id=>id!==ASHGLASS_MARCH&&!fleet.skins.some((s,n)=>s===id&&n!==slot)&&!fleet.activeSkin(id,slot));
+  const options=[...shops.keys()].filter(id=>ownedShip(id)&&id!==ASHGLASS_MARCH&&!fleet.skins.some((s,n)=>s===id&&n!==slot)&&!fleet.activeSkin(id,slot));
   const replacement=options.includes(original)?original:options[0];
   if(!replacement)return false;
   const selected=selectedMarch;
@@ -829,9 +950,31 @@ function setAshglassMarch(enabled){
  shops.delete(ASHGLASS_MARCH);ashglassOption.remove();ashglassOption=null;
  phaseControls();return true;
 }
+function missionRushPreview(n){
+ const p=fleet.slots[n];if(!p||p.resolved||p.spedTail||!['gather','recover','scout'].includes(p.task))return null;
+ const elapsed=Math.max(0,performance.now()-p.epoch);
+ const at=Math.max(elapsed,p.ts[3]),remaining=p.ts[4]-at;
+ const ms=Math.floor(Math.min(180000,remaining-1500));
+ if(ms<=0)return null;
+ return {p,elapsed,ms,cores:1};
+}
+async function speedMission(n){
+ const q=missionRushPreview(n);if(!q||!await confirmCore(1,'Shorten mission work',{note:'Reduce work by up to '+Math.ceil(q.ms/1000)+' seconds. Flight and landing still play.'}))return false;
+ const current=missionRushPreview(n);if(!current||current.p!==q.p)return false;
+ const r=campaign.rushMission(current.p.missionId,current.ms);if(!r.ok){campaign.say(r.reason);return false;}
+ if(!core.speedMissionWork(current.p,current.elapsed,r.ms)){
+  // Guarded by the preview and persisted mission deadline; should not happen.
+  campaign.say('Mission timer shortened; normal flight finishes intact.');return false;
+ }
+ const p=current.p;p.ticket.quickWork={elapsed:current.elapsed,saved:r.ms};
+ reserveHangar(p,performance.now(),n===3?[]:fleet.slots.slice(0,3).filter(x=>x!==p),core.holdingOrbit,{keepDeparture:true});
+ campaign.updateReturnAt('march-'+n,Date.now()+p.epoch+(p.wallTotal??p.total)-performance.now());
+ persistCampaignOrders();phaseControls();campaign.refresh();return true;
+}
 const fleetDrawer=createFleetDrawer({
  snapshot:()=>({ready,launchPending,skins:fleet.skins.slice(0,marchCount()),reserved:fleet.skins,plans:fleet.slots.slice(0,marchCount()),selected:selectedMarch,shops,rows:(campaign?.repairRows()??[]).filter(r=>marchCount()===4||r.id!=="march-3"),
-  canEquip:canChangeMarchSkin,locked:n=>campaign?.skinLocked('march-'+n)??false,canLaunch:n=>campaign?.shipReady('march-'+n)??true}),
+  cores:campaign?.economy.wallet()?.['Prism Cores']??0,missionRush:n=>missionRushPreview(n),canEquip:canChangeMarchSkin,entitlement:shipEntitlement,locked:n=>campaign?.skinLocked('march-'+n)??false,canLaunch:n=>campaign?.shipReady('march-'+n)??true}),
+ rushRepair:id=>campaign?.rushRepair(id,1),speedMission,
  select:selectMarch,
  changeSkin:changeMarchSkin,
  follow:n=>{if(fleet.slots[n]){siteCard.hidden=true;selectMarch(n,true);}},canOpen:()=>!siteCardOpen()
@@ -883,22 +1026,24 @@ function drawReturnFire(plan,p){
 const separateFlights=createFlightSpacing();
 let prevFrame=0, frameStart=0, bonusTick=-1;
 function loop(t){
- requestAnimationFrame(loop);if(document.hidden||!center)return;
+ requestAnimationFrame(loop);if(document.hidden||!center){scoutStories.pause();return;}
  flushPinch();tickObjectivePan(t);
  const dt=Math.max(0,Math.min(45,t-(frameStart||t)));frameStart=t;
  const second=Math.floor(t/1000);
- if(second!==bonusTick){bonusTick=second;campaign?.refreshTestHQ();if(campaign?.syncPlayerHQ()){phaseControls();rebuildDestinations();}if(campaign?.repair()){campaign.refresh();phaseControls();}fleetDrawer.update();if(ready&&target&&(['gather','attack'].includes(campaign?.action(target)))){phaseControls();if(siteCardOpen())openInfo(target);}else if(ready&&target&&siteCardOpen())placeSiteCard(target);}
+ if(second!==bonusTick){bonusTick=second;paintDailyShortcut();campaign?.refreshTestHQ();if(campaign?.syncPlayerHQ()){phaseControls();rebuildDestinations();}if(campaign?.repair()){campaign.refresh();phaseControls();}fleetDrawer.update();if(ready&&target&&(['gather','attack'].includes(campaign?.action(target)))){phaseControls();if(siteCardOpen())openInfo(target);}else if(ready&&target&&siteCardOpen())placeSiteCard(target);}
  const poses=Array(fleet.size).fill(null);let modified=false;
  for(let n=0;n<fleet.size;n++){
   const plan=fleet.slots[n];if(!plan)continue;
   const sampleAt=at=>marchPose(plan,at,core.sample);let pose=sampleAt(t);
   const resolved=plan.resolved,outcome=campaign?.tick(plan,pose,t,sampleAt);
+  if(outcome?.type==='recovery'&&outcome.obtained===true||outcome?.type==='research-facility-captured')playRelayEscape(plan,outcome);
   const sinceContact=pose.t-plan.ts[3]-plan.contactMs;
   // A covered tab may wake well past the hit. In that case preserve the old
   // return timeline instead of jumping the ship ahead on its first frame.
   if(outcome?.type==='heart-offline'&&plan.ticket?.opts.quickHeartReturn&&
      sinceContact>=0&&sinceContact<=250&&core.speedHeartReturn(plan)){
    reserveHangar(plan,t,n===3?[]:fleet.slots.slice(0,3).filter(p=>p!==plan),core.holdingOrbit,{keepDeparture:true});
+   campaign?.updateReturnAt('march-'+n,Date.now()+plan.epoch+(plan.wallTotal??plan.total)-performance.now());
    plan.ticket.quickHeartApplied=true;
    pose=sampleAt(t);
   }
@@ -906,7 +1051,7 @@ function loop(t){
   if(plan.resolved!==resolved){
    const credits=siegeFlightCredits(outcome);
    if(credits.length&&plan.ticket)plan.ticket.siegeCredits=credits;
-   persistOrders(fleet.slots);
+   persistCampaignOrders();
   }
   if(pose.done){
    if(plan.task==='scout'&&plan.resolved&&target?.id===plan.target.id){
@@ -914,7 +1059,7 @@ function loop(t){
    }
    campaign?.dock('march-'+n);
    recordSiegeDock(plan,t);
-   fleet.release(n,plan);persistOrders(fleet.slots);
+   fleet.release(n,plan);persistCampaignOrders();
    if(n===selectedMarch&&$('#fleet-drawer').hidden)selectEquippedAlternative();
    if(n===0)flight=null;
    modified=true;baseDirty=true;
@@ -997,13 +1142,30 @@ $('#action').onclick=async()=>{
  const action=campaign?.action(target);
  const shouldSelect=!!fleet.slots[selectedMarch]||campaign?.shipReady('march-'+selectedMarch,action)===false;
  if(shouldSelect&&!selectEquippedAlternative({busy:true}))return;
- const k=skinMenu.value,chosen=target,slot=selectedMarch;
+ let k=skinMenu.value,slot=selectedMarch;const chosen=target;
  if(!ready||fleet.slots[slot]||fleet.activeSkin(k,slot)||launchPending||!chosen||!campaign)return;
  const permitted=campaign.usable(chosen);
  if(!permitted.ok){campaign.say(campaign.reason(permitted));openInfo(chosen);return;}
- const task=campaign.action(chosen),fields=campaign.fields(),dest=campaign.targetFor(chosen,fields);
+ const task=campaign.action(chosen);
+ let virusSelection=null;
+ if(task==='attack'){
+  const choices=fleet.skins.slice(0,marchCount()).map((id,n)=>{const shop=shops.get(id),permission=campaign.usable(chosen,{hull:'march-'+n,shipId:id}),held=campaign.shipState('march-'+n).nameId;
+   const busy=!!fleet.slots[n]||fleet.activeSkin(id,n),locked=campaign.skinLocked('march-'+n)&&held&&held!==id;
+   const disabled=busy||locked||!shop||!permission.ok;
+   return {slot:n,id,name:shop?.name??'Unassigned',image:'assets/fleet/collection-native/'+encodeURIComponent(id==='redwing-script'?'redwing-codex-v1':id)+'.webp?fleet-ai-material-review-1&fleet-geometry-detail-1&satin-codex-v2&fleet-realism-v1',disabled,status:busy?'Away':locked?'Repairing':!permission.ok?campaign.reason(permission):'Unavailable'};});
+  const selection=await campaign.choosePayload(chosen,choices,slot);
+  if(!selection||target!==chosen||selectedMarch!==slot||skinMenu.value!==k||launchPending)return;
+  if(!Number.isInteger(selection.slot)||fleet.skins[selection.slot]!==selection.shipId||fleet.slots[selection.slot]||fleet.activeSkin(selection.shipId,selection.slot))return;
+  const approval=campaign.usable(chosen,{hull:'march-'+selection.slot,shipId:selection.shipId});if(!approval.ok){showDispatchFailure(chosen,campaign.reason(approval),approval.reason);return;}
+  slot=selection.slot;k=selection.shipId;virusSelection=selection.viruses;selectedMarch=slot;skinMenu.value=k;phaseControls();
+ }
+ const fields=campaign.fields(),dest=campaign.targetFor(chosen,fields);
  if(!dest){showDispatchFailure(chosen,'An active EMP field covers the landing approach.');return;}
- const art=shops.get(k);if(!art||!on(image(prefix.fleet+art.url)))return;
+ const art=shops.get(k);if(!art)return;
+ const sprite=image(prefix.fleet+art.url);if(!on(sprite)){
+  launchPending=true;phaseControls();await Promise.race([new Promise(resolve=>{sprite.addEventListener('load',resolve,{once:true});sprite.addEventListener('error',resolve,{once:true});}),new Promise(resolve=>setTimeout(resolve,2000))]);launchPending=false;
+  if(!on(sprite)||target!==chosen||selectedMarch!==slot||skinMenu.value!==k){phaseControls();return;}
+ }
  const keepView=task==='attack'||task==='gather'||task==='recover';if(keepView)setFollow(false);
  siteDispatchFailure=null;launchPending=true;closeCardForDispatch();phaseControls();campaign.refresh();
  const renderJob=prepare3d(k);
@@ -1015,24 +1177,24 @@ $('#action').onclick=async()=>{
  // pass, the saved work left and this strike's retreat cap exactly determine
  // whether it will finish; old saved tickets intentionally keep their path.
  const quickHeartReturn=task==='attack'&&dest.role==='heart'&&!!strike&&
-  strike.left>0&&strike.left<strike.profile.total&&strike.ms===strike.left;
+  strike.left>0&&(strike.damageLeft??strike.left)<strike.profile.total&&strike.ms===strike.left;
  const orbitLimit=Math.min(...fields.map(f=>Math.hypot(dest.u-f.x,dest.v-10.5-f.y)-f.r-7),100);
  const anchors=slot===3?berth(hq):{approach:anchorWorld('Approach'),threshold:anchorWorld('Threshold'),dock:anchorWorld('Dock')};
  const routeFields=slot===3?[...fields,berthHQClearance(hq,HQ_WIDTH)]:fields;
  const gather=task==='gather'?campaign.gatherPreview(chosen):null;
- const ticket={ship:k,dest:{...dest,orbitLimit:Math.max(0,Math.min(dest.orbitLimit??100,orbitLimit))},anchors,home:[hq.u,hq.v],opts:{campaign:true,cruisePacing:2,action:task,taskMs:gather?.workMs??campaign.duration(chosen),...(gather?{travelWorkMs:gather.travelWorkMs}:{}),attackContactMs:strike?.ms,heartVolleyMs:strike?.volleyMs,heartTailDamage:strike?.tailDamage,...(quickHeartReturn?{quickHeartReturn}:{}),fields:routeFields,bounds}};
+ const ticket={ship:k,dest:{...dest,orbitLimit:Math.max(0,Math.min(dest.orbitLimit??100,orbitLimit))},anchors,home:[hq.u,hq.v],opts:{campaign:true,cruisePacing:2,action:task,...researchLaunch({task,workMs:gather?.workMs??campaign.duration(chosen),bonuses:campaign.economy.actionBonuses(k).totals}),...(gather?{travelWorkMs:gather.travelWorkMs}:{}),attackContactMs:strike?.ms,heartVolleyMs:strike?.volleyMs,heartTailDamage:strike?.tailDamage,...(quickHeartReturn?{quickHeartReturn}:{}),fields:routeFields,bounds}};
  ticket.seen=[];
  const planned=core.plan(performance.now(),k,ticket.dest,HQ_WIDTH,anchors,ticket.home,{...ticket.opts,isSeen:(u,v)=>{const seen=!campaign.fogged(u,v);ticket.seen.push(+seen);return seen}});
  if(!planned){showDispatchFailure(chosen,slot===3?'No safe route from Berth IV. Try one of the main-hangar marches.':'No safe route to this site. Check its approach or EMP protection.');return;}
  const now=performance.now();reserveHangar(planned,now,slot===3?[]:fleet.slots.slice(0,3),core.holdingOrbit);
- const reservation=campaign.reserve(chosen,Math.max(0,Math.floor(planned.epoch-now+(strike?planned.ts[3]+strike.ms:planned.ts[4]))-60),gather);
+ const reservation=campaign.reserve(chosen,Math.max(0,Math.floor(planned.epoch-now+(strike?planned.ts[3]+strike.ms:planned.ts[4]))-60),gather,virusSelection,Math.max(0,Math.ceil(planned.epoch-now+(planned.wallTotal??planned.total))));
  if(!reservation.ok){showDispatchFailure(chosen,campaign.reason(reservation));return;}
  const first=!fleet.any();
  if(!keepView&&first&&Math.hypot(center[0]-hq.u,center[1]-hq.v)>55)focusHQ();
  $('#details').hidden=true;planned.model3d=!!rendered;planned.renderer=rendered?'Live 3D':'Rendered sprites';planned.slot=slot;
- planned.task=task;planned.contactMs=strike?.ms;planned.volleyMs=strike?.volleyMs;planned.tailDamage=strike?.tailDamage;planned.missionId=reservation.id;planned.combatOrigin=strike?landmarks.get(chosen.zone):null;
+ planned.task=task;if(task==='attack'||task==='recover')scoutVisual.warm(scoutVariant(task==='attack'&&!chosen.facility?landmarks.get(chosen.zone)??chosen:chosen));planned.contactMs=strike?.ms;planned.volleyMs=strike?.volleyMs;planned.tailDamage=strike?.tailDamage;planned.missionId=reservation.id;planned.combatOrigin=strike?landmarks.get(chosen.zone):null;
  ticket.siegeDispatchAt=Date.now();
- planned.ticket=ticket;fleet.start(slot,planned);persistOrders(fleet.slots);if(slot===0)flight=planned;
+ planned.ticket=ticket;fleet.start(slot,planned);persistCampaignOrders();if(slot===0)flight=planned;
  if(!rendered)renderJob.then(ok=>{if(ok&&fleet.slots[slot]===planned){planned.model3d=true;planned.renderer='Live 3D';draw();}});
  if(first){followMarch=slot;note(slot===3?'M4 · Berth IV ready':'M'+(slot+1)+' · Doors opening');$('#flightbar div').style.width='0%';}
  selectEquippedAlternative({busy:true});
@@ -1043,17 +1205,28 @@ $('#home').onclick=()=>{if(siteCardOpen())return;if(fleet.any())setFollow(false)
 const hqHangarKey=$('#fit'),refreshHQHangarKey=()=>paintHQHangarKey(window,hqHangarKey);
 addEventListener(HQ_HANGAR_EVENT,refreshHQHangarKey);refreshHQHangarKey();
 hqHangarKey.onclick=()=>{if(siteCardOpen())return;if(ready&&openHQHangar(window))return;if(hqHangarKey.dataset.hqHangar==='true')return;if(fleet.any())setFollow(false);overview();};
-$('#plus').onclick=()=>{if(!siteCardOpen())zoom(1.35);};$('#minus').onclick=()=>{if(!siteCardOpen())zoom(1/1.35);};
+const dailyKey=$('#daily-shortcut');
+function paintDailyShortcut(){
+ if(!dailyKey)return;let bridge,view;
+ try{bridge=window.parent!==window&&window.parent.FoundationDailyMissions;if(bridge) view=campaign?.economy?.dailyView?.();}catch{}
+ dailyKey.hidden=!bridge||!view;
+ if(!view)return;const n=view.claimCount??0,label='Daily Missions'+(n?' · '+n+' claimable':'');dailyKey.dataset.dailyClaims=n?String(n):'';if(dailyKey.getAttribute('aria-label')!==label)dailyKey.setAttribute('aria-label',label);
+}
+if(dailyKey)dailyKey.onclick=()=>{try{if(ready&&window.parent.FoundationDailyMissions){siteCard.hidden=true;window.parent.FoundationDailyMissions.open('map');}}catch{}};
+
 $('#follow').onclick=()=>setFollow(!follow);
 destMenu.onchange=()=>{if(target?.scout&&target.id===destMenu.value)return;pick(placements.find(x=>x.id===destMenu.value),false);};
 skinMenu.onchange=()=>{
+ if(ready&&campaign&&skinMenu.value!==fleet.skins[selectedMarch]&&!fleet.slots[selectedMarch]){
+  const next=skinMenu.value;if(!changeMarchSkin(selectedMarch,next)){skinMenu.value=fleet.skins[selectedMarch];phaseControls();}return;
+ }
  if(ashglassIV()&&(selectedMarch===3||skinMenu.value===ASHGLASS_MARCH))skinMenu.value=fleet.skins[selectedMarch];
  const held=campaign?.skinLocked('march-'+selectedMarch)&&campaign.shipState('march-'+selectedMarch).nameId;
  if(held&&shops.has(held))skinMenu.value=held;
  if(skinMenu.value===ASHGLASS_MARCH&&fleet.skins.some((id,n)=>n!==selectedMarch&&id===ASHGLASS_MARCH)){
   skinMenu.value=fleet.skins[selectedMarch];phaseControls();return;
  }
- const s=shops.get(skinMenu.value);if(!s)return;const im=image(prefix.fleet+s.url);
+ const s=shops.get(skinMenu.value);if(!s||!ownedShip(s.id)){skinMenu.value=fleet.skins[selectedMarch];return;}const im=image(prefix.fleet+s.url);
  if(!on(im))im.addEventListener('load',phaseControls,{once:true});
  if(!fleet.slots[selectedMarch]){
   const old=fleet.skins[selectedMarch];
@@ -1075,6 +1248,7 @@ function flushPinch(){
 function endPointer(id){
  if(touches.has(id))flushPinch();
  const wasDown=touches.delete(id);
+ if(wasDown)cameraInputUntil=performance.now()+230;
  if(wasDown&&moved){detailSettle=performance.now()+150;draw();}
  if(pinchBase&&touches.size<2){
   pinchBase=null;pinchActive=false;pendingPinch=null;draw();
@@ -1131,13 +1305,13 @@ function rebuildDestinations(){
  if(previous)destMenu.value=previous;
 }
 const savedAppearanceReady=ashglass.load();
-Promise.all([j(prefix.buildings+'manifest.json?rev=30'),j(prefix.fleet+'manifest-v7.json?rev=redwing-codex-1'),j(prefix.earth+'earth-sharp-v6.json?rev=fleet-hq-finish-v2'),j('assets/blackout-rails/manifest.json').catch(()=>({})),j(prefix.fleet+'ashglass-march.json?rev=alpha-finish').catch(()=>null)]).then(async data=>{
+Promise.all([j(prefix.buildings+'manifest.json?rev=foundry-native-realism-24-v1'),j(prefix.fleet+'manifest-v7.json?rev=redwing-codex-1&satin-codex-v2&fleet-realism-v1'),j(prefix.earth+'earth-sharp-v6.json?rev=fleet-hq-finish-v2'),j('assets/blackout-rails/manifest.json').catch(()=>({})),j(prefix.fleet+'ashglass-march.json?rev=alpha-finish&satin-codex-v2&fleet-realism-v1').catch(()=>null)]).then(async data=>{
  [buildings,ships,earth,darkRails,ashglassMarch]=data;
  for(const id of ['cauter','driftgate','rivet-ward','northwest-shards','north-watch'])if(darkRails[id])image('assets/blackout-rails/'+darkRails[id].low);
  const {sprites}=buildings;
- for(const a of ships.ships){shops.set(a.id,a);skinMenu.add(new Option(a.name,a.id));}
+ for(const a of ships.ships){shops.set(a.id,a);skinMenu.add(new Option(a.name+' · '+cosmeticBonusCopy('ship',a.id),a.id));}
  skinMenu.value=ships.ships.find(s=>s.name.toLowerCase().includes('redwing'))?.id??ships.ships[0].id;
- campaign=createCampaign({atlas,placements,home:hq,readPlayerHQ,onTestHQChange:()=>{phaseControls();rebuildDestinations();},choose:chooseObjective,chooseScout:chooseObjective,dirty:draw,activeShip:()=>skinMenu.value,activeHull:()=>'march-'+selectedMarch,isBusy:()=>!!fleet.slots[selectedMarch]||launchPending,hasFlights:()=>fleet.any()||launchPending,trackingBlocked:()=>launchPending||ashglass.blocking,hasReadyMarch:()=>fleet.slots.some((plan,i)=>i<marchCount()&&!plan&&campaign?.shipReady('march-'+i)!==false),mapTargetAssigned:(zone,id)=>fleet.slots.some(plan=>!plan?.resolved&&plan?.target?.zone===zone&&plan?.target?.id===id)});
+ campaign=createCampaign({atlas,placements,home:hq,homeFleet:()=>fleet.skins.slice(0,marchCount()).map((shipId,i)=>({id:'march-'+i,shipId})),readPlayerHQ,onTestHQChange:()=>{phaseControls();rebuildDestinations();},choose:chooseObjective,chooseScout:chooseObjective,dirty:draw,activeShip:()=>skinMenu.value,activeHull:()=>'march-'+selectedMarch,isBusy:()=>!!fleet.slots[selectedMarch]||launchPending,hasFlights:()=>fleet.any()||launchPending,trackingBlocked:()=>launchPending||ashglass.blocking,hasReadyMarch:()=>fleet.slots.some((plan,i)=>i<marchCount()&&!plan&&campaign?.shipReady('march-'+i)!==false),mapTargetAssigned:(zone,id)=>fleet.slots.some(plan=>!plan?.resolved&&plan?.target?.zone===zone&&plan?.target?.id===id)});
   fleet.skins[0]=skinMenu.value;
  fleet.skins[1]=ships.ships.find(s=>s.name.toLowerCase().includes('aster'))?.id??'';
  fleet.skins[2]=ships.ships.find(s=>s.name.toLowerCase().includes('kestrel'))?.id??'';
@@ -1147,7 +1321,7 @@ Promise.all([j(prefix.buildings+'manifest.json?rev=30'),j(prefix.fleet+'manifest
   shops.set(ASHGLASS_MARCH,ashglassMarch);ashglassOption=new Option(ashglassMarch.name,ASHGLASS_MARCH);skinMenu.add(ashglassOption);
  }
  if(Array.isArray(storedSkins)){
-  const pool=[...shops.keys()].filter(id=>id!==ASHGLASS_MARCH||storedSkins.includes(id));
+  const pool=[...shops.keys()].filter(id=>ownedShip(id)&&(id!==ASHGLASS_MARCH||storedSkins.includes(id)));
   const reserved=new Set(storedSkins.slice(0,fleet.size).filter(id=>pool.includes(id)));
   const used=new Set();
   for(let n=0;n<fleet.size;n++){
@@ -1158,11 +1332,11 @@ Promise.all([j(prefix.buildings+'manifest.json?rev=30'),j(prefix.fleet+'manifest
   }
   skinMenu.value=fleet.skins[0];
  }
- if(!fleet.skins[3])fleet.skins[3]=[...shops.keys()].find(id=>!fleet.skins.includes(id));
+ if(!fleet.skins[3])fleet.skins[3]=[...shops.keys()].find(id=>ownedShip(id)&&!fleet.skins.includes(id))??'';
  await savedAppearanceReady;
  if(ashglassIV())ensureSablewingIV();
  else if(ashglassMarch?.id===ASHGLASS_MARCH){image(prefix.fleet+ashglassMarch.url);void prepare3d(ASHGLASS_MARCH).then(ok=>{sablewingLive=ok;});}
- try{resumeOrders({core,storage:window.localStorage,campaign,shops,fleet,count:ashglass.state.current.district==='Crownline'?4:marchCount(),landmarks,prepare:k=>image(prefix.fleet+shops.get(k).url)});flight=fleet.slots[0]}catch{}
+ try{resumeOrders({core,storage:window.localStorage,campaign,shops,fleet,count:ashglass.state.current.district==='Crownline'?4:marchCount(),landmarks,prepare:k=>image(prefix.fleet+shops.get(k).url)});for(const plan of fleet.slots)if(plan&&!plan.resolved){if(plan.task==='attack'||plan.task==='recover')scoutVisual.warm(scoutVariant(plan.task==='attack'&&!plan.target.facility?landmarks.get(plan.target.zone)??plan.target:plan.target));}flight=fleet.slots[0]}catch{}
  // Old saved orders keep their exact approach and mission data; refresh only this display label.
  const yard=placements.find(p=>p.id==='west-front-atlas-relay');
  if(yard)for(const p of fleet.slots)if(p?.target?.id===yard.id&&p.target.name!==yard.name)p.target={...p.target,name:yard.name};
@@ -1177,9 +1351,27 @@ Promise.all([j(prefix.buildings+'manifest.json?rev=30'),j(prefix.fleet+'manifest
  ready=true;selectEquippedAlternative();phaseControls();document.body.dataset.ready='true';note('Ready · HQ');
  if(pendingTrack)chooseObjective(pendingTrack,{tracked:true});
  // Read-only dock view; this does not dispatch, repair or write a save.
+ window.FoundationScoutVisibility=()=>({version:'visible-15',reduced:reduced.matches,count:Number(document.body.dataset.aiScoutCount??0),rendered:Number(document.body.dataset.aiScoutRendered??0),queued:!!scoutStories.peek(),siteId:scoutStories.peek()?.siteId??null,view:mapExposed()});
+ window.FoundationFleetWorkshop=Object.freeze({
+  equip:(slot,id)=>{const v=campaign.economy.shipWorkshopView();if(!v?.ships.some(s=>s.id===id&&s.unlocked))return false;return changeMarchSkin(slot,id);},
+  quote:(slot,id)=>fleetAssignment(slot,id),
+  slots:()=>fleet.skins.slice(0,marchCount()).map((id,i)=>({slot:i,id,available:!fleet.slots[i]&&!campaign.skinLocked('march-'+i)}))
+ });
+ // Selecting a real site from the new world opens the original authoritative action card.
+ window.FoundationSelectFieldSite=id=>{
+  if(!ready||typeof id!=='string')return false;
+  const p=placements.find(x=>x.id===id);
+  if(!p)return false;
+  if(campaign.see(p)){inspectSite(p);return true;}
+  const d=zones.get(p.zone);
+  if(!d)return false;
+  chooseObjective({id:'scout-'+d.id,role:'beacon',zone:d.id,name:'Scout '+d.name,u:d.u,v:d.v,scout:true,flightPoint:[d.u,d.v],orbitLimit:0});
+  return true;
+ };
+ window.FoundationFieldSites=()=>placements.map(p=>({id:p.id,zone:p.zone}));
  window.FoundationDockStatus=()=>{
   const s=campaign.status(),clock=performance.now(),wall=Date.now();
-  return {objective:$('#emp-objective')?.textContent??'',hq:s.hq,resources:s.resources,
+  return {objective:$('#emp-objective')?.textContent??'',hq:s.hq,resources:s.resources,shipModules:campaign.shipInventory?.()??[],empModules:campaign.empInventory?.()??[],
    clears:s.objectives.length,charted:s.discovered.length,
    flights:fleet.slots.filter(Boolean).map(f=>{
     const pose=core.sample(f,clock);
@@ -1197,6 +1389,7 @@ Promise.all([j(prefix.buildings+'manifest.json?rev=30'),j(prefix.fleet+'manifest
   });
  };
  window.FoundationFocusMapMarch=(slot,token)=>{
+  window.parent.BreakwaterMapShell?.field();
   if(!ready||document.hidden||!center)return false;
   const plan=matchingMarch(fleet.slots,slot,token);
   if(!plan)return false;

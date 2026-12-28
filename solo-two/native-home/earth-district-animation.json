@@ -1,0 +1,99 @@
+{
+  "source": "Approved native C++ Breakwater district id19 (unchanged authored motion), timeP=i/40, angle=2\u03c0 timeP",
+  "exactSettledTriMultiset": true,
+  "triangleCount": 45368,
+  "staticTriangles": 42392,
+  "animatedTriangles": 2976,
+  "idleFrames": 40,
+  "idleFps": 12,
+  "idleVerticesPerFrame": 8928,
+  "idle": {
+    "file": "earth-district-idle.qmesh.gz",
+    "vertices": 357120,
+    "sha256": "735408038f0b859c4d6a66da589029996bc36995ccf12c4912fc7bff3c781c1e"
+  },
+  "static": {
+    "file": "earth-district-static.qmesh.gz",
+    "vertices": 127176,
+    "sha256": "949416e98b6ab3d4031d08dfe655d0d8d43278014432353f861f34eaf4e76fd3"
+  },
+  "build": {
+    "file": "earth-district-build.qmesh.gz",
+    "vertices": 136104,
+    "sha256": "2def8fd8c811322c4b0f2535e4b608faa8d98ca9ea1d0ae432816e534c448638"
+  },
+  "buildGroups": [
+    {
+      "f": 0.035624999552965164,
+      "lift": 2.299999952316284,
+      "span": 0.06499999761581421,
+      "first": 0,
+      "count": 7344
+    },
+    {
+      "f": 0.10687500238418579,
+      "lift": 2.299999952316284,
+      "span": 0.06499999761581421,
+      "first": 7344,
+      "count": 7344
+    },
+    {
+      "f": 0.17812499403953552,
+      "lift": 2.299999952316284,
+      "span": 0.06499999761581421,
+      "first": 14688,
+      "count": 7344
+    },
+    {
+      "f": 0.24937500059604645,
+      "lift": 2.299999952316284,
+      "span": 0.06499999761581421,
+      "first": 22032,
+      "count": 7344
+    },
+    {
+      "f": 0.2840000092983246,
+      "lift": 5.0,
+      "span": 0.10000000149011612,
+      "first": 29376,
+      "count": 11808
+    },
+    {
+      "f": 0.4099999964237213,
+      "lift": 5.0,
+      "span": 0.10000000149011612,
+      "first": 41184,
+      "count": 25776
+    },
+    {
+      "f": 0.5040000081062317,
+      "lift": 5.0,
+      "span": 0.10000000149011612,
+      "first": 66960,
+      "count": 31152
+    },
+    {
+      "f": 0.6299999952316284,
+      "lift": 5.0,
+      "span": 0.10000000149011612,
+      "first": 98112,
+      "count": 16824
+    },
+    {
+      "f": 0.7279999852180481,
+      "lift": 5.0,
+      "span": 0.10000000149011612,
+      "first": 114936,
+      "count": 19008
+    },
+    {
+      "f": 0.8650000095367432,
+      "lift": 5.0,
+      "span": 0.10000000149011612,
+      "first": 133944,
+      "count": 2160
+    }
+  ],
+  "sourceScale": 17.43000030517578,
+  "assemblyMs": 4480
+}

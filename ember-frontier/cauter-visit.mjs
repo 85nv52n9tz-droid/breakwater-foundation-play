@@ -1,11 +1,11 @@
 export const CAUTER_HEART='cauter-grid-heart';
 export const canVisitCauter=(site,visible)=>visible===true&&site?.id===CAUTER_HEART&&site.role==='heart'&&site.zone==='cauter';
 const demos={
- visit:{url:'../cauter-visit/?rev=salvage-1',label:'Cauter Grid Heart walkaround'},
+ visit:{url:'../cauter-visit/?rev=salvage-1&approved-ai-satin-1&ai-building-finish-1',label:'Cauter Grid Heart walkaround'},
  cockpit:{url:'../cauter-cockpit-test/?rev=orbit-resume-2-twin-bank-2-long-departure-1',label:'Cauter Grid Heart cockpit test'},
 };
 
-export function createCauterVisit({doc=document,actions,visit,cockpit,selected,visible,cleared=()=>false,cardOpen,fallbackFocus}){
+export function createCauterVisit({doc=document,actions,visit,cockpit,selected,cockpitSite=selected,visible,cleared=()=>false,cardOpen,fallbackFocus}){
  let session=null;
  let host=doc;
  // Foundation nests its map iframe above a separate dock. A modal inside that
@@ -13,21 +13,23 @@ export function createCauterVisit({doc=document,actions,visit,cockpit,selected,v
  try {host=doc.defaultView.parent.document;}catch{}
  const eligible=(site)=>canVisitCauter(site,!!site&&visible(site));
  const resolve=path=>new URL(path,doc.baseURI).href;
+ function updateCockpit(){cockpit.hidden=!eligible(cockpitSite());}
  function update(site){
   const available=eligible(site);
-  cockpit.hidden=!available;visit.hidden=!(available&&cleared(site));
-  actions.classList.toggle('cauter-demo-actions',available);
+  updateCockpit();visit.hidden=!(available&&cleared(site));
+  actions.classList.toggle('cauter-demo-actions',!visit.hidden);
  }
  function close(){
   if(!session)return false;
   const {dialog,frame,controller,button,style}=session;session=null;
   controller.abort();dialog.close();frame.remove();dialog.remove();style?.remove();
-  const returnTo=cardOpen()&&!button.hidden&&eligible(selected())?button:fallbackFocus;
+  const returnTo=!button.hidden&&(button===cockpit?eligible(cockpitSite()):cardOpen()&&eligible(selected()))?button:fallbackFocus;
   returnTo?.focus({preventScroll:true});
   return true;
  }
  function open(kind){
-  if(session||!Object.hasOwn(demos,kind)||!cardOpen()||!eligible(selected())||(kind==='visit'&&!cleared(selected())))return false;
+  if(session||!Object.hasOwn(demos,kind))return false;
+  if(kind==='cockpit'?!eligible(cockpitSite()):!cardOpen()||!eligible(selected())||!cleared(selected()))return false;
   const demo=demos[kind],button=kind==='visit'?visit:cockpit;
   const dialog=host.createElement('dialog'),frame=host.createElement('iframe'),back=host.createElement('button'),icon=host.createElement('img');
   const controller=new AbortController(),signal=controller.signal;
@@ -56,5 +58,5 @@ export function createCauterVisit({doc=document,actions,visit,cockpit,selected,v
  }
  visit.addEventListener('click',()=>open('visit'));
  cockpit.addEventListener('click',()=>open('cockpit'));
- return {open,close,update};
+ return {open,close,update,updateCockpit};
 }

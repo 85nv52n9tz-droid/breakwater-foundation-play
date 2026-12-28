@@ -1,0 +1,362 @@
+{
+  "gather01": {
+    "key": "gather01",
+    "name": "Mara Ellis",
+    "role": "Condenser mechanic",
+    "asset": "survivor-01",
+    "palette": {
+      "jacket": "#59766a",
+      "trouser": "#70695c",
+      "accessory": "#b39b68"
+    },
+    "line": "I kept these coastal condensers running. This yard survived the worst weather.",
+    "appearance": "Tied-back dark bun · weathered waterworks clothes",
+    "strideMetres": 0.6,
+    "height": 1.68
+  },
+  "relay01": {
+    "key": "relay01",
+    "name": "Elias Ward",
+    "role": "Beacon technician",
+    "asset": "survivor-02",
+    "palette": {
+      "jacket": "#636e85",
+      "trouser": "#494b4a",
+      "accessory": "#8c7b53"
+    },
+    "line": "I taped a receiver to the old beacon. Somehow, it still works.",
+    "appearance": "Short cropped hair/stubble · salvage harness",
+    "strideMetres": 0.6,
+    "height": 1.83
+  },
+  "gather02": {
+    "key": "gather02",
+    "name": "Nadia Vale",
+    "role": "Parts handler",
+    "asset": "survivor-03",
+    "palette": {
+      "jacket": "#8c7458",
+      "trouser": "#555e58",
+      "accessory": "#6b8685"
+    },
+    "line": "The couplings and panels are still by the switch. No one came back.",
+    "appearance": "Auburn bob · relay survey jacket",
+    "strideMetres": 0.6,
+    "height": 1.73
+  },
+  "relay02": {
+    "key": "relay02",
+    "name": "Owen Beck",
+    "role": "Relay electrician",
+    "asset": "survivor-04",
+    "palette": {
+      "jacket": "#546d78",
+      "trouser": "#665e50",
+      "accessory": "#97866b"
+    },
+    "line": "The rectifier still blinks with the foundry. I thought someone was alive.",
+    "appearance": "Gray-cropped hair/stubble · older engineer harness",
+    "strideMetres": 0.6,
+    "height": 1.78
+  },
+  "gather03": {
+    "key": "gather03",
+    "name": "Ruth Mercer",
+    "role": "Salvage worker",
+    "asset": "survivor-05",
+    "palette": {
+      "jacket": "#877d65",
+      "trouser": "#5a6561",
+      "accessory": "#7d684c"
+    },
+    "line": "We dragged broken equipment here. There is more than I could carry.",
+    "appearance": "Short dark curls · field utility scarf",
+    "strideMetres": 0.6,
+    "height": 1.67
+  },
+  "relay03": {
+    "key": "relay03",
+    "name": "Jonah Pike",
+    "role": "Survey technician",
+    "asset": "survivor-06",
+    "palette": {
+      "jacket": "#758069",
+      "trouser": "#61584b",
+      "accessory": "#839193"
+    },
+    "line": "Our last survey log is trapped in that relay with the flickering lamp.",
+    "appearance": "Cloth cap/stubble · courier scarf",
+    "strideMetres": 0.6,
+    "height": 1.8
+  },
+  "gather04": {
+    "key": "gather04",
+    "name": "Iris Holt",
+    "role": "Coolant fitter",
+    "asset": "survivor-03",
+    "palette": {
+      "jacket": "#647f79",
+      "trouser": "#67695b",
+      "accessory": "#ac8c63"
+    },
+    "line": "The road collapsed, but the cooling tanks beneath the pass looked intact.",
+    "appearance": "Auburn bob · relay survey jacket",
+    "strideMetres": 0.6,
+    "height": 1.73
+  },
+  "relay04": {
+    "key": "relay04",
+    "name": "Amir Finch",
+    "role": "Waystation keeper",
+    "asset": "survivor-04",
+    "palette": {
+      "jacket": "#9a8063",
+      "trouser": "#4d625c",
+      "accessory": "#777e85"
+    },
+    "line": "We guided people through the safe passes. The receiver still turns.",
+    "appearance": "Gray-cropped hair/stubble · older engineer harness",
+    "strideMetres": 0.6,
+    "height": 1.78
+  },
+  "gather05": {
+    "key": "gather05",
+    "name": "June Bell",
+    "role": "Cell rack attendant",
+    "asset": "survivor-05",
+    "palette": {
+      "jacket": "#7a786a",
+      "trouser": "#55535a",
+      "accessory": "#a28b52"
+    },
+    "line": "We sheltered by the kiln. The cell racks are behind its service wall.",
+    "appearance": "Short dark curls · field utility scarf",
+    "strideMetres": 0.6,
+    "height": 1.67
+  },
+  "relay05": {
+    "key": "relay05",
+    "name": "Dane Moss",
+    "role": "Signal mast keeper",
+    "asset": "survivor-06",
+    "palette": {
+      "jacket": "#647589",
+      "trouser": "#6e6556",
+      "accessory": "#8c7164"
+    },
+    "line": "When the kiln fires stopped, this little blue light was still on.",
+    "appearance": "Cloth cap/stubble · courier scarf",
+    "strideMetres": 0.6,
+    "height": 1.8
+  },
+  "gather06": {
+    "key": "gather06",
+    "name": "Sana Price",
+    "role": "Separator mechanic",
+    "asset": "survivor-01",
+    "palette": {
+      "jacket": "#708580",
+      "trouser": "#595d51",
+      "accessory": "#80765a"
+    },
+    "line": "I cleared these water separators until the floods stopped everything.",
+    "appearance": "Tied-back dark bun · weathered waterworks clothes",
+    "strideMetres": 0.6,
+    "height": 1.68
+  },
+  "relay06": {
+    "key": "relay06",
+    "name": "Caleb North",
+    "role": "Freight radio operator",
+    "asset": "survivor-02",
+    "palette": {
+      "jacket": "#88765e",
+      "trouser": "#53656c",
+      "accessory": "#8d9275"
+    },
+    "line": "The freight yard went under. We put its receiver high on the shelter.",
+    "appearance": "Short cropped hair/stubble · salvage harness",
+    "strideMetres": 0.6,
+    "height": 1.83
+  },
+  "gather07": {
+    "key": "gather07",
+    "name": "Leah Rowan",
+    "role": "Storage steward",
+    "asset": "survivor-05",
+    "palette": {
+      "jacket": "#6d7860",
+      "trouser": "#746854",
+      "accessory": "#7f9690"
+    },
+    "line": "We hid the cells on these terraces when the transport stopped coming.",
+    "appearance": "Short dark curls · field utility scarf",
+    "strideMetres": 0.6,
+    "height": 1.67
+  },
+  "relay07": {
+    "key": "relay07",
+    "name": "Hector Reed",
+    "role": "Service technician",
+    "asset": "survivor-06",
+    "palette": {
+      "jacket": "#606e68",
+      "trouser": "#625a4f",
+      "accessory": "#a58b6b"
+    },
+    "line": "The relay kept sending maintenance notices after we left. Nobody could stop it.",
+    "appearance": "Cloth cap/stubble · courier scarf",
+    "strideMetres": 0.6,
+    "height": 1.8
+  },
+  "gather08": {
+    "key": "gather08",
+    "name": "Anika Frost",
+    "role": "Fabricator",
+    "asset": "survivor-01",
+    "palette": {
+      "jacket": "#846b5d",
+      "trouser": "#5f676c",
+      "accessory": "#9c8a68"
+    },
+    "line": "I made parts here. We left them when the far works shut itself down.",
+    "appearance": "Tied-back dark bun · weathered waterworks clothes",
+    "strideMetres": 0.6,
+    "height": 1.68
+  },
+  "relay08": {
+    "key": "relay08",
+    "name": "Miles Grey",
+    "role": "Archive technician",
+    "asset": "survivor-02",
+    "palette": {
+      "jacket": "#5d7588",
+      "trouser": "#716758",
+      "accessory": "#7d8a70"
+    },
+    "line": "The last fabrication logs are in that receiver. I hope they are readable.",
+    "appearance": "Short cropped hair/stubble · salvage harness",
+    "strideMetres": 0.6,
+    "height": 1.83
+  },
+  "gather09": {
+    "key": "gather09",
+    "name": "Ada Keene",
+    "role": "Refuge supplies handler",
+    "asset": "survivor-03",
+    "palette": {
+      "jacket": "#766d83",
+      "trouser": "#61685b",
+      "accessory": "#ab9065"
+    },
+    "line": "We carried whatever we could into the refuge. Its supply shelter still stands.",
+    "appearance": "Auburn bob · relay survey jacket",
+    "strideMetres": 0.6,
+    "height": 1.73
+  },
+  "relay09": {
+    "key": "relay09",
+    "name": "Mikael Shaw",
+    "role": "Runoff radio operator",
+    "asset": "survivor-04",
+    "palette": {
+      "jacket": "#6b7b73",
+      "trouser": "#71624e",
+      "accessory": "#8b8b8c"
+    },
+    "line": "This was our last call home. The receiver points to the western terraces.",
+    "appearance": "Gray-cropped hair/stubble · older engineer harness",
+    "strideMetres": 0.6,
+    "height": 1.78
+  },
+  "gather10": {
+    "key": "gather10",
+    "name": "Nell Voss",
+    "role": "Crane yard worker",
+    "asset": "survivor-01",
+    "palette": {
+      "jacket": "#6d818e",
+      "trouser": "#6b6650",
+      "accessory": "#a49470"
+    },
+    "line": "We loaded supplies at this crane yard before the network took over.",
+    "appearance": "Tied-back dark bun · weathered waterworks clothes",
+    "strideMetres": 0.6,
+    "height": 1.68
+  },
+  "relay10": {
+    "key": "relay10",
+    "name": "Samir Dale",
+    "role": "Receiver technician",
+    "asset": "survivor-02",
+    "palette": {
+      "jacket": "#747d63",
+      "trouser": "#5b676b",
+      "accessory": "#a48a5c"
+    },
+    "line": "We left a receiver between these pillars. You came farther than we did.",
+    "appearance": "Short cropped hair/stubble · salvage harness",
+    "strideMetres": 0.6,
+    "height": 1.83
+  },
+  "original-salvage": {
+    "key": "original-salvage",
+    "name": "Tess Cairn",
+    "role": "Harbour salvage sorter",
+    "asset": "survivor-03",
+    "palette": {
+      "jacket": "#708080",
+      "trouser": "#745e51",
+      "accessory": "#ac9c6c"
+    },
+    "line": "I sorted harbour scrap. We left the last boxes near the conveyor shelter.",
+    "appearance": "Auburn bob · relay survey jacket",
+    "strideMetres": 0.6,
+    "height": 1.73
+  },
+  "original-relay": {
+    "key": "original-relay",
+    "name": "Lewis Ash",
+    "role": "Tower signal keeper",
+    "asset": "survivor-04",
+    "palette": {
+      "jacket": "#887d69",
+      "trouser": "#525e6b",
+      "accessory": "#7e8f83"
+    },
+    "line": "I kept calling from that tower. I never thought anyone would answer.",
+    "appearance": "Gray-cropped hair/stubble · older engineer harness",
+    "strideMetres": 0.6,
+    "height": 1.78
+  },
+  "original-recovery": {
+    "key": "original-recovery",
+    "name": "Mae Calder",
+    "role": "Recovery vault custodian",
+    "asset": "survivor-05",
+    "palette": {
+      "jacket": "#657787",
+      "trouser": "#6c655c",
+      "accessory": "#8e815f"
+    },
+    "line": "We stored the emergency gear in the vault. I hope the gantry held.",
+    "appearance": "Short dark curls · field utility scarf",
+    "strideMetres": 0.6,
+    "height": 1.67
+  },
+  "original-research": {
+    "key": "original-research",
+    "name": "Theo Lin",
+    "role": "Field laboratory assistant",
+    "asset": "survivor-06",
+    "palette": {
+      "jacket": "#89806c",
+      "trouser": "#5d6d64",
+      "accessory": "#6b8190"
+    },
+    "line": "I just worked in the lab. Our last samples are in the annex.",
+    "appearance": "Cloth cap/stubble · courier scarf",
+    "strideMetres": 0.6,
+    "height": 1.8
+  }
+}

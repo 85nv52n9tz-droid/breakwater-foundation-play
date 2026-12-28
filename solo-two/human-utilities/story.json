@@ -1,0 +1,282 @@
+{
+  "cauter": {
+    "outbound": "Tracing the signal near Cauter Arc Reactor.",
+    "scouting": "Hello? I was a condenser worker before the power failed. That red light in the hills has never stopped.",
+    "departing": "Signal recorded at Cauter Arc Reactor. Returning to the district.",
+    "building": "That's the Cauter reactor. Two smaller installations are keeping it alive.",
+    "revealed": "That's the Cauter reactor. Two smaller installations are keeping it alive.",
+    "returned": "I'm back. We've marked the reactor and both support sites. We finally know what has been keeping the lights off."
+  },
+  "umbrafold": {
+    "outbound": "Tracing the signal near Umbrafold Signal Loom.",
+    "scouting": "Someone out there? The old signal line keeps repeating the same noise. I can't get through from here.",
+    "departing": "Signal recorded at Umbrafold Signal Loom. Returning to the district.",
+    "building": "Umbrafold. Those three black arms are bound into the same moving signal structure.",
+    "revealed": "Umbrafold. Those three black arms are bound into the same moving signal structure.",
+    "returned": "The signal is mapped now. The two support sites are visible too. We can trace the network rather than search blindly."
+  },
+  "rivet-ward": {
+    "outbound": "Tracing the signal near Rivet Ward.",
+    "scouting": "I used to work on the rail switch. The foundry's turning again, but nobody here has fed it in years.",
+    "departing": "Signal recorded at Rivet Ward. Returning to the district.",
+    "building": "Rivet Ward is an entire pressure ring, with machinery working around its central wheel.",
+    "revealed": "Rivet Ward is an entire pressure ring, with machinery working around its central wheel.",
+    "returned": "The foundry is on our map. Its pressure lines explain why the old tracks kept losing power."
+  },
+  "charred-watch": {
+    "outbound": "Tracing the signal near Charred Watch.",
+    "scouting": "The pump station is still breathing. I hear the towers change pitch every time the lights in the valley go out.",
+    "departing": "Signal recorded at Charred Watch. Returning to the district.",
+    "building": "Charred Watch has two connected pumping spires, fed by the same pressure hall.",
+    "revealed": "Charred Watch has two connected pumping spires, fed by the same pressure hall.",
+    "returned": "We found the Twin Arc Pumpworks. The old pumps are not abandoned after all; the network is still using them."
+  },
+  "flint-shards": {
+    "outbound": "Tracing the signal near Flint Shards.",
+    "scouting": "We used to store the hard parts in the vault. Now there's a red glow where the doors should be.",
+    "departing": "Signal recorded at Flint Shards. Returning to the district.",
+    "building": "Flint Shards is one long induction vault, with connected galleries and three rear stacks.",
+    "revealed": "Flint Shards is one long induction vault, with connected galleries and three rear stacks.",
+    "returned": "The vault is marked. Its machinery connects the old stores to the wider network."
+  },
+  "ferroclast": {
+    "outbound": "Tracing the signal near Ferroclast Deep Forge.",
+    "scouting": "There used to be a shift whistle down in the forge. Now it's only the machinery, day and night.",
+    "departing": "Signal recorded at Ferroclast Deep Forge. Returning to the district.",
+    "building": "Ferroclast is still working beneath its heavy armored shell. The forge is larger than the earlier sites.",
+    "revealed": "Ferroclast is still working beneath its heavy armored shell. The forge is larger than the earlier sites.",
+    "returned": "The deep forge is on the chart. It explains the abandoned supply tracks running into this region."
+  },
+  "blackstone": {
+    "outbound": "Tracing the signal near Blackstone Reclamation Mill.",
+    "scouting": "We kept losing the carts near the mill. I thought the old yard was empty until the lights came back.",
+    "departing": "Signal recorded at Blackstone Reclamation Mill. Returning to the district.",
+    "building": "Blackstone has reclaimed the remains of the mill as a single industrial complex.",
+    "revealed": "Blackstone has reclaimed the remains of the mill as a single industrial complex.",
+    "returned": "We've found where the old reclamation lines converge. The next route can be planned from the map."
+  },
+  "ironspan": {
+    "outbound": "Tracing the signal near Ironspan Nexus.",
+    "scouting": "The bridges still carry the machine current, even after the road collapsed.",
+    "departing": "Signal recorded near Ironspan Nexus. Returning to the district.",
+    "building": "Ironspan Nexus reveals a suspended signal cage spanning two industrial bridges.",
+    "revealed": "Ironspan Nexus and its support sites are visible.",
+    "returned": "Ironspan Nexus is marked. We can plan the next route from the map."
+  },
+  "vermilion": {
+    "outbound": "Tracing the signal near Vermilion Confluence.",
+    "scouting": "The cooling towers have been humming since the last convoy disappeared.",
+    "departing": "Signal recorded near Vermilion Confluence. Returning to the district.",
+    "building": "Vermilion Confluence reveals twin louvered towers above a red coolant trench.",
+    "revealed": "Vermilion Confluence and its support sites are visible.",
+    "returned": "Vermilion Confluence is marked. We can plan the next route from the map."
+  },
+  "black-crown": {
+    "outbound": "Tracing the signal near Black Crown Nexus.",
+    "scouting": "If anyone hears this, the big complex beyond the ridge is still awake. We haven't been that far in months.",
+    "departing": "Signal recorded at Black Crown Nexus. Returning to the district.",
+    "building": "Black Crown dominates the horizon. Its huge interconnected structures are the culmination of the network we've been tracing.",
+    "revealed": "Black Crown dominates the horizon. Its huge interconnected structures are the culmination of the network we've been tracing.",
+    "returned": "Black Crown is charted. We have a clearer picture of how the abandoned settlements were connected, but the journey isn't over."
+  },
+  "gather01": {
+    "outbound": "Tracing the signal near Breakwater Condenser Yard.",
+    "scouting": "I used to keep the coastal condensers running. There's one yard still sheltered from the weather.",
+    "departing": "Signal recorded at Breakwater Condenser Yard. Returning to the district.",
+    "building": "The old condenser yard is intact. The cooling equipment and collection tanks are visible.",
+    "revealed": "The old condenser yard is intact. The cooling equipment and collection tanks are visible.",
+    "returned": "Condenser Yard marked. This could help us understand how people kept the first shelters supplied."
+  },
+  "relay01": {
+    "outbound": "Tracing the signal near Siltstep Recovery Beacon.",
+    "scouting": "I taped a spare receiver to the old beacon. If you're hearing me, it hasn't quite given up.",
+    "departing": "Signal recorded at Siltstep Recovery Beacon. Returning to the district.",
+    "building": "Siltstep's recovery beacon is visible. The antenna still stands above the abandoned shelter.",
+    "revealed": "Siltstep's recovery beacon is visible. The antenna still stands above the abandoned shelter.",
+    "returned": "We've located the beacon and logged its faint signal. This may lead us farther along the coast."
+  },
+  "gather02": {
+    "outbound": "Tracing the signal near Hollow Parts Switchyard.",
+    "scouting": "I left spare couplings and panels beside the old switch. Nobody came back to collect them.",
+    "departing": "Signal recorded at Hollow Parts Switchyard. Returning to the district.",
+    "building": "The rails lead to a parts switchyard, with sheltered equipment and storage.",
+    "revealed": "The rails lead to a parts switchyard, with sheltered equipment and storage.",
+    "returned": "Hollow Switchyard marked. We can see the route that once supplied the foundry."
+  },
+  "relay02": {
+    "outbound": "Tracing the signal near Quartz Switch Relay.",
+    "scouting": "The old rectifier keeps blinking at the same time as the foundry. I thought it meant somebody was alive.",
+    "departing": "Signal recorded at Quartz Switch Relay. Returning to the district.",
+    "building": "Quartz Switch is a surviving transmission point beside the old tracks.",
+    "revealed": "Quartz Switch is a surviving transmission point beside the old tracks.",
+    "returned": "The Quartz signal is marked. It connects the first recovery beacon to the industrial region."
+  },
+  "gather03": {
+    "outbound": "Tracing the signal near West Static Salvage Yard.",
+    "scouting": "We gathered broken equipment here when the stations shut down. There's more left than I could carry.",
+    "departing": "Signal recorded at West Static Salvage Yard. Returning to the district.",
+    "building": "West Static still has its salvaged equipment and sorting fixtures.",
+    "revealed": "West Static still has its salvaged equipment and sorting fixtures.",
+    "returned": "The salvage yard is mapped. These remnants might explain how the pump stations were supplied."
+  },
+  "relay03": {
+    "outbound": "Tracing the signal near West Static Survey Relay.",
+    "scouting": "Our last survey log got trapped in that relay. It's the one with the intermittent lamp.",
+    "departing": "Signal recorded at West Static Survey Relay. Returning to the district.",
+    "building": "West Static's survey relay remains above the old exchange equipment.",
+    "revealed": "West Static's survey relay remains above the old exchange equipment.",
+    "returned": "We know where the relay is now. Its signal leads toward the twin pumpworks."
+  },
+  "gather04": {
+    "outbound": "Tracing the signal near Scree Coolant Exchange.",
+    "scouting": "There was a cooling shelter under the rocky pass. The road collapsed, but the tanks looked intact.",
+    "departing": "Signal recorded at Scree Coolant Exchange. Returning to the district.",
+    "building": "The Scree exchange is seated beneath the rock slope, with cooling machinery sheltered on the pad.",
+    "revealed": "The Scree exchange is seated beneath the rock slope, with cooling machinery sheltered on the pad.",
+    "returned": "The pass-side coolant exchange is located. The old service road continues beyond it."
+  },
+  "relay04": {
+    "outbound": "Tracing the signal near Scree Waystation Relay.",
+    "scouting": "The waystation used to help people find the safe passes. Its receiver can still turn.",
+    "departing": "Signal recorded at Scree Waystation Relay. Returning to the district.",
+    "building": "The relay shelter and antenna remain on the rocky route.",
+    "revealed": "The relay shelter and antenna remain on the rocky route.",
+    "returned": "The waystation is marked. We now have another reference point beyond the pumping region."
+  },
+  "gather05": {
+    "outbound": "Tracing the signal near Kiln Verge Cell Banks.",
+    "scouting": "We sheltered beside the old kiln for a while. The cell racks were behind its service wall.",
+    "departing": "Signal recorded at Kiln Verge Cell Banks. Returning to the district.",
+    "building": "The Kiln Verge cell banks are still assembled around the old service equipment.",
+    "revealed": "The Kiln Verge cell banks are still assembled around the old service equipment.",
+    "returned": "Cell banks located. The surrounding machinery tells us where the old kiln drew its power."
+  },
+  "relay05": {
+    "outbound": "Tracing the signal near Kiln Verge Signal Mast.",
+    "scouting": "The mast stood beside the kiln. When the fires stopped, a little blue lamp stayed on.",
+    "departing": "Signal recorded at Kiln Verge Signal Mast. Returning to the district.",
+    "building": "Kiln Verge's signal mast is still upright and its receiver is visible.",
+    "revealed": "Kiln Verge's signal mast is still upright and its receiver is visible.",
+    "returned": "The signal mast is marked. Its line runs toward the heavier industrial sites."
+  },
+  "gather06": {
+    "outbound": "Tracing the signal near Cinder Separator Works.",
+    "scouting": "I used to clear the water separators near the freight channel. Everything stopped when the floods came.",
+    "departing": "Signal recorded at Cinder Separator Works. Returning to the district.",
+    "building": "The separator works has recognizable pipes, recovery tanks and old filtration equipment.",
+    "revealed": "The separator works has recognizable pipes, recovery tanks and old filtration equipment.",
+    "returned": "The Cinder works is charted. It gives us another clue to how the freight district survived."
+  },
+  "relay06": {
+    "outbound": "Tracing the signal near Sunken Freight Relay.",
+    "scouting": "The freight yard went under, but we put the receiver on the high part of the shelter.",
+    "departing": "Signal recorded at Sunken Freight Relay. Returning to the district.",
+    "building": "The surviving freight relay stands above the old flood-level infrastructure.",
+    "revealed": "The surviving freight relay stands above the old flood-level infrastructure.",
+    "returned": "The freight relay is marked. We can follow the surviving signals through the valley."
+  },
+  "gather07": {
+    "outbound": "Tracing the signal near Terrace Cell Store.",
+    "scouting": "We hid the cells on the terraces when transport stopped. Some of the old storage frames may still be there.",
+    "departing": "Signal recorded at Terrace Cell Store. Returning to the district.",
+    "building": "The terrace store has intact cell storage and service structures.",
+    "revealed": "The terrace store has intact cell storage and service structures.",
+    "returned": "Terrace Cell Store marked. We can see where the old supply network crossed the slopes."
+  },
+  "relay07": {
+    "outbound": "Tracing the signal near Ossuary Service Relay.",
+    "scouting": "The service relay kept sending maintenance notices after everyone left. Nobody here knew how to stop them.",
+    "departing": "Signal recorded at Ossuary Service Relay. Returning to the district.",
+    "building": "Ossuary's service relay has a surviving archive shelter and signal mechanism.",
+    "revealed": "Ossuary's service relay has a surviving archive shelter and signal mechanism.",
+    "returned": "The relay is marked. It's another part of the recorded maintenance network, not a new mystery."
+  },
+  "gather08": {
+    "outbound": "Tracing the signal near Black Flint Alloy Works.",
+    "scouting": "I was the fabricator here. We abandoned the parts when the far end of the works shut itself down.",
+    "departing": "Signal recorded at Black Flint Alloy Works. Returning to the district.",
+    "building": "Black Flint still has its fabrication benches, alloy handling machinery and shelter.",
+    "revealed": "Black Flint still has its fabrication benches, alloy handling machinery and shelter.",
+    "returned": "The alloy works is charted. Its remaining structures are a clue to the larger foundries farther away."
+  },
+  "relay08": {
+    "outbound": "Tracing the signal near Black Flint Archive Relay.",
+    "scouting": "The last fabrication logs were stored in the archive receiver. I don't know whether anything is readable.",
+    "departing": "Signal recorded at Black Flint Archive Relay. Returning to the district.",
+    "building": "Black Flint's archive relay stands beside the industrial remnants.",
+    "revealed": "Black Flint's archive relay stands beside the industrial remnants.",
+    "returned": "We've marked the archive receiver. It links the fabrication region to the older survey records."
+  },
+  "gather09": {
+    "outbound": "Tracing the signal near Refuge Archive Stores.",
+    "scouting": "We gathered whatever we could carry into the old refuge. The supply shelter should still be standing.",
+    "departing": "Signal recorded at Refuge Archive Stores. Returning to the district.",
+    "building": "The Refuge stores are visible with recovered supplies and sheltered storage.",
+    "revealed": "The Refuge stores are visible with recovered supplies and sheltered storage.",
+    "returned": "The refuge is located. Another sign that people had been trying to keep this area alive."
+  },
+  "relay09": {
+    "outbound": "Tracing the signal near Morrow Runoff Relay.",
+    "scouting": "The runoff station was our last way to call home. The old receiver points toward the western terraces.",
+    "departing": "Signal recorded at Morrow Runoff Relay. Returning to the district.",
+    "building": "The Morrow Runoff relay is a recognizable communication point alongside recovery infrastructure.",
+    "revealed": "The Morrow Runoff relay is a recognizable communication point alongside recovery infrastructure.",
+    "returned": "Runoff relay mapped. Its location connects the western signals we have been following."
+  },
+  "gather10": {
+    "outbound": "Tracing the signal near Deep Keel Crane Yard.",
+    "scouting": "There's a crane yard at the end of the old route. We loaded supplies there before the network took over.",
+    "departing": "Signal recorded at Deep Keel Crane Yard. Returning to the district.",
+    "building": "Deep Keel remains a substantial logistics yard, with a crane and protected stores.",
+    "revealed": "Deep Keel remains a substantial logistics yard, with a crane and protected stores.",
+    "returned": "Deep Keel is charted. The old supply routes lead toward the major complex beyond the terraces."
+  },
+  "relay10": {
+    "outbound": "Tracing the signal near Reliquary Pillars Relay.",
+    "scouting": "We left a receiver between the pillars. If the signal still reaches you, you've come farther than any of us did.",
+    "departing": "Signal recorded at Reliquary Pillars Relay. Returning to the district.",
+    "building": "The Reliquary relay is visible between the structures, a major surviving communications point.",
+    "revealed": "The Reliquary relay is visible between the structures, a major surviving communications point.",
+    "returned": "The Reliquary signal is recorded. The scattered paths we've found now form a clearer picture of this lost region."
+  },
+  "original-salvage": {
+    "outbound": "Tracing the signal near Harbour Salvage Yard.",
+    "scouting": "I used to sort the scrap at the harbour. There's a little shelter near the conveyor where we left the last boxes.",
+    "departing": "Signal recorded at Harbour Salvage Yard. Returning to the district.",
+    "building": "The Harbour salvage sorting shelter and conveyor are still standing.",
+    "revealed": "The Harbour salvage sorting shelter and conveyor are still standing.",
+    "returned": "Harbour Salvage Yard marked. The equipment looks like it was built to be used again."
+  },
+  "original-relay": {
+    "outbound": "Tracing the signal near Wayfarer Signal Mast.",
+    "scouting": "I kept calling from the lattice tower. I never thought anyone would answer.",
+    "departing": "Signal recorded at Wayfarer Signal Mast. Returning to the district.",
+    "building": "The Wayfarer mast and rotating receiver are visible above its small shelter.",
+    "revealed": "The Wayfarer mast and rotating receiver are visible above its small shelter.",
+    "returned": "We've found the Wayfarer mast. Another surviving human signal is on the map."
+  },
+  "original-recovery": {
+    "outbound": "Tracing the signal near Haven Recovery Vault.",
+    "scouting": "The vault is where we left the emergency gear. I hope the old gantry hasn't collapsed.",
+    "departing": "Signal recorded at Haven Recovery Vault. Returning to the district.",
+    "building": "Haven's recovery vault and small service gantry remain intact.",
+    "revealed": "Haven's recovery vault and small service gantry remain intact.",
+    "returned": "Haven is marked. We know where the abandoned recovery equipment was stored."
+  },
+  "original-research": {
+    "outbound": "Tracing the signal near Morrow Field Laboratory.",
+    "scouting": "I wasn't a soldier. I just worked in the lab. The last samples are still in the field annex, if it survived.",
+    "departing": "Signal recorded at Morrow Field Laboratory. Returning to the district.",
+    "building": "The modular Morrow Field Laboratory and specimen annex are visible.",
+    "revealed": "The modular Morrow Field Laboratory and specimen annex are visible.",
+    "returned": "Morrow's laboratory is located. We can follow the surviving research facilities rather than guess where they went."
+  },
+  "crown": {
+    "outbound": "Following the strongest signal toward Black Crown Nexus.",
+    "scouting": "This was the last place the old workers heard from. The lights are moving around the whole tower.",
+    "departing": "Black Crown signal recorded; returning to the district.",
+    "building": "The Black Crown rises around its segmented central signal core.",
+    "revealed": "Black Crown Nexus and its support sites are visible.",
+    "returned": "Black Crown is marked. We know where the northern signal converges."
+  }
+}

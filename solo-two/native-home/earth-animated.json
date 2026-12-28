@@ -1,0 +1,94 @@
+{
+  "groups": {
+    "earth-static": {
+      "vertices": 179535,
+      "packed": true,
+      "height": 0.5985000133514404,
+      "source": "Breakwater Earth HQ approved native reconstruction (editable Blender), grouped without redesign",
+      "sha256": "0c6a188a93d9d3dde572225fb5ad210e5ab733c51df69bc3a673f5db83f9887e",
+      "objects": 1339
+    },
+    "earth-globe": {
+      "vertices": 42618,
+      "packed": true,
+      "height": 0.581000030040741,
+      "source": "Breakwater Earth HQ approved native reconstruction (editable Blender), grouped without redesign",
+      "sha256": "ed6ec502e9ad119c614be90659b1d9d8b4fda481a22b66ab4f00c26795e252a8",
+      "objects": 1
+    },
+    "earth-left": {
+      "vertices": 5340,
+      "packed": true,
+      "height": 0.18900001049041748,
+      "source": "Breakwater Earth HQ approved native reconstruction (editable Blender), grouped without redesign",
+      "sha256": "4082c74452a15335a0f4a3919e635306e81abfa4011207eedea179472fa95cb9",
+      "objects": 27
+    },
+    "earth-right": {
+      "vertices": 5334,
+      "packed": true,
+      "height": 0.18900001049041748,
+      "source": "Breakwater Earth HQ approved native reconstruction (editable Blender), grouped without redesign",
+      "sha256": "a714106c9b1dfe1c18caf3cbfa4d996b9c2f0fee55a9b991f1eb379767cff547",
+      "objects": 27
+    },
+    "earth-seam": {
+      "vertices": 48,
+      "packed": true,
+      "height": 0.18550001084804535,
+      "source": "Breakwater Earth HQ approved native reconstruction (editable Blender), grouped without redesign",
+      "sha256": "939b72de527b58cfe375bdf76e3c29795e6108d6de7b277ca7a1a27d849559a9",
+      "objects": 2
+    },
+    "earth-district": {
+      "vertices": 136104,
+      "packed": true,
+      "height": 0.3737882971763611,
+      "source": "Exact approved Breakwater district procedural triangle export index 19, normalized to Earth HQ original source scale",
+      "sha256": "27d9506e62ba32efe893e73c46479dad97eeb45f2cb6033292484ba1e6cf64f4",
+      "authoredTriangles": 45368,
+      "sourceRawSHA256": "9de8d5b783b2beb8e6127eeabb4a972e56416f45371a3a89ae26b7378e30cbf5",
+      "originalBounds": [
+        [
+          -13.491000175476074,
+          -0.46000000834465027,
+          -10.991000175476074
+        ],
+        [
+          13.491000175476074,
+          6.515130043029785,
+          10.991000175476074
+        ]
+      ],
+      "normalizedBounds": [
+        [
+          -0.7740103006362915,
+          -0.026391278952360153,
+          -0.6449225544929504
+        ],
+        [
+          0.7740103006362915,
+          0.3737882971763611,
+          0.6162363886833191
+        ]
+      ]
+    }
+  },
+  "globePivot": [
+    0.0,
+    0.41642278319284465,
+    -0.01434308638111517
+  ],
+  "doorShift": [
+    0.1606425674684899,
+    0,
+    -0.024096385120273484
+  ],
+  "sourceDoorMouth": [
+    0,
+    0.12210265065236138,
+    0.21744118953770597
+  ],
+  "rampEndZ": 0.4999999912456748,
+  "sourceProvenance": "Earlier approved native reconstruction, not claimed original production editable mesh"
+}
