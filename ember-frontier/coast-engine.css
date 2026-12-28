@@ -1,0 +1,9 @@
+html.coast-engine,html.coast-engine body,html.coast-engine main{background:transparent!important}
+.coast-engine canvas{visibility:hidden!important}
+.coast-engine #empPanel,.coast-engine #map-launch-timers,.coast-engine #fleet-console:not(:has(#fleet-drawer:not([hidden]))),.coast-engine #map-alert-stack,.coast-engine #home,.coast-engine #fit,.coast-engine #daily-shortcut,.coast-engine #ashglass-toggle,.coast-engine #cauter-cockpit-button,.coast-engine #cauter-visit-button,.coast-engine #scout-replay{display:none!important}
+.coast-engine #details[data-pin-hidden]::before,.coast-engine #details[data-pin-hidden]::after{display:none!important}
+.coast-engine #details:not([hidden]){position:fixed!important;z-index:25!important;max-width:calc(100vw - 16px)!important}
+.coast-engine .legend,.coast-engine #tools{display:none!important}
+.coast-engine #map-dock{background:transparent!important;box-shadow:none!important;border:0!important;pointer-events:none!important}
+.coast-engine #details{pointer-events:auto!important}
+.coast-engine #details:not([hidden]){margin:0!important}
