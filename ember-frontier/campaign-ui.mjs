@@ -4,7 +4,7 @@ import {createRivetBriefing,rivetReviewEnabled,shouldBriefRecon,reconFilm,markRe
 import {claimPrivateRepairSupplies} from './private-repair-supplies.mjs?v=2';
 import {createGridSurges,RETALIATION_CHARGE_MS,surgeFlightMs} from './grid-surge.mjs?rev=14-virus-authoritative-heart-timeline-1';
 import {WAVE_MS,waveReached,drawBlackoutPulse} from './blackout-pulse.mjs?rev=38';
-import {createProgression,gatherQuote} from './progression.mjs?research-facility-1&virus-ready-1&rev=virus-gameplay-1-save-safety-1-daily-1&offline-hq-2&roadmap-v19&overnight-fleet-entitlements-review-1&alliance-world-v2&daytime-batch-v20&review-v21';
+import {createProgression,gatherQuote} from './progression.mjs?research-facility-1&virus-ready-1&rev=virus-gameplay-1-save-safety-1-daily-1&offline-hq-2&roadmap-v19&overnight-fleet-entitlements-review-1&alliance-world-v2&daytime-batch-v20&review-v21&release-hotfix-2';
 import {nextWesternObjective,OSSUARY,fallowPreparationComplete} from './frontier-chapter.mjs?rev=hq10-1-runoff-fragments-1&daytime-batch-v20';
 import {PASS_MS} from './ship-combat.mjs';
 import {createBlackout} from './blackout.mjs?rev=21';

@@ -53,7 +53,11 @@ let scoutMenu=q('scouttarget');let rivetOpt=document.createElement('option');riv
 const liveOrder=q('live-order');
 if(liveOrder){
  liveOrder.onclick=()=>{const id=scoutStates[q('scouttarget').value]?.target?.id;try{window.parent.BreakwaterMapShell?.openSite(id)}catch{}};
- const updateOrder=()=>{const id=scoutStates[q('scouttarget').value]?.target?.id;try{liveOrder.disabled=!window.parent.BreakwaterMapShell?.hasSite(id)}catch{liveOrder.disabled=true}};
+ const updateOrder=()=>{const id=scoutStates[q('scouttarget').value]?.target?.id,caption=q('caption');let destination=null;try{destination=window.parent.BreakwaterMapShell?.getSite(id)}catch{}liveOrder.disabled=!destination;
+  const name=destination?.name;
+  if(name){liveOrder.title='Open live field controls for '+name;liveOrder.setAttribute('aria-label',liveOrder.title);caption.textContent='Visual scout is a trial · Live order: '+name}
+  else{liveOrder.title='No linked live site';liveOrder.setAttribute('aria-label','Live order unavailable');caption.textContent='Visual scout is a trial · No linked live site'}
+ };
  q('scouttarget').addEventListener('change',updateOrder);
  setInterval(updateOrder,500);
 }

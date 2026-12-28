@@ -641,7 +641,7 @@ export function createProgression(config,{storage=null,now=Date.now,random=Math.
   }
   if(action==='scout'&&virusEnabled&&d.type==='ai'){const g=garrison(districtId);if(g){const adapted=g.stale;V.rescout(g,state.hq);outcome={...outcome,adapted,actualGarrison:garrisonPreview(districtId,d.heartId)};}}
   if(action==='gather'){
-   const quote=economyEnabled?{...r.economyQuote,siegeGatherCredit:gatherQuote(d,targetId,r.bonus).siegeGatherCredit}:gatherQuote(d,targetId,r.bonus);
+   const quote=economyEnabled?{...(r.economyQuote??Econ.economyGather(d,targetId,r.bonus,state.economy.stations,state.hq,actionBonuses(r.shipId).totals)),siegeGatherCredit:gatherQuote(d,targetId,r.bonus).siegeGatherCredit}:gatherQuote(d,targetId,r.bonus);
    if(!mailEnabled)for(const [kind,amount] of Object.entries(quote.supplies))state.resources[kind]=(state.resources[kind]??0)+amount;
    let prismCores=0;
    if(!economyEnabled&&r.bonus?.coreChance&&state.corePaid[r.bonus.heartDistrict]!==r.bonus.until&&random()<r.bonus.coreChance){

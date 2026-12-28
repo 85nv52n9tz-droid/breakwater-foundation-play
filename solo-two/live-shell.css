@@ -2,6 +2,6 @@
 body.campaign-active #live-order{display:none}
 body:not(.campaign-active) #homecontrols{bottom:105px;max-width:calc(100vw - 20px)}
 body:not(.campaign-active) #homecontrols select{flex:1 1 105px}
-#caption{max-width:calc(100vw - 55px);font-size:10px}
+#caption{max-width:calc(100vw - 55px);font-size:10px;line-height:1.15;overflow-wrap:anywhere}
 body.campaign-active #campaign-panel{max-height:62dvh}
 @media(max-width:360px){body:not(.campaign-active) #homecontrols{bottom:101px}#campaign-panel h2{font-size:16px}}

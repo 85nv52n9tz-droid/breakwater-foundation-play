@@ -24,7 +24,7 @@ import {breakwaterSurgeEnvelope} from './grid-surge.mjs?rev=13';
 import {makeSurgeVisual} from './surge-visual.mjs?rev=gentle-wake-1';
 import {makeSurgeTimerList,showMapAlert} from './surge-timers.mjs?rev=launch-stack-1';
 const paintSurge=makeSurgeVisual();
-import {createCampaign} from './campaign-ui.mjs?ship-picker-1&virus-ready-1&research-facility-1&daily-1&rev=virus-gameplay-1-citadel-cycles-2&recon=terminal-briefings-1&offline-hq-2&roadmap-v19&overnight-fleet-entitlements-review-1&alliance-world-v2&daytime-batch-v20&release-v20&gameplay-review-v23';
+import {createCampaign} from './campaign-ui.mjs?ship-picker-1&virus-ready-1&research-facility-1&daily-1&rev=virus-gameplay-1-citadel-cycles-2&recon=terminal-briefings-1&offline-hq-2&roadmap-v19&overnight-fleet-entitlements-review-1&alliance-world-v2&daytime-batch-v20&release-v20&gameplay-review-v23&release-hotfix-2';
 import {createMarchSlots} from './march-slots.mjs';
 import {drawWorkEffect} from './work-effects.mjs?rev=player-pulse-1-contact-1';
 import {readyEquippedMarch} from './ready-march-selection.mjs?v=1';
@@ -1368,7 +1368,7 @@ Promise.all([j(prefix.buildings+'manifest.json?rev=foundry-native-realism-24-v1'
   chooseObjective({id:'scout-'+d.id,role:'beacon',zone:d.id,name:'Scout '+d.name,u:d.u,v:d.v,scout:true,flightPoint:[d.u,d.v],orbitLimit:0});
   return true;
  };
- window.FoundationFieldSites=()=>placements.map(p=>({id:p.id,zone:p.zone}));
+ window.FoundationFieldSites=()=>placements.map(p=>({id:p.id,zone:p.zone,name:p.name}));
  window.FoundationDockStatus=()=>{
   const s=campaign.status(),clock=performance.now(),wall=Date.now();
   return {objective:$('#emp-objective')?.textContent??'',hq:s.hq,resources:s.resources,shipModules:campaign.shipInventory?.()??[],empModules:campaign.empInventory?.()??[],
