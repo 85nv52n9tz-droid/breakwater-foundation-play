@@ -1,6 +1,6 @@
-import {MIN_X,MAX_X,MIN_Z,MAX_Z,coast,height} from './reach-geography.mjs';
+import {MIN_X,MAX_X,MIN_Z,MAX_Z,coast,height} from './reach-geography.mjs?v=compact21';
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),mix=(a,b,t)=>a+(b-a)*t,smooth=(a,b,n)=>{let t=clamp((n-a)/(b-a),0,1);return t*t*(3-2*t)};
-export const OUTER_PAD=5200;
+export const OUTER_PAD=3200;
 // Exact existing playable geography is untouched. Outside the boundary a broad
 // low-frequency landscape continues into a natural horizon and offshore shelf.
 export function horizonHeight(x,z){
@@ -15,7 +15,7 @@ export function clearanceAt(x,z,roofs=[]){
  return y;
 }
 export function cameraGeometry({x,z,d,a,aspect,flightY=null,previousTarget=null,previousLift=0,dt=1/60,roofs=[]}){
- const far=Math.max(2850,2500/aspect),pitch=mix(.68,1.36,smooth(20,far*.72,d)),horizontal=Math.cos(pitch)*d;
+ const far=Math.max(1240,960/aspect),pitch=mix(.68,1.36,smooth(20,far*.72,d)),horizontal=Math.cos(pitch)*d;
  const cx=x+Math.sin(a)*horizontal,cz=z+Math.cos(a)*horizontal;
  const base=Math.max(-1.2,horizonHeight(x,z))+mix(3.2,10,smooth(12,95,d));
  // While scouting, follow the ship's smooth authored altitude rather than the
