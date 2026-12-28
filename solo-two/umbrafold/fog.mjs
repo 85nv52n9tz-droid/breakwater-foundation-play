@@ -6,7 +6,7 @@ export function createScoutFog(home,target,secondTarget=null){
  let groundPoints=[],groundSite=null;let extraStates=[],extraMask=null,extraCtx=null,extraLast=-Infinity,extraSignature='';
  if(typeof document!=='undefined'){extraMask=document.createElement('canvas');extraMask.width=256;extraMask.height=440;extraCtx=extraMask.getContext('2d');extraCtx.fillStyle='#000';extraCtx.fillRect(0,0,256,440)}
  let extraTexture=extraMask?new T.CanvasTexture(extraMask):new T.Texture;extraTexture.colorSpace=T.NoColorSpace;extraTexture.flipY=false;
- const uniforms={fogUtilityMask:{value:extraTexture},fogUtilityEnabled:{value:0},fogCloud:{value:cloudTexture},fogTime:{value:0},fogHome:{value:new T.Vector2(home.x,home.z)},fogTrail:{value:new T.Vector2(home.x,home.z)},fogTarget:{value:new T.Vector2(target.x,target.z)},fogHasTrail:{value:0},fogTargetRadius:{value:0},fogTrail2:{value:new T.Vector2(home.x,home.z)},fogTarget2:{value:new T.Vector2(secondTarget?.x??target.x,secondTarget?.z??target.z)},fogHasTrail2:{value:0},fogTargetRadius2:{value:0}};
+ let atlas=false;const uniforms={fogAtlas:{value:0},fogUtilityMask:{value:extraTexture},fogUtilityEnabled:{value:0},fogCloud:{value:cloudTexture},fogTime:{value:0},fogHome:{value:new T.Vector2(home.x,home.z)},fogTrail:{value:new T.Vector2(home.x,home.z)},fogTarget:{value:new T.Vector2(target.x,target.z)},fogHasTrail:{value:0},fogTargetRadius:{value:0},fogTrail2:{value:new T.Vector2(home.x,home.z)},fogTarget2:{value:new T.Vector2(secondTarget?.x??target.x,secondTarget?.z??target.z)},fogHasTrail2:{value:0},fogTargetRadius2:{value:0}};
  function apply(mat){
  if(!mat||mat.userData.scoutFog)return;mat.userData.scoutFog=true;let prior=mat.onBeforeCompile;
  mat.onBeforeCompile=function(shader,renderer){prior.call(this,shader,renderer);Object.assign(shader.uniforms,uniforms);
@@ -19,7 +19,7 @@ export function createScoutFog(home,target,secondTarget=null){
  vScoutWorld=(modelMatrix*fogP).xz;`);
  shader.fragmentShader=`varying vec2 vScoutWorld;
  uniform vec2 fogHome,fogTrail,fogTarget,fogTrail2,fogTarget2;
- uniform float fogHasTrail,fogTargetRadius,fogHasTrail2,fogTargetRadius2,fogTime;uniform sampler2D fogCloud,fogUtilityMask;uniform float fogUtilityEnabled;
+ uniform float fogHasTrail,fogTargetRadius,fogHasTrail2,fogTargetRadius2,fogTime;uniform sampler2D fogCloud,fogUtilityMask;uniform float fogUtilityEnabled;uniform float fogAtlas;
  float trailDist(vec2 p,vec2 a,vec2 b){vec2 v=b-a;float t=clamp(dot(p-a,v)/max(dot(v,v),0.001),0.0,1.0);return length(p-a-t*v);}
  \n`+shader.fragmentShader;
  shader.fragmentShader=shader.fragmentShader.replace('#include <tonemapping_fragment>',`
@@ -33,6 +33,7 @@ export function createScoutFog(home,target,secondTarget=null){
  reveal=max(reveal,fogHasTrail2*(1.0-smoothstep(15.0,28.0,trailDist(vScoutWorld,fogHome,fogTrail2)+edge)));
  if(fogTargetRadius2>0.0)reveal=max(reveal,1.0-smoothstep(fogTargetRadius2-15.0,fogTargetRadius2,length(vScoutWorld-fogTarget2)+edge));
  if(fogUtilityEnabled>0.0)reveal=max(reveal,texture2D(fogUtilityMask,vec2(vScoutWorld.x/896.0,vScoutWorld.y/1536.0)).r);
+ reveal=max(reveal,fogAtlas);
  gl_FragColor.rgb=mix(mix(vec3(.008,.014,.024),vec3(.028,.045,.070),cloud),gl_FragColor.rgb,reveal);
  #include <tonemapping_fragment>`);
  };mat.customProgramCacheKey=()=> 'multi-scout-fog-v24';mat.needsUpdate=true;
@@ -46,7 +47,7 @@ export function createScoutFog(home,target,secondTarget=null){
   }if(groundPoints.length){for(let [r,col] of [[25,'#303030'],[21,'#707070'],[17,'#b0b0b0'],[13,'#fff']]){c.strokeStyle=col;c.lineWidth=r*2;c.beginPath();c.moveTo(...groundPoints[0]);for(let p of groundPoints.slice(1))c.lineTo(...p);c.stroke()}if(groundSite){let g=c.createRadialGradient(groundSite.x,groundSite.z,30,groundSite.x,groundSite.z,48);g.addColorStop(0,'#fff');g.addColorStop(1,'#000');c.fillStyle=g;c.beginPath();c.arc(groundSite.x,groundSite.z,48,0,Math.PI*2);c.fill()}}c.globalCompositeOperation='source-over';extraTexture.needsUpdate=true
  }
  function update(s,now=0,other=null){renderUtilityMask(now);uniforms.fogTime.value=now/1000;uniforms.fogTrail.value.set(s.trail.x,s.trail.z);uniforms.fogHasTrail.value=s.started?1:0;uniforms.fogTargetRadius.value=radiusOf(s);uniforms.fogTrail2.value.set(other?.trail.x??home.x,other?.trail.z??home.z);uniforms.fogHasTrail2.value=other?.started?1:0;uniforms.fogTargetRadius2.value=radiusOf(other)}
- function visibleAt(s,x,z,other=null){if(Math.hypot(x-home.x,z-home.z)<radiusHome)return true;function visible(q,tgt){if(!q||!tgt)return false;let radius=radiusOf(q);if(radius>0&&Math.hypot(x-tgt.x,z-tgt.z)<radius)return true;let vx=q.trail.x-home.x,vz=q.trail.z-home.z,t=Math.max(0,Math.min(1,((x-home.x)*vx+(z-home.z)*vz)/Math.max(.001,vx*vx+vz*vz)));return q.started&&Math.hypot(x-home.x-vx*t,z-home.z-vz*t)<radiusTrail}return visible(s,target)||visible(other,secondTarget)||extraStates.some(q=>visible(q,q.target))||groundPoints.some(p=>Math.hypot(x-p[0],z-p[1])<25)||!!groundSite&&Math.hypot(x-groundSite.x,z-groundSite.z)<48}
+ function visibleAt(s,x,z,other=null){if(atlas)return true;if(Math.hypot(x-home.x,z-home.z)<radiusHome)return true;function visible(q,tgt){if(!q||!tgt)return false;let radius=radiusOf(q);if(radius>0&&Math.hypot(x-tgt.x,z-tgt.z)<radius)return true;let vx=q.trail.x-home.x,vz=q.trail.z-home.z,t=Math.max(0,Math.min(1,((x-home.x)*vx+(z-home.z)*vz)/Math.max(.001,vx*vx+vz*vz)));return q.started&&Math.hypot(x-home.x-vx*t,z-home.z-vz*t)<radiusTrail}return visible(s,target)||visible(other,secondTarget)||extraStates.some(q=>visible(q,q.target))||groundPoints.some(p=>Math.hypot(x-p[0],z-p[1])<25)||!!groundSite&&Math.hypot(x-groundSite.x,z-groundSite.z)<48}
 
 
  // Opaque screen-space cloud deck above native terrain, so even terrain
@@ -54,7 +55,7 @@ export function createScoutFog(home,target,secondTarget=null){
  // Organic feathered screen-space holes follow the actual world-projected
  // scout path, including the live banked aircraft.
  function drawOpaque(ctx,s,view,project,w,h,now,other=null){
-  ctx.save();ctx.fillStyle='#101923';ctx.fillRect(0,0,w,h);
+  if(atlas)return;ctx.save();ctx.fillStyle='#101923';ctx.fillRect(0,0,w,h);
   if(image?.complete&&image.naturalWidth){
    const tiles=(size,alpha,sx,sy)=>{ctx.globalAlpha=alpha;let x0=-((sx%size+size)%size),y0=-((sy%size+size)%size);for(let y=y0;y<h;y+=size)for(let x=x0;x<w;x+=size)ctx.drawImage(image,x,y,size,size)};
    tiles(430,1,now*.004,now*.002);tiles(175,.30,-now*.002,now*.003);ctx.globalAlpha=1;
@@ -80,5 +81,5 @@ export function createScoutFog(home,target,secondTarget=null){
   }
   for(let i=0;i<groundPoints.length;i+=3){let p=groundPoints[i];hole(p[0],p[1],25,13)}if(groundPoints.length){let p=groundPoints.at(-1);hole(p[0],p[1],25,13)}if(groundSite)hole(groundSite.x,groundSite.z,48,30);ctx.restore();
  }
- return {apply,update,visibleAt,drawOpaque,uniforms,setUtilityStates,setGroundTrail(points,site){groundPoints=points;groundSite=site;uniforms.fogUtilityEnabled.value=(extraStates.length||points.length)&&extraCtx?1:0}}
+ return {apply,update,visibleAt,drawOpaque,uniforms,setAtlas(value){atlas=Boolean(value);uniforms.fogAtlas.value=atlas?1:0},setUtilityStates,setGroundTrail(points,site){groundPoints=points;groundSite=site;uniforms.fogUtilityEnabled.value=(extraStates.length||points.length)&&extraCtx?1:0}}
 }
