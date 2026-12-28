@@ -1,9 +1,9 @@
-import {reclamationClock} from './reach-reclamation.mjs';
-import {coastFlightPoint} from './coast-live-flight.mjs';
-import {MIN_X,MAX_X,MIN_Z,MAX_Z,REGIONS,HOME,CROSS,SUPPORTS,coast,roadA,roadB,height,noise,roadDistance,buildHumanSites} from './reach-geography.mjs';
+import {reclamationClock} from './reach-reclamation.mjs?v=compact21';
+import {coastFlightPoint} from './coast-live-flight.mjs?v=compact21';
+import {MIN_X,MAX_X,MIN_Z,MAX_Z,REGIONS,HOME,CROSS,SUPPORTS,coast,roadA,roadB,height,noise,roadDistance,buildHumanSites} from './reach-geography.mjs?v=compact21';
 const $=id=>document.getElementById(id),HUMAN=buildHumanSites(await fetch('human-utilities/manifest.json').then(r=>r.json()));
-const RECLAIM=await fetch('reclamation-parcels.json').then(r=>r.json());
-const FIELD=await fetch('field-world-manifest.json').then(r=>r.json()),data=[...REGIONS,...HUMAN,...SUPPORTS,...FIELD.sites.filter(s=>!s.native)],sel=$('scouttarget'),btn=$('scout'),msg=$('msg');msg.textContent='Map ready';$('modeLabel').textContent='World map';$('quality').disabled=true;$('fogToggle').textContent='Fog off';
+const RECLAIM=await fetch('reclamation-parcels.json?v=compact21').then(r=>r.json());
+const FIELD=await fetch('field-world-manifest.json?v=compact21').then(r=>r.json()),data=[...REGIONS,...HUMAN,...SUPPORTS,...FIELD.sites.filter(s=>!s.native)],sel=$('scouttarget'),btn=$('scout'),msg=$('msg');msg.textContent='Map ready';$('modeLabel').textContent='World map';$('quality').disabled=true;$('fogToggle').textContent='Fog off';
 const cv=document.createElement('canvas');document.body.append(cv);const ctx=cv.getContext('2d');const atlas=document.createElement('canvas');atlas.width=730;atlas.height=700;const ac=atlas.getContext('2d'),im=ac.createImageData(atlas.width,atlas.height);
 for(let iy=0;iy<atlas.height;iy++)for(let ix=0;ix<atlas.width;ix++){let x=MIN_X+(MAX_X-MIN_X)*ix/atlas.width,z=MIN_Z+(MAX_Z-MIN_Z)*iy/atlas.height,h=height(x,z),u=noise(x,z),k=x-coast(z),ai=REGIONS.some(a=>Math.hypot(x-a.x,z-a.z)<a.radius),rd=roadDistance(x,z),col=k<4?[56,105,116]:ai?[83,82,72]:rd<5?[105,100,89]:[113+u*15,115+u*14,78+u*11];let shade=1+Math.max(-.18,Math.min(.18,(height(x+2,z+1)-h)*.06));let i=4*(iy*atlas.width+ix);im.data[i]=col[0]*shade;im.data[i+1]=col[1]*shade;im.data[i+2]=col[2]*shade;im.data[i+3]=255;}ac.putImageData(im,0,0);
 for(let a of REGIONS){let f=(x,z)=>[(x-MIN_X)/(MAX_X-MIN_X)*atlas.width,(z-MIN_Z)/(MAX_Z-MIN_Z)*atlas.height];let p=f(a.x,a.z);ac.strokeStyle='#c1452f';ac.lineWidth=1;for(let j=0;j<12;j++){let t=j*Math.PI*2/12;ac.beginPath();ac.moveTo(...p);for(let k=1;k<=12;k++){let q=f(a.x+Math.cos(t)*4.2*k+Math.sin(k*.9+j)*2,a.z+Math.sin(t)*4.2*k);ac.lineTo(...q)}ac.stroke()}}

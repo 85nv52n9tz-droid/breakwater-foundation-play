@@ -1,5 +1,5 @@
 const BACKUP='breakwater:campaign-archive:v1',MIGRATION='breakwater-v103-v2-migrated-v1';
-const archiveKey=k=>k===BACKUP||k==='breakwater-live-preconsolidation-backup-v1'||k===MIGRATION;
+const archiveKey=k=>k==='breakwater-compact21-fresh-start'||k==='breakwater:compact21-pre-reset-archive'||k===BACKUP||k==='breakwater-live-preconsolidation-backup-v1'||k===MIGRATION;
 export function campaignKeys(storage){return Array.from({length:storage.length},(_,i)=>storage.key(i)).filter(k=>typeof k==='string'&&/^(vice|breakwater|foundation)[-:]/i.test(k)&&!archiveKey(k));}
 export function collectCampaign(storage){return Object.fromEntries(campaignKeys(storage).map(k=>[k,storage.getItem(k)]));}
 export function archiveCampaign(storage){try{return JSON.parse(storage.getItem(BACKUP)??'null')}catch{return null}}

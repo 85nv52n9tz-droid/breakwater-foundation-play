@@ -1,6 +1,6 @@
 import * as T from './three.module.js';
-import {parseVehicle} from './civilian-traffic/reach-traffic.mjs';
-import {roadA} from './reach-geography.mjs';
+import {parseVehicle} from './civilian-traffic/reach-traffic.mjs?v=compact21';
+import {roadA} from './reach-geography.mjs?v=compact21';
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,t)=>a+(b-a)*t;
 export function isStarterTruck(f){return (f.zone==='morrow'&&f.task==='scout')||(f.zone==='siltstep'&&f.task==='recover')}
 export function coastTruckPoint(f,home,dest,height){

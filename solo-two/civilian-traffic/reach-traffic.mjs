@@ -1,5 +1,5 @@
 import * as T from '../three.module.js';
-import {roadDistance,inAI,CROSS,roadA,roadB,roadX,LANES} from '../reach-geography.mjs';
+import {roadDistance,inAI,CROSS,roadA,roadB,roadX,LANES} from '../reach-geography.mjs?v=compact21';
 const types={SCALAR:1,VEC2:2,VEC3:3,VEC4:4}, comps={5126:Float32Array,5125:Uint32Array,5123:Uint16Array,5121:Uint8Array,5122:Int16Array};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 export async function parseVehicle(raw,applyFog=()=>{}){
@@ -207,7 +207,7 @@ export function createReachTrafficMotion(actors){
  return {states,step,advance,poses,get seconds(){return seconds},get maxBlock(){return maxBlock}};
 }
 export async function createCivilianTraffic(scene,height,applyFog=()=>{}){
- const base=new URL('./',import.meta.url);let [manifest,layout,schedule]=await Promise.all([fetch(new URL('manifest.json',base)).then(r=>r.json()),Promise.all([1,2,3,4].map(i=>fetch(new URL('routes-reach-'+i+'.json',base)).then(r=>r.json()))).then(parts=>({routes:parts.flatMap(p=>p.routes)})),fetch(new URL('itineraries-reach.json',base)).then(r=>r.json())]);const routes=layout.routes.map(pathInfo),models=manifest.models,byRoute=new Map(routes.map(r=>[r.id,r])),byModel=new Map(models.map(m=>[m.id,m]));
+ const base=new URL('./',import.meta.url);let [manifest,layout,schedule]=await Promise.all([fetch(new URL('manifest.json',base)).then(r=>r.json()),Promise.all([1,2,3,4,5].map(i=>fetch(new URL('routes-reach-'+i+'.json?v=compact21',base)).then(r=>r.json()))).then(parts=>({routes:parts.flatMap(p=>p.routes)})),fetch(new URL('itineraries-reach.json?v=compact21',base)).then(r=>r.json())]);const routes=layout.routes.map(pathInfo),models=manifest.models,byRoute=new Map(routes.map(r=>[r.id,r])),byModel=new Map(models.map(m=>[m.id,m]));
  let roadmat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,transparent:true,opacity:.52,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1});applyFog(roadmat);let roads=new T.Group;let roadMeshes=routes.map(r=>{let m=new T.Mesh(roadGeometry([r],height),roadmat);m.receiveShadow=true;m.geometry.computeBoundingBox();roads.add(m);return m});scene.add(roads);
  const campaign=typeof location!=='undefined'&&new URLSearchParams(location.search).get('campaign')==='1';const actors=schedule.schedule.map(a=>itineraryActor(a,byRoute,byModel.get(campaign&&a.id==='hq-neutral-59'?'bracken':a.model),schedule.cycleSeconds));if(actors.length!==50||actors.some(a=>!a.trips.length||!a.model))throw Error('Global traffic itinerary invalid');
  const axis=new T.Vector3(1,0,0),rot=new T.Quaternion,MAX_POOL=5;let clockRate=1,lastNow=null,lastPlan=-Infinity,pending=false;const motion=createReachTrafficMotion(actors);
