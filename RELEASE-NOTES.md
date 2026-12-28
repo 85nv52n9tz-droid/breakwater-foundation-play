@@ -1,3 +1,10 @@
+# Original Ember Frontier — Release 2.2
+
+- Original playable Ember Frontier restored as the sole map. Original geometry, site position, resources, fog, controls and animations are supplied by the original campaign renderer. No newer map/field-orders switch, extra objective banner or separate overlay.
+- Retain the actual current gameplay engine, bug fixes, nav menus, site action panels, gathering, support shields, EMP recovery, Citadel cycles, real march timers and first-clear cutscene support.
+- Living Coast 2.1 and Wide 2.0.1 are preserved in Git history. Living Coast-only traffic and reclamation graphics remain stored but are no longer active on the original map; they are not represented as integrated features.
+- Optional one-time fresh-start link archives existing campaign keys on the device; ordinary entry retains saves.
+
 # Living Coast Original Layout — Release 2.1
 
 - Restores Living Coast V3 terrain, coastline, ten authored Citadel positions, camera, roads, civilian traffic and walking routes (580 × 1600). The wider 2.0.1 release remains available in Git history.
