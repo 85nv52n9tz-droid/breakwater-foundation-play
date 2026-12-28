@@ -7,3 +7,11 @@ html.coast-engine,html.coast-engine body,html.coast-engine main{background:trans
 .coast-engine #map-dock{background:transparent!important;box-shadow:none!important;border:0!important;pointer-events:none!important}
 .coast-engine #details{pointer-events:auto!important}
 .coast-engine #details:not([hidden]){margin:0!important}
+/* In the unified map old site-card animation rules overwrite the inline
+   centering transform. Force a viewport-contained modal, including at 320px. */
+html.coast-engine body #map-dock #details.prism-card:not([hidden]){
+  position:fixed!important;left:50%!important;right:auto!important;top:50%!important;bottom:auto!important;
+  transform:translate(-50%,-50%)!important;animation:none!important;
+  width:min(340px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;
+  max-height:calc(100dvh - 28px)!important;overflow-y:auto!important;margin:0!important;
+}
