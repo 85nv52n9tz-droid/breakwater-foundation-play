@@ -1,0 +1,29 @@
+/* One compact, mobile-first viewfinder and field controls. The underlying
+   approved actions remain native; isolated visual demo has no economy menus. */
+:root{--paper:#ede3cf;--muted:#b4c5be;--gold:#dbbc83;--edge:#b4bbac55}
+body{background:#23383a;font:13px system-ui;color:var(--paper)}
+body>header{top:max(10px,env(safe-area-inset-top));left:10px;right:10px;border-radius:3px;border-color:var(--edge);background:#17231fe6;box-shadow:0 4px 18px #0006;padding:12px 11px 10px}
+body>header b{font-size:12px;letter-spacing:1.15px;font-weight:750;color:var(--paper)}
+body>header i{font-style:normal;color:var(--gold);margin:0 3px}
+body>header #status{font-size:11px;color:#cbd5ce;line-height:1.3}
+#caption{display:block;left:11px;max-width:calc(100vw - 80px);background:#13211fbb;border-radius:3px;padding:5px 8px;bottom:calc(max(9px,env(safe-area-inset-bottom)) + 113px);font-size:10px;color:#d9cdb4;letter-spacing:.3px}
+#guide-launch,#survey-launch,#live-order,#hqstyle,#replay,#plan,.waste-dock,#waste-dock,#survey-panel,#campaign-launch,#campaign-panel{display:none!important}
+body:not(.hangar-transition) #homecontrols{bottom:calc(max(9px,env(safe-area-inset-bottom)) + 52px);left:50%;transform:translateX(-50%);width:min(96vw,480px);max-width:min(96vw,480px);display:flex;gap:4px;align-items:stretch;flex-wrap:nowrap;border:1px solid var(--edge);border-radius:4px;background:#13211fe4;padding:5px;margin:0;box-shadow:0 4px 16px #0005}
+body:not(.hangar-transition) #homecontrols #scouttarget{width:auto;max-width:none;min-width:0;flex:1.65;font-size:11px;padding:0 5px}
+body:not(.hangar-transition) #homecontrols button{flex:1 1 0;min-height:39px;padding:0 4px;white-space:nowrap;font-size:11px}
+nav{width:min(96vw,480px);gap:4px;border-radius:4px;background:#13211fe4;border:1px solid var(--edge);padding:5px;box-shadow:0 4px 16px #0005}
+nav button,nav select{font:600 11px system-ui;flex:1;min-height:39px;padding:2px 3px;min-width:0}
+nav #focus{display:none}
+nav #rotate{flex:0 0 36px}
+nav #mode{flex:0 0 38px}
+nav #atlasmode{flex:1.25;color:#e8c995}
+button:not(.bw-guide button),select{background:linear-gradient(#36453e,#24322d);border-radius:3px;border:1px solid #7b8b7a7a;color:var(--paper);box-shadow:inset 0 1px #fff1}
+button:active,button[aria-pressed=true]{background:#3d422f;color:#ebcc8f;border-color:#d0ae72}
+#flight{color:#ffe3ad!important;border-color:#b99e6d!important}
+#zoom{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 135px);right:10px}
+#zoom button{width:41px;height:41px;min-height:41px;border-radius:4px;font-size:19px;color:#eedbb7;background:#152522db}
+#scout-radio{top:calc(max(9px,env(safe-area-inset-top)) + 61px);max-width:370px;font-size:11px;background:#142623e6;border-color:#a4c0b05c}
+#load{border-radius:4px;background:#172526d8;border-color:#a8b7a5aa}
+#backmap[hidden]{display:none}
+body.hangar-transition #homecontrols,body.hangar-transition nav,body.hangar-transition #zoom,body.hangar-transition #caption{display:none!important}
+@media(max-width:360px){body>header b{font-size:11px;letter-spacing:.72px}#homecontrols button{font-size:10px!important}body:not(.hangar-transition) #homecontrols{gap:3px;padding:4px}}
