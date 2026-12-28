@@ -754,7 +754,8 @@ export function createProgression(config,{storage=null,now=Date.now,random=Math.
    const report=makeMissionMail({r,id,d,outcome,at:now(),cycle,endDamage,shipAfter:combatEnabled?mailVitals(shipState(r.combatId)):null,scoutTotal:r.action==='scout'&&d?.heartId?siegeProfile(profileDistrict(d,d.heartId),d.heartId,cycle).total:null,scoutDamage:state.shipCombat?.damage?.[d?.heartId]??0,scoutRelay:r.action==='scout'&&d?.recovery?relayGuardPreview(d.id,r.shipId,r.bonusSnapshot):null});
    state.mail[report.id]=report;
    if(r.action==='attack'&&['combat-partial','combat-defeat','heart-offline','support-offline','research-facility-captured'].includes(outcome.type))dailyRecord('attack',1);
-   if(r.action==='scout'&&outcome.type==='scout')dailyRecord('scout',1);
+   if(r.action==='scout'&&outcome.type==='scout'){dailyRecord('scout',1);state.discoveryTimes??={};state.discoveryTimes[r.districtId]??=now();}
+   if(r.action==='gather'&&outcome.type==='gather'){state.discoveryTimes??={};state.discoveryTimes[r.districtId]??=now();}
    outcome={...outcome,mailId:report.id,pendingClaim:report.claimStatus==='pending'};
   }
   if(!save()){state=before;baseFrontier=priorFrontier;baseSignal=priorSignal;return deny(saveError());}

@@ -1,3 +1,5 @@
+import {cinematicHouse,cinematicCamp} from '../cinematic-architecture.mjs';
+import {canUseCinematicHouse} from '../reach-world-detail.mjs';
 import * as T from '../three.module.js';
 import {Builder,random} from '../environment-geometry.mjs';
 import {humanLinkGeometry,withinHumanLink} from './links.mjs?v=human-links-v27';
@@ -56,7 +58,7 @@ export function occupiedBySettlement(x,z,layout,pad=0){
 }
 function merge(list){let n=list.reduce((a,g)=>a+g.attributes.position.count,0),p=new Float32Array(n*3),norm=new Float32Array(n*3),color=new Float32Array(n*3),uv=new Float32Array(n*2),off=0;for(let g of list){let v=g.attributes.position.count;p.set(g.attributes.position.array,off*3);norm.set(g.attributes.normal.array,off*3);color.set(g.attributes.color.array,off*3);if(g.attributes.uv)uv.set(g.attributes.uv.array,off*2);off+=v;g.dispose()}let g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(norm,3));g.setAttribute('color',new T.BufferAttribute(color,3));g.setAttribute('uv',new T.BufferAttribute(uv,2));g.computeBoundingSphere();return g}
 export function buildSettlementBatch(cluster,height,detail){
- let list=[],m=new T.Matrix4();for(let s of cluster.houses){if(s.reclamation)continue;let g=settlementHouse(s,height,detail);m.makeRotationY(s.angle);m.setPosition(s.x,s.y,s.z);g.applyMatrix4(m);list.push(g)}for(let road of cluster.roads)list.push(settlementRoad(road,height));for(let [i,r] of (cluster.links??[]).entries())list.push(humanLinkGeometry(r,height,detail,cluster.siteNumber*123+i));return merge(list)
+ let list=[],m=new T.Matrix4();for(let s of cluster.houses){if(s.reclamation)continue;let g=detail&&cluster.faction==='reclaimed'&&s.kind===5&&s.seed%3===0?cinematicCamp(s,height):detail&&canUseCinematicHouse(s,height)?cinematicHouse(s,height,{reclaimed:cluster.faction==='reclaimed'}):settlementHouse(s,height,detail);m.makeRotationY(s.angle);m.setPosition(s.x,s.y,s.z);g.applyMatrix4(m);list.push(g)}for(let road of cluster.roads)list.push(settlementRoad(road,height));for(let [i,r] of (cluster.links??[]).entries())list.push(humanLinkGeometry(r,height,detail,cluster.siteNumber*123+i));return merge(list)
 }
 export function createSettlementRig(scene,layout,height,material,visibleAt=()=>true){
  let root=new T.Group;root.name='Abandoned human settlement scenery V25';scene.add(root);let records=layout.clusters.map(c=>({c,near:null,far:null,last:0})),last=-1e9;

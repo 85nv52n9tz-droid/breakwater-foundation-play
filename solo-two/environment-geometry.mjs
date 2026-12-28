@@ -3,8 +3,8 @@ export const random=(seed)=>{let k=seed>>>0;return()=>{k+=0x6D2B79F5;let t=Math.
 const up=new T.Vector3(0,1,0),v1=new T.Vector3(),v2=new T.Vector3(),m=new T.Matrix4(),q=new T.Quaternion(),scale=new T.Vector3(1,1,1),tmp=new T.Vector3;
 export class Builder{
  constructor(){this.p=[];this.n=[];this.c=[];this.u=[]}
- add(g,col,transform){let po=g.attributes.position,no=g.attributes.normal,uv=g.attributes.uv,idx=g.index?.array||Array.from({length:po.count},(_,i)=>i),nm=new T.Matrix3().getNormalMatrix(transform),cc=new T.Color(col);
-  for(let i of idx){v1.fromBufferAttribute(po,i).applyMatrix4(transform);v2.fromBufferAttribute(no,i).applyMatrix3(nm).normalize();this.p.push(v1.x,v1.y,v1.z);this.n.push(v2.x,v2.y,v2.z);this.c.push(cc.r,cc.g,cc.b);this.u.push(uv?uv.getX(i):0,uv?uv.getY(i):0)}return this}
+ add(g,col,transform,preserveColor=false){let po=g.attributes.position,no=g.attributes.normal,uv=g.attributes.uv,idx=g.index?.array||Array.from({length:po.count},(_,i)=>i),nm=new T.Matrix3().getNormalMatrix(transform),cc=new T.Color(col);
+  for(let i of idx){v1.fromBufferAttribute(po,i).applyMatrix4(transform);v2.fromBufferAttribute(no,i).applyMatrix3(nm).normalize();this.p.push(v1.x,v1.y,v1.z);this.n.push(v2.x,v2.y,v2.z);let co=g.attributes.color;if(preserveColor&&co)this.c.push(cc.r*co.getX(i),cc.g*co.getY(i),cc.b*co.getZ(i));else this.c.push(cc.r,cc.g,cc.b);this.u.push(uv?uv.getX(i):0,uv?uv.getY(i):0)}return this}
  geometry(){let g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(this.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(this.n,3));g.setAttribute('color',new T.Float32BufferAttribute(this.c,3));g.setAttribute('uv',new T.Float32BufferAttribute(this.u,2));g.computeBoundingSphere();return g}
 }
 const boxGeo=new T.BoxGeometry(1,1,1),planeGeo=new T.PlaneGeometry(1,1);

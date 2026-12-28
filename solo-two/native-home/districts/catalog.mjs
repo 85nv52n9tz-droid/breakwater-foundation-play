@@ -14,7 +14,7 @@ export const DISTRICT_CATALOG=Object.freeze([
 ]);
 export const districtLabel=key=>DISTRICT_CATALOG.find(x=>x.key===key)?.label??'Original Breakwater';
 export const districtKeys=DISTRICT_CATALOG.map(x=>x.key);
-export const DEFAULT_DISTRICT='meridian';
+export const DEFAULT_DISTRICT='original';
 export function initialDistrict(search=''){const p=new URLSearchParams(search),requested=p.get('district')??p.get('hq');return districtKeys.includes(requested)?requested:DEFAULT_DISTRICT}
 
 export function decodeGlobe(raw){const n=raw.byteLength/12;if(n!==42618)throw Error('Wrong approved Earth globe vertex count');let v=new DataView(raw),p=new Float32Array(n*3),normal=new Float32Array(n*3),color=new Float32Array(n*3),linear=c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4;for(let i=0;i<n;i++)for(let j=0;j<3;j++){let k=i*3+j;p[k]=v.getInt16(i*12+j*2,true)/32767;normal[k]=v.getInt8(i*12+6+j)/127;color[k]=linear(v.getUint8(i*12+9+j)/255)}return {p,normal,color,n}}
